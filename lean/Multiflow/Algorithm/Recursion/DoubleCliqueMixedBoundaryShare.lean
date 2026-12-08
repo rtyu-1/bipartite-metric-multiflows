@@ -2,7 +2,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueMixedFrameDebit
 
 /-! A positive boundary consumes the score of only those final bins
 containing its edges. Every remaining bin retains its full bridge credit. -/
-namespace Karzanov.DoubleClique.Island.MixedTreeCredit
+namespace Multiflow.DoubleClique.Island.MixedTreeCredit
 open BridgeMassOrder BridgeTreeCredit OrdinaryBins
 open private boundary_mem from Multiflow.Algorithm.TightEdges.DoubleCliqueLiveCoreFrozen
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE→ℕ}
@@ -56,4 +56,4 @@ theorem compact_boundary_share (T : LiveCore.View G c) (hn : 0<n) (hm : 0<m) (B 
   have live (e) (h : e∈xs) : 0<T.capacity e := ((boundary_mem T hn hm e).mp h).2.1
   exact ⟨boundary_share B xs nd live,(boundary_partition B xs live).trans (compact_score c T)⟩
 
-end Karzanov.DoubleClique.Island.MixedTreeCredit
+end Multiflow.DoubleClique.Island.MixedTreeCredit

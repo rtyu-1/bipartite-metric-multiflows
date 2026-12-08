@@ -4,7 +4,7 @@ import Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorCore
 /-! From a physical parity frame to optimal grid paths. Only columns with
 positive integral multiplicity invoke the bounded solver. Copies are written
 as path counts, so a large input capacity does not duplicate a route list. -/
-namespace Karzanov.DoubleClique.FrameSolver
+namespace Multiflow.DoubleClique.FrameSolver
 
 open GeneratorAssembly CapacityRays GeneratorCore RawPaths
 variable {n m p k : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {l : Fin G.nE → ℝ}
@@ -115,4 +115,4 @@ theorem solve_correct (S : Start G c l p) (adm : Admissible G l) (hk : 0 < k)
     Optimal G c (interpret k (solve S adm hk leaf)) ∧ OnGrid k (interpret k (solve S adm hk leaf)) :=
   solveBy_correct S adm hk _
 
-end Karzanov.DoubleClique.FrameSolver
+end Multiflow.DoubleClique.FrameSolver

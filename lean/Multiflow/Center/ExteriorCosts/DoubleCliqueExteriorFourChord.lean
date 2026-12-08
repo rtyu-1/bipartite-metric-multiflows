@@ -2,7 +2,7 @@ import Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorSeedShape
 
 /-! At the lowest possible one-witness exterior price all four labels are
 natural. The star and spare tests determine precisely their equality pattern. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SingleArm
 variable {n m : ℕ}
 
@@ -97,4 +97,4 @@ theorem Table.four_chord_shape {s : Terminal n m} {W : Fin 3 → Row n m} {F : R
   obtain ⟨a,e,b,c⟩ := scalar s (t i) (t (i+1)) (t (i+2)) four starAll.1 starAll.2
   exact ⟨_,_,a,b,c,ht i,ht (i+1),(ht (i+2)).trans (congrArg natural e.symm)⟩
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

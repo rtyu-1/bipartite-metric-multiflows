@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Certificates.AlgorithmFlow
 
 /-! The sparse solver matrix and the validated, common-denominator arc point
 used by path extraction have the same balances and shared-capacity rows. -/
-namespace Karzanov.AlgorithmCertificate.LP
+namespace Multiflow.AlgorithmCertificate.LP
 open AlgorithmFlow (ArcPoint)
 
 /-- Numerators are in column order: edge ID, commodity, then forward/reverse. -/
@@ -81,4 +81,4 @@ theorem point_rows (G : Instance) (point : ArcPoint G) (r : Row G) :
     rw [capacity_activity]
     simpa only [Row.rhs,Nat.cast_mul] using (Int.ofNat_le.mpr (point.capacity e))
 
-end Karzanov.AlgorithmCertificate.LP
+end Multiflow.AlgorithmCertificate.LP

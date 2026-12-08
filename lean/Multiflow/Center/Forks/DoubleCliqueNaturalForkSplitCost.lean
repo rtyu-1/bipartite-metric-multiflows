@@ -3,7 +3,7 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorPrice
 /-! The two centers of a separated fork can carry independent labels.
 Equal labels give the original star cost. Minimizing over the two labels
 for fixed exterior data gives exactly the two physical child chords. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 open CenterSplit ExteriorPrice
 open private restrictPin extension_chords from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorPrice
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
@@ -85,4 +85,4 @@ theorem splitCost_integer (D : FourFork G c v) (eu : InnerEuler G c) (h : Pinned
   refine ⟨((b:ℤ)+j).toNat,?_⟩
   simpa only [← Int.cast_natCast (R := ℝ),Int.toNat_of_nonneg zpos] using bill
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

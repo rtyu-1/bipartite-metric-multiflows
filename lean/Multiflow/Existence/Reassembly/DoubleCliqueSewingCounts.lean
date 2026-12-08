@@ -8,7 +8,7 @@ For each individual unit, exactly one incidence must lead into its
 root-facing continuation: either one side of a middle join or one preceding
 unit. These are counts of physical pieces, so distinct units at one gate
 may continue to different places. -/
-namespace Karzanov.DoubleClique.Sewing
+namespace Multiflow.DoubleClique.Sewing
 
 variable {n m : ℕ} {G : Network n m} {I J : Type}
 variable (S : MatchedBanks G I)
@@ -125,4 +125,4 @@ theorem sewn_family_price [Fintype I] [Fintype J] [DecidableEq I]
   change (∑ j, w (left j)) + (∑ j, w (right j)) + _ = _
   omega
 
-end Karzanov.DoubleClique.Sewing
+end Multiflow.DoubleClique.Sewing

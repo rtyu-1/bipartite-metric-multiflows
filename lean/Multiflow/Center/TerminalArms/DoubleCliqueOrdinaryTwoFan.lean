@@ -4,11 +4,11 @@ import Multiflow.Existence.Splitting.DoubleCliqueFourValentWiring
 /-! Edge-disjoint paths from the two odd vertices to any specified site.
 Remove a simple path from the first odd vertex to the site. The second
 path exists because parity forbids a residual shore separating its ends. -/
-namespace Karzanov.DoubleClique.Island.TwoFan
+namespace Multiflow.DoubleClique.Island.TwoFan
 noncomputable section
 open scoped Classical
 open Finset Sewing
-open Karzanov.DegreeFour (Reach)
+open Multiflow.DegreeFour (Reach)
 variable {n m : ℕ} {G : Network n m}
 
 private def mark (C : Finset (Fin G.nV)) (x : Fin G.nV) : ℕ := if x ∈ C then 1 else 0
@@ -134,4 +134,4 @@ theorem of_two_odd (G : Network n m) (allowed : Fin G.nE → Prop) [DecidablePre
     fun e he hr => (remain e hr).2 he,nd,edges_nodup _ last ns⟩
 
 end
-end Karzanov.DoubleClique.Island.TwoFan
+end Multiflow.DoubleClique.Island.TwoFan

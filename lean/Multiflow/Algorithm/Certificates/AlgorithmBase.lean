@@ -6,7 +6,7 @@ in terminal-spoke coordinates. Each terminal path is stored by its two
 original spoke identities and its oriented simple path in the old graph.
 The six private spokes have five outer endpoints: the two leaves of the
 missing demand edge have the same outer endpoint. -/
-namespace Karzanov.AlgorithmBase
+namespace Multiflow.AlgorithmBase
 open Gamma
 
 /-- Six spoke identities; the endpoints of the missing edge both map to
@@ -122,4 +122,4 @@ theorem hits_count {G : Instance} (r : FreeRoute G) :
   | cross p =>
     have h : ∀ i j : Fin 3, sixTotal (fun b k => if ((false,i)==(b,k)) || ((true,j)==(b,k)) then 1 else 0)=2 := by decide
     exact h _ _
-end Karzanov.AlgorithmBase
+end Multiflow.AlgorithmBase

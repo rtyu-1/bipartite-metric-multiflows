@@ -4,7 +4,7 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedRunBounds
 absolute coordinate differences. The actual loop charges for a negation only
 when the difference is negative. The following execution records both
 operands of every comparison and each fraction formed by that loop. -/
-namespace Karzanov.DoubleClique.DistanceExecution
+namespace Multiflow.DoubleClique.DistanceExecution
 
 open OptimizedPricing SparseNewton Barrier SparseValue RecursiveRoundedPriceBits
 open CoordinateDistances GeneratorRootBits RecursiveInputRegisters
@@ -96,7 +96,7 @@ private abbrev finalPoint (G : Network n m) (b : Fin G.nE → ℕ) :=
   (RoundedWork.pricePoint G (cp G b) (ratio b)).value
 
 private theorem feasible (G : Network n m) (b : Fin G.nE → ℕ) :
-    ∀ r ∈ rows G, 0 ≤ Karzanov.AlgorithmArithmeticSparse.slack r (finalPoint G b) := by
+    ∀ r ∈ rows G, 0 ≤ Multiflow.AlgorithmArithmeticSparse.slack r (finalPoint G b) := by
   have budget := BoundedQuery.objective_budget b _ (BoundedQuery.le_upper b)
   unfold finalPoint
   rw [RoundedWork.pricePoint_value _ _ _ budget]
@@ -219,4 +219,4 @@ theorem recursive {hn : 0<n} {hm : 0<m} {c : Fin G.nE → ℕ} {W : ℕ}
   exact ⟨fun i v op hit => (decoder i v op hit).mono (max_le_max hw le_rfl),
     fun t v op hit => (all t v op hit).mono hw⟩
 
-end Karzanov.DoubleClique.DistanceExecution
+end Multiflow.DoubleClique.DistanceExecution

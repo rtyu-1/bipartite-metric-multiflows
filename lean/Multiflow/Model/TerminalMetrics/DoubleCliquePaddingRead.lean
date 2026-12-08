@@ -4,7 +4,7 @@ import Multiflow.Optimization.SupportReduction.DoubleCliqueRawPaths
 /-! Pull physical path certificates back through terminal padding or exchange.
 Only terminal tags change: the walk can be read using the original edge numbers. -/
 
-namespace Karzanov.DoubleClique.Padding
+namespace Multiflow.DoubleClique.Padding
 
 variable {n m p q : ℕ} {G : Network n m} (D : Padding G p q)
 
@@ -48,4 +48,4 @@ def unroute (r : Route D.network) : Route G :=
   obtain ⟨s,rfl⟩ := D.route_surjective r
   rw [unroute_route]
 
-end Karzanov.DoubleClique.Padding
+end Multiflow.DoubleClique.Padding

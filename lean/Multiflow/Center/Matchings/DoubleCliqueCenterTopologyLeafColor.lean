@@ -3,9 +3,9 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueTagTransport
 
 /-! At an ordinary leaf, every true arm of its ordinary neighbor has
 the opposite color from the three true arms of the leaf. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open private gate_on_tight_path from Multiflow.Algorithm.FlowAssembly.DoubleCliqueTaggedPartners
@@ -95,4 +95,4 @@ theorem CenterCase.pendant_opposite (B : CenterCase n m centerOrigin)
   norm_num at full
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

@@ -4,7 +4,7 @@ import Multiflow.Results.FixedDemands.DoubleTriangleLower
 /-! The least denominators for the six prescribed demands. Upper
 bounds specialize the full weighted metric spectrum at (3,3); the lower
 bound uses the four-tree instance with integer quotas. -/
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 
 theorem fixed_triangle_exact :
     IsLeast {k : ℕ | 0<k ∧ FixedTriangleEulerBound k} 2 ∧
@@ -15,4 +15,4 @@ theorem fixed_triangle_euler_dvd {k : ℕ} (bound : FixedTriangleEulerBound k) :
   have lower := fixedTriangle_denominator_dvd (fixedTriangle_double_of_joint bound)
   omega
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

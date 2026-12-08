@@ -6,7 +6,7 @@ import Multiflow.Results.Fractionality.DoubleCliqueCorollaries
 
 /-! In the last case of the half-integrality induction, Section 7 joins
 the two terminal arms at each ordinary vertex to obtain an integral optimum. -/
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 open Island
 
 theorem spectrum_of_pinned_duality
@@ -51,4 +51,4 @@ theorem triangle_of_unit_certificates (pins : ∀ k, 3≤k → UnitEvenPinCertif
     (spectrum_of_unit_certificates pins) lower
   exact ⟨fixedTriangle_joint_exact lower half,quarter⟩
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

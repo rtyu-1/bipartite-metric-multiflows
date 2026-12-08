@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueClassifiedOriginalRates
 
 /-! Bound the returned physical rows after reading each bounded unit solver,
 then multiplying the counts and concatenating all solved generators. -/
-namespace Karzanov.DoubleClique.GeneratorReturnedRows
+namespace Multiflow.DoubleClique.GeneratorReturnedRows
 
 open GeneratorAssembly GeneratorCore CapacityRays Island RawPaths GeneratorChannels
 open private ClassifiedOriginal.pieceWith ClassifiedOriginal.unitSolver ClassifiedOriginal.assembleWith from Multiflow.Algorithm.Recursion.DoubleCliqueClassifiedOriginal
@@ -72,4 +72,4 @@ theorem charged_assembled (solve : ClassifiedOriginal.UnitMethod n m) {S : Start
   have count : table.length≤G.nE := by simpa only [table,List.length_map] using r.size S
   exact bounds.trans ((Nat.mul_le_mul_right _ count).trans_eq (by ring))
 
-end Karzanov.DoubleClique.GeneratorReturnedRows
+end Multiflow.DoubleClique.GeneratorReturnedRows

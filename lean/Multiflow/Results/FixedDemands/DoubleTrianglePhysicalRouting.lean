@@ -7,7 +7,7 @@ import Multiflow.Results.Fractionality.ReleaseCorollaries
 /-! Turn the integer numerators of a successful six-demand metric solve
 into a short path table on the original physical edges. Real-valued
 arguments below certify the conversion; the returned data use naturals. -/
-namespace Karzanov.DoubleTrianglePhysicalRouting
+namespace Multiflow.DoubleTrianglePhysicalRouting
 
 open DoubleClique DoubleClique.GeneratorAssembly
 open AlgorithmFlow AlgorithmArithmetic.Repack
@@ -52,7 +52,7 @@ private theorem free_spec {H : Instance} (k : ℕ) (xs : Counts (Triangle.networ
       ring
 
 private theorem normalize_same {H : Instance} {k : ℕ} (pos : 0<k) (xs : FreeCounts H)
-    (keep : Karzanov.Route H → Bool) :
+    (keep : Multiflow.Route H → Bool) :
     ((Stock.weightWhere (sameCounts xs) keep : ℕ):ℝ) =
       (k:ℝ)*Stock.weightWhere (Gamma.samePart (normalize k xs)) keep := by
   have nz : (k:ℝ)≠0 := by exact_mod_cast pos.ne'
@@ -212,4 +212,4 @@ def recover {G : Instance} {k : ℕ} (pos : 0<k) (xs : Counts (Triangle.network 
   let ok := originalRows_spec pos xs opt hit
   shortRows pos (originalRows xs) ok.1 ok.2
 
-end Karzanov.DoubleTrianglePhysicalRouting
+end Multiflow.DoubleTrianglePhysicalRouting

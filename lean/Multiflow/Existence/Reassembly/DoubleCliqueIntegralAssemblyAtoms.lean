@@ -4,7 +4,7 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueGridCopies
 /-! Expand integral doubled stocks into unit occurrences. The same
 physical edge loads and geometric classifications survive expansion.
 Their two physical sides admit a bijective half-unit matching. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island Sewing
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ}
   {sleeve : Fin G.nE → Bool} {x : Fin G.nE → ℝ}
@@ -105,4 +105,4 @@ theorem atomicMatching_traffic (a b : D.MarkedEnd sleeve) :
   obtain ⟨t,v⟩ := (D.allSleeveEndsEquiv sleeve good).symm b
   cases s <;> cases t <;> first | exact Or.inl rfl | exact transfer_cases _ _ _
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

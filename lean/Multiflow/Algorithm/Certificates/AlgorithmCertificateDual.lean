@@ -3,7 +3,7 @@ import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Data.Rat.BigOperators
 
 /-! A rational edge-length certificate for infeasibility of all six prescribed commodities. -/
-namespace Karzanov.AlgorithmCertificate
+namespace Multiflow.AlgorithmCertificate
 
 structure Dual (G : Instance) where
   length : Fin G.nE → ℚ
@@ -109,4 +109,4 @@ theorem checkDual_sound {G : Instance} {d : Dual G} (accepted : checkDual G d = 
     simpa only [Rat.cast_sum,Rat.cast_mul,Rat.cast_natCast] using hcast
   exact (not_lt_of_ge (h.trans bound)) sep
 
-end Karzanov.AlgorithmCertificate
+end Multiflow.AlgorithmCertificate

@@ -11,7 +11,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 fits below one unit. Its ceiling on an edge is bounded by the number of
 tails using that physical edge. Thus the crossing-gadget degree bound can
 be obtained directly from the simplicity of 'Route', even in a multigraph. -/
-namespace Karzanov.DoubleClique.SimpleQueryCount
+namespace Multiflow.DoubleClique.SimpleQueryCount
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -225,4 +225,4 @@ noncomputable def sizedTailRun (r : Run) (F : Stock G)
     exact rounded_total_ports F small card parity
   gadget := gadget
 
-end Karzanov.DoubleClique.SimpleQueryCount
+end Multiflow.DoubleClique.SimpleQueryCount

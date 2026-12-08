@@ -5,7 +5,7 @@ import Mathlib.Data.Fintype.BigOperators
 /-! The cut contribution of the inactive cycles of ABB vertices. Count
 each physical cycle edge in its cyclic orientation. A length-two
 segment joins the same color at different actual roots. -/
-namespace Karzanov.DoubleClique.CanonicalCuts
+namespace Multiflow.DoubleClique.CanonicalCuts
 open scoped Classical
 
 private theorem segment_bound : ∀ (a b x y z : Bool), ¬ (a = true ∧ b = true) →
@@ -62,4 +62,4 @@ theorem cut_surplus (aaaRoot aaaOther abbRoot abbOther x y cycle : ℕ)
     (crossing : 2 * abbRoot ≤ 2 * abbOther + cycle) :
     4*x + 4*y ≤ 4*aaaRoot + 8*aaaOther + 4*abbOther + cycle := by omega
 
-end Karzanov.DoubleClique.CanonicalCuts
+end Multiflow.DoubleClique.CanonicalCuts

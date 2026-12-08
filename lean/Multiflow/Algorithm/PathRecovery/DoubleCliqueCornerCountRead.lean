@@ -4,7 +4,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueUnitEdgeDecision
 /-! Lift a supplied grid optimum of a successful tagged corner using the
 given physical path counts. Copies meeting the two active tag edges are
 paired in list order, then projected and cut at intermediate terminals. -/
-namespace Karzanov.DoubleClique.Island.CornerCountRead
+namespace Multiflow.DoubleClique.Island.CornerCountRead
 open CornerPackets GeneratorAssembly Sewing RawPaths
 open private copy_spec from Multiflow.Complexity.Arithmetic.DoubleCliqueCornerCopyRead
 open private length_le_two indicator_hit from Multiflow.Algorithm.PathRecovery.DoubleCliqueCornerPackets
@@ -145,4 +145,4 @@ def liftPass (hk : 0<k) (c : Fin G.nE → ℕ) (e : Fin G.nE) (one : c e=1)
   exact physical hk c e one red blue r f banks pass.1 expensive answer.val answer.property.1 gain
     (gain.trans offset.symm)
 
-end Karzanov.DoubleClique.Island.CornerCountRead
+end Multiflow.DoubleClique.Island.CornerCountRead

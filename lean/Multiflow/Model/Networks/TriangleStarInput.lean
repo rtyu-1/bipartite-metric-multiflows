@@ -13,7 +13,7 @@ of the multiflow feasibility problem for demand graph K3 + K3 and related
 maximization problems*, August 2010 revision, Theorem 1.2, p. 2.
 https://www.kurims.kyoto-u.ac.jp/preprint/file/RIMS1645revision.pdf#page=2
 -/
-namespace Karzanov.TriangleStar
+namespace Multiflow.TriangleStar
 
 /-- The six-terminal specialization of Hirai's Theorem 1.2. Removing
 `missing` leaves a two-edge star in its color and a triangle in the other
@@ -107,4 +107,4 @@ theorem enlarged_half_of_zero_integralDegrees (input : IntegralPacking) (G : Ins
     Stock.weightWhere_map F _ id rfl (fun _ _ => rfl) test
   exact ⟨S,fun j => (back _).trans (Fq j),fun e => (back _).le.trans (Fe e)⟩
 
-end Karzanov.TriangleStar
+end Multiflow.TriangleStar

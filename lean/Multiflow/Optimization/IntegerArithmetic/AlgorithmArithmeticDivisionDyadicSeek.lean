@@ -6,8 +6,8 @@ import Mathlib.Tactic.FieldSimp
 halves have equal length, so comparing their two estimates costs a
 fixed increase in the permitted hit density. Exact counts occur only
 in the correctness proof. -/
-namespace Karzanov.Algorithm.ArithmeticDivision.DyadicSeek
-open Karzanov.AlgorithmArithmeticCG (Work)
+namespace Multiflow.Algorithm.ArithmeticDivision.DyadicSeek
+open Multiflow.AlgorithmArithmeticCG (Work)
 open private all_tails from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionMultiplier
 open private no_bad from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionSearch
 
@@ -118,4 +118,4 @@ theorem correct (q h k : ℕ) (hq : 0<q) (hh : h≤q) (slopes : List ℕ)
   obtain ⟨lo,hi⟩ := selects estimate 1 k
   exact ⟨lo,by dsimp [t,select];omega,no_bad t q _ hq hh slopes z⟩
 
-end Karzanov.Algorithm.ArithmeticDivision.DyadicSeek
+end Multiflow.Algorithm.ArithmeticDivision.DyadicSeek

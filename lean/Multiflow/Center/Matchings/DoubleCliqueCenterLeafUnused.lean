@@ -2,7 +2,7 @@ import Multiflow.Center.Matchings.DoubleCliqueCenterLeafShore
 
 /-! Every simple route traversing the pendant bridge has opposite-color
 ends. Consequently no optimal stock uses the bridge. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open CenterSplit
@@ -117,4 +117,4 @@ theorem UniqueCenterFailure.pendant_unused (B : UniqueCenterFailure n m)
   next => rfl
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

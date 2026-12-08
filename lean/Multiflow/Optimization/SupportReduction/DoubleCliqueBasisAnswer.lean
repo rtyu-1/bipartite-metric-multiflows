@@ -6,7 +6,7 @@ import Multiflow.Algorithm.Certificates.DoubleCliqueCertifiedValue
 /-! Serialize a tight physical basis and a pinned label as an answer accepted
 by the integer primal/dual checker. The rows retain their original physical
 edge sequences and zero multiplicities are omitted before serialization. -/
-namespace Karzanov.DoubleClique.BasisAnswer
+namespace Multiflow.DoubleClique.BasisAnswer
 open CapacityRays TightBasisSolve GeneratorAssembly Island Island.EdgePriceQuery OutputCheck
 open private weight_eq from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorCore
 variable {n m : ℕ} {G : Network n m}
@@ -121,4 +121,4 @@ theorem answer_size {rs : List (Ray G)} {c : Fin G.nE → ℕ} (s : Solution rs 
     h.trans ((by simpa [scaled] using stock_count s.pool : (scaled _ _).length ≤ s.pool.length).trans_eq
       (by simpa using same))
 
-end Karzanov.DoubleClique.BasisAnswer
+end Multiflow.DoubleClique.BasisAnswer

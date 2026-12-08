@@ -3,9 +3,9 @@ import Multiflow.Optimization.SupportReduction.DoubleCliqueCompactTightSystem
 /-! Metered preprocessing of the class potentials and the allowed physical
 columns for the compact signed-repair system. Each class/vertex minimum
 scans the terminals exactly once. -/
-namespace Karzanov.DoubleClique.SparseCoefficients.Prepared
+namespace Multiflow.DoubleClique.SparseCoefficients.Prepared
 open Finset Island Island.EdgePriceQuery CompactTightSystem
-open Karzanov.AlgorithmArithmeticSparse (Work)
+open Multiflow.AlgorithmArithmeticSparse (Work)
 open private tip inhabitedRoots from Multiflow.Optimization.SupportReduction.DoubleCliqueCompactTightSystem
 variable {n m : ℕ} {G : Network n m}
 
@@ -101,4 +101,4 @@ theorem flags_ops (hn : 0<n) (f : Pinned G) :
     ring_nf; omega
   · exact (sum_le_sum (s:=univ) (fun j _ => test_cost _ _ j)).trans_eq (by simp [Nat.mul_comm])
 
-end Karzanov.DoubleClique.SparseCoefficients.Prepared
+end Multiflow.DoubleClique.SparseCoefficients.Prepared

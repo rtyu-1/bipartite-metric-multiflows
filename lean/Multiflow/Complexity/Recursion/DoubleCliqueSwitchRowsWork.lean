@@ -4,7 +4,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueStrongOutputSize
 /-! Prepare the sparse unit-flow rows and the physical greedy switch rows.
 Both reports use the same decomposition, coalescing and greedy matching
 results for the row list and the arithmetic counter. -/
-namespace Karzanov.DoubleClique.StockLanes
+namespace Multiflow.DoubleClique.StockLanes
 open GeneratorAssembly SparseTurns SparseTurns.SwitchGraph AlgorithmArithmeticSparse
 open OptimizedPricing.SparseNewton.Prepared
 open private compact_balance from Multiflow.Algorithm.TightEdgePaths.DoubleCliqueSparseStockNormalization
@@ -80,9 +80,9 @@ theorem rowsWithWork_ops (G : Network n m) (ps : Counts G) (sparse : ps.length�
   nlinarith only [tab,signed,Nat.mul_le_mul_left 12 additions,Nat.mul_le_mul_left 12 cels,
     Nat.mul_le_mul_left 8 verts,filtered,chargedMatch,lin,Nat.zero_le (B*B)]
 
-end Karzanov.DoubleClique.StockLanes
+end Multiflow.DoubleClique.StockLanes
 
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 open GeneratorAssembly AlgorithmArithmeticSparse
 variable {n m : ℕ} {G : Network n m} {l : Fin G.nE→ℝ}
 
@@ -110,4 +110,4 @@ theorem unitRows_search_work (g : GeneratorCore.Piece G l) :
     (unitRowsWithSearchWork g).ops ≤ LaneClass.count n m*((H.nE+1)*(16*(1+H.nE+H.nV)^2)) :=
   (forwardAssembly g).search_bound
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

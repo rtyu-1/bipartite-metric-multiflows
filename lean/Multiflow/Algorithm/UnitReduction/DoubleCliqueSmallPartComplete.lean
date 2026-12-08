@@ -3,7 +3,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueSmallPartDegrees
 /-! Total correctness of the executable integral K₂,r solver on normalized
 unit inputs. The live arrays contain original tagged walks. Every stored
 ordinary vertex is processed exactly once, and no optimal routing is an input. -/
-namespace Karzanov.DoubleClique.Island.TwoSide.SmallPartDriver
+namespace Multiflow.DoubleClique.Island.TwoSide.SmallPartDriver
 open EdgePriceQuery GeneratorAssembly
 open private terminalAt terminalAt_root from Multiflow.Optimization.SupportReduction.DoubleCliqueRawPaths
 open private mapIndex from Multiflow.Algorithm.UnitReduction.DoubleCliqueSmallPartArray
@@ -175,4 +175,4 @@ def construct (hr : 0 < r) (B : (H : Network 2 r) → (Fin H.nE → Nat) → Ans
   | some ps => ⟨ps,solve_sound hr B G c e⟩
   | none => False.elim (by obtain ⟨_,found⟩ := solve_total hr B ok G c normal; rw [e] at found; contradiction)
 
-end Karzanov.DoubleClique.Island.TwoSide.SmallPartDriver
+end Multiflow.DoubleClique.Island.TwoSide.SmallPartDriver

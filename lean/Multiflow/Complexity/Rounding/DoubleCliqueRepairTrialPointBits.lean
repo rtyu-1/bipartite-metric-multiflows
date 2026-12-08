@@ -6,26 +6,26 @@ The initial acceptance returns the bounded query itself. After a rounded
 phase the answer is decoded from two coordinates of the final dual point
 and the original, fixed query scale. -/
 
-namespace Karzanov.DoubleClique.RepairNewtonBits
+namespace Multiflow.DoubleClique.RepairNewtonBits
 
 open Matrix
-open Karzanov.AlgorithmArithmetic.InitialCentral
-open Karzanov.AlgorithmArithmetic.InitialCentral.SparseNewton
-open Karzanov.AlgorithmArithmetic.InitialBox (AuxiliaryAnswer l1)
-open Karzanov.AlgorithmArithmetic.InitialBox.Projection (independent)
-open Karzanov.AlgorithmArithmeticCG (Fits coordinates)
-open Karzanov.AlgorithmArithmeticSparse.Newton.Schedule (block steps)
+open Multiflow.AlgorithmArithmetic.InitialCentral
+open Multiflow.AlgorithmArithmetic.InitialCentral.SparseNewton
+open Multiflow.AlgorithmArithmetic.InitialBox (AuxiliaryAnswer l1)
+open Multiflow.AlgorithmArithmetic.InitialBox.Projection (independent)
+open Multiflow.AlgorithmArithmeticCG (Fits coordinates)
+open Multiflow.AlgorithmArithmeticSparse.Newton.Schedule (block steps)
 open private signAnchor_fits signBase_bits from Multiflow.Complexity.Rounding.DoubleCliqueRepairPhaseTrace
-open private Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.swapped
-  Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.swapped_near
-  Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.extended_independent
-  Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.recovered
-  Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.scale
-  Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.left
-  Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.mid
+open private Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.swapped
+  Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.swapped_near
+  Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.extended_independent
+  Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.recovered
+  Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.scale
+  Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.left
+  Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.mid
   from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialPhaseOne
-open private Karzanov.DoubleClique.RepairTrial.independent
-  Karzanov.DoubleClique.RepairTrial.tol Karzanov.DoubleClique.RepairTrial.base_l1 from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairTrial
+open private Multiflow.DoubleClique.RepairTrial.independent
+  Multiflow.DoubleClique.RepairTrial.tol Multiflow.DoubleClique.RepairTrial.base_l1 from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairTrial
 open private sumFits from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
 
 variable {E d : ℕ}
@@ -51,12 +51,12 @@ theorem phaseEnd_fits (cells : Entries E d) (q : Fin d → ℚ) (Q H P : ℕ)
   let ratio := signRatio E d Q
   have li : independent (matrix A) := by
     rw [show matrix A = _ from RepairTrial.inequalities_matrix cells]
-    exact Karzanov.DoubleClique.RepairTrial.independent _
+    exact Multiflow.DoubleClique.RepairTrial.independent _
   have full : independent (matrix (extendEntries A)) := by
-    rw [extend_matrix]; exact Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.extended_independent _ li
-  have nz : 0 < l1 p := lt_of_lt_of_le (by norm_num) (Karzanov.DoubleClique.RepairTrial.base_l1 (E:=E) q box).1
+    rw [extend_matrix]; exact Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.extended_independent _ li
+  have nz : 0 < l1 p := lt_of_lt_of_le (by norm_num) (Multiflow.DoubleClique.RepairTrial.base_l1 (E:=E) q box).1
   have result := pointAt_fits (extendEntries A) full (signAnchor E q)
-    (Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.swapped_near p 16 (by norm_num) nz)
+    (Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.swapped_near p 16 (by norm_num) nz)
     (RepairRounding.swapped_box p 16 (by norm_num) nz) rfl _ _
     (extended_entries (inequality_entries mat)) (signAnchor_fits E q P bits)
     ratio (steps (symDim m) ratio) le_rfl
@@ -66,7 +66,7 @@ private theorem aux_origin {u v : ℕ} (A : Entries u v) (full : independent (ma
     (p : Fin u → ℚ) (K δ : ℚ) (large : 16≤K) (pos : 0<δ) (bounded)
     (y : Fin u → ℚ) (af er) (eq :
       RoundedRepairPhase.auxiliary A full p K δ large pos bounded = .point y af er) :
-    y = p ∨ y = Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.recovered p K
+    y = p ∨ y = Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.recovered p K
       (RoundedRepairPhase.phase A p K δ) := by
   unfold RoundedRepairPhase.auxiliary at eq
   dsimp only at eq
@@ -76,7 +76,7 @@ private theorem aux_origin {u v : ℕ} (A : Entries u v) (full : independent (ma
     have nonzero : 0 < l1 p := by
       by_contra! z
       have nn : 0 ≤ l1 p := Finset.sum_nonneg (fun i _ => abs_nonneg (p i))
-      have h : Karzanov.AlgorithmArithmetic.InitialBox.mass p ≤ l1 p :=
+      have h : Multiflow.AlgorithmArithmetic.InitialBox.mass p ≤ l1 p :=
         Finset.sum_le_sum (fun i _ => max_le (neg_le_abs _) (abs_nonneg _))
       exact nonaccepted (by nlinarith only [h, nn,z,mul_nonneg pos.le nn])
     generalize (RoundedRepairPhase.phase_spec A full p K δ large pos nonzero) = cert at eq
@@ -105,9 +105,9 @@ theorem repairAuxiliary_y_fits (cells : Entries E d) (q : Fin d → ℚ) (Q H P 
   let W := phaseInputBits (symDim m) (d+m) (2*(3*d+2*cells.length)+3*m) (max 1 H) (signAnchorBits m P) k N
   have full : independent (matrix A) := by
     rw [show matrix A = _ from RepairTrial.inequalities_matrix cells]
-    exact Karzanov.DoubleClique.RepairTrial.independent _
+    exact Multiflow.DoubleClique.RepairTrial.independent _
   have ep : 0 < RepairWithAuxiliary.tolerance E d Q := by
-    unfold RepairWithAuxiliary.tolerance Karzanov.DoubleClique.RepairTrial.tol
+    unfold RepairWithAuxiliary.tolerance Multiflow.DoubleClique.RepairTrial.tol
     positivity
   have avail : (∃ z, ∀ i, 0 ≤ (p+matrix A *ᵥ z) i) →
       ∃ z, ∀ i, 0 ≤ (p+matrix A *ᵥ z) i ∧ (p+matrix A *ᵥ z) i ≤ 2*16*l1 p := by
@@ -128,15 +128,15 @@ theorem repairAuxiliary_y_fits (cells : Entries E d) (q : Fin d → ℚ) (Q H P 
       by_cases hj : 0 ≤ p j
       · simpa only [abs_of_nonneg hj] using hp j
       · simpa only [abs_of_neg (lt_of_not_ge hj)] using (hp j).opposite
-    have pair := Fits.addends (point.dual (Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.left i))
-      (point.dual (Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.mid i)).opposite
+    have pair := Fits.addends (point.dual (Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.left i))
+      (point.dual (Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.mid i)).opposite
     have factor := Fits.product (show Fits 5 (2*(16:ℚ)) by norm_num [Fits]) mass
     change Fits _ ((2*16*l1 p) * (_-_))
     rw [sub_eq_add_neg]
     exact (Fits.product factor pair).widen (Nat.le_add_left ..)
 
 
-open private Karzanov.DoubleClique.RepairWithAuxiliary.sparseTrial from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairWithAuxiliary
+open private Multiflow.DoubleClique.RepairWithAuxiliary.sparseTrial from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairWithAuxiliary
 
 /-- Graph-only reply bound. In the compact physical system the input
 coefficients fit H=0. The physical drive adds one to their magnitude
@@ -154,7 +154,7 @@ def graphTrialBits (E d nz H M : ℕ) :=
 private theorem answer_mono (E d nz H P : ℕ) {k l n t : ℕ} (kl : k ≤ l) (nt : n ≤ t) :
     answerBits E d nz H P k n ≤ answerBits E d nz H P l t := by
   dsimp only [answerBits,phaseInputBits,RepairAffineRounding.resetBits,
-    RepairAffineRounding.coefficientBits,RepairAffineRounding.gramBits,Karzanov.AlgorithmArithmeticCG.TraceBits.solutionBits]
+    RepairAffineRounding.coefficientBits,RepairAffineRounding.gramBits,Multiflow.AlgorithmArithmeticCG.TraceBits.solutionBits]
   gcongr
 
 /-- The actual normalized repair candidate, for every protected sign query
@@ -166,7 +166,7 @@ theorem graph_trial_fits (C : KernelSnap.ZMatrix E d) (cells : Entries E d)
     (hr : ∀ i, |q i|≤1) (feasible)
     (qden : ∀ i, (q i).den ∣ RepairSchedule.precision E d M) (j : Fin d) :
     Fits (graphTrialBits E d cells.length H M)
-      (Karzanov.DoubleClique.RepairWithAuxiliary.sparseTrial C cells same (RoundedRepairPhase.repairAuxiliary cells)
+      (Multiflow.DoubleClique.RepairWithAuxiliary.sparseTrial C cells same (RoundedRepairPhase.repairAuxiliary cells)
         q (RepairSchedule.precision E d M) pos hr feasible).point[j] := by
   let Q := RepairSchedule.precision E d M
   let S := RepairSchedule.size E d
@@ -206,8 +206,8 @@ theorem physical_trial_fits {n k : ℕ} {G : Network n k} (hn : 0<n) (f : Island
     let C := CompactTightSystem.matrix hn f
     let eq := (SparseCoefficients.compact_matrix hn f).symm
     Fits (graphTrialBits E d tab.cells.length 0 2)
-      (Karzanov.DoubleClique.RepairWithAuxiliary.sparseTrial C tab.cells eq (RoundedRepairPhase.repairAuxiliary tab.cells)
+      (Multiflow.DoubleClique.RepairWithAuxiliary.sparseTrial C tab.cells eq (RoundedRepairPhase.repairAuxiliary tab.cells)
         q (RepairSchedule.precision E d 2) pos hr feasible).point[j] :=
   graph_trial_fits _ _ _ 0 (compact_entries hn f) 2 q pos hr feasible qden j
 
-end Karzanov.DoubleClique.RepairNewtonBits
+end Multiflow.DoubleClique.RepairNewtonBits

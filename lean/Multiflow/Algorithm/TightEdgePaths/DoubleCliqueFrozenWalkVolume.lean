@@ -2,8 +2,8 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkOptimal
 
 /-! Bound the original physical steps in a traced walk before loop erasure.
 Positive unit costs include every retained local step and each joined seam. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
-open Karzanov.DoubleClique.Sewing CutParity CutParity.Recovery PortGeometry
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
+open Multiflow.DoubleClique.Sewing CutParity CutParity.Recovery PortGeometry
 variable {n m a : ℕ} {G : Network n m}
 
 private theorem walk_price {u v : Fin G.nV} (w : Walk G u v) :
@@ -53,9 +53,9 @@ theorem trace_physical_steps (D : Diagram G a) (p : End a) (free : D.seam p=none
   rw [List.sum_toFinset _ r.2.property.1] at all
   exact eq.le.trans all
 
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace
 
-namespace Karzanov.DoubleClique.Island.Frozen
+namespace Multiflow.DoubleClique.Island.Frozen
 open WalkTrace CutParity
 open private packetReport from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenTranscript
 open private acceptedIndex rawInput_eq WalkTrace.cutInput_eq from Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkOptimal
@@ -73,4 +73,4 @@ theorem rowsInput_mass (B : Instance n m) (dual : PinnedDuality B.G) {fallback :
   exact (transfer _ _ same _ (physical_valid B p.D _ p.atoms p.sat)).le.trans
     (physical_mass B p.D _ p.atoms p.sat _ nd)
 
-end Karzanov.DoubleClique.Island.Frozen
+end Multiflow.DoubleClique.Island.Frozen

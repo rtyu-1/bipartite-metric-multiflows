@@ -6,7 +6,7 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedReturnedRows
 /-! Return optimal paths on the sharp grid for every pair of nonempty
 terminal groups. The integral two-pole construction tests pairings by
 calling the same rounded LP oracle on each candidate graph. -/
-namespace Karzanov.DoubleClique.RoundedSharpSpectrum
+namespace Multiflow.DoubleClique.RoundedSharpSpectrum
 
 open Island Island.EdgePriceQuery GeneratorAssembly
 open private StrongBackendDispatch.appendTerminal StrongBackendDispatch.unchanged
@@ -182,4 +182,4 @@ run_cmd do
     unless ax.all allowed.contains do
       throwError "Unexpected axioms in {name}: {ax}"
 
-end Karzanov.DoubleClique.RoundedSharpSpectrum
+end Multiflow.DoubleClique.RoundedSharpSpectrum

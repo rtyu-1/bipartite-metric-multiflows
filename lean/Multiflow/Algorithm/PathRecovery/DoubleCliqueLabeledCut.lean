@@ -3,7 +3,7 @@ import Multiflow.Existence.InternalEdges.DoubleCliqueCutTests
 
 /-! Identify the measured physical root masses with the masses used in
 the signed incidence count, with one coordinate per selected supply edge. -/
-namespace Karzanov.DoubleClique.Island.SignedRows
+namespace Multiflow.DoubleClique.Island.SignedRows
 
 open Finset CutParity
 variable {n m : ℕ} {G : Network n m} (c : Fin G.nE → ℕ)
@@ -92,4 +92,4 @@ theorem labeled_dominance
   dsimp only at r b ⊢
   simp only [r,b,dominance_double,L.red_row c _ unit,L.blue_row c _ unit,and_self]
 
-end Karzanov.DoubleClique.Island.SignedRows
+end Multiflow.DoubleClique.Island.SignedRows

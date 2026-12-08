@@ -3,10 +3,10 @@ import Multiflow.Complexity.Pricing.DoubleCliqueReaderApplications
 /-! Scalar instructions in a positive sign query: normalize and outward-round
 every coordinate, read the active grid row, and update each coefficient with
 the direction returned by the kernel solve. -/
-namespace Karzanov.DoubleClique.SignMeshExecution
+namespace Multiflow.DoubleClique.SignMeshExecution
 
 open SignProtection KernelSnap DenseReadExecution InputPolynomial
-open Karzanov.AlgorithmArithmeticCG (Fits coordinates)
+open Multiflow.AlgorithmArithmeticCG (Fits coordinates)
 open private RepairMesh.clip RepairMesh.clipped RepairMesh.cell from Multiflow.Optimization.Rounding.DoubleCliqueRepairMesh
 open private RawStepWork.powers RawStepWork.powers_val RawStepWork.descend from Multiflow.Optimization.Pricing.DoubleCliqueRawStepWork
 open private RawProjectionBits.recorded_eq from Multiflow.Complexity.Pricing.DoubleCliqueProjectionRoundBits
@@ -314,4 +314,4 @@ theorem original :
     rw [value] at final
     exact final
 
-end Karzanov.DoubleClique.SignMeshExecution
+end Multiflow.DoubleClique.SignMeshExecution

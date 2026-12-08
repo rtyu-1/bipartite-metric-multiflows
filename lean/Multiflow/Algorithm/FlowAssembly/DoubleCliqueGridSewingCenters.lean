@@ -3,7 +3,7 @@ import Multiflow.Center.Configuration.DoubleCliqueCenterEntrances
 
 /-! Quantization at the center of a physical journey, including a record
 whose two ends have independently chosen mates. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 
 open Island
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} (D : LocalStocks G c)
@@ -48,4 +48,4 @@ theorem grid_centerGrid (z : D.CenterSlot classify) : GridMass k (D.centerWeight
   · exact ⟨0,by rw [h]; norm_num⟩
   · exact ⟨1,by rw [h]; field_simp⟩
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

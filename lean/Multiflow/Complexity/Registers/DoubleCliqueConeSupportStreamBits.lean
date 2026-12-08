@@ -8,9 +8,9 @@ The basis after an insertion represents precisely the rows already read.
 Solving this identity on independent physical columns bounds its rational
 weights directly from the input, uniformly over the number of pivots. -/
 
-namespace Karzanov.DoubleClique.ConeSupportStreamBits
+namespace Multiflow.DoubleClique.ConeSupportStreamBits
 open CapacityRays RawPriceProgress SupportPivot ProjectionGramBits
-open Karzanov.AlgorithmArithmeticCG (Fits ZVec castVec)
+open Multiflow.AlgorithmArithmeticCG (Fits ZVec castVec)
 open private Decomp Decomp.mk Decomp.coeff expand dot from Multiflow.Complexity.Pricing.DoubleCliqueRawPriceProjection
 open private int_fits from Multiflow.Complexity.Rounding.DoubleCliqueCompactRecoveryBits
 open private plus intTimes from Multiflow.Complexity.Rounding.DoubleCliqueRepairStateBits
@@ -111,7 +111,7 @@ theorem stream_weight (rows : Pool G) (nn : ∀ z∈rows,0≤z.2) (D A H : ℕ)
 
 open private Position Position.inside Position.outside locate ratioMin from Multiflow.Optimization.SupportReduction.DoubleCliqueSupportPivot
 open private parsed from Multiflow.Optimization.Rounding.DoubleCliqueGridReweight
-open Karzanov.AlgorithmArithmeticCG.TraceBits
+open Multiflow.AlgorithmArithmeticCG.TraceBits
 open private sumFits from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
 open private dist_le_two from Multiflow.Algorithm.FlowAssembly.DoubleCliqueTagTransport
 
@@ -309,4 +309,4 @@ theorem euler_stream (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) :
     A (H+1) (Nat.mul_pos (by decide) pos) twice (InitialPoolBits.pool_shared H A c _ ps pos den cap feasible)
   intro e; rw [represented_pool]; exact_mod_cast cap e
 
-end Karzanov.DoubleClique.ConeSupportStreamBits
+end Multiflow.DoubleClique.ConeSupportStreamBits

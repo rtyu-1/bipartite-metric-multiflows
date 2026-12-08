@@ -3,7 +3,7 @@ import Multiflow.Optimization.ConjugateGradient.AlgorithmArithmeticSparseNewton
 /-! A complete exact Newton direction at a fixed strictly feasible point.
 Rows use the convention aᵢ x ≥ bᵢ, so the negative barrier gradient with
 objective q is −q + Σᵢ aᵢ/sᵢ. The slacks are shared by the gradient and CG. -/
-namespace Karzanov.AlgorithmArithmeticSparse.Newton
+namespace Multiflow.AlgorithmArithmeticSparse.Newton
 open AlgorithmArithmeticCG (coordinates)
 
 private def negateAt (q : Vec d) (xs : List (Fin d)) (acc : Vec d) : Work (Vec d) :=
@@ -110,4 +110,4 @@ theorem direction_quadratic (G : Instance) (x q : Vec (dimension G)) :
   nlinarith [Nat.zero_le G.nV,Nat.zero_le G.nE,Nat.zero_le (G.nV*G.nE),
     Nat.zero_le (G.nV^2),Nat.zero_le (G.nE^2)]
 
-end Karzanov.AlgorithmArithmeticSparse.Newton
+end Multiflow.AlgorithmArithmeticSparse.Newton

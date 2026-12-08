@@ -3,7 +3,7 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueCornerReadWork
 
 /-! Count the direct-peel and compaction passes, the projected physical cut,
 and the two physical row restorations around a supplied frozen solver. -/
-namespace Karzanov.DoubleClique.Island.LiveCore.DirectWork
+namespace Multiflow.DoubleClique.Island.LiveCore.DirectWork
 open GeneratorAssembly ForkGridPhase CornerReadWork AlgorithmArithmeticSparse
 open private edge_cap from Multiflow.Complexity.Arithmetic.DoubleCliqueCornerReadWork
 variable {n m k : ℕ} {G : Network n m} {c : Fin G.nE→ℕ}
@@ -118,4 +118,4 @@ theorem restore_bound (hn : 0<n) (hm : 0<m) (hk : 0<k) (finish : MeteredFinish n
       (finish T.graph T.capacity q x nd).value.property.1
   exact (per _ _ _).trans (Nat.add_le_add_right (Nat.mul_le_mul_left 11 (Nat.mul_le_mul_left k h)) 2)
 
-end Karzanov.DoubleClique.Island.LiveCore.DirectWork
+end Multiflow.DoubleClique.Island.LiveCore.DirectWork

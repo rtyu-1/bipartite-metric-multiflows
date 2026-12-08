@@ -7,7 +7,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueBatchPriceQuery
 single feasible rational point of the compact dual within one doubled unit of
 the minimum. All roots use the same coordinate table and all edges use the
 same threshold. The executable work after the dual query uses no LP calls. -/
-namespace Karzanov.DoubleClique.SparseWitness
+namespace Multiflow.DoubleClique.SparseWitness
 open Threshold CoordinateDistances OptimizedPricing Island Island.EdgePriceQuery
 variable {n m : ℕ} {G : Network n m}
 
@@ -211,4 +211,4 @@ theorem scan_correct (c : Fin G.nE → ℕ) (U : Finset (Fin G.nE))
   BatchPriceQuery.scan_correct _ (exact_value hn hm query) _ (labels_minimize hn hm query) c U live
 
 end Batch
-end Karzanov.DoubleClique.SparseWitness
+end Multiflow.DoubleClique.SparseWitness

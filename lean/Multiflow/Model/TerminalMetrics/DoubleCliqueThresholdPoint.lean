@@ -1,7 +1,7 @@
 import Multiflow.Model.Duality.DoubleCliquePotentials
 
 /-! Common-threshold rounding for the triangle in the product of two unit stars. -/
-namespace Karzanov.DoubleClique.Threshold
+namespace Multiflow.DoubleClique.Threshold
 
 open Island
 
@@ -33,4 +33,4 @@ noncomputable def Point.round (p : Point n m) (θ : ℝ) : Site n m :=
   else if θ ≤ p.x + p.y then .midpoint p.i p.j
   else .center
 
-end Karzanov.DoubleClique.Threshold
+end Multiflow.DoubleClique.Threshold

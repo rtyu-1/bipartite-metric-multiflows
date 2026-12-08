@@ -4,10 +4,10 @@ import Multiflow.Results.FixedDemands.DoubleTriangleRestoreWidths
 
 /-! One polynomial in the unmodified graph, capacities and six demands for
 the physical decision, accepted-path recovery, and final rational division. -/
-namespace Karzanov.DoubleClique.RoundedFixedTriangleExecution
+namespace Multiflow.DoubleClique.RoundedFixedTriangleExecution
 open Island GeneratorAssembly FixedTriangleDecision RoundedFixedTriangle
-open private Karzanov.DoubleClique.FixedTriangleDecision.grid_pos from FixedTriangleDecision
-open private Karzanov.DoubleClique.RoundedFixedTriangle.quota_test from RoundedFixedTriangle
+open private Multiflow.DoubleClique.FixedTriangleDecision.grid_pos from FixedTriangleDecision
+open private Multiflow.DoubleClique.RoundedFixedTriangle.quota_test from RoundedFixedTriangle
 
 private def peak (G : Instance) : ℕ := Finset.univ.sup (Stems.attach G).capacity
 private def rowsBound (G : Instance) : ℕ := 5*(G.nE+6)^2
@@ -21,10 +21,10 @@ def Recovery (G : Instance) (mode : Mode G) (W : ℕ) : Prop :=
   let old := (T.restoreWithWork r.rows).value
   ∀ accept : accepted G mode r.rows=true,
     (RoundedFixedTriangle.solveWithWork G mode).answer=some ((RoundedFixedTriangle.recover T
-      (capacities_eq G) r (Karzanov.DoubleClique.FixedTriangleDecision.grid_pos mode) accept).routing) ∧
+      (capacities_eq G) r (Multiflow.DoubleClique.FixedTriangleDecision.grid_pos mode) accept).routing) ∧
     ∃ (opt : Optimal (stemGraph G) (Stems.attach G).capacity (interpret mode.grid old))
       (hit : Triangle.fixedCheck G mode.grid old=true),
-      DoubleTriangleRestoreWidths.Accepted T r.rows (Karzanov.DoubleClique.FixedTriangleDecision.grid_pos mode)
+      DoubleTriangleRestoreWidths.Accepted T r.rows (Multiflow.DoubleClique.FixedTriangleDecision.grid_pos mode)
         (peak G) (TriangleWidths.maxDemand G) (rowsBound G) opt hit W
 
 private theorem recovery_bound (G : Instance) (mode : Mode G) :
@@ -61,7 +61,7 @@ private theorem recover (G : Instance) (mode : Mode G) {W : ℕ}
     rw [eq,←capacities_eq G,T.interpret_eq]
     exact (T.optimal _ _).2 r.optimal
   have hit : Triangle.fixedCheck G mode.grid (T.restoreWithWork r.rows).value = true := by
-    rw [eq,←Karzanov.DoubleClique.RoundedFixedTriangle.quota_test]
+    rw [eq,←Multiflow.DoubleClique.RoundedFixedTriangle.quota_test]
     exact accepted
   refine ⟨solveWithWork_accept G mode accepted,opt,hit,DoubleTriangleRestoreWidths.accepted T r.rows _ _ _ _
     (fun e => Finset.le_sup (Finset.mem_univ e)) ?_ (TriangleWidths.demand_le G) r.short opt hit
@@ -76,7 +76,7 @@ multiplication. Every suffix includes its measured output-loop counter. -/
 def Decoded (G : Instance) (mode : Mode G) (W : ℕ) : Prop :=
   ∀ r : Routing G mode.grid, (RoundedFixedTriangle.solveWithWork G mode).answer=some r →
     (solveRationalWithWork G mode).answer =
-      some (RoundedFixedTriangle.decoded (Karzanov.DoubleClique.FixedTriangleDecision.grid_pos mode) r).value ∧
+      some (RoundedFixedTriangle.decoded (Multiflow.DoubleClique.FixedTriangleDecision.grid_pos mode) r).value ∧
     (∀ row∈r.val, let a : ℚ := row.2; let b : ℚ := mode.grid
       InputPolynomial.numdenWidth a≤W ∧ InputPolynomial.numdenWidth b≤W ∧
       InputPolynomial.numdenWidth (a/b)≤W ∧ (RatPrimitiveBits.inverse b).Small W ∧
@@ -150,4 +150,4 @@ theorem original : ∃ A k : ℕ, ∀ G : Instance, Verified G (A*(TriangleWidth
     rw [mul_pow,←Nat.mul_assoc]
     exact room (by unfold C;omega) (by unfold k;omega)
 
-end Karzanov.DoubleClique.RoundedFixedTriangleExecution
+end Multiflow.DoubleClique.RoundedFixedTriangleExecution

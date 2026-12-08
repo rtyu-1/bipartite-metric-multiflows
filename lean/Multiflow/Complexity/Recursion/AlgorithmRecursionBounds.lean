@@ -2,7 +2,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.BigOperators.Group.List.Basic
 
 /-! A quadratic budget for the recursion with one child or two sides of a bridge. -/
-namespace Karzanov.Algorithm.Recursion
+namespace Multiflow.Algorithm.Recursion
 theorem unary_budget {b c : Nat} (h : c<b) : b+c*c≤b*b := by
   obtain ⟨t,ht⟩ := Nat.exists_eq_add_of_lt h
   subst b
@@ -45,4 +45,4 @@ theorem le_map_sum {α : Type*} (f : α→Nat) {x : α} {xs : List α} (mem : x�
     · simp [h]
     · simpa only [List.map_cons,List.sum_cons] using (ih h).trans (Nat.le_add_left _ _)
 
-end Karzanov.Algorithm.Recursion
+end Multiflow.Algorithm.Recursion

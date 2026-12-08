@@ -3,7 +3,7 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueGridSewingAtoms
 import Multiflow.Model.Networks.DoubleCliqueTerminalBankSystem
 
 /-! Equal-weight physical packets follow deterministic branches. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} (D : LocalStocks G c)
   {sleeve : Fin G.nE → Bool} {x : Fin G.nE → ℝ}
@@ -75,4 +75,4 @@ theorem grid_prob (i : D.TerminalBankState (D.chosenKind classify)) (a : D.Exten
     exact div_self (by positivity)
   | inr i => exact D.extended_private_probability M classify crossings terminal i a
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

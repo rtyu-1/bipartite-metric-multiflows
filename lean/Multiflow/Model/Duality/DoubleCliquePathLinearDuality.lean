@@ -4,9 +4,9 @@ import Batteries.Tactic.OpenPrivate
 
 /-! Finite path-packing linear programming duality on the original
 network. The dual lengths may be arbitrary nonnegative reals. -/
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 noncomputable section
-open Finset Karzanov.LinearProgramming
+open Finset Multiflow.LinearProgramming
 open private sees_edge from Multiflow.Model.Duality.DoubleCliqueRealStockMaximum
 variable {n m : ℕ} {G : Network n m}
 
@@ -109,4 +109,4 @@ theorem path_linear_duality (C : Fin G.nE → ℝ) (nonneg : ∀ e, 0≤C e) :
     simpa [F,b,value,List.map_map,Function.comp_def,sum_map_toList,mul_comm] using sumCost
 
 end
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

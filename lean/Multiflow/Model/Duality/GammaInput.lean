@@ -14,7 +14,7 @@ and path weights are arbitrary nonnegative real numbers. The published
 scaled terminal rewards are 4 within a triple and 2 across triples.
 `KarzanovMinMax` is a proposition handed to downstream implications.
 -/
-namespace Karzanov.Gamma
+namespace Multiflow.Gamma
 
 /-- With endpoints oriented within either cross-color route from A to B,
 these nine pairs and the six monochromatic commodities exhaust all fifteen
@@ -179,4 +179,4 @@ theorem tight_map_pricing_full_edge (mm : KarzanovMinMax) (G : Instance) (c : Fi
   simp only [shaved,Function.update_self,saturated] at strict
   linarith
 
-end Karzanov.Gamma
+end Multiflow.Gamma

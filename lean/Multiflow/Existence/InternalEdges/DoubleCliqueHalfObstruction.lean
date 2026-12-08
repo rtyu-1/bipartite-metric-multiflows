@@ -8,7 +8,7 @@ import Multiflow.Existence.Reassembly.DoubleCliqueComponentBoundary
 from an arbitrary integer-capacity inner Eulerian graph. In the saturated
 case the witness has no fixed pair quotas. In the priced case the local
 witnesses are stocks on the specified doubled physical components. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 open CutParity CutParity.Restriction PortGeometry
 
@@ -100,4 +100,4 @@ theorem half_failure_iff {n m} (hn : 3 ≤ n) (hm : 3 ≤ m)
     · obtain ⟨B⟩ := h
       exact fun bound => B.bad (eulerBound_iff_unitFour.mp bound B.G B.c B.normal)
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

@@ -4,7 +4,7 @@ import Multiflow.Existence.Bridges.DoubleCliqueBridgeShoreData
 /-! A route cannot change bridge shores through a terminal in its
 interior. The physical shore is consequently constant on all its
 old and tagged records. -/
-namespace Karzanov.DoubleClique.Island.BridgeSew
+namespace Multiflow.DoubleClique.Island.BridgeSew
 noncomputable section
 open scoped Classical
 variable {n m : ℕ} {G H : Network n m}
@@ -104,4 +104,4 @@ theorem routeBank_tag (e : Fin G.nE) (side : Fin G.nV → Bool) {red : Bool → 
   cases a <;> cases c <;> simpa [edgeBank,tagIndex,gateVertex] using h
 
 end
-end Karzanov.DoubleClique.Island.BridgeSew
+end Multiflow.DoubleClique.Island.BridgeSew

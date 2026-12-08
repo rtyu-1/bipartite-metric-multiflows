@@ -3,9 +3,9 @@ import Multiflow.Center.Configuration.DoubleCliqueArmedSplitSlack
 /-! An exterior ordinary connection between two ports excludes equality in
 the three-child bound: one of the two cross pairings merges at their common
 label with exactly its shortcut cost. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.CenterSplit
+namespace Multiflow.DoubleClique.Island.CenterSplit
 noncomputable section
 open scoped Classical
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
@@ -114,4 +114,4 @@ theorem unit_losses_on_exterior_connection (B : CenterCase n m centerOrigin) {x 
   exact ⟨f,g,h,mf,mg,mh,by simpa using ca,by simpa using cb,by simpa using cd⟩
 
 end
-end Karzanov.DoubleClique.Island.CenterSplit
+end Multiflow.DoubleClique.Island.CenterSplit

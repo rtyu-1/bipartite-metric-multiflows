@@ -6,7 +6,7 @@ A completion column is allowed to be arbitrary slack with zero initial
 weight. Positive final multiplicity automatically excludes every initial
 zero-weight column from that generator's certificate. -/
 
-namespace Karzanov.DoubleClique.CapacityRays
+namespace Multiflow.DoubleClique.CapacityRays
 open Algorithm.ArithmeticCone Matrix Finset
 variable {n m p : ℕ} {G : Network n m}
 
@@ -141,4 +141,4 @@ theorem Start.cost_bound (a : ℕ) (ha : Height S.f.A ((2:ℤ)^a)) :
     S.run.work ≤ 10^7 * (p+1)^6 * (1+a+Nat.clog 2 p)^4 :=
   S.run.dimension_cost _ _ a ha
 
-end Karzanov.DoubleClique.CapacityRays
+end Multiflow.DoubleClique.CapacityRays

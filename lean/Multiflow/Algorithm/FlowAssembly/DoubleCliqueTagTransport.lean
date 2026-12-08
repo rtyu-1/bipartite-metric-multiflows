@@ -5,7 +5,7 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueTagRewards
 
 /-! Physical forward transport of a feasible path stock at its actual
 one-edge red/blue share. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -155,4 +155,4 @@ theorem reaches_tagged_at_bank (c : Fin G.nE → ℕ) (e : Fin G.nE) (unit : c e
   reaches_tagged_of_tight_potential c e unit red blue F feas full f tight
     (bank_shape_tag_rule e red blue f bank)
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

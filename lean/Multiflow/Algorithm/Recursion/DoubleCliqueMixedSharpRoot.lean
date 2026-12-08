@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeGateSeed
 
 /-! One measured scalar gives the exact opening price. All original
 vertices enter the first queue, including isolated named terminals. -/
-namespace Karzanov.DoubleClique.Island.MixedSharp
+namespace Multiflow.DoubleClique.Island.MixedSharp
 open AlgorithmArithmeticSparse GeneratorAssembly OptimizedPricing
 open BridgeMassOrder (score)
 open BridgeGateQueue (Seed)
@@ -68,4 +68,4 @@ def start (pn : 0<n) (pm : 0<m) (c : Fin G.nE→ℕ) (normal : UnitFour G c)
   change initial.ops+(2*G.nV+8)+ans.val.ops≤GeneratorUnitRate.unitRate unitCoefficient 4 B
   exact (Nat.add_le_add openFee tree).trans_eq (by unfold GeneratorUnitRate.unitRate unitCoefficient shape;ring)
 
-end Karzanov.DoubleClique.Island.MixedSharp
+end Multiflow.DoubleClique.Island.MixedSharp

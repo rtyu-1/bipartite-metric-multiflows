@@ -4,7 +4,7 @@ import Multiflow.Existence.Splitting.DoubleCliqueSleeveTags
 
 /-! Physical route recovery at an arbitrary real share of a positive unit sleeve. -/
 
-namespace Karzanov.DoubleClique.Island.MixedTagLift
+namespace Multiflow.DoubleClique.Island.MixedTagLift
 
 open CornerPackets
 open private two_fees_le from Multiflow.Existence.Splitting.DoubleCliqueSleeveRigidity
@@ -198,4 +198,4 @@ theorem corner_smaller (c : Fin G.nE → ℕ) (unit : c e=1) (ord : IsOrdinaryEd
       by_cases h : j=e <;> simp [h]
     simpa [count,ord,unit] using erased
 
-end Karzanov.DoubleClique.Island.MixedTagLift
+end Multiflow.DoubleClique.Island.MixedTagLift

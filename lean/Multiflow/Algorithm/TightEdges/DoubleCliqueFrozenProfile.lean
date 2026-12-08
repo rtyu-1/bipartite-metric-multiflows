@@ -5,7 +5,7 @@ import Multiflow.Model.Duality.DoubleCliquePinnedMinMax
 
 /-! Local component data on a *successful frozen sweep*. None of the
 statements assumes that the parent lacks a grid solution or is minimal. -/
-namespace Karzanov.DoubleClique.Island.Frozen
+namespace Multiflow.DoubleClique.Island.Frozen
 
 open CutParity CutParity.Restriction CutParity.Recovery PortGeometry
 variable {n m : ℕ}
@@ -130,4 +130,4 @@ theorem strictLocal (x : Fin B.G.nV) (ord : Ordinary B.G x) :
         (pooledSite B.c x a d)) :=
   B.balanced.strictLocal dual x ord
 
-end Karzanov.DoubleClique.Island.Frozen
+end Multiflow.DoubleClique.Island.Frozen

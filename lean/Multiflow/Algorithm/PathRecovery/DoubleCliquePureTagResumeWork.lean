@@ -2,7 +2,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliquePureTagResume
 
 /-! Scalar arithmetic in the resumed phase. Previously failed remote
 vertices cost no scalar calls, including on the last unsuccessful scan. -/
-namespace Karzanov.DoubleClique.Island.PureTagResume
+namespace Multiflow.DoubleClique.Island.PureTagResume
 open ForkPhaseWork ForkPhaseSchedule PersistentForkLoop PersistentCost
 open private runWork runWork_spec LocalBound from Multiflow.Complexity.Arithmetic.DoubleCliqueForkPhaseWork
 open private solver scalar_le from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkPhaseSchedule
@@ -52,4 +52,4 @@ theorem resume_work (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) (e : Fin G.nE)
   rw [extra] at count
   exact ops.trans (Nat.mul_le_mul_right _ ((Nat.le_add_right _ _).trans count))
 
-end Karzanov.DoubleClique.Island.PureTagResume
+end Multiflow.DoubleClique.Island.PureTagResume

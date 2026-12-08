@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeRouting
 /-! A tight natural root of the tag color must occur among the two
 half-arms returned by a shore call. Two different tight roots therefore
 force two different returned endpoints, which can close on the shore. -/
-namespace Karzanov.DoubleClique.Island.BridgeRouting
+namespace Multiflow.DoubleClique.Island.BridgeRouting
 open Sewing CornerPackets BridgeSew
 variable {n m : ℕ} {G : Network n m}
 
@@ -98,4 +98,4 @@ theorem close_two_pins (c : Fin G.nE → ℕ) {w tag} (S : ShoreData G c w tag)
   rw [eq, or_self] at hs ht
   exact ne (hs.symm.trans ht)
 
-end Karzanov.DoubleClique.Island.BridgeRouting
+end Multiflow.DoubleClique.Island.BridgeRouting

@@ -5,7 +5,7 @@ import Multiflow.Center.AdjacentVertices.DoubleStarNamedTransport
 
 /-! Transfer the finite, kernel-checked contradiction to the actual names
 of either star. Only the names present at the two stars must be distinct. -/
-namespace Karzanov.DoubleClique.DoubleStar
+namespace Multiflow.DoubleClique.DoubleStar
 open DoubleStarPatterns Island
 variable {n m : ℕ}
 
@@ -42,4 +42,4 @@ theorem exclude_two (hn : 0<n) (hm : 0<m) (r : Terminal n m)
   obtain ⟨H,law⟩ := laws l h
   exact exclude_represented hn hm r _ k hk rep H law
 
-end Karzanov.DoubleClique.DoubleStar
+end Multiflow.DoubleClique.DoubleStar

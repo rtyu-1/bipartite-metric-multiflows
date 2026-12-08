@@ -6,7 +6,7 @@ parts. The exact-spectrum theorem proves that the unit search terminates.
 The early grid conversion is metered, the general search is not polynomially
 bounded. All parameters of the public functions are original input data or
 erased proofs of conditions on that input. -/
-namespace Karzanov.DoubleClique.AlgorithmFinal
+namespace Multiflow.DoubleClique.AlgorithmFinal
 open GeneratorAssembly StrongSparseSpectrum
 variable {n m : ℕ}
 
@@ -25,4 +25,4 @@ def solveGeneralStrong (hn : 0<n) (hm : 0<m) (G : Network n m) (c : Fin G.nE →
     SmallPartCapacity.Output G c (denominators n m).2 :=
   generalWith hn hm half G c
 
-end Karzanov.DoubleClique.AlgorithmFinal
+end Multiflow.DoubleClique.AlgorithmFinal

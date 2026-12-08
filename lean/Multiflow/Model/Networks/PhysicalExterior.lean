@@ -8,9 +8,9 @@ The three pins name distinct neighbors. `W` contains the rest of the
 exterior, including the true terminal of the deleted star. The original
 and the three split graphs share the entire exterior edge list.
 -/
-namespace Karzanov.LevelZero
+namespace Multiflow.LevelZero
 
-open Karzanov.Gamma (Label SupplyEdge cost meet join meet_self join_self cost_inequality)
+open Multiflow.Gamma (Label SupplyEdge cost meet join meet_self join_self cost_inequality)
 
 inductive Site (W : Type u) where
   | first | second | third | other (v : W)
@@ -196,9 +196,9 @@ upper witness at the other end of the live edge. -/
 theorem transport_blocker (target : Int) (x y : Label) (B : G.IncomingBlocker target x y) :
     (cost (G.extend ⟨1, x, y⟩ B.f 5) G.originalGraph : Int) ≤ target + 2 := by
   have hl := cost_perm (G.extend ⟨1, x, y⟩ B.f 5) B.layout
-  have h₁ : Karzanov.Gamma.dist 1 1 = 0 := by decide
-  have h₂ : Karzanov.Gamma.dist 1 5 = 2 := by decide
-  have h₃ : Karzanov.Gamma.dist 5 1 = 2 := by decide
+  have h₁ : Multiflow.Gamma.dist 1 1 = 0 := by decide
+  have h₂ : Multiflow.Gamma.dist 1 5 = 2 := by decide
+  have h₃ : Multiflow.Gamma.dist 5 1 = 2 := by decide
   have ha : G.assign ⟨1, x, y⟩ B.f (.other B.arm) = 1 := by simp [assign, B.fixed_arm]
   have hs : G.assign ⟨1, x, y⟩ B.f .first = 1 := rfl
   simp only [cost, unitEdge, Nat.one_mul, extend, ha, hs, B.q_label, B.w_label,
@@ -258,4 +258,4 @@ theorem no_live_neighbor_of_blockers (target : Int) (t : Neighbor) (x y : Label)
   exact no_live_aaa_or_aab _ (G.exterior_of_graph_bounds target bounds) t x y hp hq hr hw
 
 end DeletedStar
-end Karzanov.LevelZero
+end Multiflow.LevelZero

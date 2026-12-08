@@ -4,7 +4,7 @@ import Multiflow.Existence.Reassembly.DoubleCliqueSewnRoutes
 
 /-! Split a route at its unique use of a physical sleeve, and attach the
 two resulting physical walks to the corresponding true terminal tags. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -111,4 +111,4 @@ theorem tag_uncut (e : Fin G.nE) (red : Bool → Fin n) (blue : Bool → Fin m) 
     (old_walk e red blue p.steps p.walksTo)
   exact ⟨rs,old_ids p.steps ▸ sub.map Prod.fst,reward⟩
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

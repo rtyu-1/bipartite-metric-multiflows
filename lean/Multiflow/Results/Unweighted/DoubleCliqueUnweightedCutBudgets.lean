@@ -3,7 +3,7 @@ import Multiflow.Results.Unweighted.DoubleCliqueHiraiLinearDuality
 
 /-! A certificate in terms of per-colour integer edge capacities and
 singleton cuts. Each singleton is isolated from terminals of its own clique. -/
-namespace Karzanov.DoubleClique.SameColourPacking
+namespace Multiflow.DoubleClique.SameColourPacking
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -59,4 +59,4 @@ theorem half_iff_priced_cut_budgets (hn : 0 < n) (hm : 0 < m) (c : Fin G.nE → 
     exact (mul_le_mul_of_nonneg_left (HiraiPaths.unweighted_price_bound H hv prices)
       (by norm_num : (0:ℝ) ≤ 4)).trans paid
 
-end Karzanov.DoubleClique.SameColourPacking
+end Multiflow.DoubleClique.SameColourPacking

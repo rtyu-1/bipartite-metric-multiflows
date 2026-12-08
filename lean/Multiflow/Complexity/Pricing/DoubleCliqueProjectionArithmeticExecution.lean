@@ -4,10 +4,10 @@ import Multiflow.Complexity.Pricing.DoubleCliqueProjectionRoundBits
 /-! Rational instructions of the original direction computation. The finite
 inner product is evaluated in coordinate order; its erasure is the finite
 sum used in the source. Frame construction uses the physical entry reader. -/
-namespace Karzanov.DoubleClique.ProjectionArithmeticExecution
+namespace Multiflow.DoubleClique.ProjectionArithmeticExecution
 
 open CapacityRays RawPriceProgress RawPriceLoop RawPriceProjection ProjectionLayerBits
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open private dot Decomp Decomp.residual Decomp.coeff Decomp.split Decomp.orth Decomp.mk
   extend appendCoeff layerWork Frame Frame.nil Frame.cons applyFrame frame entry entry_spec
   tab_get peaks RawPriceProjection.normalize rows from Multiflow.Complexity.Pricing.DoubleCliqueRawPriceProjection
@@ -455,4 +455,4 @@ theorem charge (c : Fin G.nE → ℕ) (rs : List (Ray G)) :
   rw [work_each (k:=0) _ (fun _ => rfl),Nat.mul_zero,Nat.add_zero]
   exact Nat.add_le_add (Nat.add_le_add (build_work rs) (apply_work_le ..)) (finish_work ..)
 
-end Karzanov.DoubleClique.ProjectionArithmeticExecution
+end Multiflow.DoubleClique.ProjectionArithmeticExecution

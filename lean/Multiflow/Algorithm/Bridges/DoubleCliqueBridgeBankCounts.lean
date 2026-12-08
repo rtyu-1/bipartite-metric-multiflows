@@ -2,7 +2,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeTagCopies
 
 /-! The number of half-paths lying in one bank of the completed
 network equals that bank's original terminal ceiling plus one. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open Sewing
@@ -151,4 +151,4 @@ theorem UniqueCenterFailure.bridge_tag_bank_count (B : UniqueCenterFailure n m) 
   cases b <;> linarith [bound false,bound true]
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

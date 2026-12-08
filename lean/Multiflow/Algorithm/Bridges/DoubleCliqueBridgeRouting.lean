@@ -4,7 +4,7 @@ import Multiflow.Existence.Bridges.DoubleCliqueBridgeCrossPackets
 /-! Reassemble the stocks returned on two independent physical shores.
 The bridge can be unused, or can carry the two half-packets supplied
 by independently chosen tagged calls. -/
-namespace Karzanov.DoubleClique.Island.BridgeRouting
+namespace Multiflow.DoubleClique.Island.BridgeRouting
 open Finset CornerPackets Sewing BridgeSew
 open private toll from Multiflow.Center.Matchings.DoubleCliqueCenterRepairSwitch
 open private pasted from Multiflow.Existence.Bridges.DoubleCliqueBridgeShoreSewing
@@ -134,4 +134,4 @@ theorem close_both (stock : Fin G.nE → ℕ) (nd : NoSleeves.NoDirect stock) (e
     simpa [value] using cs
   · exact fun a ha => (List.mem_append.mp ha).elim (lg a) (rg a)
 
-end Karzanov.DoubleClique.Island.BridgeRouting
+end Multiflow.DoubleClique.Island.BridgeRouting

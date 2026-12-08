@@ -3,7 +3,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenPhysicalBlocks
 /-! Index an island's physical copy endpoints and capacities before a local
 solver runs. Rank queries use the parent vertex order, keeping the numerical
 vertices and edges of the canonical doubled network. -/
-namespace Karzanov.DoubleClique.Island.Frozen.LocalNetworkIndex
+namespace Multiflow.DoubleClique.Island.Frozen.LocalNetworkIndex
 open CutParity AlgorithmArithmeticSparse
 variable {n m p q : Nat} {G : Network n m}
 
@@ -124,4 +124,4 @@ def prepare (G : Network n m) (c : Fin G.nE→Nat) (S : Finset (Fin G.nV))
   have b := Nat.mul_le_mul_left (2*G.nE) (by omega : 16+4*(S.card+n+m)≤16+8*G.nV)
   nlinarith only [ranks,a,b]
 
-end Karzanov.DoubleClique.Island.Frozen.LocalNetworkIndex
+end Multiflow.DoubleClique.Island.Frozen.LocalNetworkIndex

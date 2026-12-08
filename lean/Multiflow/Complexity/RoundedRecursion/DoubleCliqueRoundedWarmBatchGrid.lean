@@ -5,7 +5,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueWarmBatchGrid
 /-! A warm phase on the physical worklist. All fork probes and all
 positive-edge and corner batches use rounded pricing. The archive and
 pending worklist belong to the callback actually reached by these probes. -/
-namespace Karzanov.DoubleClique.Island.RoundedWarmBatchGrid
+namespace Multiflow.DoubleClique.Island.RoundedWarmBatchGrid
 open GeneratorAssembly FrozenEdgeArchive FrozenBatchSelector FrozenBatchPhase ForkGridPhase
 open PersistentForkLoop ForkValueScan ForkPhaseWork ForkTagPhases OptimizedPricing EdgePriceQuery
 open WarmBatchGrid (FourBound LeafWithinScore LeafWithinRank)
@@ -14,7 +14,7 @@ open private scanWork scanWork_spec from Multiflow.Complexity.Arithmetic.DoubleC
 open private report output tag_unit tag_euler tag_base tagRead from Multiflow.Complexity.Recursion.DoubleCliqueTagGridPhase
 open private fitSize forkReadBill tagReadBill from Multiflow.Complexity.Recursion.DoubleCliqueTagGridBudget
 open private size_fits from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkTagPhases
-open private Karzanov.DoubleClique.Island.RoundedPositiveCalls.allowance_mono from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedPositiveCalls
+open private Multiflow.DoubleClique.Island.RoundedPositiveCalls.allowance_mono from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedPositiveCalls
 open private ordinaryList ordinaryList_spec from Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveSweepWork
 variable {n m k : ℕ}
 
@@ -38,7 +38,7 @@ theorem fork_scan (hn : 0<n) (hm : 0<m) {G : Network n m} {c : Fin G.nE→ℕ}
     intro H d h
     have hdim := (size_fits (c:=c) h).trans room
     have le := RoundedPositiveCalls.labels_cost (G:=H) hn hm d (fun i => (h.unit i).trans (by omega))
-    exact le.trans (Karzanov.DoubleClique.Island.RoundedPositiveCalls.allowance_mono hdim))
+    exact le.trans (Multiflow.DoubleClique.Island.RoundedPositiveCalls.allowance_mono hdim))
   refine ⟨cert.1.trans ?_,cert.2,?_⟩
   · rw [values_eq,scan_eq hn hm base G c vs u]
   · rw [cert.1]
@@ -373,4 +373,4 @@ theorem solveWithinScore_actual {α : ℕ → ℕ → Type} (hn : 2≤n) (hm : 2
     (fun h a => h.trans a) leaf S S G c vs archive unit eu base
     (base_eq (by omega) (by omega) cost) cache room room le_rfl le_rfl le_rfl id).property
 
-end Karzanov.DoubleClique.Island.RoundedWarmBatchGrid
+end Multiflow.DoubleClique.Island.RoundedWarmBatchGrid

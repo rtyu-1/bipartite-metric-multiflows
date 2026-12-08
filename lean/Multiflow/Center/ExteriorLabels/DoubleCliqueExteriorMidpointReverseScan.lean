@@ -3,7 +3,7 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorJointBounds
 /-! The reverse directional join of two seeds supplies a second upper
 bound. For two midpoint tails its equality cases prescribe the two pins
 in the second witness. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice.JointCheck
+namespace Multiflow.DoubleClique.Island.ExteriorPrice.JointCheck
 open SingleArm SitePrice
 variable {n m : ℕ}
 
@@ -66,4 +66,4 @@ theorem midpoint_right (s c : Fin m) (b d : Fin n) (p q : Site n m) (sep : s ≠
     b ≠ d ∧ p = .midpoint b c ∧ (q = .right s ∨ q = .midpoint d s) := by
   cases p <;> cases q <;> shared_mid_cases
 
-end Karzanov.DoubleClique.Island.ExteriorPrice.JointCheck
+end Multiflow.DoubleClique.Island.ExteriorPrice.JointCheck

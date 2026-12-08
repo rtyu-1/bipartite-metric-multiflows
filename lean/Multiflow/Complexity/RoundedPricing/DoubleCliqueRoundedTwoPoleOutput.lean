@@ -4,7 +4,7 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedFallbackExecutio
 /-! The register bounds of the rounded price, basis and cone apply to the
 same prepared input used by the integral-grid solver. Its final writer
 multiplies the original edge records before dropping zeros. -/
-namespace Karzanov.DoubleClique.RoundedTwoPole
+namespace Multiflow.DoubleClique.RoundedTwoPole
 open Island GeneratorAssembly GeneratorChannels CapacityRays CapacityReduction SparseCapacityReduction
 open private piece aggregate_reads from Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedTwoPoleCone
 open private certificate from Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedTwoPole
@@ -93,4 +93,4 @@ theorem original_registers :
   · rw [h]; omega
   · rw [h,StrongSparseSpectrum.doubledTable_eq]; rfl
 
-end Karzanov.DoubleClique.RoundedTwoPole
+end Multiflow.DoubleClique.RoundedTwoPole

@@ -4,7 +4,7 @@ import Multiflow.Existence.Splitting.DoubleCliqueNoSleeves
 
 /-! A normalized obstruction without direct terminal edges has a physical
 four-arm site. Splitting it preserves the total degree of either terminal bank. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 variable {n m k : ℕ}
 
 theorem NormalizedObstruction.exists_fourFork_of_unit (B : NormalizedObstruction n m k)
@@ -49,4 +49,4 @@ theorem FourFork.blueDegree_split {G : Network n m} {c : Fin G.nE → ℕ}
   intro b _
   rw [D.degree_preserved, D.expansion.terminal]
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

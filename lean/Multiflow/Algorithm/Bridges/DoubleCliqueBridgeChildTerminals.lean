@@ -4,7 +4,7 @@ import Multiflow.Model.TerminalMetrics.DoubleCliquePadding
 /-! Before solving a compact tagged shore, retain both tagged-side terminal
 colors and every physical edge endpoint. The restricted problem inherits
 the same grid theorem and its output rows restore their original labels. -/
-namespace Karzanov.DoubleClique.Island.BridgeChildTerminals
+namespace Multiflow.DoubleClique.Island.BridgeChildTerminals
 
 open GeneratorAssembly AlgorithmArithmeticSparse ForkGridPhase
 variable {n m k : ℕ} {G : Network n m}
@@ -38,4 +38,4 @@ theorem setup (G : Network n m) : (ActiveTerminals.prepare G 2 2).ops ≤
     24*(2*G.nE+5)^2+8*(n+m)*(2*G.nE+5) := by
   simpa [Nat.add_assoc] using ActiveTerminals.prepare_ops G 2 2
 
-end Karzanov.DoubleClique.Island.BridgeChildTerminals
+end Multiflow.DoubleClique.Island.BridgeChildTerminals

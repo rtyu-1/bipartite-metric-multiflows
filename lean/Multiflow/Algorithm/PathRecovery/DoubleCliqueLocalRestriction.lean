@@ -5,7 +5,7 @@ import Multiflow.Existence.Reassembly.DoubleCliqueSewnRoutes
 /-! Restrict an ordered physical route to its visits to an actual ordinary
 island. A visit retains both crossing edges, their exterior endpoints and
 the entire interior walk, including the case of coincident gates. -/
-namespace Karzanov.DoubleClique.CutParity.Restriction
+namespace Multiflow.DoubleClique.CutParity.Restriction
 
 open Island
 variable {n m p q : ℕ} {G : Network n m}
@@ -221,4 +221,4 @@ theorem project_route (U : Finset (Fin G.nV)) (ordinary : ∀ t, G.terminal t �
     exact ⟨R ++ S,by simpa [routeIds,List.flatMap_append] using sub.append sseq,
       by simpa [routeReward,List.sum_append] using Nat.add_le_add score ss⟩
 
-end Karzanov.DoubleClique.CutParity.Restriction
+end Multiflow.DoubleClique.CutParity.Restriction

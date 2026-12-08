@@ -6,7 +6,7 @@ import Mathlib.Tactic.Ring
 /-! Removing isolated vertices and attaching six stems changes the size
 used by the metric solver to at most (3m+27). The nine-halves arithmetic
 rate absorbs this change of scale and the quartic path-recovery work. -/
-namespace Karzanov.DoubleClique.FixedTriangleRate
+namespace Multiflow.DoubleClique.FixedTriangleRate
 
 def units (N : ℕ) := N^4 * (N.sqrt+1) * (1+Nat.clog 2 N)^11
 
@@ -64,4 +64,4 @@ theorem units_real (N : ℕ) (hn : 1 ≤ N) :
   rw [←power]
   exact both.trans_eq (by ring)
 
-end Karzanov.DoubleClique.FixedTriangleRate
+end Multiflow.DoubleClique.FixedTriangleRate

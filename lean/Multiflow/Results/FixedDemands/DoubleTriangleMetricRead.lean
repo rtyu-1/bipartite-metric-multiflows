@@ -4,7 +4,7 @@ import Multiflow.Results.FixedDemands.DoubleCliqueTriangle
 reader. Physical edge numbers and multiplicity are unchanged. If the
 opposite orientation is required, one pass records each edge with its
 previous vertex and prepends it to the result. -/
-namespace Karzanov.DoubleTriangleMetricRead
+namespace Multiflow.DoubleTriangleMetricRead
 
 open Gamma
 open private walk_iff from Multiflow.Results.FixedDemands.DoubleCliqueTriangle
@@ -125,4 +125,4 @@ theorem reverse_bound (p : DoubleClique.Route (DoubleClique.Triangle.network G))
   exact (inspect p).stepBound.trans (by
     simpa only [List.length_map,Fintype.card_fin] using nd.length_le_card)
 
-end Karzanov.DoubleTriangleMetricRead
+end Multiflow.DoubleTriangleMetricRead

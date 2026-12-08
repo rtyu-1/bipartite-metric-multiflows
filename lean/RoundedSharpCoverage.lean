@@ -7,7 +7,7 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedTwoPole
 /-! Inspect the executable calls specific to the sharp small-arity solver.
 Checking each higher-order callback from its own entry complements the
 binder at its caller. Numeric endpoints are kernel-checked separately. -/
-namespace Karzanov.DoubleClique.RoundedSharpCoverage
+namespace Multiflow.DoubleClique.RoundedSharpCoverage
 open Lean Elab Command OptimizedPricing Island
 open private fields belongs from RoundedBitCoverage
 open private checkPowers from RoundedLeafCoverage
@@ -124,8 +124,8 @@ run_cmd do
   check env ``RoundedPriceLedger.oracle query [``SparseNewton.rows,``RoundedGridReply.extraction,``SparseNewton.Barrier.RoundedWork.meshOps]
   -- MultiplierExecutionWrites.compilation_registers bounds both endpoint offsets
   -- and the stored row differences. The bound holds before any Newton call.
-  let bounds := [``SparseNewton.edgeRow,``Karzanov.AlgorithmArithmeticSparse.upper,``Karzanov.AlgorithmArithmeticSparse.lower]
-  check env ``SparseNewton.rows bounds [``SparseNewton.edgeRow,``Karzanov.AlgorithmArithmeticSparse.upper]
+  let bounds := [``SparseNewton.edgeRow,``Multiflow.AlgorithmArithmeticSparse.upper,``Multiflow.AlgorithmArithmeticSparse.lower]
+  check env ``SparseNewton.rows bounds [``SparseNewton.edgeRow,``Multiflow.AlgorithmArithmeticSparse.upper]
 
 
 run_cmd do
@@ -154,4 +154,4 @@ run_cmd do
   check env ``RoundedSharpWork.euler euOut euOut
   check env ``RoundedSharpWork.general geOut geOut
 
-end Karzanov.DoubleClique.RoundedSharpCoverage
+end Multiflow.DoubleClique.RoundedSharpCoverage

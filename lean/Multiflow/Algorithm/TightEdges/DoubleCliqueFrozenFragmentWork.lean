@@ -4,8 +4,8 @@ import Multiflow.Algorithm.Certificates.DoubleCliqueRawParseWork
 /-! Decode each submitted fragment on the original graph exactly once.
 The lookup table stores its typed walk and the charge for trimming the
 two stubs, reading copy IDs, following edges and constructing its walk. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
-open Sewing Karzanov.AlgorithmArithmeticCG
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
+open Sewing Multiflow.AlgorithmArithmeticCG
 open private walk from Multiflow.Algorithm.Certificates.DoubleCliqueRawParseWork
 open private Input.ofSteps Input.properties RawPaths.traceIds from Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkReader
 open private Trace.finish Trace.steps Trace.walks Trace.numbers from Multiflow.Optimization.SupportReduction.DoubleCliqueRawPaths
@@ -134,4 +134,4 @@ def cacheFragments (A : Input G a) (ok : A.valid=true) : Fragments A ok := by
     Finset.card_univ,Fintype.card_fin,smul_eq_mul]
   ring
 
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

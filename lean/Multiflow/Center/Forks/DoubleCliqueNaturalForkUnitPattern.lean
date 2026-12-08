@@ -1,7 +1,7 @@
 import Multiflow.Center.Forks.DoubleCliqueNaturalForkUnitCertificate
 
 /-! The two possible shapes of an ordered unit link at the first left root. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 
 inductive UnitPattern where
   | rootFirst
@@ -22,4 +22,4 @@ def valid : UnitPattern → Prop
   | _ => True
 
 end UnitPattern
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

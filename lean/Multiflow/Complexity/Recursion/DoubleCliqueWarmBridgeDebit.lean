@@ -4,7 +4,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueMixedRichDebit
 /-! Charge the chosen, gated bridge schedule directly. Its small callbacks
 can start with the complete active queue, while its large callback has at
 most one pending gate. A rich close is paid internally on either side. -/
-namespace Karzanov.DoubleClique.Island.MixedTreeCredit
+namespace Multiflow.DoubleClique.Island.MixedTreeCredit
 open AlgorithmArithmeticSparse BridgeTreeCredit BridgeMassOrder BridgeRepair BridgeRouting BridgePacketRead
 variable {n m : ℕ} {G : Network n m}
 
@@ -113,4 +113,4 @@ theorem measured_price (hn : 2≤n) (hm : 2≤m) (c : Fin G.nE→ℕ) (normal : 
   have actual : (scores c cut.edge cut.side).ops+report.work.ops≤overhead G+3*lo+hi := measured.trans_eq (by unfold overhead;ac_rfl)
   exact actual.trans numeric.2.2
 
-end Karzanov.DoubleClique.Island.MixedTreeCredit
+end Multiflow.DoubleClique.Island.MixedTreeCredit

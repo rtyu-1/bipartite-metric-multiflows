@@ -4,7 +4,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueForkGridPhase
 /-! Every old route has compact endpoints, including in graphs with loops
 and parallel physical slots. Compact answers are restored by their actual
 edge and terminal injections with no optimization call. -/
-namespace Karzanov.DoubleClique.Island.ActiveTerminals.View
+namespace Multiflow.DoubleClique.Island.ActiveTerminals.View
 open CutParity GeneratorAssembly ForkGridPhase
 variable {n m k : ℕ} {G : Network n m} (T : View G)
 
@@ -123,4 +123,4 @@ theorem interpret_eq (k : ℕ) (ps : Counts T.graph) : interpret k (T.counts ps)
 def recover (c : Fin G.nE→ℕ) (a : Answer T.graph c k) : Answer G c k :=
   ⟨T.counts a.val,(T.interpret_eq k a.val).symm ▸ (T.optimal c _).mpr a.property⟩
 
-end Karzanov.DoubleClique.Island.ActiveTerminals.View
+end Multiflow.DoubleClique.Island.ActiveTerminals.View

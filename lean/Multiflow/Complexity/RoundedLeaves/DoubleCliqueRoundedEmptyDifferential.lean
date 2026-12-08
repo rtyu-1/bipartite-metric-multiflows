@@ -4,7 +4,7 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedBridgeFeeInputs
 
 /-! The local work counter charges the midpoint label instructions and the gate or
 untagged-rich callbacks selected by a bridge. -/
-namespace Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+namespace Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits
 open GeneratorRootBits RecursiveInputRegisters OptimizedPricing BridgeMassOrder LiveCore RoundedMidpointLeaf
 open AlgorithmArithmeticSparse UnitCleanup
 open private gate from Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedRecursiveVisits
@@ -188,4 +188,4 @@ theorem empty_fee (empty : x.data.cut=[]) (fee : ReadFee) :
 
 
 end
-end Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+end Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits

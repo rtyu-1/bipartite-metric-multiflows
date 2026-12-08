@@ -6,9 +6,9 @@ import Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorOppositeTriple
 /-! Choose three minimizing split pins whose nominations are all natural or
 all midpoints. Every replacement is made against the same exterior price
 function, so the three chosen rows can be tested together. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SingleArm
 open private barrier_chord from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorBarrier
 variable {n m : ℕ}
@@ -117,4 +117,4 @@ theorem SingleArm.homogeneous_split_minimizers (S : SingleArm D s) (hn : 3≤n) 
   refine ⟨y,g,family,T',fun i => ⟨hg i,bind i,?_⟩⟩
   exact (T'.seed_normal_iff i).mpr ⟨y i,rfl⟩
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

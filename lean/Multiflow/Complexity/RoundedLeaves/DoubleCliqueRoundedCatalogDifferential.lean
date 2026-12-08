@@ -3,7 +3,7 @@ import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedCatalogVisits
 /-! Change the price of each queried graph and capacity independently.
 Both the per-edge pin table and each tested anchor, including misses before
 a successful candidate, carry the fee of their physical input. -/
-namespace Karzanov.DoubleClique.Island.RoundedFrozenCatalog
+namespace Multiflow.DoubleClique.Island.RoundedFrozenCatalog
 
 open OptimizedPricing CutParity Frozen EdgePriceQuery
 open Frozen.IncidentSites (candidates)
@@ -159,4 +159,4 @@ theorem prepare_fee (B : Frozen.Instance n m) (hn : 0<n) (hm : 0<m) (conn : Conn
   rw [a,all,edge]
   ac_rfl
 
-end Karzanov.DoubleClique.Island.RoundedFrozenCatalog
+end Multiflow.DoubleClique.Island.RoundedFrozenCatalog

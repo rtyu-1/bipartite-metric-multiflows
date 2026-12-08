@@ -3,13 +3,13 @@ import Multiflow.Optimization.Rounding.DoubleCliqueRepairStartExecution
 
 /-! The auxiliary phase returns to sign repair by reading two actual dual
 coordinates, subtracting them, and multiplying by the original input norm. -/
-namespace Karzanov.DoubleClique.RepairDecodeExecution
+namespace Multiflow.DoubleClique.RepairDecodeExecution
 
-open Karzanov.AlgorithmArithmetic.InitialCentral
-open Karzanov.AlgorithmArithmetic.InitialBox (l1 mass)
-open Karzanov.AlgorithmArithmetic.InitialCentral.SparseNewton (Entries matrix)
-open Karzanov.AlgorithmArithmeticCG (Fits coordinates)
-open Karzanov.AlgorithmArithmeticSparse.Newton.Schedule (steps)
+open Multiflow.AlgorithmArithmetic.InitialCentral
+open Multiflow.AlgorithmArithmetic.InitialBox (l1 mass)
+open Multiflow.AlgorithmArithmetic.InitialCentral.SparseNewton (Entries matrix)
+open Multiflow.AlgorithmArithmeticCG (Fits coordinates)
+open Multiflow.AlgorithmArithmeticSparse.Newton.Schedule (steps)
 open DenseReadExecution RepairNewtonBits
 open private RepairComparisonGrid.decoded from Multiflow.Optimization.Rounding.DoubleCliqueRepairComparisonGrid
 open private PhaseOne.left PhaseOne.mid PhaseOne.recovered PhaseOne.scale from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialPhaseOne
@@ -17,7 +17,7 @@ open private RepairStartExecution.norm_full RepairStartExecution.norm_good from 
 open private RepairNewtonBits.signBase_bits from Multiflow.Complexity.Rounding.DoubleCliqueRepairPhaseTrace
 open private RepairTrial.independent RepairTrial.base_l1 from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairTrial
 open private RepairNewtonBits.answer_mono from Multiflow.Complexity.Rounding.DoubleCliqueRepairTrialPointBits
-open private Karzanov.AlgorithmArithmeticCG.TraceBits.sumFits from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
+open private Multiflow.AlgorithmArithmeticCG.TraceBits.sumFits from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
 open private InputPolynomial.fits_length from Multiflow.Complexity.Registers.DoubleCliqueInputPolynomial
 variable {E d m : ℕ}
 
@@ -52,7 +52,7 @@ theorem bounded (p : Fin m→ℚ) (z : Point (symDim m)) {P B W : ℕ}
     rcases le_total 0 (p i) with h|h
     · simpa only [abs_of_nonneg h] using inputs i
     · simpa only [abs_of_nonpos h] using (inputs i).opposite
-  have massFit : Fits ((P+1)*m) (l1 p) := Karzanov.AlgorithmArithmeticCG.TraceBits.sumFits _ _ ab
+  have massFit : Fits ((P+1)*m) (l1 p) := Multiflow.AlgorithmArithmeticCG.TraceBits.sumFits _ _ ab
   have twice : Fits 5 (2*(16:ℚ)) := by norm_num [Fits]
   have factor := Fits.product twice massFit
   refine ⟨RepairStartExecution.norm_good p (fun i => (inputs i).widen (by omega)) ?_ _ (List.length_finRange.le),?_⟩
@@ -86,8 +86,8 @@ def atQuery (cells : Entries E d) (q : Fin d→ℚ) (Q : ℕ) :=
 
 private theorem point_witness {r : ℕ} {A : Matrix (Fin m) (Fin r) ℚ} {p y : Fin m→ℚ}
     {δ : ℚ} (h : ∃ z,y=p+A.mulVec z) (e : mass y≤δ*l1 p) :
-    ∃ a b, (Karzanov.AlgorithmArithmetic.InitialBox.AuxiliaryAnswer.point y h e :
-      Karzanov.AlgorithmArithmetic.InitialBox.AuxiliaryAnswer A p δ)=.point y a b := ⟨h,e,rfl⟩
+    ∃ a b, (Multiflow.AlgorithmArithmetic.InitialBox.AuxiliaryAnswer.point y h e :
+      Multiflow.AlgorithmArithmetic.InitialBox.AuxiliaryAnswer A p δ)=.point y a b := ⟨h,e,rfl⟩
 
 theorem on_return (cells : Entries E d) (q : Fin d→ℚ) (Q : ℕ) (pos : 0<Q)
     (box : ∀ i,|q i|≤1) (can) (entered : ¬mass (RepairWithAuxiliary.base E q)≤
@@ -122,7 +122,7 @@ theorem registers (cells : Entries E d) (H : ℕ) (mat : EntryFits cells H) (M :
     have fd := (Nat.le_of_dvd pos (qden i)).trans (Nat.lt_size_self Q).le
     have mag : |q i|≤(2:ℚ)^0 := by simpa only [pow_zero] using box i
     exact (RepairStateBits.fits_of_height fd mag).widen (by omega)
-  have full : Karzanov.AlgorithmArithmetic.InitialBox.Projection.independent (matrix A) := by
+  have full : Multiflow.AlgorithmArithmetic.InitialBox.Projection.independent (matrix A) := by
     rw [show matrix A=_ from RepairTrial.inequalities_matrix cells];exact RepairTrial.independent _
   have nz : 0<l1 p := lt_of_lt_of_le (by norm_num) (RepairTrial.base_l1 (E:=E) q box).1
   have finish := phaseEnd_fits cells q Q H P mat box qb
@@ -185,4 +185,4 @@ theorem original :
   exact ⟨⟨_,(cap hn hm G t).trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left grow k)),bound⟩,
     ⟨box,r.same ▸ can,on_return T.cells _ Q (RepairSchedule.precision_pos E d 2) box (r.same ▸ can) cheap⟩⟩
 
-end Karzanov.DoubleClique.RepairDecodeExecution
+end Multiflow.DoubleClique.RepairDecodeExecution

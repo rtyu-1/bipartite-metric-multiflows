@@ -8,7 +8,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueBoundedGridSearch
 sweep. A fork's children keep the four exposed neighbors and a pure tag
 restarts at its two endpoints with doubled value increased by four. The
 leaf is reached only after both scans have failed. -/
-namespace Karzanov.DoubleClique.Island.TagGridPhase
+namespace Multiflow.DoubleClique.Island.TagGridPhase
 open GeneratorAssembly ForkGridPhase ForkTagPhases PersistentForkLoop ForkPhaseWork
 open EdgePriceQuery ForkValueScan OptimizedPricing
 open private F attained found child_unit base_eq from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkGridPhase
@@ -162,4 +162,4 @@ def solve (hn : 2≤n) (hm : 2≤m) (hk : 0<k) (leaf : Leaf hn hm k)
   let r := solveAtValue hn hm hk leaf G c unit eu first.value (attained (by omega) (by omega) rfl)
   {r with forkCalls := 1+r.forkCalls, forkOps := first.ops+r.forkOps}
 
-end Karzanov.DoubleClique.Island.TagGridPhase
+end Multiflow.DoubleClique.Island.TagGridPhase

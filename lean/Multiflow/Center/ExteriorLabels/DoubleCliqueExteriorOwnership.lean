@@ -3,9 +3,9 @@ import Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorThreeOwner
 
 /-! The physical owner-arm assertion alone supplies both local price-three
 conditions used by the exterior table, even at the midpoint end. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open PriceThree
 open PriceFour (price)
 open private ordinary_arm from Multiflow.Center.SplitPrices.DoubleCliquePriceFourOriginalGate
@@ -47,4 +47,4 @@ theorem NaturalOwnership.threeOwner (owns : NaturalOwnership B) (dual : ∀ H : 
     obtain ⟨h,eq⟩ := D.cover k (by rw [B.one]; decide) (incident join)
     exact ⟨h,neighbor_unique (D.joined h) (eq ▸ join)⟩
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

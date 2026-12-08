@@ -5,7 +5,7 @@ import Multiflow.Optimization.SupportReduction.AlgorithmArithmeticMinorCertifica
 /-! Construct the starting cone frame from a nonsingular integer ray matrix.
 Compute the determinant and cofactors by elimination, store the scaled inverse,
 and initialize every residue by the counted signed division routine. -/
-namespace Karzanov.Algorithm.ArithmeticCone
+namespace Multiflow.Algorithm.ArithmeticCone
 open Matrix ArithmeticDivision
 open AlgorithmArithmetic
 open AlgorithmArithmeticCG (Work)
@@ -125,4 +125,4 @@ theorem Frame.ofMatrixWork_entry_ops (A : Mat p) (nz : A.det ≠ 0) (H : Nat)
       exact_mod_cast q
   exact small.trans_lt (cofactor_bits p H)
 
-end Karzanov.Algorithm.ArithmeticCone
+end Multiflow.Algorithm.ArithmeticCone

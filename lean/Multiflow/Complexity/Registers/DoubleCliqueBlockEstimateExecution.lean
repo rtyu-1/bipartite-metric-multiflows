@@ -5,10 +5,10 @@ calls the Euclidean estimator at two offsets. Its observations retain both
 internal traces, while its charge includes each Euclidean field write, the
 subtraction, optional carry and final row addition. The two Euclidean
 integer allowances and the offset bookkeeping account for the rest. -/
-namespace Karzanov.DoubleClique.BlockEstimateExecution
+namespace Multiflow.DoubleClique.BlockEstimateExecution
 
-open Karzanov.Algorithm.ArithmeticDivision FastFloor DyadicCache
-open Karzanov.AlgorithmArithmeticCG (Work)
+open Multiflow.Algorithm.ArithmeticDivision FastFloor DyadicCache
+open Multiflow.AlgorithmArithmeticCG (Work)
 open FastFloorBits
 open private FastFloor.startRun FastFloor.initial FastFloor.initial_spec from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticFastFloorBlock
 open private FastMultiplier.total FastMultiplier.estimate from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticFastMultiplier
@@ -229,4 +229,4 @@ theorem of_mem (small : ∀i,a i<q) (h E : ℕ) (th : h≤q) (b : Block a q) (lo
     rw [replay_value]
     exact .comparison
 
-end Karzanov.DoubleClique.BlockEstimateExecution
+end Multiflow.DoubleClique.BlockEstimateExecution

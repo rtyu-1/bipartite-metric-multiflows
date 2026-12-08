@@ -3,7 +3,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueHoffmanRepair
 /-! Recovery of nonnegative affine coordinates by protecting one strictly
 positive coordinate per repair. The rebasing map transfers the active
 coefficients into a column basis while retaining the protected coordinates. -/
-namespace Karzanov.DoubleClique.SignProtection
+namespace Multiflow.DoubleClique.SignProtection
 open AlgorithmArithmeticCG (BoundedWork)
 open Matrix Finset
 variable {d m : ℕ}
@@ -462,4 +462,4 @@ def solve (C : Matrix (Fin m) (Fin d) ℚ) (K H : ℚ) (height : 0≤H)
   drive C (C.mulVec x) K H height scale reader repair d univ (by simp) x rfl (by
     intro i hi; exact False.elim (hi (mem_univ i)))
 
-end Karzanov.DoubleClique.SignProtection
+end Multiflow.DoubleClique.SignProtection

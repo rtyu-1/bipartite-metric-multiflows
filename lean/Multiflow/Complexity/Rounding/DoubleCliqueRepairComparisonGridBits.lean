@@ -4,11 +4,11 @@ import Multiflow.Complexity.Rounding.DoubleCliqueCachedRepairProjectionBits
 /-! The signed rounding implementation compares rational remainders with
 stored binary powers. This records each operand, subtraction, reconstructed
 integer, and the final division and shift, throughout the actual search. -/
-namespace Karzanov.DoubleClique.RepairComparisonGridBits
+namespace Multiflow.DoubleClique.RepairComparisonGridBits
 
-open Karzanov.AlgorithmArithmeticCG
-open Karzanov.AlgorithmArithmetic InitialCentral
-open Karzanov.AlgorithmArithmeticSparse.Newton.Schedule (rate steps)
+open Multiflow.AlgorithmArithmeticCG
+open Multiflow.AlgorithmArithmetic InitialCentral
+open Multiflow.AlgorithmArithmeticSparse.Newton.Schedule (rate steps)
 open RepairComparisonGrid (Grid setup roundCell width)
 open RepairNewtonBits (PointFits)
 open private powers powers_val descend from Multiflow.Optimization.Pricing.DoubleCliqueRawStepWork
@@ -111,7 +111,7 @@ theorem cell_trace {H : ℕ} (m k : ℕ) (x : ℚ) (hx : Fits H x) : CellTrace m
     search_fits j z _ _ mult cap,digit.widen ?_,frac.widen ?_,result.widen ?_⟩ <;>
       dsimp only [w,j,cellBits] at * <;> omega
 
-open Karzanov.AlgorithmArithmetic.InitialBox.Projection (Table independent)
+open Multiflow.AlgorithmArithmetic.InitialBox.Projection (Table independent)
 open CachedRepairProjectionBits (DenseTrace TableFits)
 open private RepairTrial.independent RepairTrial.base_l1 from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairTrial
 open private swapped_near extended_independent from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialPhaseOne
@@ -194,4 +194,4 @@ theorem compact_reset_trace {n t : ℕ} {G : Network n t} (hn : 0<n) (f : Island
   · exact hb
   · exact (RepairNewtonBits.compact_sign_newton_trace hn f Q pos s I a j live).next
 
-end Karzanov.DoubleClique.RepairComparisonGridBits
+end Multiflow.DoubleClique.RepairComparisonGridBits

@@ -4,7 +4,7 @@ import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedSquareVisits
 /-! After a frozen block chooses its physical owner, its two-pole graph uses
 the inherited starting value and pays exactly for the reached road queries.
 Compaction and row restoration preserve these cost differences. -/
-namespace Karzanov.DoubleClique.Island.RoundedFrozenPhysical
+namespace Multiflow.DoubleClique.Island.RoundedFrozenPhysical
 
 open AlgorithmArithmeticSparse GeneratorAssembly Frozen CompactEdges
 open LocalReports hiding unitCenterMeasured
@@ -121,4 +121,4 @@ theorem centerOn_fee (hn : 0<n) (hm : 0<m) (H : Network n m) (d : Fin H.nE→ℕ
   cases hc
   exact compact_fee hn hm _ u eu sat owns (@fee)
 
-end Karzanov.DoubleClique.Island.RoundedFrozenPhysical
+end Multiflow.DoubleClique.Island.RoundedFrozenPhysical

@@ -2,7 +2,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueLocalRestrictionStock
 
 /-! Account for both ends of every visit to a physical island. A boundary
 price may depend on the individual edge and on the selected physical copy. -/
-namespace Karzanov.DoubleClique.CutParity.Restriction
+namespace Multiflow.DoubleClique.CutParity.Restriction
 
 variable {n m p q : ℕ} {G : Network n m}
 variable (U : Finset (Fin G.nV)) (ordinary : ∀ t, G.terminal t ∉ U)
@@ -158,4 +158,4 @@ theorem reaches_boundary_target (sleeve : Fin G.nE → Bool) (color : Route G �
     (assignment sleeve color d) fee support (pay d)
   exact (add_le_add (one false) (one true)).trans gain
 
-end Karzanov.DoubleClique.CutParity.Restriction
+end Multiflow.DoubleClique.CutParity.Restriction

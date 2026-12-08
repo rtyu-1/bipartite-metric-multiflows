@@ -1,8 +1,8 @@
 import Multiflow.Complexity.Rounding.DoubleCliqueRepairRegisterWidths
 import Multiflow.Complexity.Rounding.DoubleCliqueKernelCorrectionBits
 
-namespace Karzanov.DoubleClique.SignCorrectionTrace
-open Karzanov.AlgorithmArithmeticCG
+namespace Multiflow.DoubleClique.SignCorrectionTrace
+open Multiflow.AlgorithmArithmeticCG
 open private Bounded const add mul pow bits trial cg_trace coefficients from Multiflow.Complexity.Registers.DoubleCliquePolynomialWidths
 
 /-- The independent-column read uses a table of pivots, a Gram solve of
@@ -81,4 +81,4 @@ theorem after_polynomial :
   obtain ⟨A,k,all⟩ := add pos (add pos (add pos body a) b) c
   exact ⟨A,k,fun E d nz B u v => all ⟨E,d,nz,B,u,v⟩⟩
 
-end Karzanov.DoubleClique.SignCorrectionTrace
+end Multiflow.DoubleClique.SignCorrectionTrace

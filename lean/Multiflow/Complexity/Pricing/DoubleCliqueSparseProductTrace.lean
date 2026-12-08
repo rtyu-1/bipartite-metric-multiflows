@@ -4,7 +4,7 @@ import Multiflow.Optimization.Pricing.AlgorithmArithmeticSparse
 writes can be recovered without forming a dense matrix, including repeated
 entries in the same coordinate. There is exactly one write per charged
 field operation. -/
-namespace Karzanov.AlgorithmArithmeticSparse.ProductTrace
+namespace Multiflow.AlgorithmArithmeticSparse.ProductTrace
 
 def gatherWrites (x : Vec d) : Terms d → ℚ → List ℚ
   | [], _ => []
@@ -87,4 +87,4 @@ theorem row_at_write {α : Type} {toRow : α → WeightedRow d} {rs : List α}
     · obtain ⟨r, u, hr, hz⟩ := ih tail
       exact ⟨r, u+1, .tail _ hr, hz⟩
 
-end Karzanov.AlgorithmArithmeticSparse.ProductTrace
+end Multiflow.AlgorithmArithmeticSparse.ProductTrace

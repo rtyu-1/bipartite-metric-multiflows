@@ -4,9 +4,9 @@ import Multiflow.Center.Matchings.DoubleCliqueCenterTopologyArms
 /-! The ordinary support of a unique-center obstruction is a simple
 subcubic graph. Each ordinary vertex has at least one true terminal arm;
 all the terminal arms at a fixed vertex end at distinct same-color roots. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 variable {n m : ℕ} (B : CenterCase n m centerOrigin)
@@ -59,4 +59,4 @@ theorem CenterCase.subcubic_at (dual : ∀ H : Network n m, PinnedDuality H)
   simpa [Fintype.card_prod] using h
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

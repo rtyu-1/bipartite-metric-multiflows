@@ -5,7 +5,7 @@ import Mathlib.Data.Nat.Log
 /-! Test all ordinary single-edge deletions by sharing component labels
 between siblings of a balanced subdivision. Each deleted edge is tested
 against labels built from precisely the other ordinary edges. -/
-namespace Karzanov.DoubleClique.Island.BridgeBatchSearch
+namespace Multiflow.DoubleClique.Island.BridgeBatchSearch
 
 open AlgorithmArithmeticSparse
 variable {n m : ℕ} {G : Network n m}
@@ -144,4 +144,4 @@ theorem run_ops (G : Network n m) :
   exact Nat.add_le_add_left (r.property.trans (Nat.mul_le_mul_right _ (Nat.mul_le_mul
     (Nat.add_le_add_right (Nat.clog_mono_right 2 len) 1) len))) _
 
-end Karzanov.DoubleClique.Island.BridgeBatchSearch
+end Multiflow.DoubleClique.Island.BridgeBatchSearch

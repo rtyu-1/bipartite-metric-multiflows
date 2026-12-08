@@ -8,7 +8,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueOriginalQueryBudget
 /-! Original physical paths from the bounded sparse LP. The edge and vertex
 box penalties in the exact row dual pay for the losses from ending a path at
 an artificial terminal and trimming overload on original edges. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.PhysicalPricing
+namespace Multiflow.DoubleClique.OptimizedPricing.PhysicalPricing
 open SparseNewton SparseNewton.Barrier SparseNewton.RowDual
 open Island.EdgePriceQuery BoundedReply
 variable {n m : ℕ} {G : Network n m}
@@ -294,4 +294,4 @@ theorem original_search_components (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) 
   change _ ≤ 8960001032*s^4*L^4
   nlinarith only [a,b,total]
 
-end Karzanov.DoubleClique.OptimizedPricing.PhysicalPricing
+end Multiflow.DoubleClique.OptimizedPricing.PhysicalPricing

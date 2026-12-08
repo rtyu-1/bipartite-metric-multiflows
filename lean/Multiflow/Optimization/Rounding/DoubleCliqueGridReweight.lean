@@ -5,8 +5,8 @@ import Multiflow.Algorithm.Certificates.DoubleCliqueCertifiedValue
 physical solver. All comparisons use integer multiplication and equality.
 The search range depends only on the requested grid, even when a capacity
 or the input common denominator has arbitrarily many digits. -/
-namespace Karzanov.DoubleClique.GridReweight
-open GeneratorAssembly Karzanov.AlgorithmArithmeticCG Island.EdgePriceQuery
+namespace Multiflow.DoubleClique.GridReweight
+open GeneratorAssembly Multiflow.AlgorithmArithmeticCG Island.EdgePriceQuery
 variable {n m : ℕ} {G : Network n m}
 
 private def multiple (d x : ℕ) : (b : ℕ) → Work (Option ℕ)
@@ -259,4 +259,4 @@ theorem attempt_work (hk : 0<k) (c : Fin G.nE → ℕ) (a : Answer G) (ok : a.ch
   exact Nat.add_le_add (RawParseWork.parse_accepted G r.value.property.1)
     ((rows_spec hd hk r.value.val).2.2.trans_eq (by rw [len]))
 
-end Karzanov.DoubleClique.GridReweight
+end Multiflow.DoubleClique.GridReweight

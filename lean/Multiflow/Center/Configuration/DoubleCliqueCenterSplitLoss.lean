@@ -5,9 +5,9 @@ import Multiflow.Existence.Reductions.DoubleCliqueNaturalReductionParallel
 the two terminal classes are allowed. In units of terminal distance
 two, a loss of three forces two constant, distinct monochromatic pairs
 of natural outside labels. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
@@ -126,4 +126,4 @@ theorem CenterCase.split_loss_rigidity (B : CenterCase n m centerOrigin)
   linarith
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

@@ -6,10 +6,10 @@ import Multiflow.Optimization.SupportReduction.DoubleCliqueSparseCoefficients
 products after every Newton solve. This bounds that implementation on the
 actual precision requested by sign repair, including its comparison searches. -/
 
-namespace Karzanov.DoubleClique.CachedRepairBudget
+namespace Multiflow.DoubleClique.CachedRepairBudget
 
-open Karzanov.AlgorithmArithmetic InitialCentral
-open Karzanov.AlgorithmArithmeticSparse.Newton.Schedule (steps)
+open Multiflow.AlgorithmArithmetic InitialCentral
+open Multiflow.AlgorithmArithmeticSparse.Newton.Schedule (steps)
 open CompactTightSystem
 variable {E d : ℕ}
 
@@ -141,4 +141,4 @@ theorem physical_phase_sum {n t : ℕ} {G : Network n t} (hn : 0<n) (f : Island.
   exact bound.trans ((Nat.mul_le_mul (Nat.mul_le_mul
     (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left w 4)) root) (Nat.pow_le_pow_left log 2)).trans_eq (by ring))
 
-end Karzanov.DoubleClique.CachedRepairBudget
+end Multiflow.DoubleClique.CachedRepairBudget

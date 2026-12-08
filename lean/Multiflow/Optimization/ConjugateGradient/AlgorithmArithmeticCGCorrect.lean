@@ -3,7 +3,7 @@ import Mathlib.Tactic.Abel
 
 /-! In dimension d, d iterations suffice to solve the rational SPD system,
 including dimension zero and exact convergence in an earlier iteration. -/
-namespace Karzanov.AlgorithmArithmeticCG
+namespace Multiflow.AlgorithmArithmeticCG
 variable {d : Nat}
 
 abbrev Realizes (h : Product d) (A : Operator d) :=
@@ -76,4 +76,4 @@ theorem solve_exact (h : Product d) (A : Operator d) (model : Realizes h A)
     · exact dot_value u u
   exact iterate_exact h A model positive _ d _ t ⊥ (Flag.start A _) (by omega)
 
-end Karzanov.AlgorithmArithmeticCG
+end Multiflow.AlgorithmArithmeticCG

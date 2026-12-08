@@ -7,7 +7,7 @@ probe consumes an unresolved candidate; a local edit may expose new ones;
 only the smaller bridge shore restarts and it may be solved twice.
 One unit of local work represents one bounded solve on the current graph,
 with its polylogarithmic factor suppressed. -/
-namespace Karzanov.DoubleClique.PersistentCost
+namespace Multiflow.DoubleClique.PersistentCost
 
 def query (s : ℕ) := s^2 * (s.sqrt + 1)
 def full (s : ℕ) := s * query s
@@ -131,4 +131,4 @@ theorem generators_bound {C S m : ℕ} (runs : List (ℕ × ℕ × ℕ))
           using Nat.add_le_add a b
   exact (sum runs _ row).trans (Nat.mul_le_mul_right _ many)
 
-end Karzanov.DoubleClique.PersistentCost
+end Multiflow.DoubleClique.PersistentCost

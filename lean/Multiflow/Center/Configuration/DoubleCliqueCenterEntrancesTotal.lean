@@ -2,7 +2,7 @@ import Multiflow.Center.Configuration.DoubleCliqueCenterEntrancesSources
 
 /-! Fold the finite center list and its two endpoint incidences into the
 original source of each bank state, including every private terminal arm. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island Island.PortGeometry
 open scoped Classical
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} (D : LocalStocks G c)
@@ -254,4 +254,4 @@ theorem positive_center_entrances (crossings : D.HasCrossings sleeve) (complete 
     by_cases hl : D.centerLeft classify j = s <;> by_cases hr : D.centerRight classify j = s <;>
       simp [w,hl,hr]
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

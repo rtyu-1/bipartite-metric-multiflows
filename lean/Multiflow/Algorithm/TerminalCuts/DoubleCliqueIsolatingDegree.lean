@@ -1,7 +1,7 @@
 import Multiflow.Algorithm.TerminalCuts.DoubleCliqueIsolatingCuts
 import Multiflow.Results.Fractionality.DoubleCliqueScaling
 
-namespace Karzanov.DoubleClique.Island.IsolatingCuts
+namespace Multiflow.DoubleClique.Island.IsolatingCuts
 open scoped Classical
 variable {n m : ℕ} {G : Network n m}
 
@@ -37,4 +37,4 @@ theorem terminal_budget (c : Fin G.nE → ℕ) (d : Bool → Fin G.nE → ℕ)
   have high := degree_budget c d fit (G.terminal t)
   cases col : terminalBlue t <;> simp only [col,Bool.not_false,Bool.not_true] at low ⊢ <;> omega
 
-end Karzanov.DoubleClique.Island.IsolatingCuts
+end Multiflow.DoubleClique.Island.IsolatingCuts

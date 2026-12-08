@@ -3,7 +3,7 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueGridProjection
 /-! Read a physical route and its last-exit counters from the same suffix
 table. Every auxiliary route also records the work of cutting a candidate
 path at its first terminal, before any private-leaf rows are discarded. -/
-namespace Karzanov.DoubleClique.GridAuxRead
+namespace Multiflow.DoubleClique.GridAuxRead
 open GeneratorAssembly RawPaths LeakDecomposition
 open private steps down_walk trueRoute base_physical from Multiflow.Existence.Reassembly.DoubleCliqueLeakProjection
 open private keep from Multiflow.Algorithm.FlowAssembly.DoubleCliqueGridProjection
@@ -123,4 +123,4 @@ theorem routeWork_spec (rows : Counts (augment G)) :
       have accum := (Nat.add_le_add step ih.2).trans_eq (Nat.add_comm ..)
       cases sel : (read q).1 <;> simpa only [routeWork,sel,List.length_cons,Nat.succ_mul] using accum
 
-end Karzanov.DoubleClique.GridAuxRead
+end Multiflow.DoubleClique.GridAuxRead

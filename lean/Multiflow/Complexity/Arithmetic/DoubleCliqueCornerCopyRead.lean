@@ -4,7 +4,7 @@ import Multiflow.Optimization.SupportReduction.DoubleCliqueRawPaths
 /-! Deterministic accounting for physical packets at one opened sleeve.
 Each active side contributes exactly k grid units; the lists are zipped
 in their submitted order. Unaffected rows retain their order. -/
-namespace Karzanov.DoubleClique.CornerCopyRead
+namespace Multiflow.DoubleClique.CornerCopyRead
 open CornerPackets GeneratorAssembly Sewing RawPaths
 open private append_bill hit_sum partition_sum from Multiflow.Algorithm.PathRecovery.DoubleCliqueCornerPackets
 variable {n m : ℕ} {G H : Network n m}
@@ -115,4 +115,4 @@ def reconcile (P : List (Route H)) (old : Fin G.nE → Fin H.nE) (e : Fin G.nE)
     rw [len] at b
     omega
 
-end Karzanov.DoubleClique.CornerCopyRead
+end Multiflow.DoubleClique.CornerCopyRead

@@ -3,7 +3,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkRoles
 
 /-! The endpoint laws of a frozen path come from its classified local
 record, the original terminal arm and the physical edge it crosses. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
 
 open CutParity CutParity.Recovery LocalStocks PortGeometry
 open private good from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenSewing
@@ -63,4 +63,4 @@ noncomputable def physicalRoles (dual : PinnedDuality B.G) (atom : D.Atomic)
         (mate_free_iff B D index atom sat _).2 ((mark s).trans h.2.1),
         (mate_free_iff B D index atom sat _).2 ((mark (!s)).trans h.2.2)⟩
 
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

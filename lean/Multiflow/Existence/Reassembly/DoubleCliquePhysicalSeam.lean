@@ -3,7 +3,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueLocalRecoveryAssembly
 
 /-! A pair of matched bank entrances determines a central seam on its
 actual physical edge, with the two original terminal roots as endpoints. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island Island.PortGeometry
 
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} (D : LocalStocks G c)
@@ -103,4 +103,4 @@ noncomputable def matched_entry_seam (crossings : D.HasCrossings sleeve)
   obtain ⟨_,_,disj,same,len⟩ := D.matched_entry_geometry M classify crossings i j a b flow left right
   exact .seam disj same len
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

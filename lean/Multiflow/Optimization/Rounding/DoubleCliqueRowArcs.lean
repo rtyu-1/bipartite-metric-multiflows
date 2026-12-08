@@ -3,7 +3,7 @@ import Multiflow.Optimization.SupportReduction.DoubleCliqueRowBalance
 /-! Read the signed physical edge flows from the directed LP multipliers.
 All sums are over actual row indices. Each coordinate cancels counterflow;
 a loop contributes zero net flow and retains its two distinct load charges. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual
+namespace Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual
 
 open Barrier (RowIndex)
 variable {n m : ℕ} {G : Network n m}
@@ -119,7 +119,7 @@ theorem net_objective (G : Network n m) (w : RowIndex G → ℚ) :
     simp [boundary]
 
 
-open Karzanov.AlgorithmArithmeticSparse (Work)
+open Multiflow.AlgorithmArithmeticSparse (Work)
 open private names names_length from Multiflow.Optimization.Pricing.DoubleCliqueRowDualGap
 
 /-- The outer table follows the explicit numbering of the binary coordinates. -/
@@ -220,4 +220,4 @@ theorem netTable_bound (G : Network n m) (w : RowIndex G → ℚ) :
   dsimp [dim,QueryBudget.graphSize]
   nlinarith
 
-end Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual
+end Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual

@@ -3,7 +3,7 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorTwoCornerBounds
 /-! A fixed uncrossing schedule for two equal same-side nominations.
 Only the two selected chords and the star centered at the first label are
 needed for its starting bound. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice.JointCheck
+namespace Multiflow.DoubleClique.Island.ExteriorPrice.JointCheck
 open SitePrice SingleArm
 variable {n m : ℕ}
 
@@ -68,4 +68,4 @@ theorem guided_ok_le (s c : Terminal n m) (U : Triple n m) (h : guidedCheck s c 
   have c' := stageThree_le s c U
   rcases h with h|h|h <;> unfold covers at h <;> unfold TwoCornerCheck <;> omega
 
-end Karzanov.DoubleClique.Island.ExteriorPrice.JointCheck
+end Multiflow.DoubleClique.Island.ExteriorPrice.JointCheck

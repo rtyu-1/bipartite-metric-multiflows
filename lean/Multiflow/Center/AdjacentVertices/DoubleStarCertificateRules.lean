@@ -1,7 +1,7 @@
 import Multiflow.Center.AdjacentVertices.DoubleStarCertificate
 import Multiflow.Center.AdjacentVertices.DoubleStarBounds
 
-namespace Karzanov.DoubleClique.DoubleStar
+namespace Multiflow.DoubleClique.DoubleStar
 open Island
 
 /-- The modification code from `scaledLocal` and its local labels. A split
@@ -32,4 +32,4 @@ theorem exclude_of_check (p : List ℤ) (trace : List (Certificate.Step Extensio
   rw [verified] at this
   contradiction
 
-end Karzanov.DoubleClique.DoubleStar
+end Multiflow.DoubleClique.DoubleStar

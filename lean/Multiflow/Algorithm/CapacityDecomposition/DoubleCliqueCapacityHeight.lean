@@ -4,7 +4,7 @@ import Multiflow.Optimization.IntegerArithmetic.DoubleCliqueParityCoordinates
 /-! The starting lattice coordinates have bit length bounded entirely by
 the graph dimensions. Each parity pivot modifies a single coordinate by
 subtracting at most m other coordinates before dividing by two. -/
-namespace Karzanov.DoubleClique.CapacityRays
+namespace Multiflow.DoubleClique.CapacityRays
 open Algorithm.ArithmeticCone Matrix Finset GeneratorAssembly
 open private Square ZV coeff other divide ChartFor ChartFor.encode buildChart from Multiflow.Optimization.IntegerArithmetic.DoubleCliqueParityCoordinates
 open private basisMatrix from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueCapacityStart
@@ -94,4 +94,4 @@ theorem input_descent_work :
       10^7 * (G.nE+1)^6 * (1+(G.nE*G.nV+1)+Nat.clog 2 G.nE)^4 :=
   Start.cost_bound _ _ (buildStart_height c euler den ps l valid adm opt)
 
-end Karzanov.DoubleClique.CapacityRays
+end Multiflow.DoubleClique.CapacityRays

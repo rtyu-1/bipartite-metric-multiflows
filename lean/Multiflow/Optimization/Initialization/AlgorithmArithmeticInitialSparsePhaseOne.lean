@@ -5,7 +5,7 @@ import Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialPhaseOne
 three-block extension, primal-dual starting point, rate and schedule are
 prepared once. The counter includes rational comparisons to choose the number
 of blocks. -/
-namespace Karzanov.AlgorithmArithmetic.InitialCentral.SparseNewton
+namespace Multiflow.AlgorithmArithmetic.InitialCentral.SparseNewton
 open Matrix Finset AlgorithmArithmeticCG
 open AlgorithmArithmeticSparse.Newton.Schedule (rate steps block)
 open private advanceAt from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialRun
@@ -160,4 +160,4 @@ theorem iterate_ops (A : Entries m r) (p : Fin m → ℚ) (K δ : ℚ) :
   rw [←kk]
   omega
 
-end Karzanov.AlgorithmArithmetic.InitialCentral.SparseNewton
+end Multiflow.AlgorithmArithmetic.InitialCentral.SparseNewton

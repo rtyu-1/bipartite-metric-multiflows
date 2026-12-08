@@ -2,7 +2,7 @@ import Multiflow.Existence.Splitting.DoubleCliqueNoSleeves
 
 /-! A constant midpoint uses only two pooled labels on each side.
 Its integral rounding reduces to the single four-terminal square. -/
-namespace Karzanov.DoubleClique.NoSleeves
+namespace Multiflow.DoubleClique.NoSleeves
 open Island CutParity
 variable {n m : ℕ} {G : Network n m}
 
@@ -48,4 +48,4 @@ theorem midpoint_square (square : EulerBound 2 2 1) (c : Fin G.nE → ℕ) (even
   exact square_separates a b _ _ x.1.distinct
     (positive_midpoint_interval c nd f a b allMid opt.1 tight mem pos)
 
-end Karzanov.DoubleClique.NoSleeves
+end Multiflow.DoubleClique.NoSleeves

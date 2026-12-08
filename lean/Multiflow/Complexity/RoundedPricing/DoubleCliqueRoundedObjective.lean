@@ -6,7 +6,7 @@ import Multiflow.Results.Fractionality.DoubleCliqueScaling
 The two integers compared after clearing denominators and the partial sums
 on both sides have bounds in the original graph, even if the edge label
 was found using doubled capacities. -/
-namespace Karzanov.DoubleClique.RoundedObjective
+namespace Multiflow.DoubleClique.RoundedObjective
 
 open GeneratorAssembly RawPaths Island Island.EdgePriceQuery PathBitSize
 variable {p q : ℕ} {G : Network p q}
@@ -53,4 +53,4 @@ theorem minimum_of_doubled {c : Fin G.nE → ℕ} {f : Pinned G}
   rw [scale,scale] at bounds
   omega
 
-end Karzanov.DoubleClique.RoundedObjective
+end Multiflow.DoubleClique.RoundedObjective

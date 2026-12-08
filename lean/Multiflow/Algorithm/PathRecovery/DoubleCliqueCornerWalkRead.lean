@@ -4,7 +4,7 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueWiringReadCuts
 
 /-! Physical reversal of an allowed pure-color edit. The child routes
 determine the two remaining terminal ends and all retained edge IDs. -/
-namespace Karzanov.DoubleClique.Island.CornerWalkRead
+namespace Multiflow.DoubleClique.Island.CornerWalkRead
 open Sewing
 open private originalTagPrice_embed from Multiflow.Algorithm.PathRecovery.DoubleCliqueTagRecovery
 variable {n m : ℕ} {G : Network n m} {e : Fin G.nE}
@@ -121,4 +121,4 @@ def packet {s t : Terminal n m} (w : Walk G (G.terminal s) (G.terminal t)) :
   rw [rs.property.1,price_indicator]
   exact (trim.property.2.2.map Prod.fst).count_le f
 
-end Karzanov.DoubleClique.Island.CornerWalkRead
+end Multiflow.DoubleClique.Island.CornerWalkRead

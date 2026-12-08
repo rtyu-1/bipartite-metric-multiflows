@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueMixedDrive
 
 /-! The half-grid path counts and operation field passed to the original
 capacity solver come from one measured mixed recursion. -/
-namespace Karzanov.DoubleClique.Island.MixedSharp
+namespace Multiflow.DoubleClique.Island.MixedSharp
 open AlgorithmArithmeticSparse GeneratorAssembly ForkGridPhase
 variable {n m : ℕ}
 variable (centers : ∀ {a b : ℕ},3≤a → 3≤b → AlgorithmCorrect.Classified a b)
@@ -24,4 +24,4 @@ theorem solve_work : (solve (@centers) hn hm G c normal).ops≤
     GeneratorUnitRate.unitRate unitCoefficient 4 (GeneratorUnitRate.dimension G) :=
   (measured (@centers) hn hm G c normal).property
 
-end Karzanov.DoubleClique.Island.MixedSharp
+end Multiflow.DoubleClique.Island.MixedSharp

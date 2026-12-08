@@ -4,7 +4,7 @@ import Multiflow.Existence.InternalEdges.DoubleCliqueLocalTests
 import Mathlib.Algebra.BigOperators.Fin
 
 /-! The one-edge majority step for arbitrary double-clique part sizes. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -504,4 +504,4 @@ theorem corner_tag_unique (c : Fin G.nE → ℕ) (e : Fin G.nE) (red : Bool → 
   · exact False.elim (noBoth hj hi)
   · rfl
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

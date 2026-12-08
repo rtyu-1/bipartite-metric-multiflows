@@ -4,9 +4,9 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueForkPhaseWork
 
 /-! Scalar work of the first consecutive fork phase on all positive
 columns of the measured cone descent. Integral tails bypass the phase. -/
-namespace Karzanov.DoubleClique.ConeFirstForkWork
+namespace Multiflow.DoubleClique.ConeFirstForkWork
 open CapacityRays GeneratorChannels GeneratorAssembly Island.ForkPhaseWork
-open Karzanov.AlgorithmArithmeticSparse (Work)
+open Multiflow.AlgorithmArithmeticSparse (Work)
 open private log_monomial from Multiflow.Optimization.Pricing.DoubleCliqueSparseQueryBudget
 variable {n m p : ℕ} {G : Network n m} {c : Fin G.nE→ℕ} {l : Fin G.nE→ℝ}
 
@@ -129,4 +129,4 @@ theorem run_work (hn : 0<n) (hm : 0<m) (S : Start G c l p) (adm : Admissible G l
     (run hn hm S).ops ≤ 7782976649157110661120000000*N^4*(N.sqrt+1)*L^11 :=
   physical_work hn hm (coneRun S) adm
 
-end Karzanov.DoubleClique.ConeFirstForkWork
+end Multiflow.DoubleClique.ConeFirstForkWork

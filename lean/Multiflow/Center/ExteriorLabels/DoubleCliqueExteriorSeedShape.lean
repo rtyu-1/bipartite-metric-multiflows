@@ -2,7 +2,7 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorBarrier
 
 /-! Numerical shape restrictions before normalizing the three physical
 split witnesses. A split witness is canonical exactly at price minus two. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SingleArm
 open private barrier_chord from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorBarrier
 variable {n m : ℕ}
@@ -68,4 +68,4 @@ theorem Table.chord_four_natural (T : Table s W F) (i : Fin 3) (four : chords (p
   | left a => exact ⟨.inl a,rfl⟩
   | right b => exact ⟨.inr b,rfl⟩
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

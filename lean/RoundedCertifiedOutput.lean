@@ -4,7 +4,7 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedObjective
 
 /-! Return the dual lengths from the same label used for rounded sign repair.
 The lengths are stored doubled, so packing the certificate only writes integers. -/
-namespace Karzanov.DoubleClique.RoundedCertifiedOutput
+namespace Multiflow.DoubleClique.RoundedCertifiedOutput
 
 open Island Island.EdgePriceQuery GeneratorAssembly OptimizedPricing
 variable {n m : ℕ} {G : Network n m}
@@ -66,4 +66,4 @@ theorem euler_rows (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) (even : InnerEul
 theorem general_rows (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) :
     (general hn hm c).rows = (RoundedBitSolver.general hn hm G c).val := rfl
 
-end Karzanov.DoubleClique.RoundedCertifiedOutput
+end Multiflow.DoubleClique.RoundedCertifiedOutput

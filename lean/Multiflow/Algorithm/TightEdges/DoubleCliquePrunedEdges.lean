@@ -2,7 +2,7 @@ import Multiflow.Existence.Reductions.DoubleCliqueUnitExpansion
 
 /-! Deleting zero-capacity physical edges preserves feasible objective values.
 Every positive-weight path in a feasible stock survives the deletion. -/
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 namespace PrunedEdges
 
 open UnitExpansion (mapSteps)
@@ -207,4 +207,4 @@ theorem UnitExpansion.eulerBound_of_all_one {n m k : ℕ}
   rw [PrunedEdges.degree_eq]
   exact even v ord
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

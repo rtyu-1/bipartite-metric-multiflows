@@ -5,7 +5,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueMixedFrozenConnected
 /-! Sew a connected, nonempty frozen cut after solving every local island
 using rounded road-pairing prices. The catalog argument isolates the
 queries that classify the islands from those that solve them. -/
-namespace Karzanov.DoubleClique.Island.RoundedFrozenPhysical
+namespace Multiflow.DoubleClique.Island.RoundedFrozenPhysical
 
 open AlgorithmArithmeticSparse GeneratorAssembly Frozen LocalReports CompactEdges
 open RoundedMidpointLeaf (SquareFee AnySquareFee)
@@ -152,4 +152,4 @@ def read {c : Fin G.nE→ℕ} (hn : 3≤n) (hm : 3≤m) (base : ℕ) (data : Liv
   let catalog := RoundedFrozenCatalog.prepare B (by omega) (by omega) reach live (.inl ⟨0,by omega⟩) catalogFee
   sew B data.normal reach live hn hm nd catalog (@squareFee)
 
-end Karzanov.DoubleClique.Island.RoundedFrozenPhysical
+end Multiflow.DoubleClique.Island.RoundedFrozenPhysical

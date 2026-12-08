@@ -2,7 +2,7 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueConeReadVolume
 
 /-! Return the original physical edge read fee of the actual child rows.
 The read packet is shared by the certified output and its charge. -/
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 open GeneratorAssembly RawPaths
 variable {n m K : ℕ} {G : Network n m} {l : Fin G.nE→ℝ}
 
@@ -28,4 +28,4 @@ theorem physicalPieceRead_work (g : GeneratorCore.Piece G l) (adm : Admissible G
     (positiveCounts child.val) (positiveCounts_optimal child.property)
   exact piece_read_work G g adm hk _ best.1.1
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

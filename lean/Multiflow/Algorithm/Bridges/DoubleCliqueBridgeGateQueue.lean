@@ -5,7 +5,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeChildTerminals
 /-! Reuse failed physical fork queries on a positively compacted tagged
 shore. Its last live physical slot is the appended terminal arm, so an
 indexed endpoint lookup returns the entire new pending queue. -/
-namespace Karzanov.DoubleClique.Island.BridgeGateQueue
+namespace Multiflow.DoubleClique.Island.BridgeGateQueue
 open BridgeRepair BridgeTagForkPrice LiveCore ForkValueScan PersistentForkLoop OptimizedPricing
 open private select select_spec slot slot_eq from Multiflow.Algorithm.TightEdges.DoubleCliqueLiveCore
 variable {n m : Nat} {G : Network n m}
@@ -90,4 +90,4 @@ theorem compact_cached (hn : 0<n) (hm : 0<m) (w : Fin G.nV) (t : Terminal n m)
   rw [←h,old]
   exact remote _ away (T.originalFork Q)
 
-end Karzanov.DoubleClique.Island.BridgeGateQueue
+end Multiflow.DoubleClique.Island.BridgeGateQueue

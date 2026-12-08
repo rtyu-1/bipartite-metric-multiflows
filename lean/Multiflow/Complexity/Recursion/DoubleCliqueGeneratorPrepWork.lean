@@ -5,7 +5,7 @@ import Multiflow.Complexity.Registers.DoubleCliquePhysicalPieceRead
 /-! Construct the generator's compressed instance from physical tables.
 One allocation order serves the indexed graph, signed coordinates and
 original-edge expansion table used by the final read. -/
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 open GeneratorAssembly StockLanes SparseTurns
 open AlgorithmArithmeticSparse (Work)
 open private addCells input_lanes_le from Multiflow.Algorithm.TightEdgePaths.DoubleCliqueSparseStockNormalization
@@ -183,4 +183,4 @@ theorem read_eq (rows : Counts (Ref G D ps p)) : a.read G D ps p pos rows=readCo
   simp only [read,readCompressedWithWork,a.oldEdges_eq]
 
 end CompressedTables
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

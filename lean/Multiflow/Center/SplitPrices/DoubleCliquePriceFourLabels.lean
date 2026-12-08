@@ -3,9 +3,9 @@ import Multiflow.Existence.Reassembly.DoubleCliquePortGeometryArm
 
 /-! At a fixed price-four physical edge, even the order of its two
 natural labels is determined across all original slack-two potentials. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceFour
+namespace Multiflow.DoubleClique.Island.PriceFour
 noncomputable section
 open scoped Classical
 open Finset
@@ -68,4 +68,4 @@ theorem ordered_labels (B : CenterCase n m centerOrigin) (dual : PinnedDuality B
   rcases link with h|h <;> simp [h,pfEnds.1,pfEnds.2,pgEnds.1,pgEnds.2]
 
 end
-end Karzanov.DoubleClique.Island.PriceFour
+end Multiflow.DoubleClique.Island.PriceFour

@@ -4,7 +4,7 @@ import Mathlib.Algebra.BigOperators.Fin
 
 /-! Local physical query identities for the original-ID small-part driver.
 Every pin on the current graph uses the original vertex numbers. -/
-namespace Karzanov.DoubleClique.Island.TwoSide.SmallPartDriver
+namespace Multiflow.DoubleClique.Island.TwoSide.SmallPartDriver
 open EdgePriceQuery ForkValueScan GeneratorAssembly
 open private terminalAt terminalAt_root from Multiflow.Optimization.SupportReduction.DoubleCliqueRawPaths
 variable {r : Nat} {G : Network 2 r}
@@ -144,4 +144,4 @@ theorem suppress_value (W : (H : Network 2 r) → (Fin H.nE → Nat) → Nat)
   · simp at one
   · simp at one
 
-end Karzanov.DoubleClique.Island.TwoSide.SmallPartDriver
+end Multiflow.DoubleClique.Island.TwoSide.SmallPartDriver

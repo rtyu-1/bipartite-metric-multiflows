@@ -4,7 +4,7 @@ import Multiflow.Existence.Reassembly.DoubleCliqueComponentBoundary
 /-! All actual stock ends of the zero components, including their route
 positions and orientation. A sleeve endpoint belongs to precisely one
 original component, one copy and one of the two endpoint fibers. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery
+namespace Multiflow.DoubleClique.CutParity.Recovery
 open Island
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ}
 
@@ -169,4 +169,4 @@ noncomputable def allSleeveEndsEquiv :
     ((D.allSleeveEndsEquiv sleeve good) a).val = D.forget sleeve good a.2 := rfl
 
 end LocalStocks
-end Karzanov.DoubleClique.CutParity.Recovery
+end Multiflow.DoubleClique.CutParity.Recovery

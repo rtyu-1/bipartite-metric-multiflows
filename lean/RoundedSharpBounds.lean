@@ -8,7 +8,7 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedTwoPoleOutput
 The single two-pole input is selected by the same arity test as the solver.
 The integral generator marks its own seed and every attempted pairing; its
 sparse cone and its writer keep their original input capacity bounds. -/
-namespace Karzanov.DoubleClique.RoundedSharpBounds
+namespace Multiflow.DoubleClique.RoundedSharpBounds
 open Island GeneratorChannels SharpArityWork RoundedSharpInput
 open private RoundedSharpWork.eulerReq RoundedSharpWork.anyReq RoundedSharpWork.pairEuler RoundedSharpWork.pairGeneral
   from RoundedSharpWork
@@ -157,4 +157,4 @@ run_cmd do
     unless ax.all allowed.contains do
       throwError "Unexpected axioms in {decl}: {ax}"
 
-end Karzanov.DoubleClique.RoundedSharpBounds
+end Multiflow.DoubleClique.RoundedSharpBounds

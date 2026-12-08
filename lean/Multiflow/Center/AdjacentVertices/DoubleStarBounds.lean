@@ -3,7 +3,7 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorPropagation
 /-! Local costs and witness bounds in the adjacent-star comparison in Lemma C.6.
 Distances here are in the doubled metric of the manuscript. Tripling
 capacities makes a reduction from one to one third integral. -/
-namespace Karzanov.DoubleClique.DoubleStar
+namespace Multiflow.DoubleClique.DoubleStar
 open Island Island.SitePrice
 
 variable {n m : ℕ}
@@ -134,4 +134,4 @@ theorem lowerOption_sound {p : List ℤ} {H : Row → ℤ}
   have h : r.length = (p.map rootSite).length - 4 := by simpa using hr
   exact (roundThird_le_iff _ _ _ (law.parity _ h)).2 (law.glue r h kind u v)
 
-end Karzanov.DoubleClique.DoubleStar
+end Multiflow.DoubleClique.DoubleStar

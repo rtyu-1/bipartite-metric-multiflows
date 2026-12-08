@@ -2,7 +2,7 @@ import Multiflow.Existence.Reassembly.DoubleCliquePortGeometryRecovery
 
 /-! Every full physical terminal arm supplies either a same-color geodesic
 crossing or the private owner arm of a pure midpoint. -/
-namespace Karzanov.DoubleClique.Island.PortGeometry
+namespace Multiflow.DoubleClique.Island.PortGeometry
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -120,4 +120,4 @@ theorem physical_port_witness (c : Fin G.nE → ℕ) (dual : PinnedDuality G)
     · exact Or.inr ⟨a,d,fun f hf => (CutParity.zeroComponent_constant G c hu f hf).trans (pure f hf),
         congrArg G.terminal owns.symm⟩
 
-end Karzanov.DoubleClique.Island.PortGeometry
+end Multiflow.DoubleClique.Island.PortGeometry

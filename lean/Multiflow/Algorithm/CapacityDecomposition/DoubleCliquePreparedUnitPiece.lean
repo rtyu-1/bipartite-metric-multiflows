@@ -4,7 +4,7 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueReserveTableWork
 
 /-! A single physical run drives generation of the compressed signed
 coordinates, the four-regular child solve and both inverse projections. -/
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 open GeneratorAssembly Island StockLanes SparseTurns.SwitchGraph AlgorithmArithmeticSparse RawPaths
 open private forwardAssembly from Multiflow.Complexity.Recursion.DoubleCliqueSwitchRowsWork
 open private livePiece from Multiflow.Algorithm.FlowAssembly.DoubleCliqueSwitchReference
@@ -285,4 +285,4 @@ theorem prep_cone_bound {q : ℕ} {c : Fin G.nE→ℕ} {S : CapacityRays.Start G
   have f := Nat.mul_le_mul len (Nat.mul_le_mul_right (N^3) (Nat.mul_le_mul_left 4200 (Nat.pow_le_pow_left count 3)))
   exact (fold r.pieces).trans (f.trans_eq (by unfold prepCoefficient;ring))
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

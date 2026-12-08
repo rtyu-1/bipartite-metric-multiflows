@@ -4,8 +4,8 @@ import Multiflow.Existence.Splitting.SplitLossBound
 /-! The three complete splits of four physical ports with unrestricted
 terminal labels. Only the numerical four-port matching inequality is shared
 with the six-terminal special case. The distances here are full siteDist units. -/
-namespace Karzanov.DoubleClique.Island.SplitMetric
-open Karzanov.SplitLoss (Amount Tests Nonnegative Fits value weighted_four_ports)
+namespace Multiflow.DoubleClique.Island.SplitMetric
+open Multiflow.SplitLoss (Amount Tests Nonnegative Fits value weighted_four_ports)
 open private finiteSite from Multiflow.Model.Duality.DoubleCliqueFreeDuality
 variable {n m : ℕ}
 noncomputable instance siteType : Fintype (Site n m) := by
@@ -170,7 +170,7 @@ of four equal-capacity arms. The outside costs come from the three child
 metrics; the budget also pays for their six actual shortcuts. -/
 theorem turn_price_bound (f g h : Labels n m) (t : Ends n m) (x : Amount) (u : ℝ)
     (hn : Nonnegative x) (fit : Fits x u) :
-    Karzanov.SplitLoss.value x (coefficients f g h t) ≤ u * limit f g h :=
+    Multiflow.SplitLoss.value x (coefficients f g h t) ≤ u * limit f g h :=
   weighted_four_ports _ _ _ _ hn fit (tests_of_potentials f g h t)
 
 /-- One port pair can carry arbitrary mixtures of terminal labels. These
@@ -226,7 +226,7 @@ theorem colored_bound (f g h : Labels n m) (z : ColoredStock n m) (u : ℝ)
   have nn (x : Mix n m) (hx : ∀ p, 0 ≤ x p) : 0 ≤ total x := Finset.sum_nonneg (fun p _ => hx p)
   have values := turn_price_bound f g h ⟨a,A,b,B,c,C⟩ (totals z) u
     ⟨nn _ p₁,nn _ p₂,nn _ p₃,nn _ p₄,nn _ p₅,nn _ p₆⟩ fit
-  dsimp only [Karzanov.SplitLoss.value,totals,coefficients] at values
+  dsimp only [Multiflow.SplitLoss.value,totals,coefficients] at values
   unfold exteriorDeficit
   linarith only [values,ha,hA,hb,hB,hc,hC]
 
@@ -240,4 +240,4 @@ theorem three_split_loss (f g h : Labels n m) (z : ColoredStock n m) (u θ θ₁
   have hl :=  colored_bound f g h z u pos fit
   linarith only [outside,hl]
 
-end Karzanov.DoubleClique.Island.SplitMetric
+end Multiflow.DoubleClique.Island.SplitMetric

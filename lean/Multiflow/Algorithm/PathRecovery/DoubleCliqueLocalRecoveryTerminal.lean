@@ -2,7 +2,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueLocalRecoveryClass
 
 /-! Original terminal arms can end a bank, meet a neutral record directly,
 or constitute a seam whose opposite side is the bare terminal. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery
+namespace Multiflow.DoubleClique.CutParity.Recovery
 
 open Island Island.PortGeometry
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ}
@@ -88,4 +88,4 @@ theorem TerminalArmEnds.away_eq {T : Type} {t r : T} {L N} {d : T → ℕ}
     (h : TerminalArmEnds t L N d (some (.away r))) : r ≠ t ∧ d r + L = 2 * N := by
   cases h with | seam _ ne len => exact ⟨ne,len⟩
 
-end Karzanov.DoubleClique.CutParity.Recovery
+end Multiflow.DoubleClique.CutParity.Recovery

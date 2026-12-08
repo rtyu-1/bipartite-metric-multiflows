@@ -4,10 +4,10 @@ import Multiflow.Complexity.Registers.DoubleCliqueOriginalScalarRead
 the strict comparisons of the scored minimum, retaining the incumbent seen
 by each candidate. The replay scores each physical edge by following just
 the branches taken by its two endpoint roundings. -/
-namespace Karzanov.DoubleClique.ThresholdExecution
+namespace Multiflow.DoubleClique.ThresholdExecution
 
 open Threshold Island Island.EdgePriceQuery OptimizedPricing InputPolynomial
-open Karzanov.AlgorithmArithmeticSparse SparseNewton SparseValue
+open Multiflow.AlgorithmArithmeticSparse SparseNewton SparseValue
 open private Threshold.minimum Threshold.minimum_spec from Multiflow.Complexity.Pricing.DoubleCliqueThresholdSearch
 open private BoundedQuery.objective_budget from Multiflow.Optimization.Pricing.DoubleCliqueBoundedQuery
 variable {n m : ℕ} {G : Network n m}
@@ -247,4 +247,4 @@ theorem recursive :
   intro a b G c n m H hn hm d price cap
   exact of_registers (h G c H hn hm d price cap)
 
-end Karzanov.DoubleClique.ThresholdExecution
+end Multiflow.DoubleClique.ThresholdExecution

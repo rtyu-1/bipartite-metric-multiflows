@@ -1,6 +1,6 @@
 import Multiflow.Existence.Splitting.MetricThreeSplit
 
-namespace Karzanov.MetricThreeSplit
+namespace Multiflow.MetricThreeSplit
 open DoubleClique DoubleClique.HiraiPaths DoubleClique.Island
 open CenterSplit (Ports)
 noncomputable section
@@ -84,4 +84,4 @@ theorem split_loss_nonnegative (P : Ports G) (distinct : Function.Injective P.ed
   exact sub_nonneg.mpr bound
 
 end
-end Karzanov.MetricThreeSplit
+end Multiflow.MetricThreeSplit

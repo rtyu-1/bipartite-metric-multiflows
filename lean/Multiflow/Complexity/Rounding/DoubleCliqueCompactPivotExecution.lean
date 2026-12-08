@@ -4,10 +4,10 @@ import Multiflow.Complexity.Registers.DoubleCliqueStreamingPivotInput
 /-! Arithmetic executed on the compact support after a nonzero dependence
 has been found. The ratio scan runs from the tail of the coordinate list,
 retaining divisions and comparisons of losing candidates. -/
-namespace Karzanov.DoubleClique.CompactPivotExecution
+namespace Multiflow.DoubleClique.CompactPivotExecution
 
-open Karzanov.AlgorithmArithmetic.InitialBox Karzanov.AlgorithmArithmetic.InitialBox.Physical
-open Karzanov.AlgorithmArithmeticCG (coordinates BoundedWork)
+open Multiflow.AlgorithmArithmetic.InitialBox Multiflow.AlgorithmArithmetic.InitialBox.Physical
+open Multiflow.AlgorithmArithmeticCG (coordinates BoundedWork)
 open SupportReduction ProjectionArithmeticExecution
 open StreamingPivotExecution (Bounded)
 open InputPolynomial (numdenWidth pivotValues)
@@ -343,4 +343,4 @@ theorem original : ∃ C e : ℕ, ∀ {g h : ℕ} (hg : 0<g) (hh : 0<h) (G : Net
   exact ⟨C,e,fun hg hh G c =>
     ⟨physical hg hh c (reg hg hh G c).1,physical hg hh _ (reg hg hh G c).2.1⟩⟩
 
-end Karzanov.DoubleClique.CompactPivotExecution
+end Multiflow.DoubleClique.CompactPivotExecution

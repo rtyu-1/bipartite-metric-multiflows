@@ -4,7 +4,7 @@ import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedTerminalWork
 
 /-! Pay an empty-cut component at its own score after the active-terminal
 projection. The terminal case uses the rounded midpoint reader. -/
-namespace Karzanov.DoubleClique.Island.RoundedMixed
+namespace Multiflow.DoubleClique.Island.RoundedMixed
 open AlgorithmArithmeticSparse BridgeTreeCredit BridgeMassOrder LiveCore PersistentForkLoop
 open CompressedEmpty (leafScope)
 open private CompressedEmpty.widths from Multiflow.Complexity.Arithmetic.DoubleCliqueCompressedEmptyRates
@@ -103,4 +103,4 @@ theorem empty_work (centers : MixedSharp.Classification) (hn : 3≤n) (hm : 3≤
   have h := CompressedEmpty.active_work hn hm price data nd reach empty b 20 K fee rank width (@certified)
   exact h.trans (Nat.add_le_add_left (Nat.mul_le_mul_right (localPrice b) leaf) _)
 
-end Karzanov.DoubleClique.Island.RoundedMixed
+end Multiflow.DoubleClique.Island.RoundedMixed

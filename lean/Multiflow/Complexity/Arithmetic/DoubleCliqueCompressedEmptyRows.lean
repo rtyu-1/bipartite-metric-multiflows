@@ -4,7 +4,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueUnitCleanup
 
 /-! The midpoint solve visits every emitted row before filtering.
 Filtering therefore costs at most one additional pass over the rows. -/
-namespace Karzanov.DoubleClique.Island.CompressedEmpty
+namespace Multiflow.DoubleClique.Island.CompressedEmpty
 open AlgorithmArithmeticSparse ForkGridPhase LiveCore UnitCleanup GeneratorAssembly NoSleeves CutParity OptimizedPricing
 open private finish square_price atTable from Multiflow.Algorithm.TerminalCuts.DoubleCliqueMidpointLeafWork
 open private snapshot snapshot_eq from Multiflow.Optimization.Pricing.DoubleCliqueIndexedSquare
@@ -39,4 +39,4 @@ theorem midpoint_rows (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) (u : ∀e,c e�
   change w.value.length≤a.ops+w.ops+16*(G.nV+G.nE+5)^2
   omega
 
-end Karzanov.DoubleClique.Island.CompressedEmpty
+end Multiflow.DoubleClique.Island.CompressedEmpty

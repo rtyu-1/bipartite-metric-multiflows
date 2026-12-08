@@ -3,7 +3,7 @@ import Multiflow.Complexity.Pricing.DoubleCliqueLinearBitSize
 /-! Polynomial bounds for the arithmetic state of the conjugate-gradient
 iteration, including the search vector and scalar coefficients. -/
 
-namespace Karzanov.AlgorithmArithmeticCG.TraceBits
+namespace Multiflow.AlgorithmArithmeticCG.TraceBits
 
 variable {d : ℕ}
 
@@ -272,12 +272,12 @@ theorem active_step_trace (I : Input h A R v L) {k K : ℕ} (hk : k+1 ≤ K)
   · intro i; rw [← active k live]
     exact (search_fits I hk i).widen ((by dsimp [a,reserve]; omega : _ ≤ a).trans le1)
 
-end Karzanov.AlgorithmArithmeticCG.TraceBits
+end Multiflow.AlgorithmArithmeticCG.TraceBits
 
-namespace Karzanov.DoubleClique.OptimizedPricing.SparseNewton
+namespace Multiflow.DoubleClique.OptimizedPricing.SparseNewton
 
-open Karzanov.AlgorithmArithmeticCG
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticCG
+open Multiflow.AlgorithmArithmeticSparse
 
 /-- An input state of the Newton pricing routine induces the encoded rational
 system used throughout its sparse CG call. -/
@@ -333,4 +333,4 @@ theorem pricing_cg_hessian_bits (G : Network n m) (x q : AlgorithmArithmeticSpar
   let I := cgTraceInput G x q L inside dimension hx hq
   exact hessian_product_intermediate_fits G x _ L _ hx (fun i => TraceBits.search_fits I hk i) r hr u t j
 
-end Karzanov.DoubleClique.OptimizedPricing.SparseNewton
+end Multiflow.DoubleClique.OptimizedPricing.SparseNewton

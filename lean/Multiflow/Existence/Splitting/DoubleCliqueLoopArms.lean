@@ -2,7 +2,7 @@ import Multiflow.Existence.Splitting.DoubleCliqueForkRows
 
 /-! The non-loop arms at a four-valent vertex carrying a positive loop
 form at most one pair. Both ends of every physical loop contribute to its degree. -/
-namespace Karzanov.DoubleClique.Island.LoopReduction
+namespace Multiflow.DoubleClique.Island.LoopReduction
 noncomputable section
 variable {n m : ℕ} {G : Network n m} (c : Fin G.nE → ℕ) (v : Fin G.nV)
 
@@ -77,5 +77,5 @@ theorem rows_of_loop (normal : UnitFour G c) (ord : ∀ t, v ≠ G.terminal t)
   · exact ⟨1,by decide,⟨rows c v (r := 1) (by simpa using two) normal.1 ord t⟩⟩
 
 end
-end Karzanov.DoubleClique.Island.LoopReduction
+end Multiflow.DoubleClique.Island.LoopReduction
 

@@ -3,7 +3,7 @@ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-! Common denominator and integer numerators for a Galerkin solution in
 any independent family of integral vectors. -/
-namespace Karzanov.AlgorithmArithmeticCG
+namespace Multiflow.AlgorithmArithmeticCG
 open Matrix Submodule
 
 variable {d r : Nat}
@@ -110,5 +110,5 @@ theorem cramer_representation (A : Operator d) (M : ZMatrix d) (model : Integral
   intro i _
   exact congrArg (fun (s:ℚ)=>s * V i j) (congrFun coef i)
 
-end Karzanov.AlgorithmArithmeticCG
+end Multiflow.AlgorithmArithmeticCG
 

@@ -3,9 +3,9 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourPartners
 /-! Non-shaved price-four edges end at one-arm sites. The remaining
 ordinary edges are two genuinely used zero-price ports. Distinct ordinary
 price-four edges of one original slack-one pin consequently form a matching. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceFour
+namespace Multiflow.DoubleClique.Island.PriceFour
 noncomputable section
 open scoped Classical
 open CenterSplit
@@ -100,4 +100,4 @@ theorem matching (B : CenterCase n m centerOrigin) (dual : ∀ H : Network n m, 
   contradiction
 
 end
-end Karzanov.DoubleClique.Island.PriceFour
+end Multiflow.DoubleClique.Island.PriceFour

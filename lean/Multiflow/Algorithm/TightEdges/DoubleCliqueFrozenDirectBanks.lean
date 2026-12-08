@@ -2,7 +2,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenPortPrices
 
 /-! Read a center port's nearest same-colour root directly from its maximizing
 pin. The four possible sites determine that root, including a missing root. -/
-namespace Karzanov.DoubleClique.Island.Frozen.PortPrices
+namespace Multiflow.DoubleClique.Island.Frozen.PortPrices
 open PortGeometry CutParity CutParity.Recovery
 open private color nearest from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenPortPrices
 open private labels from Multiflow.Algorithm.TerminalCuts.DoubleCliquePooledRoutes
@@ -50,4 +50,4 @@ theorem directCenter_eq (f : Pinned G) (S : Finset (Fin G.nV)) (fallback : Termi
     (e : Fin G.nE) (copy : Bool) : directCenter f S fallback e copy=centerBank f S fallback e copy :=
   (nearest_direct ..).symm
 
-end Karzanov.DoubleClique.Island.Frozen.PortPrices
+end Multiflow.DoubleClique.Island.Frozen.PortPrices

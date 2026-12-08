@@ -4,7 +4,7 @@ import Multiflow.Center.SplitPrices.DoubleCliquePriceThreeNaturalGate
 
 /-! Prefix prices of a three-edge under a second pin tight on the same
 physical route. Its positive side turns are drawn from the original stock. -/
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 open CenterSplit
 open PriceFour (price rooted_prefix_prices)
 open private incident from Multiflow.Existence.Reductions.DoubleCliqueNaturalReductionParallel
@@ -66,4 +66,4 @@ theorem stock_prefix_turn (D : FourFork G c u) (one : ∀ e,c e=1) (f g : Pinned
   · exact ⟨sum,(min_le_left ..).trans (bound 1 (by decide) l)⟩
   · exact ⟨sum,(min_le_right ..).trans (bound 3 (by decide) r)⟩
 
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

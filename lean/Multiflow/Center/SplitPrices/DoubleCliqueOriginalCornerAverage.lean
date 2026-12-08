@@ -4,9 +4,9 @@ import Multiflow.Results.Fractionality.DoubleCliqueScaling
 
 /-! The average of the four original corner stocks preserves their
 physical routes and fixes both turning tables on one and the same stock. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceFour
+namespace Multiflow.DoubleClique.Island.PriceFour
 noncomputable section
 open scoped Classical
 open CenterSplit Mixed
@@ -200,4 +200,4 @@ theorem midpoint_stock (dual : ∀ H : Network n m, PinnedDuality H) (oe : IsOrd
 
 end PairedGates
 end
-end Karzanov.DoubleClique.Island.PriceFour
+end Multiflow.DoubleClique.Island.PriceFour

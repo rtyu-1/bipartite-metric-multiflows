@@ -5,9 +5,9 @@ import Multiflow.Existence.Reductions.DoubleCliqueCoreConnectivity
 /-! Decide the next cleanup action on a graph whose live edges have been
 retained physically. Select a loop, flood from one ordinary vertex and
 return an actual separating side, or certify that the component is clean. -/
-namespace Karzanov.DoubleClique.Island.CleanupScan
+namespace Multiflow.DoubleClique.Island.CleanupScan
 open CutParity CutSearch NoSleeves
-open Karzanov.DegreeFour (Reach)
+open Multiflow.DegreeFour (Reach)
 variable {n m : ℕ} (G : Network n m)
 
 def vertices : List (Fin G.nV) :=
@@ -86,4 +86,4 @@ theorem separates (base x : Fin G.nV) (ob : Ordinary G base) (ox : Ordinary G x)
   · exact ⟨base,ob,by simp [side,base_mem G [] base ob]⟩
   · exact ⟨x,ox,by simp [side,away]⟩
 
-end Karzanov.DoubleClique.Island.CleanupScan
+end Multiflow.DoubleClique.Island.CleanupScan

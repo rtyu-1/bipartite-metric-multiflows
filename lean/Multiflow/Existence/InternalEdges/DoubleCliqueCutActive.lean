@@ -4,7 +4,7 @@ import Multiflow.Center.TerminalArms.DoubleCliqueActiveBalances
 /-! Tight rows of the finite simultaneous profile tests are exactly
 physical price equalities. At a neutral island only one owner per color
 has to be retained. -/
-namespace Karzanov.DoubleClique.Island.SignedRows.TestNetwork
+namespace Multiflow.DoubleClique.Island.SignedRows.TestNetwork
 
 open Finset
 variable {E : Type*} [Fintype E] (N : TestNetwork E)
@@ -53,4 +53,4 @@ theorem neutral_active (J : LocalIsland N.graph) (S : Stock N.graph)
   have hp := target.symm.trans ((N.tight_price x f).mp hf)
   rw [N.derivative, rows (N.change z) za zb f hp, slope, sub_self]
 
-end Karzanov.DoubleClique.Island.SignedRows.TestNetwork
+end Multiflow.DoubleClique.Island.SignedRows.TestNetwork

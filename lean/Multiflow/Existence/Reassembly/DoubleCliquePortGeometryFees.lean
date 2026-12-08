@@ -2,7 +2,7 @@ import Multiflow.Existence.Reassembly.DoubleCliquePortGeometryLabels
 
 /-! Every parsed positive visit pays the exact boundary fees of its
 physical local labels, in doubled natural-number distance units. -/
-namespace Karzanov.DoubleClique.Island.PortGeometry
+namespace Multiflow.DoubleClique.Island.PortGeometry
 
 open CutParity.Restriction
 variable {n m : ℕ} {G : Network n m}
@@ -126,4 +126,4 @@ theorem pooled_visit_pays (c : Fin G.nE → ℕ) (dual : PinnedDuality G) (base 
     have site : pooledSite c base a d = .midpoint 0 0 := if_pos pure
     simpa [ls,rs,get v.a r.src owns.1,get v.b r.dst owns.2,site] using cross_pay pair
 
-end Karzanov.DoubleClique.Island.PortGeometry
+end Multiflow.DoubleClique.Island.PortGeometry

@@ -3,7 +3,7 @@ import Multiflow.Existence.InternalEdges.DoubleCliqueCutRoutes
 
 /-! A visit to the midpoint of a nominated root and an opposite-color
 owner on a same-color geodesic fixes one of its actual endpoints. -/
-namespace Karzanov.DoubleClique.Island.PhysicalCorner
+namespace Multiflow.DoubleClique.Island.PhysicalCorner
 open SitePrice
 open private twice_prices from Multiflow.Existence.InternalEdges.DoubleCliqueCutRoutes
 variable {n m : ℕ} {G : Network n m}
@@ -53,4 +53,4 @@ theorem nominated_endpoint (f : Pinned G) (p : Route G) (s ξ : Terminal n m) (m
 theorem two_nominated_ends {ξ η u v : Terminal n m} (ne : ξ≠η) (left : ξ=u ∨ ξ=v) (right : η=u ∨ η=v) :
     (u=ξ ∧ v=η) ∨ (u=η ∧ v=ξ) := by rcases left with l|l <;> rcases right with r|r <;> aesop
 
-end Karzanov.DoubleClique.Island.PhysicalCorner
+end Multiflow.DoubleClique.Island.PhysicalCorner

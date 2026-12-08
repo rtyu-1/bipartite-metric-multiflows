@@ -5,9 +5,9 @@ import Multiflow.Center.SplitPrices.DoubleCliquePriceFourHalfPartners
 /-! A price-four leg and either of its two ordinary partners can each
 be shaved by one half. First perturb both partners by strictly positive
 amounts, then use integrality of every physical doubled price. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceFour
+namespace Multiflow.DoubleClique.Island.PriceFour
 noncomputable section
 open scoped Classical
 open Finset ShavingRegion
@@ -173,4 +173,4 @@ theorem half_corner (D : FourFork B.G B.c x) (dual : ∀ H : Network n m, Pinned
   exact ⟨bound p pi ph,bound q qi qh⟩
 
 end
-end Karzanov.DoubleClique.Island.PriceFour
+end Multiflow.DoubleClique.Island.PriceFour

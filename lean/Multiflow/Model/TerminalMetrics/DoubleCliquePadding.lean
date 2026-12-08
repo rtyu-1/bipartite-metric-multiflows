@@ -4,7 +4,7 @@ import Multiflow.Model.Networks.DoubleCliqueModel
 LP in both directions. All original edge identifiers and capacities are kept.
 The same transport handles exchange of the two terminal parts. -/
 
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 
 variable {n m p q : ℕ} {G : Network n m}
 
@@ -292,4 +292,4 @@ theorem small_eulerBound_of_two (KM : ∀ r, 1 ≤ r → EulerBound 2 r 1)
   · apply eulerBound_swap
     exact row m n hm (by omega) hn
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

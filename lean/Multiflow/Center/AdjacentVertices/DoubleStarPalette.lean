@@ -6,7 +6,7 @@ profiles. Unused names may be identified when a terminal group has fewer
 than five elements. On the named coordinates the operations used in the
 trace have exactly their original values. -/
 
-namespace Karzanov.DoubleClique.DoubleStar.Palette
+namespace Multiflow.DoubleClique.DoubleStar.Palette
 
 open Island SitePrice
 variable {a b n m : ℕ}
@@ -61,4 +61,4 @@ theorem join_supported (P : Names a b) (x y : Site a b) (hx : P.Supports x) (hy 
     P.Supports (join x y) := by
   cases x <;> cases y <;> simp_all [Names.Supports,join] <;> split_ifs <;> simp_all [Names.Supports]
 
-end Karzanov.DoubleClique.DoubleStar.Palette
+end Multiflow.DoubleClique.DoubleStar.Palette

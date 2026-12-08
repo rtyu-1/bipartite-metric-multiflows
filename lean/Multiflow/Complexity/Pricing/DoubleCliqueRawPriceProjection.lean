@@ -4,7 +4,7 @@ import Mathlib.Data.List.OfFn
 /-! Rational orthogonal projections for the bounded original-price search.
 The Gram–Schmidt updates keep the signed coefficients of the original
 physical columns along with each orthogonal residual. -/
-namespace Karzanov.DoubleClique.RawPriceProjection
+namespace Multiflow.DoubleClique.RawPriceProjection
 open CapacityRays RawPriceProgress RawPriceLoop
 variable {n m : ℕ} {G : Network n m}
 
@@ -330,4 +330,4 @@ theorem solve_projection_work (c : Fin G.nE → ℕ) (H : ℕ) (bounded : Oracle
     _ (direction_work c)
   exact h.trans_eq (by ring)
 
-end Karzanov.DoubleClique.RawPriceProjection
+end Multiflow.DoubleClique.RawPriceProjection

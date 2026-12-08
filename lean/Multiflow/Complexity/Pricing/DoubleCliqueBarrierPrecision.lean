@@ -4,9 +4,9 @@ import Multiflow.Complexity.Rounding.DoubleCliqueRoundStability
 /-! An explicit mesh for the sparse pricing barrier. Its precision depends on
 the current objective and the row count, independently of the incoming point's
 denominators. The fixed strictly feasible point bounds all reciprocal slacks. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier
-open Karzanov.AlgorithmArithmeticSparse
-open Karzanov.DoubleClique.BitRounding (roundDown)
+namespace Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier
+open Multiflow.AlgorithmArithmeticSparse
+open Multiflow.DoubleClique.BitRounding (roundDown)
 variable {n m : ℕ}
 
 def numeratorMass {d : ℕ} (q : Vec d) : ℕ := ∑ i : Fin d, q[i.val].num.natAbs
@@ -149,4 +149,4 @@ theorem snap_bits (G : Network n m) {x : Vec (dim G)} (inter : interior G x)
     (by rw [abs_of_nonneg box.1.le]; norm_num; exact box.2.le)
   omega
 
-end Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier
+end Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier

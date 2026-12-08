@@ -4,7 +4,7 @@ import Multiflow.Model.Duality.GammaDuality
 /-! Repack feasible half-unit paths on the original physical edges.
 Orient each route, add its doubled weight to directed arcs of its commodity,
 and peel whole bottlenecks from the resulting six integral transshipments. -/
-namespace Karzanov.AlgorithmArithmetic.Repack
+namespace Multiflow.AlgorithmArithmetic.Repack
 open AlgorithmFlow ThreeTerminal ThreeTerminal.Paths
 variable {G : Instance}
 
@@ -150,4 +150,4 @@ def repack (F : NatStock G) (quota : ∀k,F.amount k=2*G.demand k)
   let P := point F quota cap
   ⟨scaled G P,all_amount G P,all_load G P,by simpa [stock] using stock_length G P⟩
 
-end Karzanov.AlgorithmArithmetic.Repack
+end Multiflow.AlgorithmArithmetic.Repack

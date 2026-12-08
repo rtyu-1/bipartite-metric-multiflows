@@ -2,7 +2,7 @@ import Multiflow.Center.AdjacentVertices.DoubleStarExteriorLayout
 
 /-! Midpoint parity for the genuine two-center exterior, including distinct
 leaves meeting the same outside vertex. -/
-namespace Karzanov.DoubleClique.DoubleStarExterior
+namespace Multiflow.DoubleClique.DoubleStarExterior
 
 open Island Island.EdgePriceQuery Island.ExteriorPrice
 variable {n m a d : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v w : Fin G.nV}
@@ -47,4 +47,4 @@ theorem Layout.parity (L : Layout G c v w a d) (even : InnerEuler G c) (U : Fin 
   change (↑(D + seams) - 2 * ((∑ t, degree G c (G.terminal t) : ℕ) : ℤ)) % 2 = (mid : ℤ) % 2
   omega
 
-end Karzanov.DoubleClique.DoubleStarExterior
+end Multiflow.DoubleClique.DoubleStarExterior

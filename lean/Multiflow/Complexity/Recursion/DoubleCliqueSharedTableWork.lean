@@ -3,7 +3,7 @@ import Multiflow.Existence.Reassembly.DoubleCliqueSharedSlotFlow
 
 /-! Materialize every edge's shared-slot pack once. Per-class numerators
 then read the turns of this physical parent without rebuilding the pack. -/
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 open GeneratorAssembly SparseTurns StockLanes AlgorithmArithmeticSparse
 open private lots chanIndex slot from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorChannels
 open private amount from Multiflow.Existence.Reassembly.DoubleCliqueSharedSlotFlow
@@ -113,4 +113,4 @@ theorem sharedTable_work (pos : 0<D) (num : Axis G → ℕ) (numEq : num=numerat
 theorem SharedTable.flow_scan {pos : 0<D} (a : SharedTable G D ps p pos) (s : Slots G D ps p) :
     (a.turns[s.1.val]).length≤4*LaneClass.count n m+2 := by rw [a.turns_eq];exact turns_le .. 
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

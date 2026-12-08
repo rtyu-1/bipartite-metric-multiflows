@@ -4,9 +4,9 @@ import Multiflow.Center.AdjacentVertices.DoubleStarWitnessSeeds
 
 /-! The finite double-star test applies to the list-indexed exterior price of
 two actual adjacent one-arm centers, with either ordering of the outer ports. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.DoubleStarExterior
+namespace Multiflow.DoubleClique.DoubleStarExterior
 open Island Island.ExteriorPrice Island.ExteriorPrice.SingleArm DoubleStarWitness
 variable {n m : ℕ} {B : CenterCase n m centerOrigin} {v w : Fin B.G.nV}
   {D : FourFork B.G B.c v} {E : FourFork B.G B.c w} {s t : Terminal n m}
@@ -42,4 +42,4 @@ theorem oneOneLaws (hn : 3 ≤ n) (hm : 3 ≤ m) {S : SingleArm D s} {T : Single
     simpa only [Layout.listPrice,ports,DoubleStarWitness.listPrice,atPort,
       reference,Nat.cast_sum,baseline] using upper
 
-end Karzanov.DoubleClique.DoubleStarExterior
+end Multiflow.DoubleClique.DoubleStarExterior

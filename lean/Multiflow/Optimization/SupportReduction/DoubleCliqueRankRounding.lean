@@ -3,7 +3,7 @@ import Multiflow.Existence.Reductions.DoubleCliqueStrictRounding
 
 /-! From exact real sewing and generation of the active rows to integral
 stocks on every chosen component in the priced branch. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 open Finset CutParity SignedRows
 variable {n m : ℕ} (B : PricedCore n m) {fallback : Terminal n m}
@@ -111,4 +111,4 @@ theorem integral_components_of_exact_sewing (hn : 2 ≤ n) (hm : 2 ≤ m)
   exact integral_component_stocks T red blue square
     (center_owners_of_exact_sewing B T localDual r b kind neutral sew active balance)
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

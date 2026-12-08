@@ -3,7 +3,7 @@ import Multiflow.Existence.Bridges.DoubleCliqueBridgeRichPermit
 /-! Both mixed rich/sparse branches attach a proof-only transfer permit to
 the exact large-shore call. The returned packets and the measured costs
 are definitionally those of the original one-rich scheduler. -/
-namespace Karzanov.DoubleClique.Island.BridgeRichPermit
+namespace Multiflow.DoubleClique.Island.BridgeRichPermit
 open AlgorithmArithmeticSparse BridgeRouting BridgeSew BridgePacketRead BridgeCountSchedule BridgeSparseProbe
 open private fresh linkLeft from Multiflow.Algorithm.Bridges.DoubleCliqueBridgeSparseProbe
 open private sameColor from Multiflow.Algorithm.Bridges.DoubleCliqueBridgeSchedule
@@ -87,4 +87,4 @@ theorem largeSparse_ops (sparse : Sparse Q) (probe : ∀ t,Probe (Q t)) (color :
   · exact (Nat.add_le_add h (Nat.add_le_add (hl _ _ _) hr)).trans_eq (Nat.add_assoc ..).symm
 
 end
-end Karzanov.DoubleClique.Island.BridgeRichPermit
+end Multiflow.DoubleClique.Island.BridgeRichPermit

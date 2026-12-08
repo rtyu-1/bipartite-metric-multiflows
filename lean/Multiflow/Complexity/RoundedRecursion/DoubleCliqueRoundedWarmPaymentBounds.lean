@@ -4,19 +4,19 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedBoundaryWork
 /-! The price for a warm frame follows the actual queue and the cleanup
 recursion. The active entries of the archive carry the selector credit
 from one phase to the next. -/
-namespace Karzanov.DoubleClique.Island.RoundedRankedWarm
+namespace Multiflow.DoubleClique.Island.RoundedRankedWarm
 
 open AlgorithmArithmeticSparse GeneratorAssembly EdgePriceQuery OptimizedPricing PersistentForkLoop
 open FrozenEdgeArchive ForkGridPhase ForkValueScan LiveCore BridgeMassOrder
 open private attained base_eq from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkGridPhase
 open private sizes row_volume from Multiflow.Complexity.Recursion.DoubleCliqueLiveCoreRates
 open private Continuation phasePackage advanceFrame drive_succ from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedRankedWarm
-open private Karzanov.DoubleClique.Island.RoundedRankedWarm.leafAt Karzanov.DoubleClique.Island.RoundedRankedWarm.drive
-  Karzanov.DoubleClique.Island.RoundedRankedWarm.Charges.phase
-  Karzanov.DoubleClique.Island.RoundedRankedWarm.Charges.terminal
-  Karzanov.DoubleClique.Island.RoundedRankedWarm.Charges.restore from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedRankedWarm
-open private Karzanov.DoubleClique.Island.RoundedLiveCore.boundary
-  Karzanov.DoubleClique.Island.RoundedLiveCore.boundary_spec from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedLiveCore
+open private Multiflow.DoubleClique.Island.RoundedRankedWarm.leafAt Multiflow.DoubleClique.Island.RoundedRankedWarm.drive
+  Multiflow.DoubleClique.Island.RoundedRankedWarm.Charges.phase
+  Multiflow.DoubleClique.Island.RoundedRankedWarm.Charges.terminal
+  Multiflow.DoubleClique.Island.RoundedRankedWarm.Charges.restore from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedRankedWarm
+open private Multiflow.DoubleClique.Island.RoundedLiveCore.boundary
+  Multiflow.DoubleClique.Island.RoundedLiveCore.boundary_spec from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedLiveCore
 variable {n m S bound roof : ℕ}
 
 private def Paid (finish : RankedWarm.Finish n m 2 bound roof ℕ) (S credit live parent ops : ℕ) : Prop :=
@@ -118,7 +118,7 @@ private theorem ready_balance {before setup boundary read tail price cut size li
 
 private theorem ready_fields {α : Type*} (hn : 2≤n) (hm : 2≤m) (o : Output n m)
     (u : ∀ j,o.capacity j≤1) (e : InnerEuler o.graph o.capacity) (base : ℕ)
-    (witness : ∀ J,Optimal o.graph o.capacity J → (base:ℝ)=2*Karzanov.DoubleClique.value J)
+    (witness : ∀ J,Optimal o.graph o.capacity J → (base:ℝ)=2*Multiflow.DoubleClique.value J)
     (closed : ∀ v,∀ Q : FourFork o.graph o.capacity v,
       queryScan (PureTagResume.prices (by omega : 0<n) (by omega : 0<m)) base Q=none)
     (frozen : FrozenBatchPhase.Boundary o) (normalized free)
@@ -126,7 +126,7 @@ private theorem ready_fields {α : Type*} (hn : 2≤n) (hm : 2≤m) (o : Output 
       ForkGridPhase.Answer T.graph T.capacity 2 × α) :
     let prep := LiveCore.prepare o.graph o.capacity
     let T := prep.value
-    let batch := Karzanov.DoubleClique.Island.RoundedLiveCore.boundary T (by omega : 0<n) (by omega : 0<m)
+    let batch := Multiflow.DoubleClique.Island.RoundedLiveCore.boundary T (by omega : 0<n) (by omega : 0<m)
     let out := RoundedLiveCore.regularMeterObservedAt hn hm o u e base witness closed frozen normalized free finish
     ∃ x : FrozenInput T.graph T.capacity base,
       x.cut=batch.value.1 ∧ x.calls=batch.value.2 ∧ out.1.setupOps=prep.ops ∧
@@ -142,7 +142,7 @@ set_option maxRecDepth 4096 in
 private theorem ready_paid {α : Type} (hn : 2≤n) (hm : 2≤m) (finish : RankedWarm.Finish n m 2 bound roof ℕ)
     (o : Output n m) (archive : Archive o.graph o.capacity)
     (room : ForkTagPotential.size o.graph o.capacity≤S) (u : ∀ j,o.capacity j≤1) (e : InnerEuler o.graph o.capacity)
-    (value : ℕ) (witness : ∀ J,Optimal o.graph o.capacity J → (value:ℝ)=2*Karzanov.DoubleClique.value J)
+    (value : ℕ) (witness : ∀ J,Optimal o.graph o.capacity J → (value:ℝ)=2*Multiflow.DoubleClique.value J)
     (closed : ∀ v,∀ Q : FourFork o.graph o.capacity v,
       queryScan (PureTagResume.prices (by omega : 0<n) (by omega : 0<m)) value Q=none)
     (frozen : FrozenBatchPhase.Boundary o) (normalized free)
@@ -167,7 +167,7 @@ private theorem ready_paid {α : Type} (hn : 2≤n) (hm : 2≤m) (finish : Ranke
   have sz : 1+o.graph.nV+o.graph.nE≤S := by unfold ForkTagPotential.size ForkPhaseSchedule.size at room; omega
   have dim : 1+T.graph.nV+T.graph.nE≤S := by omega
   have rank : score T.graph T.capacity≤score o.graph o.capacity := (compact_score o.capacity T).le
-  have exactCut := cut.trans (Karzanov.DoubleClique.Island.RoundedLiveCore.boundary_spec T pn pm).1
+  have exactCut := cut.trans (Multiflow.DoubleClique.Island.RoundedLiveCore.boundary_spec T pn pm).1
   have unique : input.cut.Nodup := by rw [exactCut,T.boundary_eq]; exact List.Nodup.filter _ (List.nodup_finRange _)
   have retained : archive.live.card ≤ input.cut.length := by
     rw [exactCut]
@@ -193,4 +193,4 @@ private theorem ready_paid {α : Type} (hn : 2≤n) (hm : 2≤m) (finish : Ranke
     p input.cut.length S archive.live.card (score T.graph T.capacity) (score o.graph o.capacity)
     scan setupBound bound read wide retained rank
 
-end Karzanov.DoubleClique.Island.RoundedRankedWarm
+end Multiflow.DoubleClique.Island.RoundedRankedWarm

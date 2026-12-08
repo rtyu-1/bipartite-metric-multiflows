@@ -3,7 +3,7 @@ import Multiflow.Results.Counterexamples.VanetikTerminalNetwork
 import Multiflow.Model.TerminalMetrics.DoubleCliquePadding
 
 /-! Isolating cuts on terminal extensions of the seven-edge graph. -/
-namespace Karzanov.DoubleClique.Vanetik
+namespace Multiflow.DoubleClique.Vanetik
 
 variable {n m p q : ℕ} {G : Network n m}
 
@@ -166,4 +166,4 @@ theorem augment_disjoint {k : ℕ} (G : Network n m)
         cases x <;> cases y <;> simp [dist,eq_comm]
       exact (symm _ _).trans (cross i)
 
-end Karzanov.DoubleClique.Vanetik
+end Multiflow.DoubleClique.Vanetik

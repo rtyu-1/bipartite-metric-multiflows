@@ -3,7 +3,7 @@ import Multiflow.Existence.Reassembly.DoubleCliquePhysicalBankSystem
 /-! Add the single-edge private terminal arms at the ends of central
 records and at the entry of a bank. They start at the actual local gate,
 have full local mass, and are never reached by a bank transition. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island Island.PortGeometry
 open scoped Classical
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} (D : LocalStocks G c)
@@ -204,4 +204,4 @@ theorem privateEntry_segment (i : D.BankState (D.chosenKind classify)) {t : Term
     D.extendedSegment (.inr (D.privateEntry classify i endpt)) = (D.bankSegment i).first.terminalBank := by
   exact congrArg Arm.terminalBank (D.lifted_bank_entry classify i)
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

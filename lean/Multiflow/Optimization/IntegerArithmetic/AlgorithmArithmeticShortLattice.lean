@@ -6,7 +6,7 @@ import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
 /-! The generating subgroups carried by an ordered list of short quotient
 representatives. Initial unit lifts and a two-entry exchange preserve the
 ambient integer lattice. -/
-namespace Karzanov.Algorithm.ArithmeticCone.ShortLattice
+namespace Multiflow.Algorithm.ArithmeticCone.ShortLattice
 open Matrix Finset ShortResidues
 variable {m : ℕ}
 
@@ -265,4 +265,4 @@ theorem second_order (L M K H : AddSubgroup (IV m)) (old : L≤H) (mid : M≤K) 
     ring
   rw [total,Nat.mul_div_right _ (Nat.mul_pos positive hp)]
 
-end Karzanov.Algorithm.ArithmeticCone.ShortLattice
+end Multiflow.Algorithm.ArithmeticCone.ShortLattice

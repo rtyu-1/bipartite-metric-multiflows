@@ -7,7 +7,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueOriginalBackend
 /-! Exact primal and dual certificates for the original capacities, using
 the sparse bounded-coefficient system of an optimal physical label. The
 right-hand side only enters exact rational and integer arithmetic. -/
-namespace Karzanov.DoubleClique.StrongOriginalBackend
+namespace Multiflow.DoubleClique.StrongOriginalBackend
 open CompactTightSystem Island Island.EdgePriceQuery AlgorithmArithmeticCG GeneratorAssembly
 variable {n m : ℕ} {G : Network n m}
 
@@ -121,4 +121,4 @@ theorem optimal_work (hn : 0<n) (hm : 0<m) (c : E G → ℕ) :
   obtain ⟨ps,parsed,opt,_⟩ := OutputCheck.check_sound G c _ _ _ _ checked
   exact ⟨⟨ps,parsed,opt,out.answer.value_eq c ok _ opt⟩,bill⟩
 
-end Karzanov.DoubleClique.StrongOriginalBackend
+end Multiflow.DoubleClique.StrongOriginalBackend

@@ -4,8 +4,8 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Ring
 
 /-! # Paying a skew turn deficit with actual exterior walks -/
-namespace Karzanov.LevelZero.SkewTurns
-open Karzanov.Gamma (Label dist dist_triangle dist_symm dist_eq_zero SupplyEdge cost)
+namespace Multiflow.LevelZero.SkewTurns
+open Multiflow.Gamma (Label dist dist_triangle dist_symm dist_eq_zero SupplyEdge cost)
 
 variable {V : Type u}
 
@@ -179,4 +179,4 @@ theorem no_live_abb_of_routed_skew {W : Type u} (G : DeletedStar W) (target : In
     obtain ⟨pay, _⟩ := S.realizes true f
     exact deficit_of_routing _ _ _ _ _ _ pay ((old_le_split G _ f .third).trans hf)
 
-end Karzanov.LevelZero.SkewTurns
+end Multiflow.LevelZero.SkewTurns

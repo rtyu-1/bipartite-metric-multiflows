@@ -4,7 +4,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueMixedTreeCredit
 /-! Charge the concrete adaptive bridge step at its computed physical
 shore scores and inherited queue lengths. Per-shore readbacks can either
 use their local allowance or spend the parent's small-shore surplus. -/
-namespace Karzanov.DoubleClique.Island.MixedTreeCredit
+namespace Multiflow.DoubleClique.Island.MixedTreeCredit
 open AlgorithmArithmeticSparse BridgeTreeCredit BridgeMassOrder BridgeRepair BridgeSew BridgeRouting BridgePacketRead
 variable {n m : ℕ} {G : Network n m}
 
@@ -76,4 +76,4 @@ theorem ofCut_price (hn : 2≤n) (hm : 2≤m) (c : Fin G.nE→ℕ) (normal : Uni
   dsimp only [overhead,g]
   omega
 
-end Karzanov.DoubleClique.Island.MixedTreeCredit
+end Multiflow.DoubleClique.Island.MixedTreeCredit

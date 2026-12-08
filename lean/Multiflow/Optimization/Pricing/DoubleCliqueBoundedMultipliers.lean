@@ -3,9 +3,9 @@ import Multiflow.Optimization.Pricing.DoubleCliqueBoundedQuery
 /-! Read the row dual of the same bounded LP invocation as the physical
 labeling. Rows are indexed by occurrence, so parallel edges and repeated
 rows have separate weights. The normalization uses the original capacities. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.BoundedMultipliers
+namespace Multiflow.DoubleClique.OptimizedPricing.BoundedMultipliers
 
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 open SparseNewton SparseNewton.Barrier SparseNewton.Barrier.Schedule SparseValue
 open Island Island.EdgePriceQuery
 open private objective_budget from Multiflow.Optimization.Pricing.DoubleCliqueBoundedQuery
@@ -249,4 +249,4 @@ theorem solve_half_gap (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) :
   simp only [solve,solveReport_value]
   exact (originalSpec hn hm c).2.2.2
 
-end Karzanov.DoubleClique.OptimizedPricing.BoundedMultipliers
+end Multiflow.DoubleClique.OptimizedPricing.BoundedMultipliers

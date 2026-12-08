@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueOriginalBackend
 
 /-! Lift the compact checker output itself. The old graph uses the very same
 denominator and physical edge price vector; no new dual is computed. -/
-namespace Karzanov.DoubleClique.Island.ActiveTerminals.View
+namespace Multiflow.DoubleClique.Island.ActiveTerminals.View
 open Frozen Frozen.LocalReports GeneratorAssembly RawPaths
 open private restore from Multiflow.Algorithm.TerminalCuts.DoubleCliqueActiveTerminalRoutes
 open private parsed_positive from Multiflow.Algorithm.Recursion.DoubleCliqueOriginalBackend
@@ -71,4 +71,4 @@ def checked (c : Fin G.nE→ℕ) (small : Checked T.graph c) : Checked G c := by
   simpa only [out,Report.check,OutputCheck.check,oldParsed,oldCap,decide_eq_true den,
     oldPay,decide_true,Bool.true_and] using lengths
 
-end Karzanov.DoubleClique.Island.ActiveTerminals.View
+end Multiflow.DoubleClique.Island.ActiveTerminals.View

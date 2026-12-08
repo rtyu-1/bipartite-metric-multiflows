@@ -5,7 +5,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueSparseQueryBudget
 Every successful reverse search emits its proper route *before* auxiliary
 leaf rows are filtered. On that route the number of comparisons made by
 the minimum and residual scans depends only on its ordered edges. -/
-namespace Karzanov.DoubleClique.GridPeelWork
+namespace Multiflow.DoubleClique.GridPeelWork
 
 open GeneratorAssembly RawPaths LineFlow LeakDecomposition OptimizedPricing SparseNewton
 open private minimum from Multiflow.Algorithm.LineMetrics.DoubleCliqueLineDecomposeRead
@@ -192,4 +192,4 @@ theorem peelAllowance_bound (G : Network n m) :
   have kfit : k n m ≤ 4*L := by exact (Nat.le_add_left ..).trans kl
   exact (Nat.mul_le_mul kfit (mono.trans box)).trans_eq (by ring)
 
-end Karzanov.DoubleClique.GridPeelWork
+end Multiflow.DoubleClique.GridPeelWork

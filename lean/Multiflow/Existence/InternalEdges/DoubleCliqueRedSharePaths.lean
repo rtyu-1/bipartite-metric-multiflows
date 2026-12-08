@@ -3,7 +3,7 @@ import Multiflow.Results.Unweighted.DoubleCliqueHiraiPaths
 
 /-! The red share on a positively priced internal edge is unchanged by
 splitting an arbitrary optimal simple path flow at intermediate terminals. -/
-namespace Karzanov.DoubleClique.Island.RedShareInterval
+namespace Multiflow.DoubleClique.Island.RedShareInterval
 open HiraiPaths CornerPackets
 open private tagged_value include_value include_load smoothValue from Multiflow.Results.Unweighted.DoubleCliqueHiraiPaths
 open private total from Multiflow.Algorithm.FlowAssembly.DoubleCliqueTagStock
@@ -200,4 +200,4 @@ theorem simple_paths_half_of_no_pure_cut (hn : 0<n) (hm : 0<m) (c : Fin G.nE →
   obtain ⟨_,b⟩ := cut_paths_color hn hm c e f hf priced core F opt true
   simpa only [r,b] using half_of_no_pure_cut hn hm c eu e unit f hf priced red blue bank fail _ best
 
-end Karzanov.DoubleClique.Island.RedShareInterval
+end Multiflow.DoubleClique.Island.RedShareInterval

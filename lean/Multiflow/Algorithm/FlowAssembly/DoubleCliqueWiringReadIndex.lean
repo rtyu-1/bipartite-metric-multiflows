@@ -3,7 +3,7 @@ import Multiflow.Existence.Splitting.DoubleCliqueFourValentWiring
 /-! Read a walk through a replacement graph in its input order. A table
 indexed by replacement edges identifies each surviving physical edge.
 Only edges whose ends project to the same vertex may be discarded. -/
-namespace Karzanov.DoubleClique.FourValent.Wiring
+namespace Multiflow.DoubleClique.FourValent.Wiring
 
 variable {n m : ℕ} {G H : Network n m} {c : Fin G.nE → ℕ} {d : Fin H.nE → ℕ}
 variable (D : Wiring G H c d)
@@ -113,4 +113,4 @@ theorem downSteps_vertices (C : Decoder D) (xs : List (Fin H.nE × Fin H.nV)) :
     | none => simpa [downSteps,h] using ih.cons (D.down z.2)
     | some e => simpa [downSteps,h] using ih.cons₂ (D.down z.2)
 
-end Karzanov.DoubleClique.FourValent.Wiring
+end Multiflow.DoubleClique.FourValent.Wiring

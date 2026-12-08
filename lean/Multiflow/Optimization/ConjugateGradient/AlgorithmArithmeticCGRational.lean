@@ -2,7 +2,7 @@ import Multiflow.Optimization.ConjugateGradient.AlgorithmArithmeticCGHeight
 
 /-! Clear the denominators of a rational matrix and right-hand side
 together. Integral entries consume no denominator factors. -/
-namespace Karzanov.AlgorithmArithmeticCG
+namespace Multiflow.AlgorithmArithmeticCG
 open Matrix
 
 def Fits (L : Nat) (q : ℚ) : Prop := |q.num|≤(2:ℤ)^L ∧ q.den≤2^L
@@ -73,5 +73,5 @@ theorem intermediate_encoding_rational {d} (h : Product d) (A : Operator d) (rea
   exact intermediate_encoding_scaled h A realizes (D:ℚ) (by exact_mod_cast dp) M clears H v b input
     k _ dim' (fun i j=>e (.inl (i,j))) (fun i=>e (.inr i)) j
 
-end Karzanov.AlgorithmArithmeticCG
+end Multiflow.AlgorithmArithmeticCG
 

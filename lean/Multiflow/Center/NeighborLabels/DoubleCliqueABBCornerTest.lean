@@ -3,7 +3,7 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorMeetCheck
 /-! A lower bound for the all-half corner. Two copies of the true root and
 the three exterior labels give five ends. Any two disjoint pairs give a
 lower bound on the cost of attaching those ends to a common center. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice.ABBCorner
+namespace Multiflow.DoubleClique.Island.ExteriorPrice.ABBCorner
 open SingleArm SitePrice JointCheck
 variable {n m : ℕ}
 
@@ -54,4 +54,4 @@ instance (s c b d : Terminal n m) (U : Triple n m) : Decidable (check s c b d U)
   unfold check
   infer_instance
 
-end Karzanov.DoubleClique.Island.ExteriorPrice.ABBCorner
+end Multiflow.DoubleClique.Island.ExteriorPrice.ABBCorner

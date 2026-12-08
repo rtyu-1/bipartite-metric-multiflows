@@ -7,7 +7,7 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedPriceLedger
 returns the physical paths. The ledger records the price and its mesh on each visited query, the
 sparse system and complete rounded sign solve on the selected label, basis
 encoding, physical decoding, and the grid or cone branch consuming those rows. -/
-namespace Karzanov.DoubleClique.RoundedSolveWork
+namespace Multiflow.DoubleClique.RoundedSolveWork
 
 open Island Island.EdgePriceQuery GeneratorAssembly GeneratorChannels ClassifiedOriginal
 open CompactTightSystem OptimizedPricing
@@ -255,4 +255,4 @@ theorem general_total (hn : 0<n) (hm : 0<m) (solve : UnitMethod n m) {C e : ℕ}
   have payment := GridFinishWork.unit_work solve bound d even cert
   exact collect G C e (general_recorded hn hm solve c) payment
 
-end Karzanov.DoubleClique.RoundedSolveWork
+end Multiflow.DoubleClique.RoundedSolveWork

@@ -4,7 +4,7 @@ import Multiflow.Results.Unweighted.DoubleCliqueColorPartition
 
 /-! An odd bridge shore whose gate has two tight roots in one color
 has a half-integral optimum on its actual retained edge capacities. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open private first_edge last_edge from Multiflow.Center.Matchings.DoubleCliqueCenterLeafUnused
@@ -110,4 +110,4 @@ theorem UniqueCenterFailure.bridge_shore_grid (B : UniqueCenterFailure n m)
   exact ⟨root j x a.1.src arm (List.contains_iff_mem.mpr mem),root k y a.1.dst arm' (List.contains_iff_mem.mpr mem')⟩
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

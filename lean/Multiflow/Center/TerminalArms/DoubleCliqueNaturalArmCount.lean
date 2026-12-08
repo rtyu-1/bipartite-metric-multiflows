@@ -6,7 +6,7 @@ import Mathlib.Data.Fintype.Card
 
 /-! The ordered profiles in the one-arm normal form of Lemma C.5.
 The three ports retain their physical order. -/
-namespace Karzanov.DoubleClique.NaturalArmPattern
+namespace Multiflow.DoubleClique.NaturalArmPattern
 
 variable {p q : ℕ}
 
@@ -107,9 +107,9 @@ theorem ordered_count (r : Fin p) :
   rw [← Nat.card_congr (Equiv.ofBijective f bij)]
   simp [Code,Nat.card_eq_fintype_card,pow_two,Nat.mul_assoc,Nat.add_comm]
 
-end Karzanov.DoubleClique.NaturalArmPattern
+end Multiflow.DoubleClique.NaturalArmPattern
 
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 open Island Island.ExteriorPrice Island.ExteriorPrice.SingleArm
 
 /-- Lemma C.5 for a physical red arm, including attainment by the three
@@ -123,4 +123,4 @@ theorem naturalArm_normal_form_count {p q : ℕ} (hp : 3 ≤ p) (hq : 3 ≤ q)
   ⟨naturalArmWitnesses_nonempty S hp hq (fun H => pinned_minmax H (by omega) (by omega)),
     NaturalArmPattern.ordered_count r⟩
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

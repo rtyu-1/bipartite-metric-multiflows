@@ -4,7 +4,7 @@ import Multiflow.Algorithm.Certificates.DoubleCliqueShortPivotOrders
 Only the short coordinates are stored. Lifts and lattice membership are
 proof data. A ray exchange drops new entries of relative order one;
 unchanged suffix orders give a bound independent of the number of pivots. -/
-namespace Karzanov.Algorithm.ArithmeticCone.ShortPool
+namespace Multiflow.Algorithm.ArithmeticCone.ShortPool
 open Matrix ShortResidues ShortLattice ShortPivotOrders ArithmeticDivision
 open private base_le_prefix in_adjoin le_adjoin from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticShortLattice
 variable {m : ℕ}
@@ -294,4 +294,4 @@ theorem Pool.select_work {f : Frame m} (P : Pool f) (large : 1<f.d) :
   (trim f large P.entries P.spans P.roots).property.trans
     (Nat.mul_le_mul_left _ (Nat.add_le_add_right P.size 1))
 
-end Karzanov.Algorithm.ArithmeticCone.ShortPool
+end Multiflow.Algorithm.ArithmeticCone.ShortPool

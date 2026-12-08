@@ -8,7 +8,7 @@ own graph. The scalar is unique even when several physical labels attain
 it. A rounded price solve can therefore seed the published mixed recursion
 with exactly the same scalar. A midpoint leaf also uses the label itself
 to serialize its dual, so its checked answer is rebuilt with that label. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.RoundedScalar
+namespace Multiflow.DoubleClique.OptimizedPricing.RoundedScalar
 
 open AlgorithmArithmeticSparse SparseNewton SparseNewton.Barrier SparseValue
 open Island Island.EdgePriceQuery
@@ -51,9 +51,9 @@ theorem charge (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) :
       (RoundedWork.pricePoint G (objectiveVector G c) (BoundedQuery.ratio G (BoundedQuery.upper c))).ops
         +128*(QueryBudget.graphSize G)^2 := rfl
 
-end Karzanov.DoubleClique.OptimizedPricing.RoundedScalar
+end Multiflow.DoubleClique.OptimizedPricing.RoundedScalar
 
-namespace Karzanov.DoubleClique.Island.MixedSharp.RoundedRoot
+namespace Multiflow.DoubleClique.Island.MixedSharp.RoundedRoot
 
 open AlgorithmArithmeticSparse GeneratorAssembly OptimizedPricing
 open BridgeMassOrder (score)
@@ -94,4 +94,4 @@ theorem solve_positive (centers : Classification) (hn : 3≤n) (hm : 3≤m) (G :
   (start (by omega : 0<n) (by omega : 0<m) c normal (fun seed b rank width =>
     drive (@centers) b (b+1) hn hm G c normal seed b rank le_rfl (Nat.lt_succ_self _) width)).value.positive
 
-end Karzanov.DoubleClique.Island.MixedSharp.RoundedRoot
+end Multiflow.DoubleClique.Island.MixedSharp.RoundedRoot

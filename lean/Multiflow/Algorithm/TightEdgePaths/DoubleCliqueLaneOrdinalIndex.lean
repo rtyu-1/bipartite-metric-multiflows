@@ -4,7 +4,7 @@ import Multiflow.Optimization.Pricing.AlgorithmArithmeticSparse
 /-! Indexed local ranks for lane bundles. An inverse-rank scan reads the
 cached site, width and prefix of each bundle at most once. Its time does
 not depend on the ordinal or the common path denominator. -/
-namespace Karzanov.DoubleClique.FullLanePairing
+namespace Multiflow.DoubleClique.FullLanePairing
 open AlgorithmArithmeticSparse
 variable {M : ℕ} {S : Type} [DecidableEq S]
 open private widths from Multiflow.Optimization.SupportReduction.DoubleCliqueFullLanePairing
@@ -161,4 +161,4 @@ theorem successor_eq {width : Fin M → ℕ} {arr dep : Fin M → S}
   cases h : pin (arr t.1) <;>
     simp [h,departure.lookup_iff,next_iff,eq_comm,and_comm]
 
-end Karzanov.DoubleClique.FullLanePairing
+end Multiflow.DoubleClique.FullLanePairing

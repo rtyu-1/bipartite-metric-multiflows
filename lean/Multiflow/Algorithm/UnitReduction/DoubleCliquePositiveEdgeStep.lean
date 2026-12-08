@@ -3,7 +3,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueUnitEdgeDecision
 
 /-! From scalar optimum values on physical graphs to the next step on one
 ordinary unit edge. All labels and tag roots are computed by the step. -/
-namespace Karzanov.DoubleClique.Island.PositiveEdgeStep
+namespace Multiflow.DoubleClique.Island.PositiveEdgeStep
 
 open EdgePriceQuery
 
@@ -150,4 +150,4 @@ theorem run_correct (hn : 2 ≤ n) (hm : 2 ≤ m) (c : Fin G.nE → ℕ) (e : Fi
   rw [label,base,eq]
   exact usingLabels_correct hn hm c e unit ord eu f hf largest (core f hf) W exactW dual
 
-end Karzanov.DoubleClique.Island.PositiveEdgeStep
+end Multiflow.DoubleClique.Island.PositiveEdgeStep

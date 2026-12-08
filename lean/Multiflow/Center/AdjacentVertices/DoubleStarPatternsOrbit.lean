@@ -3,7 +3,7 @@ import Multiflow.Center.AdjacentVertices.DoubleStarPatternsCoverage
 
 /-! Uniqueness of the representative of an orbit. First-occurrence numbering
 depends only on equality and color among the roots in the word. -/
-namespace Karzanov.DoubleClique.DoubleStarPatterns
+namespace Multiflow.DoubleClique.DoubleStarPatterns
 variable {α β : Type} [DecidableEq α] [DecidableEq β]
 
 private def image (f : α→β) (s : Book α) : Book β := ⟨s.reds.map f,s.blues.map f⟩
@@ -105,4 +105,4 @@ theorem key_unique {k : List Int} (member : k∈representatives) (r : Terminal n
   rw [ll,rr,canonical_swaps] at tr
   exact ((representative_spec member).2.2).symm.trans tr.symm
 
-end Karzanov.DoubleClique.DoubleStarPatterns
+end Multiflow.DoubleClique.DoubleStarPatterns

@@ -2,7 +2,7 @@ import Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialDependenc
 
 /-! A single scan of the positive coordinates of a null direction gives
 the minimum ratio used to remove a column from the current support. -/
-namespace Karzanov.AlgorithmArithmetic.InitialBox.Physical.SupportReduction
+namespace Multiflow.AlgorithmArithmetic.InitialBox.Physical.SupportReduction
 open AlgorithmArithmeticCG (BoundedWork)
 variable {n : Nat}
 
@@ -77,4 +77,4 @@ def ratioWork (x w : Vec n) (pos : ∃ i, 0 < w i) : RatioWork x w := by
     exact ⟨q,by simpa using source, fun i => least i (List.mem_finRange i),
       run.ops, by simpa only [List.length_finRange] using run.ops_le⟩
 
-end Karzanov.AlgorithmArithmetic.InitialBox.Physical.SupportReduction
+end Multiflow.AlgorithmArithmetic.InitialBox.Physical.SupportReduction

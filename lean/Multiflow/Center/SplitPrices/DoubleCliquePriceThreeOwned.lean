@@ -3,9 +3,9 @@ import Multiflow.Center.SplitPrices.DoubleCliquePriceThreeRemote
 
 /-! If the natural end of a three-price edge has its own physical
 terminal arm, every other ordinary edge has price at most one. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 open PriceFour (price)
 open private ordinary_ends from Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourMatching
 variable {n m : ℕ} (B : CenterCase n m centerOrigin)
@@ -35,4 +35,4 @@ theorem owned_dominates (dual : ∀ H : Network n m, PinnedDuality H)
   exact (B.no_own_arm_at_heavy_long dual ou ow e edge g s same long W.stock W.feasible
     W.saturated W.geodesic (by rw [full]; norm_num)) arm
 
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

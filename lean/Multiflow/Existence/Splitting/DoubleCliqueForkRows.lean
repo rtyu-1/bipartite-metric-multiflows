@@ -3,7 +3,7 @@ import Multiflow.Existence.Splitting.DoubleCliqueSleeveRigidity
 
 /-! Splitting disjoint pairs of live arms. Empty families allow the deletion of
 an isolated ordinary vertex, and a single pair suppresses a degree-two vertex. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 open Sewing
 
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
@@ -228,5 +228,5 @@ theorem ordinaryMass_le : ordinaryMass D.network D.capacity ≤ ordinaryMass G c
     split_ifs <;> first | omega | (exfalso; tauto)
 
 end ForkRows
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island
 

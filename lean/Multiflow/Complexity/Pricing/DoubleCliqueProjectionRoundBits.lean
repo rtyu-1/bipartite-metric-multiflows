@@ -6,9 +6,9 @@ import Multiflow.Complexity.Registers.DoubleCliquePathBitSize
 normalizing the residual, forming each query coordinate, and comparing it
 with the descending table of powers of two. -/
 
-namespace Karzanov.DoubleClique.RawProjectionBits
+namespace Multiflow.DoubleClique.RawProjectionBits
 
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open CapacityRays RawPriceProgress RawPriceLoop RawStepWork
 open private peaks peaks_spec RawPriceProjection.normalize Decomp Decomp.residual frame applyFrame from Multiflow.Complexity.Pricing.DoubleCliqueRawPriceProjection
 open private powers powers_val descend descend_spec totals totals_spec from Multiflow.Optimization.Pricing.DoubleCliqueRawStepWork
@@ -287,4 +287,4 @@ theorem choose_dot_fits (u : Fin G.nE → ℚ) (r : Ray G) (L : ℕ) (hu : ∀ e
   rw [(dot_spec u r).1]
   simpa only [Finset.card_univ, Fintype.card_fin, projection] using subs Finset.univ
 
-end Karzanov.DoubleClique.RawProjectionBits
+end Multiflow.DoubleClique.RawProjectionBits

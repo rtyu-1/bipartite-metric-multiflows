@@ -4,7 +4,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueDirectPeelWork
 /-! Charge the actual terminal-reindexing run and the accepted output rows.
 Inactive terminals never enter the inner solver; price vectors and all
 physical walk edge lists are shared during restoration. -/
-namespace Karzanov.DoubleClique.Island.ActiveTerminals
+namespace Multiflow.DoubleClique.Island.ActiveTerminals
 open Frozen Frozen.LocalReports AlgorithmArithmeticSparse
 open private parsed_positive from Multiflow.Algorithm.Recursion.DoubleCliqueOriginalBackend
 variable {n m : ℕ} {G : Network n m}
@@ -45,4 +45,4 @@ theorem restore_bound (G : Network n m) (c : Fin G.nE→ℕ) (unit : ∀e,c e≤
     (solve : (T : View G)→Work (Checked T.graph c)) : (run G c a b solve).restoreOps≤22*G.nE+6 :=
   (prepare G a b).value.restoreCharge_bound c unit (solve _).value
 
-end Karzanov.DoubleClique.Island.ActiveTerminals
+end Multiflow.DoubleClique.Island.ActiveTerminals

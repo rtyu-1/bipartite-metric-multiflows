@@ -8,7 +8,7 @@ one unit call on a sparse graph, regardless of that multiplicity. Follow the
 grid test, the tail test and the positive-arity padding to record the actual
 large-arity input, with its sizes expressed in terms of the original network. -/
 
-namespace Karzanov.DoubleClique.GeneratorRootBits
+namespace Multiflow.DoubleClique.GeneratorRootBits
 
 open GeneratorAssembly CapacityRays GeneratorChannels RawPaths ClassifiedOriginal
 open Island SparseCapacityReduction PositivePadding
@@ -231,12 +231,12 @@ theorem RootBound.frame {x : RootCall} (h : RootBound G x) :
 bound for this actual root's measured rounded price report. -/
 theorem opening_registers (hn : 0<n) (hm : 0<m) (G : Network n m) (c : Fin G.nE → ℕ)
     (x : RootCall) (visited : x ∈ generalCalls hn hm G c)
-    {a q : Karzanov.AlgorithmArithmeticSparse.Vec (dim x.graph)} (call : NewtonCall x.graph x.capacity a q)
+    {a q : Multiflow.AlgorithmArithmeticSparse.Vec (dim x.graph)} (call : NewtonCall x.graph x.capacity a q)
     (k : ℕ) (room : k+1≤dim x.graph) :
-    let op := Karzanov.AlgorithmArithmeticSparse.Newton.realize (cgRows x.graph a)
-    let rhs := (Karzanov.AlgorithmArithmeticSparse.Newton.rhs (cgRows x.graph a) q).value
-    let state := Karzanov.AlgorithmArithmeticCG.TraceBits.run op rhs k
-    state.rho≠0 → Karzanov.AlgorithmArithmeticCG.TraceBits.StepTrace op state (cgBits (childDimension G+4)) := by
+    let op := Multiflow.AlgorithmArithmeticSparse.Newton.realize (cgRows x.graph a)
+    let rhs := (Multiflow.AlgorithmArithmeticSparse.Newton.rhs (cgRows x.graph a) q).value
+    let state := Multiflow.AlgorithmArithmeticCG.TraceBits.run op rhs k
+    state.rho≠0 → Multiflow.AlgorithmArithmeticCG.TraceBits.StepTrace op state (cgBits (childDimension G+4)) := by
   have bounded := (original_generator_roots hn hm G c).2.1 x visited
   exact cg_registers (by have := bounded.verticesEdges; unfold physical; omega)
     (by have := x.largeRed; omega) (by have := x.largeBlue; omega) x.capacity
@@ -262,4 +262,4 @@ theorem prepared_reserve (c : Fin G.nE → ℕ) (even : InnerEuler G c)
   exact ⟨CapacityDecompositionBits.reserve_lcm_product S height w,
     CapacityDecompositionBits.reserve_path_units S height w 2⟩
 
-end Karzanov.DoubleClique.GeneratorRootBits
+end Multiflow.DoubleClique.GeneratorRootBits

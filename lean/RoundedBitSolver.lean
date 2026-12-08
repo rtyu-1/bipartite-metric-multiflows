@@ -6,7 +6,7 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedMixedDriver
 phase I in the opening compact solve.
 Each generator piece runs the rounded mixed recursion with a price
 on the piece itself. Its center case uses the release's checked classification. -/
-namespace Karzanov.DoubleClique.RoundedBitSolver
+namespace Multiflow.DoubleClique.RoundedBitSolver
 
 open Island GeneratorAssembly ClassifiedOriginal
 variable {n m : ℕ}
@@ -57,4 +57,4 @@ theorem general_rows_from_rounded_price (hn : 0 < n) (hm : 0 < m) (G : Network n
 #print axioms general_spec
 #print axioms general_rows_from_rounded_price
 
-end Karzanov.DoubleClique.RoundedBitSolver
+end Multiflow.DoubleClique.RoundedBitSolver

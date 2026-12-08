@@ -5,7 +5,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenComponentIndex
 /-! The persistent color archive certifies the compact terminal state without
 replaying any of its old edge or fork queries. A successful corner is
 incompatible with the stored grid-half invariant. -/
-namespace Karzanov.DoubleClique.Island.LiveCore
+namespace Multiflow.DoubleClique.Island.LiveCore
 open ForkValueScan EdgePriceQuery PersistentForkLoop PureTagResume OptimizedPricing
 open FrozenColorCache FrozenBatchPhase FrozenBatchSelector ForkGridPhase GeneratorAssembly
 open private endpoint₁ endpoint₂ from Multiflow.Algorithm.TightEdges.DoubleCliqueLiveCoreFrozen
@@ -207,4 +207,4 @@ def archiveLeaf (hn : 2≤n) (hm : 2≤m) (finish : Finish n m k) (otherwise : F
     else otherwise o unit eu base cost closed archive
   else otherwise o unit eu base cost closed archive
 
-end Karzanov.DoubleClique.Island.LiveCore
+end Multiflow.DoubleClique.Island.LiveCore

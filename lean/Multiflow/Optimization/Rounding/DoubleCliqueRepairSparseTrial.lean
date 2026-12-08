@@ -4,8 +4,8 @@ import Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialSparsePha
 /-! Sparse Phase I for the actual rounded sign and equality constraints.
 Each original nonzero appears twice, and each column supplies three box
 or sign coefficients. All Newton steps reuse this one list of entries. -/
-namespace Karzanov.DoubleClique.RepairTrial
-open Matrix Finset Karzanov.AlgorithmArithmetic Karzanov.AlgorithmArithmetic.InitialCentral
+namespace Multiflow.DoubleClique.RepairTrial
+open Matrix Finset Multiflow.AlgorithmArithmetic Multiflow.AlgorithmArithmetic.InitialCentral
 open private Row ord A b base entry tol from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairTrial
 variable {E d : ℕ}
 
@@ -65,7 +65,7 @@ def sparseBudget (E d nz Q : ℕ) :=
   let n := count E d
   let r := (4/9)/PhaseOne.tolerance n 16 (tol E d Q)
   let l := 3*d+2*nz
-  let k := Karzanov.AlgorithmArithmeticSparse.Newton.Schedule.steps (symDim n) r
+  let k := Multiflow.AlgorithmArithmeticSparse.Newton.Schedule.steps (symDim n) r
   k*(1800*(1+n+d+l)^2)+(l+35*n+20+2*Nat.clog 2 ⌈r⌉₊+1) +
     PhaseOne.setupBudget n d + 8+d*6+n*(d+3) + nz
 
@@ -89,4 +89,4 @@ def sparse (C : SparseNewton.Entries E d) (q : Fin d → ℚ) (Q : ℕ) (pos : 0
   have charged := Nat.add_le_add_right t.property C.length
   simpa only [cells,SparseNewton.setup,inequalities_length,sparseBudget,n,p,δ] using charged
 
-end Karzanov.DoubleClique.RepairTrial
+end Multiflow.DoubleClique.RepairTrial

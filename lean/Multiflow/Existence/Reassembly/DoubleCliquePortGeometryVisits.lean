@@ -3,7 +3,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueLocalRestriction
 
 /-! Recover canonical boundary-port data from the actual visits of positive
 original routes into an ordinary zero component. -/
-namespace Karzanov.DoubleClique.Island.PortGeometry
+namespace Multiflow.DoubleClique.Island.PortGeometry
 
 open CutParity.Restriction
 variable {n m : ℕ} {G : Network n m}
@@ -103,4 +103,4 @@ theorem sleeve_crossing_of_load (c : Fin G.nE → ℕ) (dual : PinnedDuality G)
   · exact ⟨_,_,found.reverse⟩
   · exact ⟨_,_,found⟩
 
-end Karzanov.DoubleClique.Island.PortGeometry
+end Multiflow.DoubleClique.Island.PortGeometry

@@ -4,7 +4,7 @@ import Multiflow.Existence.InternalEdges.DoubleCliqueForcedShares
 
 /-! Recognition of a positive, core-labeled obstruction on the original
 free metric, starting from failure of the Eulerian grid theorem. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 /-- The part of Hirai's Proposition 3.6 used by this reduction. Every
 live edge has unit capacity. Ordinary vertices have degree four and
@@ -59,4 +59,4 @@ theorem positive_core_forced_of_failure {n m k : ℕ} (hn : 3 ≤ n) (hm : 3 ≤
   obtain ⟨B,one⟩ := positive_obstruction_of_failure fail
   exact ⟨B,one,B.core_forced_of_one one hn hm hk dual single⟩
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

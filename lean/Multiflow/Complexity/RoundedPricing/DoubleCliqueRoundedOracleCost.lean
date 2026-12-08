@@ -5,7 +5,7 @@ arbitrary original capacities. The public projection runs the metered driver:
 it builds the query, computes the rounded numerical certificate, recovers
 physical paths, and scans the returned columns before deciding whether to
 continue. Subsequent flow recovery from the chosen label is a separate stage. -/
-namespace Karzanov.DoubleClique.RoundedOracleCost
+namespace Multiflow.DoubleClique.RoundedOracleCost
 
 open OptimizedPricing SparseNewton GridExtractionCharge Island
 open private GridPricing.lanes GridPricing.assembly_bound from Multiflow.Optimization.Rounding.DoubleCliqueGridPricingWork
@@ -97,4 +97,4 @@ theorem original_work (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) :
   nlinarith only [spent,both,steps,Nat.mul_le_mul_left (s^4) extra,
     Nat.zero_le (RoundedProjectionCost.certificateOps hn hm c),Nat.zero_le (s^4*L^6)]
 
-end Karzanov.DoubleClique.RoundedOracleCost
+end Multiflow.DoubleClique.RoundedOracleCost

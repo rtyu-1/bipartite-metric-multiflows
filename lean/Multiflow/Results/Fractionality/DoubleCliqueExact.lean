@@ -3,7 +3,7 @@ import Multiflow.Model.Duality.DoubleCliquePinnedMinMax
 
 /-! The exact weighted metric spectrum for all nonempty terminal parts,
 and its prescribed-demand double-triangle specialization. -/
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 open Island
 
 /-- The least positive grid denominators of the weighted multiflow
@@ -53,4 +53,4 @@ theorem fixed_triangle_exact_of_lower (lower : FixedTriangleLower) :
     IsLeast {k : ℕ | 0<k ∧ FixedTriangleBound k} 4 :=
   ⟨fixedTriangle_joint_exact lower fixed_triangle_bounds.1, fixedTriangle_exact lower fixed_triangle_bounds.2⟩
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

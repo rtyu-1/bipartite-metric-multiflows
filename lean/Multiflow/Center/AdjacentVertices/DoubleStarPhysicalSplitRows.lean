@@ -3,9 +3,9 @@ import Multiflow.Center.AdjacentVertices.DoubleStarExteriorSplit
 
 /-! All six split rows of a physical one-arm/one-arm pair. The labels of the
 shared incidence agree with the free center of the unsplit endpoint. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.DoubleStarExterior
+namespace Multiflow.DoubleClique.DoubleStarExterior
 open Island Island.ExteriorPrice Island.ExteriorPrice.SingleArm DoubleStarWitness
 variable {n m : ℕ} {B : CenterCase n m centerOrigin} {v w : Fin B.G.nV}
   {D : FourFork B.G B.c v} {E : FourFork B.G B.c w} {s t : Terminal n m} {i j : Fin 3}
@@ -71,4 +71,4 @@ theorem oneOneSplitRight (A B' C D' z : Site n m) (k : Fin 3) :
   exact low
 
 end
-end Karzanov.DoubleClique.DoubleStarExterior
+end Multiflow.DoubleClique.DoubleStarExterior

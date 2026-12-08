@@ -4,7 +4,7 @@ import Multiflow.Complexity.Registers.DoubleCliqueInputPolynomial
 
 /-! At the first grid conversion in the rounded original solver, bound every
 operand and result of the actual recorded conversion by the physical input. -/
-namespace Karzanov.DoubleClique.GridAttemptExecution
+namespace Multiflow.DoubleClique.GridAttemptExecution
 
 open CompactTightSystem
 open private parsed from Multiflow.Optimization.Rounding.DoubleCliqueGridReweight
@@ -127,9 +127,9 @@ theorem fallback_price (hn : 0<n) (hm : 0<m) (G : Network n m) (c : Fin G.nE →
     InputPolynomial.numdenWidth ((edgeLength f e:ℚ)/(2:ℚ)) ≤ 4
   have edge := edgeLength_le_four f e
   refine ⟨edge,rfl,rfl,?_⟩
-  have x : Karzanov.AlgorithmArithmeticCG.Fits 2 (edgeLength f e:ℚ) := by
+  have x : Multiflow.AlgorithmArithmeticCG.Fits 2 (edgeLength f e:ℚ) := by
     exact_mod_cast int_fits (edgeLength f e:ℤ) 2 (by simpa using (show (edgeLength f e:ℤ)≤4 by exact_mod_cast edge))
-  have two : Karzanov.AlgorithmArithmeticCG.Fits 1 (2:ℚ) := by norm_num [Karzanov.AlgorithmArithmeticCG.Fits]
+  have two : Multiflow.AlgorithmArithmeticCG.Fits 1 (2:ℚ) := by norm_num [Multiflow.AlgorithmArithmeticCG.Fits]
   exact fits_length (x.quotient two)
 
-end Karzanov.DoubleClique.GridAttemptExecution
+end Multiflow.DoubleClique.GridAttemptExecution

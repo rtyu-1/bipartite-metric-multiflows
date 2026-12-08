@@ -4,9 +4,9 @@ import Multiflow.Complexity.Recursion.DoubleCliqueEmptyBridgeRead
 terminal-to-terminal slots and independent ordinary stars. A three-arm
 star uses the half triangle, while a four-arm star picks the largest of
 the three pair sums on its actual terminal labels. -/
-namespace Karzanov.DoubleClique.Island.DisjointStarLeaf
+namespace Multiflow.DoubleClique.Island.DisjointStarLeaf
 open GeneratorAssembly RawPaths EmptyBridgeRead
-open Karzanov.AlgorithmArithmeticCG (Work)
+open Multiflow.AlgorithmArithmeticCG (Work)
 open private Roots Arm Arm.root Arm.center Parts Parts.interior Parts.arms Parts.direct classify shore pair Short appendShort pair_bound shore_bound classify_bound
   from Multiflow.Complexity.Recursion.DoubleCliqueEmptyBridgeRead
 variable {n m k : ℕ} {G : Network n m}
@@ -160,4 +160,4 @@ def orElse (hk : 0<k) (c : Fin G.nE→ℕ) (base : ℕ) (existsOpt : ∃ J,Optim
     {ps : Counts G // Optimal G c (interpret k ps)} :=
   (attempt hk c base existsOpt attained).value.elim (fun _ => fallback ()) (fun hit _ => hit) ()
 
-end Karzanov.DoubleClique.Island.DisjointStarLeaf
+end Multiflow.DoubleClique.Island.DisjointStarLeaf

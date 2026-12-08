@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TerminalCuts.DoubleCliqueMidpointGridLeaf
 /-! Every physical two-pole road emits exactly one integral unit. Normalizing
 the graph preserves row weights, so pooled reconstruction has a uniform work
 bound on the actual half-grid and center solver outputs. -/
-namespace Karzanov.DoubleClique.Island.MidpointGridLeaf
+namespace Multiflow.DoubleClique.Island.MidpointGridLeaf
 open GeneratorAssembly OptimizedPricing TwoSide.SmallPartDriver
 open private terminalAt from Multiflow.Optimization.SupportReduction.DoubleCliqueRawPaths
 open private squareSmall scalar from Multiflow.Algorithm.TerminalCuts.DoubleCliqueMidpointGridLeaf
@@ -96,4 +96,4 @@ theorem pooled_read_bound {n m : ℕ} (G : Network n m) (tag : Terminal n m→Te
   have pos (x) (h : x∈rs.val) : 0<x.2 := by rw [square_units Q d unit eu base eq x h];decide
   simpa using Pooling.readCountsWithWork_unit G tag (by decide : 0<1) scale rs.val pos unit rs.property.1
 
-end Karzanov.DoubleClique.Island.MidpointGridLeaf
+end Multiflow.DoubleClique.Island.MidpointGridLeaf

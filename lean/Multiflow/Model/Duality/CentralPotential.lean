@@ -3,7 +3,7 @@ import Multiflow.Existence.Reassembly.Stems
 import Mathlib.Algebra.BigOperators.Fin
 
 /-! # A minimum-cost Γ potential on the normalized graph -/
-namespace Karzanov.Gamma
+namespace Multiflow.Gamma
 open Stems
 
 /-- Map the old graph to the center and put each of the six fresh terminals
@@ -70,4 +70,4 @@ theorem central_minimum {G : Instance} (feasible : G.FractionallyFeasible)
   rw [central_cost]
   exact weak_duality (extend_fractional feasible) f pin
 
-end Karzanov.Gamma
+end Multiflow.Gamma

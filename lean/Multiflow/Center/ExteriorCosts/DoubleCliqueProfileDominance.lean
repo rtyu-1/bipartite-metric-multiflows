@@ -5,7 +5,7 @@ import Multiflow.Existence.Reductions.DoubleCliqueNormalizedObstruction
 /-! Apply the rank argument to the actual sleeve coordinates of a
 normalized obstruction. The only routing implications used here are stated
 directly in terms of path stocks on the original and cut graphs. -/
-namespace Karzanov.DoubleClique.Island.SignedRows
+namespace Multiflow.DoubleClique.Island.SignedRows
 
 open Finset
 variable {n m k : ℕ}
@@ -124,4 +124,4 @@ theorem dominant_on_neutral (B : NormalizedObstruction n m k) (hn : 2 ≤ n) (hm
   exact (Set.ext_iff.mp (optimal_profiles_eq_singleton hn hm dual B.c B.normal core hk B.smallerMass B.bad) x).mp
     (sew x box routes)
 
-end Karzanov.DoubleClique.Island.SignedRows
+end Multiflow.DoubleClique.Island.SignedRows

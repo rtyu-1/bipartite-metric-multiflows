@@ -1,7 +1,7 @@
 import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorMeetCheck
 
 /-! Local split bounds and the two possible bank orientations of a remote natural label. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SingleArm SitePrice JointCheck
 variable {n m : ℕ}
 
@@ -84,4 +84,4 @@ theorem no_natural_tail (s t : Terminal n m) (M p q : Site n m)
       exact right_tail a c i p q sep near fits joint
 end JointCheck
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

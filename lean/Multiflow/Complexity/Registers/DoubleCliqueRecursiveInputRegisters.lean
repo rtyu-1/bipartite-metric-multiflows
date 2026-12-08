@@ -7,9 +7,9 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedWarmBatchGrid
 the original multiflow solver. A direct probe may change the graph as well as
 the objective. We keep those two arguments together when following a query
 from a unit root to a connected leaf or to a candidate in a fork scan. -/
-namespace Karzanov.DoubleClique.RecursiveInputRegisters
+namespace Multiflow.DoubleClique.RecursiveInputRegisters
 
-open Karzanov.AlgorithmArithmeticSparse Karzanov.AlgorithmArithmeticCG
+open Multiflow.AlgorithmArithmeticSparse Multiflow.AlgorithmArithmeticCG
 open Island GeneratorRootBits OptimizedPricing OptimizedPricing.SparseNewton
 open OptimizedPricing.RecursiveRoundedPriceBits OptimizedPricing.RecursivePriceScope
 
@@ -17,7 +17,7 @@ variable {n m : ℕ} {G : Network n m}
 
 /-- Values formed while reading row and term prefixes in the two sparse
 passes of Newton's method. -/
-def sparseValues (G : Network n m) (x q : Karzanov.AlgorithmArithmeticSparse.Vec (dim G))
+def sparseValues (G : Network n m) (x q : Multiflow.AlgorithmArithmeticSparse.Vec (dim G))
     (k : ℕ) (r : Constraint (dim G)) (u t : ℕ) (j : Fin (dim G)) : List ℚ :=
   let rs := (prepare x (rows G)).value
   let s := (minus (gather x r.terms 0).value r.rhs).value
@@ -477,7 +477,7 @@ theorem original_registers :
 
 /-- A read identifies a number by the operation that produces it. No bit
 bound or certificate is supplied by the caller. -/
-inductive DotRead {d : ℕ} (x y : Karzanov.AlgorithmArithmeticCG.Vec d) : ℚ → Prop where
+inductive DotRead {d : ℕ} (x y : Multiflow.AlgorithmArithmeticCG.Vec d) : ℚ → Prop where
   | product (i : Fin d) : DotRead x y (coordinates x i * coordinates y i)
   | sum (l : List (Fin d)) (hl : l.length≤d) : DotRead x y (dotList x y l).value
 
@@ -494,7 +494,7 @@ inductive StepRead {d : ℕ} (h : Product d) (s : State d) : ℚ → Prop where
   | nextR (i) : StepRead h s (coordinates (step h s).value.r i)
   | nextP (i) : StepRead h s (coordinates (step h s).value.p i)
 
-private theorem dot_fit {d B : ℕ} {x y : Karzanov.AlgorithmArithmeticCG.Vec d} {v : ℚ}
+private theorem dot_fit {d B : ℕ} {x y : Multiflow.AlgorithmArithmeticCG.Vec d} {v : ℚ}
     (bound : TraceBits.DotTrace x y B) (read : DotRead x y v) : Fits B v := by
   cases read with
   | product i => exact bound.product i
@@ -576,4 +576,4 @@ theorem original_read_lengths :
   rw [Nat.add_mul, Nat.one_mul]
   exact ⟨num.trans (Nat.add_le_add_left pos _),den.trans (Nat.add_le_add_left pos _)⟩
 
-end Karzanov.DoubleClique.RecursiveInputRegisters
+end Multiflow.DoubleClique.RecursiveInputRegisters

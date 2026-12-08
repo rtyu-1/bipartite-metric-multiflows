@@ -3,9 +3,9 @@ import Multiflow.Center.SplitPrices.DoubleCliquePriceThreeRoutes
 /-! Shaving one three-edge leaves every other positively priced edge
 full in the same original stock. At each other three-edge the two
 physical tail costs are ordered zero and one by its natural end. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 noncomputable section
 open scoped Classical
 open PriceFour (price)
@@ -52,4 +52,4 @@ theorem Witness.root_tails {B : CenterCase n m centerOrigin} {f : Pinned B.G} {e
       (W.saturated.2 _ mem pos) (W.geodesic _ mem pos)⟩
 
 end
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

@@ -2,7 +2,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueShortcutWork
 
 /-! The compressed unit graph has the same degree parity as the actual
 residual capacity at each vertex, including vertices incident with loops. -/
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 open GeneratorAssembly
 open private slot residual_interval from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorChannels
 
@@ -112,4 +112,4 @@ theorem piece_compressed_euler {l : Fin G.nE → ℝ} (g : GeneratorCore.Piece G
     InnerEuler (compressed G g.den g.paths g.parity) (fun _ => 1) :=
   compressed_innerEuler G _ _ _ (GeneratorCore.commonDen_pos _) (g.residual_spec adm).2.1
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

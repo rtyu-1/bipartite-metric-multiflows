@@ -6,7 +6,7 @@ import Mathlib.Data.Int.ModEq
 /-! The sole original-data residue pass of arithmetic model I. Materialize
 one table before evaluating signed basis rows. Subsequent modular operations
 read only that table and internally generated basis coefficients. -/
-namespace Karzanov.AlgorithmArithmetic.Residue
+namespace Multiflow.AlgorithmArithmetic.Residue
 open AlgorithmFlow AlgorithmCertificate.LP
 variable {G : Instance}
 
@@ -116,4 +116,4 @@ theorem path_correct {P : ArcPoint G} (B : NumeratorMap P) (k : Commodity) :
   simpa only [List.map_map,Function.comp_def] using
     congrArg (List.map (fun n=>n%(2*P.denominator))) (one_weights G P k).symm
 
-end Karzanov.AlgorithmArithmetic.Residue
+end Multiflow.AlgorithmArithmetic.Residue

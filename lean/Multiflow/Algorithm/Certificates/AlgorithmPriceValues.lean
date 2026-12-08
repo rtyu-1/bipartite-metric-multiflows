@@ -3,7 +3,7 @@ import Mathlib.Data.Rat.BigOperators
 import Mathlib.Data.Rat.Cast.Order
 
 /-! Recover a minimizing Γ labeling from values of the ordinary free-multiflow LP. -/
-namespace Karzanov.AlgorithmPrice
+namespace Multiflow.AlgorithmPrice
 open Gamma
 
 def cost (G : Instance) (c : Fin G.nE → ℚ) (f : Fin G.nV → Label) : ℚ :=
@@ -88,4 +88,4 @@ theorem baseline_le : ∀ l, baseline l ≤ 3 := by decide +kernel
 
 theorem max_dist : ∀ a b : Label, dist a b ≤ 4 := by decide +kernel
 
-end Karzanov.AlgorithmPrice
+end Multiflow.AlgorithmPrice

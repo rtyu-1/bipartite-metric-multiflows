@@ -5,9 +5,9 @@ import Multiflow.Center.Matchings.DoubleCliqueCenterTopologySubcubic
 /-! In a connected subcubic ordinary graph with no bridge, deleting
 one ordinary vertex leaves all other ordinary vertices connected by
 actual physical walks avoiding every edge incident to the deleted site. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open private transfer from Multiflow.Existence.Bridges.DoubleCliqueBridgeRootInterval
@@ -160,4 +160,4 @@ theorem CenterCase.no_two_center_gate_roots (B : CenterCase n m centerOrigin)
   · simpa only [eq] using across.symm
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

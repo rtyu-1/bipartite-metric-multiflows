@@ -2,7 +2,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueShortcutCapacity
 
 /-! Count successor evaluations during shortcut construction, including
 open chains that will be removed because both endpoints are the same. -/
-namespace Karzanov.DoubleClique.FullLaneChains
+namespace Multiflow.DoubleClique.FullLaneChains
 variable {α : Type*} (step : α → Option α)
 
 /-- Execute a trace and obtain its last copy with one successor call per
@@ -26,8 +26,8 @@ theorem collect_spec (n : ℕ) (a : α) :
     | none => simp [collect,trace,last,head]
     | some b => simp [collect,trace,last,head,(ih b).1,(ih b).2.1,(ih b).2.2,Nat.add_comm]
 
-end Karzanov.DoubleClique.FullLaneChains
-namespace Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.FullLaneChains
+namespace Multiflow.DoubleClique.GeneratorChannels
 
 open GeneratorAssembly
 open private first forward fuel seeds fromVertex toVertex chain_walk ends
@@ -74,4 +74,4 @@ theorem piece_shortcut_calls {l : Fin G.nE → ℝ} (g : GeneratorCore.Piece G l
     (measuredShortcuts G g.den g.paths).2 ≤ G.nE*(G.nE+1) :=
   (measuredShortcuts_calls G g.den g.paths).trans (piece_full_tokens G g adm)
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

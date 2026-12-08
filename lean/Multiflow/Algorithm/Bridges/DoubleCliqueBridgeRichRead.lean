@@ -5,7 +5,7 @@ import Multiflow.Algorithm.TerminalCuts.DoubleCliquePooledSquareRead
 /-! Read half-integral counts on a shore whose gate has two tight roots.
 Doubling the shore makes its inner degrees even. The unit-four reduction
 and the two-pole solver keep the paths indexed by physical edges. -/
-namespace Karzanov.DoubleClique.Island.BridgeRichRead
+namespace Multiflow.DoubleClique.Island.BridgeRichRead
 
 open AlgorithmArithmeticSparse GeneratorAssembly OptimizedPricing BridgePacketRead
 open private tag_separates swap_dist from Multiflow.Existence.Bridges.DoubleCliqueBridgeShoreRounding
@@ -141,4 +141,4 @@ def ofIntervals (hn : 0 < n) (hm : 0 < m) (c : Fin G.nE → ℕ) (s t : Terminal
       · change dist (.inr a : Terminal n m).swap z.1.dst.swap + dist (.inr b : Terminal n m).swap z.1.dst.swap = 2
         simpa only [swap_dist] using ends.2
 
-end Karzanov.DoubleClique.Island.BridgeRichRead
+end Multiflow.DoubleClique.Island.BridgeRichRead

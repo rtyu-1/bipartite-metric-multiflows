@@ -8,13 +8,13 @@ the prescribed target, and follows it until the additive pricing gap is below
 one half. Every Newton update, including the change of objective, passes on
 the rounded coordinates. -/
 
-namespace Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier.RoundedSchedule
+namespace Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier.RoundedSchedule
 
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 open Newton.Schedule (State Phase factor change rate rate_spec steps target_grow
   target_decay scale_scale factor_pos squared budget budget_pos small_scaled)
 
-open private Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier.Schedule.coordinateBits_mul
+open private Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier.Schedule.coordinateBits_mul
   from Multiflow.Complexity.Rounding.DoubleCliqueScheduleBitSize
 
 variable {n m : ℕ}
@@ -208,20 +208,20 @@ theorem seed_bits (G : Network n m) (j : Fin (dim G)) :
   let L := (dim G).size + 3
   have dimBound : dim G ≤ 2^L :=
     (Nat.lt_size_self _).le.trans (Nat.pow_le_pow_right (by decide) (by dsimp only [L]; omega))
-  have hx : ∀ a : Fin (dim G), Karzanov.AlgorithmArithmeticCG.Fits L (start G)[a.val] := by
+  have hx : ∀ a : Fin (dim G), Multiflow.AlgorithmArithmeticCG.Fits L (start G)[a.val] := by
     intro a
-    apply Karzanov.AlgorithmArithmeticCG.Fits.widen (a := 3) _ (by dsimp only [L]; omega)
-    norm_num [start, Karzanov.AlgorithmArithmeticCG.Fits]
+    apply Multiflow.AlgorithmArithmeticCG.Fits.widen (a := 3) _ (by dsimp only [L]; omega)
+    norm_num [start, Multiflow.AlgorithmArithmeticCG.Fits]
   let z : Vec (dim G) := Vector.replicate _ 0
-  have hz : ∀ a : Fin (dim G), Karzanov.AlgorithmArithmeticCG.Fits L z[a.val] := by
+  have hz : ∀ a : Fin (dim G), Multiflow.AlgorithmArithmeticCG.Fits L z[a.val] := by
     intro a
-    apply Karzanov.AlgorithmArithmeticCG.Fits.widen (a := 0) _ (Nat.zero_le _)
-    norm_num [z, Karzanov.AlgorithmArithmeticCG.Fits]
+    apply Multiflow.AlgorithmArithmeticCG.Fits.widen (a := 0) _ (Nat.zero_le _)
+    norm_num [z, Multiflow.AlgorithmArithmeticCG.Fits]
   have sys := (systemFits_of_input G (start G) z L dimBound hx hz).2.2 j
-  have actual : Karzanov.AlgorithmArithmeticCG.Fits (systemBits (rows G).length L)
+  have actual : Multiflow.AlgorithmArithmeticCG.Fits (systemBits (rows G).length L)
       (seed G).value[j.val] := by
     simpa only [seed, Work.bind, (prepare_spec (start G) _).1, cgRows, z,
-      Karzanov.AlgorithmArithmeticCG.coordinates] using sys
+      Multiflow.AlgorithmArithmeticCG.coordinates] using sys
   have num : (seed G).value[j.val].num.natAbs ≤ 2^(systemBits (rows G).length L) := by
     exact_mod_cast (by simpa only [Int.natCast_natAbs] using actual.1 :
       (((seed G).value[j.val].num.natAbs : ℕ) : ℤ) ≤ (2:ℤ)^(systemBits (rows G).length L))
@@ -327,7 +327,7 @@ private theorem scaled_objective_bits (G : Network n m) (p : Vec (dim G))
     simp only [Schedule.coordinateBits, one_div, Rat.inv_natCast_num_of_pos bn,
       Rat.inv_natCast_den_of_pos bn]
     norm_num
-  exact (Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier.Schedule.coordinateBits_mul _ _).trans (by linarith [height k])
+  exact (Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier.Schedule.coordinateBits_mul _ _).trans (by linarith [height k])
 
 /-- All positions in a single complete pricing call, including the input of
 each phase and the rounded switch, have a uniform polynomial encoding bound
@@ -392,4 +392,4 @@ theorem pricePoint_all_objective_bits (G : Network n m) (p : Vec (dim G))
       hi.trans ((Nat.le_add_left _ _).trans (phase_steps_bound G B))
     exact b.trans (by dsimp only [callPositionBits]; have h := Nat.mul_le_mul_right k hi'; dsimp [k] at h; omega)
 
-end Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier.RoundedSchedule
+end Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier.RoundedSchedule

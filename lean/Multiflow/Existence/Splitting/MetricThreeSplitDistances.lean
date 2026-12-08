@@ -1,7 +1,7 @@
 import Multiflow.Existence.Splitting.MetricThreeSplitDuality
 import Multiflow.Existence.Splitting.MetricThreeSplitTurns
 
-namespace Karzanov.MetricThreeSplit
+namespace Multiflow.MetricThreeSplit
 open DoubleClique
 noncomputable section
 variable {n m : ℕ} {G : Network n m} {l : Fin G.nE → ℝ}
@@ -71,4 +71,4 @@ theorem exists_terminal_distances (R : Reward (Terminal n m)) (hl : PriceFeasibl
   linarith only [cross i j (G.edge e).1,edge j e _ _ h]
 
 end
-end Karzanov.MetricThreeSplit
+end Multiflow.MetricThreeSplit

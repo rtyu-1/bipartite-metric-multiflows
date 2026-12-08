@@ -4,9 +4,9 @@ import Multiflow.Optimization.Pricing.DoubleCliqueRawStepWork
 /-! For a zero capacity query the price solver still executes its warm
 phase. The row and coordinate counts refer to the supplied network. -/
 
-namespace Karzanov.DoubleClique.ZeroPricingQuery
+namespace Multiflow.DoubleClique.ZeroPricingQuery
 
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 open OptimizedPricing OptimizedPricing.BoundedQuery OptimizedPricing.SparseNewton
 open OptimizedPricing.SparseNewton.Barrier
 open OptimizedPricing.SparseNewton.Barrier.Schedule (startTarget pricePoint pricePhase)
@@ -95,4 +95,4 @@ theorem zero_price_calls_oracle (G : Network n m) (H : ℕ) (oracle : MeteredOra
     exact ⟨rfl, rfl⟩
   exact ⟨rfl, congrOracle (zero_stationary G) _ _⟩
 
-end Karzanov.DoubleClique.ZeroPricingQuery
+end Multiflow.DoubleClique.ZeroPricingQuery

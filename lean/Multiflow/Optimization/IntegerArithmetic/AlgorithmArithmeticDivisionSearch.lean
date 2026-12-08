@@ -2,7 +2,7 @@ import Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionCount
 
 /-! Search for a cyclic multiplier by bisection with the total bad-coordinate
 count as invariant. Only the left half is counted at each descent. -/
-namespace Karzanov.Algorithm.ArithmeticDivision
+namespace Multiflow.Algorithm.ArithmeticDivision
 open Finset
 
 /-- Sum threshold violations over the coordinates, including multiplicity. -/
@@ -145,4 +145,4 @@ theorem seek_bounds {lo n q h K : Nat} (hq : 0<q) (range : lo+n≤q) (hm : q<2^K
 termination_by n
 decreasing_by all_goals rw [(natural_spec ..).1];omega
 
-end Karzanov.Algorithm.ArithmeticDivision
+end Multiflow.Algorithm.ArithmeticDivision

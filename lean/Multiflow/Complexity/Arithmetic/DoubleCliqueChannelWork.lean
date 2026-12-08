@@ -4,7 +4,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueShortcutWork
 signed remainders on the original edges. The full part is evaluated on the
 actual shortcut list, while all interior contributions telescope on the
 original route stock. -/
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 open GeneratorAssembly StockLanes SparseTurns SparseTurns.SwitchGraph
 open private slot from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorChannels
 open private owner_port from Multiflow.Optimization.Pricing.DoubleCliqueOptimizedSize
@@ -90,4 +90,4 @@ theorem channel_work (D : ℕ) (ps : Counts G) (c : Class n m) (q : Fin G.nV →
   rw [full]
   exact congrArg (· + _) (remainder_work G D ps c q).symm
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

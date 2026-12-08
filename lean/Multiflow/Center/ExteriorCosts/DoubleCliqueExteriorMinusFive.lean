@@ -4,7 +4,7 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorFiniteTable
 the four endpoint trial centers the star is too cheap, or its slack-two
 extension has an unowned natural three-price endpoint or another price
 above one. The finite calculation uses only equality of root coordinates. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 namespace ThreeScan
 variable {n m : ℕ}
 
@@ -72,4 +72,4 @@ theorem four_trials (s : Terminal n m) (p q r : Site n m)
     | check_partition
 
 end ThreeScan
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

@@ -6,7 +6,7 @@ import Multiflow.Center.TerminalArms.DoubleCliqueNaturalArmSpectrum
 /-! A remaining natural-fork obstruction must exhibit three sharp
 two-site potentials on the three actual physical pairings. Excluding
 such a configuration suffices in the double-clique spectrum. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 open CenterSplit ExteriorPrice
 
 /-- The unsolved exchange step at a natural root. The three link prices
@@ -94,9 +94,9 @@ theorem distinctNaturalForkInput_of_no_link_obstruction {n m : ℕ}
     residual_of_no_split D one dual f minim s here noSplit,E,F,opt,price,
     two_unit_links D one f s E F opt.1 price⟩⟩
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork
 
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 open Island NaturalFork
 
 /-- Replace the distinct-neighbor splitting premise in the diagonal
@@ -121,4 +121,4 @@ theorem triangle_of_natural_link_exclusion
     (spectrum_of_natural_link_exclusion dual exclude assemble) lower
   exact ⟨fixedTriangle_joint_exact lower half,quarter⟩
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

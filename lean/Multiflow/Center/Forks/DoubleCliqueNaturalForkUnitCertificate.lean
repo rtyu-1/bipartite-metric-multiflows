@@ -1,7 +1,7 @@
 import Multiflow.Center.Forks.DoubleCliqueNaturalForkTurnCycle
 
 /-! Two port tolls covering the combined contribution of three unit splits. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 variable {n m : ℕ}
 
 /-- The tolls may occur on the same port. Distances are in doubled units. -/
@@ -12,4 +12,4 @@ def UnitLinkCertificate (s : Terminal n m) (q : Fin 3 → Fin 2 → Site n m) : 
       siteDist (q k (pairSide k j)) (natural B))) +
       (if P = i ∨ P = j then 2 else 0) + (if Q = i ∨ Q = j then 2 else 0)
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

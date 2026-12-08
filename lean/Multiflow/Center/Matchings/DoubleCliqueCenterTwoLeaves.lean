@@ -4,7 +4,7 @@ import Multiflow.Existence.Reassembly.DoubleCliqueSewnRoutes
 /-! Combine half-unit terminal turns at multi-arm vertices with transit routes
 on the ordinary graph. A single ordinary walk suffices to connect two
 remaining arms of distinct roots on the same side. -/
-namespace Karzanov.DoubleClique.Island.ArmCycles
+namespace Multiflow.DoubleClique.Island.ArmCycles
 noncomputable section
 open scoped Classical
 open CutParity
@@ -149,4 +149,4 @@ theorem routes_with_two_leaves (one : ∀ e, c e = 1) {u v : Fin G.nV} {s t : Te
   · simpa [T,value,hs,ht,rewardPair] using size
 
 end
-end Karzanov.DoubleClique.Island.ArmCycles
+end Multiflow.DoubleClique.Island.ArmCycles

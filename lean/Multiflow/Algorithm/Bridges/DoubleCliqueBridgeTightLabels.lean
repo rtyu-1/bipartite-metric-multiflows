@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeArmSupport
 /-! The constant-query bridge endpoint classifier. A tight answer is represented
 by `none`. A nontight answer supplies the two candidate labels of this color.
 The trace records each augmentation actually queried. -/
-namespace Karzanov.DoubleClique.Island.BridgeTightLabels
+namespace Multiflow.DoubleClique.Island.BridgeTightLabels
 
 variable {A : Type} [DecidableEq A]
 
@@ -120,4 +120,4 @@ theorem classify_spec (names : List A) (distinct : names.Nodup) (query : A → O
       · rintro ⟨mem,hp⟩
         exact ⟨⟨includeLabel t mem hp,mem⟩,(detect t mem).mpr hp⟩
 
-end Karzanov.DoubleClique.Island.BridgeTightLabels
+end Multiflow.DoubleClique.Island.BridgeTightLabels

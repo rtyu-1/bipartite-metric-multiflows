@@ -4,7 +4,7 @@ import Multiflow.Complexity.Recursion.DoubleCliquePersistentForkLoop
 /-! Reconstruct grid counts on the stable physical IDs of a successful
 four-way split. Each appended chord records its two parent arms. The
 multiplicity of a child row is carried through all cuts without expansion. -/
-namespace Karzanov.DoubleClique.Island.PairRowsRead
+namespace Multiflow.DoubleClique.Island.PairRowsRead
 open GeneratorAssembly GeneratorChannels ForkValueScan EdgePriceQuery
 open private preceding oriented oriented_walk oriented_cost cost cost_count stock_bill used_sum from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueCompressedRead
 open private append_walk from Multiflow.Existence.Splitting.DoubleCliqueFourValentWiring
@@ -271,4 +271,4 @@ theorem innerEuler (even : InnerEuler G c) : InnerEuler (graph P) (cap P) := by
   · exact Even.zero
   · exact even x ordinary
 
-end Karzanov.DoubleClique.Island.PairRowsRead
+end Multiflow.DoubleClique.Island.PairRowsRead

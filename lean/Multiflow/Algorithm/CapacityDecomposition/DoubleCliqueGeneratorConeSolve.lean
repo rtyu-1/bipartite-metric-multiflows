@@ -2,7 +2,7 @@ import Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorConeRun
 
 /-! Use one cached cone run in the ordinary grid solver. Every retained
 column invokes the same physical child solver as the full frame loop. -/
-namespace Karzanov.DoubleClique.CapacityRays
+namespace Multiflow.DoubleClique.CapacityRays
 open GeneratorAssembly GeneratorCore
 open private column from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueFrameSolver
 variable {n m k p : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {l : Fin G.nE → ℝ}
@@ -36,4 +36,4 @@ theorem ConeRun.solve_correct (r : ConeRun S) (method : FrameSolver.PieceMethod 
     (adm : Admissible G l) (hk : 0<k) : Optimal G c (interpret k (r.solve method)) ∧ OnGrid k (interpret k (r.solve method)) := by
   rw [r.solve_eq]; exact FrameSolver.solveBy_correct S adm hk method
 
-end Karzanov.DoubleClique.CapacityRays
+end Multiflow.DoubleClique.CapacityRays

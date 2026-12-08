@@ -2,7 +2,7 @@ import Multiflow.Optimization.IntegerArithmetic.DoubleCliqueParityCoordinates
 
 /-! Height of the actual parity-chart encoding on bounded physical columns.
 Each pivot changes one coordinate by halving a signed sum of the entries. -/
-namespace Karzanov.DoubleClique.CapacityRays
+namespace Multiflow.DoubleClique.CapacityRays
 open Matrix Finset
 open private coeff other divide step ChartFor ChartFor.encode ChartFor.E buildChart from Multiflow.Optimization.IntegerArithmetic.DoubleCliqueParityCoordinates
 variable {d : ℕ}
@@ -68,4 +68,4 @@ theorem parityChart_encode_height {n m : ℕ} (G : Network n m) (x : Fin G.nE �
   rw [List.length_map]
   exact (List.length_filter_le ..).trans_eq List.length_finRange
 
-end Karzanov.DoubleClique.CapacityRays
+end Multiflow.DoubleClique.CapacityRays

@@ -3,9 +3,9 @@ import Multiflow.Model.Duality.DoubleCliqueRealPriceSegment
 
 /-! Centering an interior blocking pin against the pinned three-edge
 rules out any positive price on the pair of varying side ports. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 open CenterSplit
 open PriceFour (price)
 open SitePrice
@@ -95,4 +95,4 @@ theorem interior_blocker (D : FourFork B.G B.c u) (f g : Pinned B.G)
   · exact (emptyFee 1 o1).not_gt a
   · exact (emptyFee 3 o3).not_gt a
 
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

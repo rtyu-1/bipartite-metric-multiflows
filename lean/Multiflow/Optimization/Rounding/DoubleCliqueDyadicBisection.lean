@@ -5,9 +5,9 @@ import Multiflow.Optimization.Pricing.AlgorithmArithmeticSparse
 Each step halves an interval width, adds it to the lower endpoint, and
 compares the resulting midpoint with the coordinate. -/
 
-namespace Karzanov.DoubleClique.BitRounding.Bisection
+namespace Multiflow.DoubleClique.BitRounding.Bisection
 
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 
 /-- A state consists of the lower endpoint and the width. -/
 def step (x : ℚ) (b : ℚ × ℚ) : Work (ℚ × ℚ) :=
@@ -151,4 +151,4 @@ theorem intermediate_bits (x : ℚ) (hx : 0 ≤ x) (h8 : x < 8) (i : ℕ) :
     · linarith
     · linarith
 
-end Karzanov.DoubleClique.BitRounding.Bisection
+end Multiflow.DoubleClique.BitRounding.Bisection

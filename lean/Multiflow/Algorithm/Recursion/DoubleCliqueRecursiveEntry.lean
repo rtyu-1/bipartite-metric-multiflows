@@ -6,7 +6,7 @@ import Multiflow.Model.Duality.DoubleCliquePinnedMinMax
 /-! Consequence of the three failed split tests on a loopless all-unit core.
 The natural-root fork theorem and pinned duality are proved in the imported
 modules. No grid-existence assumption enters the transition. -/
-namespace Karzanov.DoubleClique.Island.ForkCoreScan
+namespace Multiflow.DoubleClique.Island.ForkCoreScan
 
 open EdgePriceQuery PositiveEdgeStep
 
@@ -82,4 +82,4 @@ theorem dispatch_correct (hn : 2 ≤ n) (hm : 2 ≤ m) (c : Fin G.nE → ℕ) (n
     exact ⟨ord,P.fewer_vertices,P.unitFour normal,fun _ hk =>
       (ForkValueScan.recursive_step W exactW D dual hk chosen).2⟩
 
-end Karzanov.DoubleClique.Island.ForkCoreScan
+end Multiflow.DoubleClique.Island.ForkCoreScan

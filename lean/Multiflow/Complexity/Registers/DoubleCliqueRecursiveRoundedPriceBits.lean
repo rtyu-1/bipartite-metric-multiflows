@@ -9,9 +9,9 @@ graph passed to each individual call. The cold and growth trajectories,
 including the transition Newton solve, are bounded uniformly even when
 their objectives were constructed by a batch or single-edge probe. -/
 
-namespace Karzanov.DoubleClique.OptimizedPricing.RecursiveRoundedPriceBits
+namespace Multiflow.DoubleClique.OptimizedPricing.RecursiveRoundedPriceBits
 
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 open SparseNewton SparseNewton.Barrier SparseNewton.Barrier.RoundedSchedule
 open Island Island.EdgePriceQuery
 open private objective_budget from Multiflow.Optimization.Pricing.DoubleCliqueBoundedQuery
@@ -31,14 +31,14 @@ private theorem cg_mono {x q : Vec (dim G)} {u w : ℕ} (uw : u≤w) (h : CGTrac
   dsimp only
   intro live
   have t := h j hj live
-  have bound : Karzanov.AlgorithmArithmeticCG.TraceBits.traceBits (dim G) (dim G)
-      (systemBits (rows G).length u) ≤ Karzanov.AlgorithmArithmeticCG.TraceBits.traceBits
+  have bound : Multiflow.AlgorithmArithmeticCG.TraceBits.traceBits (dim G) (dim G)
+      (systemBits (rows G).length u) ≤ Multiflow.AlgorithmArithmeticCG.TraceBits.traceBits
       (dim G) (dim G) (systemBits (rows G).length w) := by
-    unfold Karzanov.AlgorithmArithmeticCG.TraceBits.traceBits Karzanov.AlgorithmArithmeticCG.TraceBits.reserve
-      Karzanov.AlgorithmArithmeticCG.TraceBits.denominatorBits Karzanov.AlgorithmArithmeticCG.TraceBits.productBits
-      Karzanov.AlgorithmArithmeticCG.TraceBits.searchBits Karzanov.AlgorithmArithmeticCG.TraceBits.increment
-      Karzanov.AlgorithmArithmeticCG.TraceBits.normBits Karzanov.AlgorithmArithmeticCG.TraceBits.residualBits
-      Karzanov.AlgorithmArithmeticCG.TraceBits.solutionBits systemBits
+    unfold Multiflow.AlgorithmArithmeticCG.TraceBits.traceBits Multiflow.AlgorithmArithmeticCG.TraceBits.reserve
+      Multiflow.AlgorithmArithmeticCG.TraceBits.denominatorBits Multiflow.AlgorithmArithmeticCG.TraceBits.productBits
+      Multiflow.AlgorithmArithmeticCG.TraceBits.searchBits Multiflow.AlgorithmArithmeticCG.TraceBits.increment
+      Multiflow.AlgorithmArithmeticCG.TraceBits.normBits Multiflow.AlgorithmArithmeticCG.TraceBits.residualBits
+      Multiflow.AlgorithmArithmeticCG.TraceBits.solutionBits systemBits
     gcongr
   exact ⟨fun i => (t.matvec i).widen bound,⟨fun i => (t.inner.product i).widen bound,
     fun xs hx => (t.inner.partialSum xs hx).widen bound⟩,⟨fun i => (t.norm.product i).widen bound,
@@ -174,7 +174,7 @@ theorem bank_query (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) (unit : ∀ i,c 
   split <;> first | exact unit _ | decide
 
 
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open private fits_of_bits from Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedNewtonTrace
 open private start_centered from Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedPricingWork
 
@@ -223,15 +223,15 @@ theorem sparse_registers (G : Network n m) (hn : 0<n) (hm : 0<m) (c : Fin G.nE �
     let T := H+((rows G).length+1)*(3*(H+1)+10)+2
     let op := Newton.realize (cgRows G x)
     let b := (Newton.rhs (cgRows G x) q).value
-    let v := (Karzanov.AlgorithmArithmeticCG.TraceBits.run op b k).p
-    let K := Karzanov.AlgorithmArithmeticCG.TraceBits.searchBits (dim G) (dim G) (systemBits (rows G).length H)
+    let v := (Multiflow.AlgorithmArithmeticCG.TraceBits.run op b k).p
+    let K := Multiflow.AlgorithmArithmeticCG.TraceBits.searchBits (dim G) (dim G) (systemBits (rows G).length H)
     let sq := (times (slack r x) (slack r x)).value
     let w := (quotient (gather v r.terms 0).value sq).value
     let v' := (Newton.realize (rs.take u) v).value
     let V := ((rows G).length+1)*(4+3*(K+1)+2*(3*(H+1)+6))+1
     (Fits T (-q[j.val]) ∧ Fits T (gather x (r.terms.take t) 0).value ∧ Fits T s ∧ Fits T inv ∧
       Fits T y[j.val] ∧ Fits T (scatter inv (r.terms.take t) y).value[j.val]) ∧
-    Karzanov.AlgorithmArithmeticCG.TraceBits.DotTrace b b
+    Multiflow.AlgorithmArithmeticCG.TraceBits.DotTrace b b
       ((3*systemBits (rows G).length H+1)*(dim G+1)) ∧
     (Fits V (gather v (r.terms.take t) 0).value ∧ Fits V sq ∧ Fits V w ∧ Fits V v'[j.val] ∧
       Fits V (scatter w (r.terms.take t) v').value[j.val]) := by
@@ -240,4 +240,4 @@ theorem sparse_registers (G : Network n m) (hn : 0<n) (hm : 0<m) (c : Fin G.nE �
     pricing_cg_initial_dot G x q _ dimle hx hq,
     pricing_cg_hessian_bits G x q _ k inside dimle hx hq hk r hr u t j⟩
 
-end Karzanov.DoubleClique.OptimizedPricing.RecursiveRoundedPriceBits
+end Multiflow.DoubleClique.OptimizedPricing.RecursiveRoundedPriceBits

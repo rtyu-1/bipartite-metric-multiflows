@@ -5,7 +5,7 @@ import Mathlib.Tactic.FieldSimp
 
 /-! The search directions of exact rational conjugate gradients build a
 strictly increasing subspace until the system residual vanishes. -/
-namespace Karzanov.AlgorithmArithmeticCG
+namespace Multiflow.AlgorithmArithmeticCG
 
 open Submodule
 variable {d : Nat}
@@ -129,4 +129,4 @@ theorem Flag.next {A : Operator d} (H : SPD A) {U : Submodule ℚ (Space d)} {r 
     rw [map_add,map_smul]
     exact W'.add_mem (grow_old W _ (F.image _ hu)) (W'.smul_mem t apW')
 
-end Karzanov.AlgorithmArithmeticCG
+end Multiflow.AlgorithmArithmeticCG

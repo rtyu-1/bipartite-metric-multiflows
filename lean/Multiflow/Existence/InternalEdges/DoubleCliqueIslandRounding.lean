@@ -3,7 +3,7 @@ import Multiflow.Existence.Reassembly.DoubleCliquePhysicalShares
 import Multiflow.Algorithm.FlowAssembly.DoubleCliqueLocalColors
 
 /-! From the exact physical half-share tests to integral island routings. -/
-namespace Karzanov.DoubleClique.CutParity
+namespace Multiflow.DoubleClique.CutParity
 open Island
 
 variable {n m p q : ℕ} (G : Network n m) (c : Fin G.nE → ℕ)
@@ -97,4 +97,4 @@ theorem pure_integer_of_tests (two : EulerBound 2 2 1)
   rw [pooledValue_id]
   linarith
 
-end Karzanov.DoubleClique.CutParity
+end Multiflow.DoubleClique.CutParity

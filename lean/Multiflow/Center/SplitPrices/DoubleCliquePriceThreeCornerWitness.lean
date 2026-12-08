@@ -3,9 +3,9 @@ import Multiflow.Center.SplitPrices.DoubleCliquePriceThreeCornerTurns
 /-! A natural-end third corner always produces a genuine dual blocker
 on the original vertex set. Only the first two integral slack levels
 can obstruct the three specified simultaneous capacity reductions. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 noncomputable section
 open scoped Classical
 open Finset CenterSplit PriceFour
@@ -100,4 +100,4 @@ theorem third_corner_blocker (dual : ∀ H : Network n m, PinnedDuality H)
     exact_mod_cast h
 
 end
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

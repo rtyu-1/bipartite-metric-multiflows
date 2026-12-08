@@ -3,7 +3,7 @@ import Multiflow.Model.Networks.DoubleCliqueModel
 /-! Property P for the demand graph consisting of two disjoint cliques.
 The calculation applies directly to the maximal stable sets in Hirai's
 fractionality theorem. -/
-namespace Karzanov.DoubleClique.SameColourPacking
+namespace Multiflow.DoubleClique.SameColourPacking
 
 variable {n m : ℕ}
 
@@ -83,4 +83,4 @@ theorem propertyP (hn : 0<n) (hm : 0<m) {A B C : Set (Terminal n m)}
   all_goals
     constructor <;> ext x <;> cases x <;>
       simp [crossPair] <;> simp_all <;> aesop
-end Karzanov.DoubleClique.SameColourPacking
+end Multiflow.DoubleClique.SameColourPacking

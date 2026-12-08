@@ -3,7 +3,7 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorTwoCornerBounds
 
 /-! Lift the finite two-half corner certificate across all changes of
 root names and both orientations of the complete bipartite metric. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice.JointCheck
+namespace Multiflow.DoubleClique.Island.ExteriorPrice.JointCheck
 open CornerCheck SingleArm
 variable {n m a b : ℕ}
 
@@ -30,4 +30,4 @@ theorem mapped_corner_check (e : LabelMap n m a b) (s c : Terminal n m) (U : Tri
   rw [mapped_bound]
   simp only [e.root,LabelMap.triple,e.distance]
 
-end Karzanov.DoubleClique.Island.ExteriorPrice.JointCheck
+end Multiflow.DoubleClique.Island.ExteriorPrice.JointCheck

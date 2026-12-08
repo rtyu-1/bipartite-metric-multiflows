@@ -2,7 +2,7 @@ import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedFrozenCatalog
 
 /-! Each frozen edge pin is priced once. Only the terminal candidates on
 the selected component's incident edges enter the anchored site search. -/
-namespace Karzanov.DoubleClique.Island.RoundedFrozenCatalog
+namespace Multiflow.DoubleClique.Island.RoundedFrozenCatalog
 open EdgePriceQuery CutParity Frozen
 open Frozen.IncidentSites (candidate_length)
 open private measured pinIndex fromPins from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedFrozenCatalog
@@ -57,4 +57,4 @@ theorem prepare_work (B : Frozen.Instance n m) (hn : 0<n) (hm : 0<m) (conn : Con
     intro i _
     rw [Vector.getElem_ofFn]
 
-end Karzanov.DoubleClique.Island.RoundedFrozenCatalog
+end Multiflow.DoubleClique.Island.RoundedFrozenCatalog

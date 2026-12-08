@@ -6,7 +6,7 @@ import Mathlib.Tactic.Zify
 /-! A dimension-only soft bound for polynomial-height starting bases.
 The inverse numerator and determinant bounds follow from the physical
 input matrix; they need not be provided separately. -/
-namespace Karzanov.Algorithm.ArithmeticCone
+namespace Multiflow.Algorithm.ArithmeticCone
 open Matrix
 variable {p : Nat}
 
@@ -15,7 +15,7 @@ private theorem det_bits (M : Mat p) {a h : Nat} (shape : p≤2^h) (entries : He
   have f : p.factorial≤(2^h)^p :=
     (Nat.factorial_le_pow p).trans (Nat.pow_le_pow_left shape _)
   calc
-    _ ≤ (p.factorial:ℤ)*((2:ℤ)^a)^p := Karzanov.AlgorithmArithmeticCG.det_height M _ entries
+    _ ≤ (p.factorial:ℤ)*((2:ℤ)^a)^p := Multiflow.AlgorithmArithmeticCG.det_height M _ entries
     _ ≤ ((2:ℤ)^h)^p*((2:ℤ)^a)^p := mul_le_mul_of_nonneg_right (by exact_mod_cast f) (by positivity)
     _ = _ := by rw [←mul_pow,←pow_add,←pow_mul];congr 1;ring
 
@@ -74,4 +74,4 @@ theorem Output.dimension_cost (f : Frame p) (x : Coords p) (out : Output f x)
     (Nat.add_le_add_left (Nat.mul_le_mul_right h rounds) a) (Nat.add_le_add_left rounds E)
   exact (cost.trans (Nat.add_le_add_left (Nat.mul_le_mul_right _ rounds) 1)).trans (budget_simplify p a h)
 
-end Karzanov.Algorithm.ArithmeticCone
+end Multiflow.Algorithm.ArithmeticCone

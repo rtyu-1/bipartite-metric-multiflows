@@ -4,7 +4,7 @@ import Multiflow.Algorithm.LineMetrics.DoubleCliqueLineDecomposition
 of the two signed edge flows can be added and subtracted. When their
 edge parities agree, their two half-combinations give integral physical
 path stocks under the original shared capacities. -/
-namespace Karzanov.DoubleClique.LineFlow
+namespace Multiflow.DoubleClique.LineFlow
 
 noncomputable section
 open Finset
@@ -146,4 +146,4 @@ theorem integral_of_two_coordinates (c : E G → ℕ) (p q : V G → ℝ)
   exact high.trans reward
 
 end
-end Karzanov.DoubleClique.LineFlow
+end Multiflow.DoubleClique.LineFlow

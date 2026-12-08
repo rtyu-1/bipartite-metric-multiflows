@@ -3,7 +3,7 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueConeFirstForkWork
 
 /-! Amortized frozen-batch selection, fork probes and physical scan overhead
 across the short, positive cone in the original arithmetic input size. -/
-namespace Karzanov.DoubleClique.FrozenBatchRate
+namespace Multiflow.DoubleClique.FrozenBatchRate
 open Island Island.FrozenBatchSelector Island.PositiveSweepWork GeneratorChannels
 open private allowance_mono from Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveSweepWork
 open private dims from Multiflow.Complexity.Arithmetic.DoubleCliqueConeFirstForkWork
@@ -105,4 +105,4 @@ theorem cone_budget (G : Network n m) :
   have edges : G.nE≤N := by dsimp [N,inputSize];omega
   exact (Nat.mul_le_mul edges per).trans_eq (by unfold coefficient; ring)
 
-end Karzanov.DoubleClique.FrozenBatchRate
+end Multiflow.DoubleClique.FrozenBatchRate

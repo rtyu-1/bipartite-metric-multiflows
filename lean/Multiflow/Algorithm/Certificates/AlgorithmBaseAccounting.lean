@@ -2,7 +2,7 @@ import Multiflow.Algorithm.Certificates.AlgorithmBase
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 
-namespace Karzanov.AlgorithmBase
+namespace Multiflow.AlgorithmBase
 open Gamma
 variable {G : Instance}
 
@@ -100,4 +100,4 @@ theorem six_eq {p q : Bool → Fin 3 → Nat} (leq : ∀ b i,p b i≤q b i)
   have ix : i=0 ∨ i=1 ∨ i=2 := by fin_cases i <;> decide
   rcases ix with rfl|rfl|rfl <;> cases b <;> omega
 
-end Karzanov.AlgorithmBase
+end Multiflow.AlgorithmBase

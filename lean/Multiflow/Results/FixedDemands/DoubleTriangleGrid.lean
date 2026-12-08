@@ -4,7 +4,7 @@ import Multiflow.Model.Duality.GammaRecovery
 The fifteen-pair objective in `Gamma` is twice the unscaled metric value.
 All grid implications below preserve the denominator of each physical path. -/
 
-namespace Karzanov.Gamma
+namespace Multiflow.Gamma
 
 open SaturatedTerminals
 
@@ -117,9 +117,9 @@ theorem fixedGrid_of_stem_optimum {G : Instance} {k : ℕ} (feas : G.Fractionall
   obtain ⟨H, ok, score⟩ := (fixed_iff_stem_score G).mp feas
   exact fixedGrid_of_stem_target F valid (score ▸ best H ok) grid
 
-end Karzanov.Gamma
+end Multiflow.Gamma
 
-namespace Karzanov
+namespace Multiflow
 
 /-- Uniform denominator for prescribed demands on the original six-terminal
 physical graphs. The integers in the stock are path-weight numerators. -/
@@ -220,4 +220,4 @@ theorem fixedTriangle_joint_exact (lower : FixedTriangleLower) (half : DoubleTri
   have bound := lower (k*2) (by omega) (fixedTriangle_double_of_joint hk.2)
   omega
 
-end Karzanov
+end Multiflow

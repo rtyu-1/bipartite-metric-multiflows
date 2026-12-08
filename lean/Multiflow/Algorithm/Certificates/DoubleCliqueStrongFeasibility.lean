@@ -3,7 +3,7 @@ import Multiflow.Optimization.Rounding.DoubleCliqueRepairRound
 
 /-! Eliminate the signed-anchor, column-reader and correction subroutines
 from nonnegative feasibility for an integral equality system. -/
-namespace Karzanov.DoubleClique.StrongFeasibility
+namespace Multiflow.DoubleClique.StrongFeasibility
 open Matrix KernelSnap SignProtection AlgorithmArithmeticCG
 variable {E d : ℕ}
 
@@ -76,4 +76,4 @@ def feasiblePoint (C : ZMatrix E d) (b : Fin E → ℚ)
     (feasible : ∃ z, (rational C).mulVec z=b ∧ ∀ i, 0 ≤ z i) :
     Answer (rational C) b d := solveRhs C (maxEntry C) (entry_le C) b feasible
 
-end Karzanov.DoubleClique.StrongFeasibility
+end Multiflow.DoubleClique.StrongFeasibility

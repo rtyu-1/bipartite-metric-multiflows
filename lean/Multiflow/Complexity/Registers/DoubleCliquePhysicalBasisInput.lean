@@ -1,6 +1,6 @@
 import Multiflow.Complexity.Registers.DoubleCliquePhysicalBasisExecution
 
-namespace Karzanov.DoubleClique.PhysicalBasisExecution
+namespace Multiflow.DoubleClique.PhysicalBasisExecution
 
 open CapacityRays GeneratorAssembly ProjectionArithmeticExecution
 open StreamingPivotExecution (Bounded)
@@ -246,4 +246,4 @@ theorem original :
   exact atWidth hn hm G t even cap room small graph regs
     ((by unfold S InputPolynomial.input; omega : G.nE≤S).trans le)
 
-end Karzanov.DoubleClique.PhysicalBasisExecution
+end Multiflow.DoubleClique.PhysicalBasisExecution

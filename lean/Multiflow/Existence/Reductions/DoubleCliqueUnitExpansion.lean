@@ -9,7 +9,7 @@ import Mathlib.Tactic.FieldSimp
 /-! Expand an integer-capacity edge into distinguishable parallel unit
 edges. A zero-capacity edge keeps one inactive copy, so choosing a copy
 of every edge is possible even before discarding zero-weight paths. -/
-namespace Karzanov.DoubleClique.UnitExpansion
+namespace Multiflow.DoubleClique.UnitExpansion
 
 variable {n m : ℕ} (G : Network n m) (c : Fin G.nE → ℕ)
 
@@ -282,4 +282,4 @@ theorem eulerBound_of_unit {k : ℕ}
   intro H d even
   exact gridOpt_project H d (unit _ _ (cap_le_one H d) (innerEuler H d even))
 
-end Karzanov.DoubleClique.UnitExpansion
+end Multiflow.DoubleClique.UnitExpansion

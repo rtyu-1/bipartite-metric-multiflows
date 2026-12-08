@@ -5,7 +5,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueLocalRecoveryOccurrence
 /-! Real sleeve profiles passing the simultaneous component tests give a
 single family of actual classified local stocks and a matching of all
 individual physical sleeve ends. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery
+namespace Multiflow.DoubleClique.CutParity.Recovery
 open scoped Classical
 
 open Island Island.PortGeometry Island.SignedRows LocalStocks
@@ -221,4 +221,4 @@ theorem integral_routed_stocks (hn : 2 ≤ n) (hm : 2 ≤ m) (dual : ∀ H : Net
   change 0 < ((H U).get i).2 / 2 at pos
   linarith
 
-end Karzanov.DoubleClique.CutParity.Recovery
+end Multiflow.DoubleClique.CutParity.Recovery

@@ -4,7 +4,7 @@ import Multiflow.Algorithm.Certificates.DoubleCliqueOutputCheck
 /-! Index each accepted local path occurrence by its submitted row and
 copy position. Rebase these same entries to their physical component,
 preserving their capacities, tight stubs and endpoint classifications. -/
-namespace Karzanov.DoubleClique.Island.Frozen
+namespace Multiflow.DoubleClique.Island.Frozen
 
 open CutParity CutParity.Restriction CutParity.Recovery LocalStocks PortGeometry GeneratorAssembly
 open private rebase_class from Multiflow.Algorithm.FlowAssembly.DoubleCliqueRoutedStocks
@@ -113,4 +113,4 @@ theorem Report.accepted (c : Fin G.nE → ℕ) (r : Report G) (ok : r.check c = 
   obtain ⟨ps,parse,opt,_⟩ := OutputCheck.check_sound _ _ _ _ _ _ ok
   simpa [Report.counts,parse] using And.intro parse opt
 
-end Karzanov.DoubleClique.Island.Frozen
+end Multiflow.DoubleClique.Island.Frozen

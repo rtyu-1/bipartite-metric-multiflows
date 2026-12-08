@@ -6,7 +6,7 @@ import Multiflow.Complexity.Pricing.DoubleCliquePricingRunWrites
 /-! On a warm frame, read the fork tests followed by the positive-edge
 selector exactly when the fork tests miss. The same list includes stages
 after a cleanup restarts with a shorter worklist. -/
-namespace Karzanov.DoubleClique.Island.RoundedRankedWarm
+namespace Multiflow.DoubleClique.Island.RoundedRankedWarm
 open RoundedWarmBatchGrid GeneratorRootBits RecursiveInputRegisters
 open SelectorPriceVisits (Query)
 open ForkValueScan ForkGridPhase PersistentForkLoop FrozenEdgeArchive OptimizedPricing
@@ -113,4 +113,4 @@ theorem original :
   obtain ⟨x,_,inside⟩ := List.mem_flatMap.mp used
   exact (all ha hb G c).2 root first history (classified f x q inside)
 
-end Karzanov.DoubleClique.Island.RoundedRankedWarm
+end Multiflow.DoubleClique.Island.RoundedRankedWarm

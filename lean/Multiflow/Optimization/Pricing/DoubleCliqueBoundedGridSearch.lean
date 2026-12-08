@@ -5,7 +5,7 @@ import Multiflow.Optimization.Rounding.DoubleCliqueGridEncoding
 residual edge capacities and the unfilled reward must stay nonnegative.
 Only positive multiplicities are explored. The number of levels is bounded
 by the target reward in grid units. -/
-namespace Karzanov.DoubleClique.BoundedGridSearch
+namespace Multiflow.DoubleClique.BoundedGridSearch
 open GeneratorAssembly Island.EdgePriceQuery RawPaths
 variable {n m k : ℕ} {G : Network n m}
 
@@ -331,4 +331,4 @@ theorem unit_limits (hk : 0 < k) (c : Fin G.nE → ℕ) (unit : ∀ e, c e ≤ 1
   · exact (compact_length _).trans ((unit_options c unit k _).trans
       (Nat.mul_le_mul_left k (SimpleRouteEnumeration.routes_length G)))
 
-end Karzanov.DoubleClique.BoundedGridSearch
+end Multiflow.DoubleClique.BoundedGridSearch

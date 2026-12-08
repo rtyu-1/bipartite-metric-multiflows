@@ -3,7 +3,7 @@ import Multiflow.Center.AdjacentVertices.DoubleStarExteriorRows
 
 /-! The three chord pairings at a one-arm star in the order used by the
 certificate. The four-slot tables allow either order of the two outer leaves. -/
-namespace Karzanov.DoubleClique.DoubleStarExterior
+namespace Multiflow.DoubleClique.DoubleStarExterior
 open Island Island.ExteriorPrice Island.ExteriorPrice.SingleArm DoubleStarWitness
 variable {n m : ℕ}
 
@@ -58,4 +58,4 @@ theorem remainingFee (i : Fin 3) (flip : Bool) (r u a b z : Site n m) :
     if_neg neq.2.2,show ports i flip 1 = SingleArm.port i from rfl,if_pos rfl,add_zero]
   rfl
 
-end Karzanov.DoubleClique.DoubleStarExterior
+end Multiflow.DoubleClique.DoubleStarExterior

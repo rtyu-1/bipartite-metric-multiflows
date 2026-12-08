@@ -5,7 +5,7 @@ import Mathlib.Analysis.Asymptotics.Defs
 /-! Read the discrete arithmetic certificate as a real nine-halves bound.
 The hidden constant is independent of the network, the two terminal arities
 and the capacities. Families may vary all three. -/
-namespace Karzanov.DoubleClique.ClassifiedOriginal
+namespace Multiflow.DoubleClique.ClassifiedOriginal
 open Asymptotics
 variable {n m : ℕ}
 
@@ -69,4 +69,4 @@ theorem generalWith_isBigO {ι : Type*} (filter : Filter ι) (n m : ι→ℕ)
   have cost : ((generalWith (solve i) (G i) (c i)).toCharges.ops:ℝ)≤totalBudget C e (G i) := by exact_mod_cast run
   simpa only [Nat.cast_mul,Nat.cast_ofNat] using cost.trans (totalBudget_real C e (G i))
 
-end Karzanov.DoubleClique.ClassifiedOriginal
+end Multiflow.DoubleClique.ClassifiedOriginal

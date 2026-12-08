@@ -7,18 +7,18 @@ import Multiflow.Complexity.Registers.DoubleCliqueSupportTableBits
 Both least-squares readers clear denominators with factors fixed by their
 integer matrices. Consequently an old denominator enters the new one once. -/
 
-namespace Karzanov.DoubleClique.ProtectedReaderBits
+namespace Multiflow.DoubleClique.ProtectedReaderBits
 
 open Matrix Finset KernelSnap SignProtection RepairStateBits
-open Karzanov.AlgorithmArithmeticCG (coordinates)
-open private Karzanov.DoubleClique.SignReader.extract
-  Karzanov.DoubleClique.SignReader.extract_spec
-  Karzanov.DoubleClique.SignReader.protectedColumns from Multiflow.Complexity.Rounding.DoubleCliqueSignReader
-open private Karzanov.DoubleClique.RepairStateBits.plus
-  Karzanov.DoubleClique.RepairStateBits.times from Multiflow.Complexity.Rounding.DoubleCliqueRepairStateBits
-open private Karzanov.DoubleClique.SignProtection.Reader.U
-  Karzanov.DoubleClique.SignProtection.Reader.height
-  Karzanov.DoubleClique.SignProtection.rebase_eq from Multiflow.Optimization.FlowRecovery.DoubleCliqueSignProtection
+open Multiflow.AlgorithmArithmeticCG (coordinates)
+open private Multiflow.DoubleClique.SignReader.extract
+  Multiflow.DoubleClique.SignReader.extract_spec
+  Multiflow.DoubleClique.SignReader.protectedColumns from Multiflow.Complexity.Rounding.DoubleCliqueSignReader
+open private Multiflow.DoubleClique.RepairStateBits.plus
+  Multiflow.DoubleClique.RepairStateBits.times from Multiflow.Complexity.Rounding.DoubleCliqueRepairStateBits
+open private Multiflow.DoubleClique.SignProtection.Reader.U
+  Multiflow.DoubleClique.SignProtection.Reader.height
+  Multiflow.DoubleClique.SignProtection.rebase_eq from Multiflow.Optimization.FlowRecovery.DoubleCliqueSignProtection
 
 variable {E d : ℕ}
 private abbrev applyReader (C : ZMatrix E d) (v : Fin E → ℚ) :=
@@ -39,14 +39,14 @@ private theorem sum_den {ι : Type*} (s : Finset ι) (f : ι → ℚ) (D : ℕ)
   | empty => simp
   | @insert i s hi ih =>
     rw [Finset.sum_insert hi]
-    exact Karzanov.DoubleClique.RepairStateBits.plus (div i (mem_insert_self ..))
+    exact Multiflow.DoubleClique.RepairStateBits.plus (div i (mem_insert_self ..))
       (ih (fun j hj => div j (mem_insert_of_mem hj)))
 
 private theorem int_mat_den (C : ZMatrix E d) (y : Fin d → ℚ) (D : ℕ)
     (h : ∀ j, (y j).den ∣ D) (e : Fin E) : ((rational C).mulVec y e).den ∣ D := by
   apply sum_den _ _ D
   intro j _
-  have b := Karzanov.DoubleClique.RepairStateBits.times (dvd_refl ((C e j :ℚ).den)) (h j)
+  have b := Multiflow.DoubleClique.RepairStateBits.times (dvd_refl ((C e j :ℚ).den)) (h j)
   simpa [rational] using b
 
 def extractBits (E d : ℕ) := E * CompactRecoveryBits.weightBits E d 0
@@ -58,7 +58,7 @@ private theorem extract_factor (C : ZMatrix E d) (unit : ∀ i j, |C i j|≤1) :
     ∃ S : ℕ, 0<S ∧ S ≤ 2^(extractBits E d) ∧
       ∀ (y : Fin E → ℚ) (D : ℕ), (∀ i, (y i).den ∣ D) →
         ∀ j, (applyReader C y j).den ∣ D*S := by
-  obtain ⟨U,act,_,_,_⟩ := Karzanov.DoubleClique.SignReader.extract_spec C 1 (by exact_mod_cast unit)
+  obtain ⟨U,act,_,_,_⟩ := Multiflow.DoubleClique.SignReader.extract_spec C 1 (by exact_mod_cast unit)
   let basis (e : Fin E) (i : Fin E) : ℕ := if i=e then 1 else 0
   have col (e : Fin E) : (fun i => (basis e i : ℚ)) = Pi.single e 1 := by
     funext i; by_cases h : i=e <;> simp [basis,h,Pi.single_apply]
@@ -89,7 +89,7 @@ private theorem extract_factor (C : ZMatrix E d) (unit : ∀ i j, |C i j|≤1) :
   apply sum_den _ _ (D*T)
   intro i _
   rw [Nat.mul_comm D T]
-  exact Karzanov.DoubleClique.RepairStateBits.times
+  exact Multiflow.DoubleClique.RepairStateBits.times
     ((share i j).trans (Finset.dvd_prod_of_mem S (Finset.mem_univ i))) (hy i)
 
 def readerBits (E d : ℕ) := extractBits E d + extractBits E d
@@ -100,9 +100,9 @@ theorem read_factor (C : ZMatrix E d) (unit : ∀ e j, |C e j|≤1) (I : Finset 
     ∃ T : ℕ, 0<T ∧ T ≤ 2^(readerBits E d) ∧
       ∀ (y : Fin E → ℚ) (D : ℕ), (∀ i, (y i).den ∣ D) →
         ∀ j : Fin d, (coordinates (SignReader.readWork C I y).value j).den ∣ D*T := by
-  let P := Karzanov.DoubleClique.SignReader.protectedColumns C I
+  let P := Multiflow.DoubleClique.SignReader.protectedColumns C I
   have hp (e j) : |P e j| ≤ 1 := by by_cases h : j∈I <;>
-    simp [P,Karzanov.DoubleClique.SignReader.protectedColumns,h,unit]
+    simp [P,Multiflow.DoubleClique.SignReader.protectedColumns,h,unit]
   obtain ⟨S,Spos,SB,first⟩ := extract_factor P hp
   obtain ⟨V,Vpos,VB,second⟩ := extract_factor C unit
   refine ⟨S*V,Nat.mul_pos Spos Vpos,(Nat.mul_le_mul SB VB).trans_eq (pow_add ..).symm,?_⟩
@@ -114,7 +114,7 @@ theorem read_factor (C : ZMatrix E d) (unit : ∀ e j, |C e j|≤1) (I : Finset 
   have hr (e : Fin E) : (residual e).den ∣ D*S := by
     change (y e-(rational C).mulVec a e).den ∣ _
     rw [sub_eq_add_neg]
-    exact Karzanov.DoubleClique.RepairStateBits.plus ((hy e).trans (dvd_mul_right D S))
+    exact Multiflow.DoubleClique.RepairStateBits.plus ((hy e).trans (dvd_mul_right D S))
       (by simpa using int_mat_den C a (D*S) ha e)
   have hb := second residual (D*S) hr
   have result : coordinates (SignReader.readWork C I y).value =
@@ -124,7 +124,7 @@ theorem read_factor (C : ZMatrix E d) (unit : ∀ e j, |C e j|≤1) (I : Finset 
     simp only [SignReader.readWork,read,Fin.getElem_fin,Vector.getElem_ofFn,vread,coordinates]
     rfl
   rw [result,←Nat.mul_assoc]
-  exact Karzanov.DoubleClique.RepairStateBits.plus ((ha j).trans (dvd_mul_right _ _)) (hb j)
+  exact Multiflow.DoubleClique.RepairStateBits.plus ((ha j).trans (dvd_mul_right _ _)) (hb j)
 
 
 def amplitudeBits (E d M : ℕ) := (2+d*SignReader.height E d M).size
@@ -153,8 +153,8 @@ theorem rebase_growth (C : ZMatrix E d) (unit : ∀ e j, |C e j| ≤ 1)
       simp only [rebase,rebaseTable,R,SignReader.build_apply,Fin.getElem_fin,Vector.getElem_ofFn]
       rfl
     rw [eq,sub_eq_add_neg]
-    exact Karzanov.DoubleClique.RepairStateBits.plus
-      ((Karzanov.DoubleClique.RepairStateBits.plus (hx.common j) (by simpa using mask j)).trans (dvd_mul_right D T))
+    exact Multiflow.DoubleClique.RepairStateBits.plus
+      ((Multiflow.DoubleClique.RepairStateBits.plus (hx.common j) (by simpa using mask j)).trans (dvd_mul_right D T))
       (us j)
   · intro j
     have mag : magnitude I x ≤ (2:ℚ)^A := peak_le (by positivity) (fun i _ => hx.magnitude i)
@@ -207,7 +207,7 @@ private theorem advance_property (C : Matrix (Fin E) (Fin d) ℚ) (I : Finset (F
     (P : Vec d → Prop) (wide : P x) (narrow : P (rebase (R ()) x))
     (step : ∀ a ha ep, (a=x ∨ a=rebase (R ()) x) → P (repair a ha ep).point) :
     P (pointAfter (advance C I x K H h0 scale R repair pos hold)) := by
-  let pre : Karzanov.AlgorithmArithmeticCG.BoundedWork (Vector ℚ d) 0 :=
+  let pre : Multiflow.AlgorithmArithmeticCG.BoundedWork (Vector ℚ d) 0 :=
     if 4*K*error I x < magnitude I x then ⟨Vector.ofFn x,0,le_rfl⟩ else ⟨rebaseTable (R ()) x,0,le_rfl⟩
   let a := fun i : Fin d => pre.value[i]
   have which : a=x ∨ a=rebase (R ()) x := by
@@ -329,9 +329,9 @@ private theorem drive_stored (C : ZMatrix E d) (M : ℕ) (sm : ∀ e j, |C e j|�
         simpa only [Nat.add_mul,Nat.one_mul,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm,S',L'] using nxt
 
 
-open Karzanov.AlgorithmArithmetic.InitialCentral.SparseNewton (Entries matrix)
-open Karzanov.AlgorithmArithmeticCG (Fits)
-open private Karzanov.DoubleClique.RepairWithAuxiliary.sparseTrial from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairWithAuxiliary
+open Multiflow.AlgorithmArithmetic.InitialCentral.SparseNewton (Entries matrix)
+open Multiflow.AlgorithmArithmeticCG (Fits)
+open private Multiflow.DoubleClique.RepairWithAuxiliary.sparseTrial from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairWithAuxiliary
 
 /-- Width expected of the trial oracle only on the real integer mesh
 constructed by the current compact system. -/
@@ -340,7 +340,7 @@ def TrialBound (C : ZMatrix E d) (cells : Entries E d) (same : rational C = matr
   let K := StrongFeasibility.scale E d M
   let Q := RepairRound.grid d K
   ∀ q hQ qb hf, (∀ i, (q i).den ∣ Q) → ∀ j : Fin d, Fits L
-    (Karzanov.DoubleClique.RepairWithAuxiliary.sparseTrial C cells same oracle q Q hQ qb hf).point[j]
+    (Multiflow.DoubleClique.RepairWithAuxiliary.sparseTrial C cells same oracle q Q hQ qb hf).point[j]
 
 def denIncrement (E d M L : ℕ) :=
   readerBits E d+d*RepairStateBits.snapBits E d (M+1).size L
@@ -522,9 +522,9 @@ theorem physical_repair_bits {n p : ℕ} {G : Network n p} (hn : 0<n)
   exact rounded_rhs_stored t.coeff small t.cells same 1 small _ feasible 0
     (stored ▸ RepairNewtonBits.compact_entries hn f) _ rhs
 
-open Karzanov.AlgorithmArithmetic.InitialBox.Projection (gramTable tableProduct coefficients)
-open Karzanov.AlgorithmArithmetic.InitialBox.Physical.ProjectedBasis (selectWork)
-open Karzanov.AlgorithmArithmeticCG.TraceBits (Input)
+open Multiflow.AlgorithmArithmetic.InitialBox.Projection (gramTable tableProduct coefficients)
+open Multiflow.AlgorithmArithmetic.InitialBox.Physical.ProjectedBasis (selectWork)
+open Multiflow.AlgorithmArithmeticCG.TraceBits (Input)
 open private gram_input coeff_fits from Multiflow.Optimization.Rounding.DoubleCliqueRepairAffineRounding
 open private expand expand_at expand_off from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialProjectedBasis
 open private sumFits from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
@@ -570,7 +570,7 @@ theorem rebase_internal_trace (C : ZMatrix E d) (unit : ∀ e j, |C e j|≤1)
     (I : Finset (Fin d)) {x : Vec d} {B A : ℕ} (old : Stored B A x) :
     let y := (rational C).mulVec (masked I x)
     let Y := (0+(A+B)+1)*d
-    let P := Karzanov.DoubleClique.SignReader.protectedColumns C I
+    let P := Multiflow.DoubleClique.SignReader.protectedColumns C I
     let u := applyReader P y
     let X := RepairAffineRounding.coefficientBits E (selected P).rank 0 Y
     let r := y-(rational C).mulVec u
@@ -579,7 +579,7 @@ theorem rebase_internal_trace (C : ZMatrix E d) (unit : ∀ e j, |C e j|≤1)
   obtain ⟨D,dp,db,hx⟩ := old
   let x' := masked I x
   let y := (rational C).mulVec x'
-  let P := Karzanov.DoubleClique.SignReader.protectedColumns C I
+  let P := Multiflow.DoubleClique.SignReader.protectedColumns C I
   let Y := (0+(A+B)+1)*d
   let u := applyReader P y
   let X := RepairAffineRounding.coefficientBits E (selected P).rank 0 Y
@@ -592,11 +592,11 @@ theorem rebase_internal_trace (C : ZMatrix E d) (unit : ∀ e j, |C e j|≤1)
   have first (e) : Fits Y (y e) := sumFits _ _
     (fun j => Fits.product (mat e j) (mask j))
   have firstTr := extract_trace P (fun e j => by by_cases h : j∈I <;>
-    simp [P,Karzanov.DoubleClique.SignReader.protectedColumns,h,unit]) y Y first
+    simp [P,Multiflow.DoubleClique.SignReader.protectedColumns,h,unit]) y Y first
   have residual (e) : Fits (Y+((0+X+1)*d)+1) (y e-(rational C).mulVec u e) := by
     rw [sub_eq_add_neg]
     exact Fits.addends (first e) (Fits.opposite (sumFits _ _
       (fun j => Fits.product (mat e j) (firstTr.output j))))
   exact ⟨first,firstTr,residual,extract_trace C unit _ _ residual⟩
 
-end Karzanov.DoubleClique.ProtectedReaderBits
+end Multiflow.DoubleClique.ProtectedReaderBits

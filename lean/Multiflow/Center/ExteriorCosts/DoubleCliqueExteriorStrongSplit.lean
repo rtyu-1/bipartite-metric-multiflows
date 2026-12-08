@@ -3,9 +3,9 @@ import Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorTailTests
 
 /-! Strengthened split lower bounds on arbitrary rows of a physical star.
 The parity of a chord sum is exactly the parity of the three labels. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice.JointCheck
+namespace Multiflow.DoubleClique.Island.ExteriorPrice.JointCheck
 open SingleArm SitePrice
 open private chord_cyclic from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorFourChord
 open private orders flip test_flip from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorSplitPair
@@ -88,4 +88,4 @@ theorem strongPair_at_ports (S : SingleArm D s) (hn : 3≤n) (hm : 3≤m)
   dsimp only [read]
   omega
 
-end Karzanov.DoubleClique.Island.ExteriorPrice.JointCheck
+end Multiflow.DoubleClique.Island.ExteriorPrice.JointCheck

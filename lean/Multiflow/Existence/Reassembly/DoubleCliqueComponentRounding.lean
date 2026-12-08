@@ -2,7 +2,7 @@ import Multiflow.Existence.Reassembly.DoubleCliqueComponentBalances
 
 /-! Integral optimal stocks on all physical component networks of a priced
 obstruction, assuming real sewing of feasible sleeve shares. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 open Finset CutParity SignedRows
 
@@ -41,4 +41,4 @@ theorem integral_components_of_sewing (hn : 2 ≤ n) (hm : 2 ≤ m)
         ∀ e s, J.stub e = some s → load (F U) e = (d e : ℝ) := by
   exact integral_component_stocks T red blue square (center_owners_of_sewing B T hn hm localDual sew)
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

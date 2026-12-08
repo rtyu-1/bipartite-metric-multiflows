@@ -4,16 +4,16 @@
 
 本指南介绍如何核验本仓库中的 Lean 4 形式化证明，包括：
 
-- 论文定理 3.1 与表 1 中全部终端组规模的分数度分类（`Karzanov.DoubleClique.exact_spectrum`）；
+- 论文定理 3.1 与表 1 中全部终端组规模的分数度分类（`Multiflow.DoubleClique.exact_spectrum`）；
 - 需求图 $K_3+K_3$ 上固定需求的分数度与求解算法（`fixed_triangle_exact` 及 `RoundedFixedTriangle`）；
 - 使用舍入的强多项式算法的正确性、算术运算次数与中间有理数位长界；
 - 附录 C 引理 C.6 中 $366$ 种相邻内点的局部情形的内核枚举验证。
 
-你可以直接在 GitHub 上查阅自动生成的核验日志，也可以在本地从源码完整重编并交互式查询每条定理及其公理。[论文定理 3.1](../paper/pdf/karzanov-en.pdf#page=6) · [主定理源码](../lean/Multiflow/Results/Fractionality/DoubleCliqueExact.lean#L11)
+你可以直接在 GitHub 上查阅自动生成的核验日志，也可以在本地从源码完整重编并交互式查询每条定理及其公理。[论文定理 3.1](../paper/pdf/multiflow-en.pdf#page=6) · [主定理源码](../lean/Multiflow/Results/Fractionality/DoubleCliqueExact.lean#L11)
 
 ## 在 GitHub 上查阅核验报告
 
-在仓库的 **Actions** 页面找到对应提交上运行成功的 **Lean paper release** 工作流，下载名称以 `lean-release-` 开头的核验报告。`commit.txt` 记录本次核验的 Git 提交号。在 `verification.log` 中搜索 `Karzanov.DoubleClique.exact_spectrum:`，可以看到这条定理的证明用了哪些公理。若要查看完整的定理陈述，可运行下文第一组 Lean 查询命令。[论文结论与 Lean 对照](PAPER_TO_LEAN.zh-CN.md) · [核验工作流配置](../.github/workflows/lean-release.yml)
+在仓库的 **Actions** 页面找到对应提交上运行成功的 **Lean paper release** 工作流，下载名称以 `lean-release-` 开头的核验报告。`commit.txt` 记录本次核验的 Git 提交号。在 `verification.log` 中搜索 `Multiflow.DoubleClique.exact_spectrum:`，可以看到这条定理的证明用了哪些公理。若要查看完整的定理陈述，可运行下文第一组 Lean 查询命令。[论文结论与 Lean 对照](PAPER_TO_LEAN.zh-CN.md) · [核验工作流配置](../.github/workflows/lean-release.yml)
 
 ## 本地构建
 
@@ -32,11 +32,11 @@ lake build
 lake env lean --stdin <<'LEAN'
 import PaperClaims
 
-#check Karzanov.DoubleClique.exact_spectrum
-#print axioms Karzanov.DoubleClique.exact_spectrum
-#check Karzanov.DoubleClique.fixed_triangle_exact
-#check Karzanov.DoubleClique.AlgorithmFinal.generalStrongReport_spec
-#check Karzanov.DoubleClique.AlgorithmFinal.generalStrongReport_isBigO
+#check Multiflow.DoubleClique.exact_spectrum
+#print axioms Multiflow.DoubleClique.exact_spectrum
+#check Multiflow.DoubleClique.fixed_triangle_exact
+#check Multiflow.DoubleClique.AlgorithmFinal.generalStrongReport_spec
+#check Multiflow.DoubleClique.AlgorithmFinal.generalStrongReport_isBigO
 LEAN
 ```
 
@@ -46,13 +46,13 @@ LEAN
 
 ## 查询舍入求解器的输出、运算界与位长界
 
-若要进一步核对定理 3.4 以及需求图 $K_3+K_3$ 六项固定需求的构造算法，可在完整构建后运行以下命令。其中 `open Karzanov.DoubleClique` 用于省去公共命名空间前缀；前两条定理给出加权最大多商品流算法同一次运行的最优性、路径数、算术运算界及中间有理数位长界，后三条定理则给出六项固定需求的可行性判定、含路径恢复在内的算术运算界以及全过程位长界。[加权算法证书](../lean/RoundedSharpWork.lean#L147) · [六项固定需求的中间有理数位长](../lean/RoundedFixedTriangleExecution.lean#L105)
+若要进一步核对定理 3.4 以及需求图 $K_3+K_3$ 六项固定需求的构造算法，可在完整构建后运行以下命令。其中 `open Multiflow.DoubleClique` 用于省去公共命名空间前缀；前两条定理给出加权最大多商品流算法同一次运行的最优性、路径数、算术运算界及中间有理数位长界，后三条定理则给出六项固定需求的可行性判定、含路径恢复在内的算术运算界以及全过程位长界。[加权算法证书](../lean/RoundedSharpWork.lean#L147) · [六项固定需求的中间有理数位长](../lean/RoundedFixedTriangleExecution.lean#L105)
 
 ```sh
 lake env lean --stdin <<'LEAN'
 import RoundedPaperAlgorithm
 import RoundedFixedTriangleExecution
-open Karzanov.DoubleClique
+open Multiflow.DoubleClique
 
 #check RoundedSharpWork.both
 #check RoundedPaperAlgorithm.both
@@ -72,7 +72,7 @@ LEAN
 lake env lean --stdin <<'LEAN'
 import DoubleStarPhysical
 import Multiflow.Center.AdjacentVertices.DoubleStarPhysicalExclusion
-open Karzanov.DoubleClique
+open Multiflow.DoubleClique
 
 #check DoubleStarPatterns.census
 #check DoubleStar.certified_exclusion

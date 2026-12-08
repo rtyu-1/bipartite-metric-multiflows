@@ -6,7 +6,7 @@ import Mathlib.Data.List.MinMax
 /-! Test for an optimal constant midpoint by looking only at terminal
 degrees and a previously computed optimum. This is the four-terminal
 pooling test in the normalized component solver. -/
-namespace Karzanov.DoubleClique.Island.MidpointQuery
+namespace Multiflow.DoubleClique.Island.MidpointQuery
 open EdgePriceQuery NoSleeves
 open private squareTag square_metric square_separates from Multiflow.Algorithm.TerminalCuts.DoubleCliqueMidpointSquare
 variable {n m : ℕ} {G : Network n m}
@@ -160,4 +160,4 @@ theorem grid_of_accepts (W : (Fin G.nE → ℕ) → ℕ) (hW : ExactValue G W)
   obtain ⟨a, b, hm⟩ := (accepts_iff W hW c nd a₀ b₀).mp hit
   exact midpoint_square square c even dual nd _ hm a b (label_ordinary a b)
 
-end Karzanov.DoubleClique.Island.MidpointQuery
+end Multiflow.DoubleClique.Island.MidpointQuery

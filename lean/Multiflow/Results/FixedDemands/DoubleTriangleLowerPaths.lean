@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Certificates.AlgorithmReferencePaths
 
 /-! A bounded search on the 36 physical edges certifies the signed edge
 counts of all shortest routes for the six prescribed commodities. -/
-namespace Karzanov.FixedLower
+namespace Multiflow.FixedLower
 open private walkSteps walkSteps_complete from Multiflow.Algorithm.Certificates.AlgorithmReferencePaths
 
 private abbrev Steps := List (Fin supply.nE × Fin supply.nV)
@@ -42,4 +42,4 @@ theorem signed_shortest (p : Route supply) (short : p.steps.length=4) :
   have h := List.all_eq_true.mp (checked p.commodity) _ (covered p short.le)
   exact (of_decide_eq_true h).2
 
-end Karzanov.FixedLower
+end Multiflow.FixedLower

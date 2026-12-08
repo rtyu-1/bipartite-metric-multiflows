@@ -2,7 +2,7 @@ import Multiflow.Complexity.Arithmetic.AlgorithmArithmeticConeScans
 import Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionDirection
 import Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionTable
 
-namespace Karzanov.Algorithm.ArithmeticCone
+namespace Multiflow.Algorithm.ArithmeticCone
 open Matrix ArithmeticDivision
 variable {p : Nat}
 
@@ -131,4 +131,4 @@ theorem newRay_eq (f : Frame p) {budgetAt : Nat → Nat} (w : Direction f budget
   unfold newRay
   rw [(signed_spec ..).1,expr,Int.mul_ediv_cancel_left _ (by exact_mod_cast f.positive.ne')]
 
-end Karzanov.Algorithm.ArithmeticCone
+end Multiflow.Algorithm.ArithmeticCone

@@ -3,7 +3,7 @@ import Multiflow.Existence.Bridges.DoubleCliqueBridgeForkAllocation
 /-! The larger sparse shore keeps every failed fork away from its single
 new gate. The tag belongs to the actual bilateral schedule. Any putative
 success transfers a saturated packet back to the parent's physical fork. -/
-namespace Karzanov.DoubleClique.Island.BridgeLargeForkClosure
+namespace Multiflow.DoubleClique.Island.BridgeLargeForkClosure
 open ForkValueScan BridgeSew BridgeSparseProbe OptimizedPricing
 open BridgeTagForkPrice (tagged pull splitSupply)
 open private optimal_value from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkValueScan
@@ -57,4 +57,4 @@ theorem rejected (hn : 0<n) (hm : 0<m) (grid : EulerBound n m 2)
       _ = base := parent.symm)
   exact (show W J (queryCapacity A)≠base from (choose_none ..).mp (closed A) 0) same
 
-end Karzanov.DoubleClique.Island.BridgeLargeForkClosure
+end Multiflow.DoubleClique.Island.BridgeLargeForkClosure

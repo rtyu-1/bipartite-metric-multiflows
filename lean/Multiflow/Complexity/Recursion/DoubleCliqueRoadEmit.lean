@@ -4,7 +4,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueEraseRouteWork
 /-! Count the physical edge leaves of each uncontracted road. Unwinding
 the binary trail shares the resulting segment and records the copied
 left prefix at every join. Cycle erasure uses the measured suffix search. -/
-namespace Karzanov.DoubleClique.Island.RoadEmit
+namespace Multiflow.DoubleClique.Island.RoadEmit
 open AlgorithmArithmeticCG
 open TwoSide.SmallPartDriver GeneratorAssembly
 open private terminalAt from Multiflow.Optimization.SupportReduction.DoubleCliqueRawPaths
@@ -154,4 +154,4 @@ theorem scan_work (ps : List (Road G)) :
     cases h : (emit p).value <;> dsimp only
     all_goals nlinarith [Nat.mul_le_mul_right (8*(r+3)) (show 1≤leaves p.path from positive)]
 
-end Karzanov.DoubleClique.Island.RoadEmit
+end Multiflow.DoubleClique.Island.RoadEmit

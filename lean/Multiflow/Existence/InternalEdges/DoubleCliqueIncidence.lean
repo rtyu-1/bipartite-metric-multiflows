@@ -2,7 +2,7 @@ import Multiflow.Existence.Reassembly.IslandBalance
 
 /-! The degree-two conclusion in the free-metric argument, for arbitrary
 numbers of sleeves, balance rows, local tests and ordinary islands. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 open Finset
 
@@ -52,4 +52,4 @@ theorem island_degree_of_exact_tests [Fintype I] [DecidableEq I]
     simpa only [Finset.card_filter, entry] using many
   exact IslandBalance.island_even (hit B) rowIsland ends row sparse rank physical i
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

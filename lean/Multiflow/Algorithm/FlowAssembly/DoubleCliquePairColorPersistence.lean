@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenColorCache
 /-! Value-preserving pair splits preserve every frozen retained edge.
 The center introduced by expanding a chord is ordinary, so erasing
 one child route leaves its actual two terminals and their colors intact. -/
-namespace Karzanov.DoubleClique.Island.FrozenColorCache
+namespace Multiflow.DoubleClique.Island.FrozenColorCache
 open PairRowsRead ForkValueScan GeneratorAssembly GeneratorChannels EdgePriceQuery CornerColorLedger
 open private leg expand expand_walk expand_cost legCost from Multiflow.Algorithm.PathRecovery.DoubleCliquePairRowsRead
 open private oriented preceding used_sum stock_bill cost_count from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueCompressedRead
@@ -170,4 +170,4 @@ theorem after_pair (W : (H : Network n m) → (Fin H.nE→ℕ) → ℕ) (exactW 
   have no := lo false
   cases b <;> linarith
 
-end Karzanov.DoubleClique.Island.FrozenColorCache
+end Multiflow.DoubleClique.Island.FrozenColorCache

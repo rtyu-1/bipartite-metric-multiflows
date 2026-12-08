@@ -4,9 +4,9 @@ import Mathlib.Topology.Instances.Real.Lemmas
 
 /-! The arithmetic oracle returns a rational feasible point. Its additive
 error is valid on the entire real sparse polytope, including its boundary. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.SparseNewton.ValueQuery
+namespace Multiflow.DoubleClique.OptimizedPricing.SparseNewton.ValueQuery
 
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 variable {d n m : ℕ}
 
 def realObjective (h : Vec d) (y : Fin d → ℝ) : ℝ :=
@@ -135,4 +135,4 @@ theorem sparse_value_queries (G : Network n m) (h : Vec (dim G)) {ε : ℚ} (ep 
   ⟨solve_real_spec G h ep,polynomial_precision G h ε,high_precision G h ε,
     fun hn hm b => PhysicalPricing.reply_spec hn hm b⟩
 
-end Karzanov.DoubleClique.OptimizedPricing.SparseNewton.ValueQuery
+end Multiflow.DoubleClique.OptimizedPricing.SparseNewton.ValueQuery

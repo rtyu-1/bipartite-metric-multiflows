@@ -7,7 +7,7 @@ certificate. A repair may then pass through several distinct supports,
 while a generator may recursively split its unit graph at bridges.
 Their precision can be bounded by the same two constants, chosen before
 the original graph, the capacities, or any visited support is known. -/
-namespace Karzanov.DoubleClique.InputPolynomial
+namespace Multiflow.DoubleClique.InputPolynomial
 open CompactTightSystem OriginalRecoveryBits GeneratorChannels
 open OptimizedPricing.RecursivePriceScope
 variable {n m : ℕ} {G : Network n m}
@@ -130,7 +130,7 @@ private theorem visit_width {A D M P r j W : ℕ} (atMost : j≤r)
   omega
 
 
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open private sys from Multiflow.Optimization.SupportReduction.DoubleCliqueCompactBasisWeights
 open private augZ from Multiflow.Complexity.Rounding.DoubleCliqueSupportPivotBits
 
@@ -283,4 +283,4 @@ theorem certificate_supports :
   have half := applyBound c (Nat.le_succ _)
   exact ⟨half.1,(applyBound _ (doubled_bits c)).1,half.2⟩
 
-end Karzanov.DoubleClique.InputPolynomial
+end Multiflow.DoubleClique.InputPolynomial

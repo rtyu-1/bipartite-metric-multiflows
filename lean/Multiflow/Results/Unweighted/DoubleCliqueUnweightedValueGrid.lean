@@ -4,7 +4,7 @@ import Multiflow.Results.Unweighted.DoubleCliqueHiraiPriceParity
 /-! The value of an unweighted optimal packing on two disjoint cliques is a
 half integer on inner-Eulerian supplies and a quarter integer on arbitrary
 integer supplies. The grid here concerns the total amount of the packing. -/
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 
 namespace HiraiRegions
 open private adjacent reaches_center from Multiflow.Results.Unweighted.DoubleCliqueHiraiRegions
@@ -127,4 +127,4 @@ theorem ValueGridMaximum.at_optimum {c : Fin G.nE → ℕ} {k : ℕ} (grid : Val
   exact ⟨z,qg⟩
 
 end SameColourPacking
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

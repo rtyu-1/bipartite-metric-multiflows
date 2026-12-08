@@ -3,7 +3,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenRounding
 /-! Every ordinary component of a connected frozen instance with a nonempty
 sleeve cut is visited by positive routes of each color in every optimum.
 The visits are entries of the physical walk partition used in local pricing. -/
-namespace Karzanov.DoubleClique.Island.Frozen
+namespace Multiflow.DoubleClique.Island.Frozen
 open CutParity CutParity.Restriction
 variable {n m : ℕ} (B : Instance n m)
 
@@ -37,4 +37,4 @@ theorem redVisit (hn : 0<n) (hm : 0<m) (connected : Connected B) (nonempty : B.c
   obtain ⟨F,opt,_,_⟩ := B.frozen.2.2
   exact ⟨F,opt,colorVisit B hn hm connected nonempty ⟨_,v,ord,rfl⟩ ordinary F opt false⟩
 
-end Karzanov.DoubleClique.Island.Frozen
+end Multiflow.DoubleClique.Island.Frozen

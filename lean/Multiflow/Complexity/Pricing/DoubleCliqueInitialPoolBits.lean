@@ -4,9 +4,9 @@ import Multiflow.Complexity.Registers.DoubleCliqueGridReadBits
 of physical path and slack columns. The path coefficients have denominator
 dividing the certificate denominator. Slack uses one extra factor of two.
 Feasibility bounds even the partial edge sums used to form these slacks. -/
-namespace Karzanov.DoubleClique.InitialPoolBits
+namespace Multiflow.DoubleClique.InitialPoolBits
 open CompactTightSystem GeneratorAssembly RawPaths CapacityRays Island.EdgePriceQuery
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open private reduced_le loadUnits_le sublist_loadUnits_le uses_some_edge row_le_loadUnits
   from Multiflow.Complexity.Registers.DoubleCliquePathBitSize
 open private parsed from Multiflow.Optimization.Rounding.DoubleCliqueGridReweight
@@ -181,4 +181,4 @@ theorem general_shared (hn : 0<n) (hm : 0<m) (c : E G → ℕ) :
       exact Nat.mul_le_mul_left _ ((Finset.le_sup (Finset.mem_univ e)).trans (Nat.lt_size_self _).le)
     · exact (parsed _ _ _).value.property.2.1
 
-end Karzanov.DoubleClique.InitialPoolBits
+end Multiflow.DoubleClique.InitialPoolBits

@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueStrongOutputSize
 
 /-! Original physical optimum and parsing and initialization of its
 capacity frame, counted together before cone refinement. -/
-namespace Karzanov.DoubleClique.SparseCapacityReduction
+namespace Multiflow.DoubleClique.SparseCapacityReduction
 open GeneratorAssembly CapacityReduction
 open private initial check_initial from Multiflow.Optimization.Pricing.DoubleCliqueSparseGeneral
 variable {n m : ℕ} (G : Network n m) (hn : 0<n) (hm : 0<m)
@@ -57,4 +57,4 @@ theorem initial_parsed_frame_work (c : Fin G.nE → ℕ) (even : InnerEuler G c)
   have size : a.paths.length ≤ LaneClass.count n m*G.nE := StrongBackendDispatch.positive_length hn hm c
   exact append_setup G c _ 1209 (frameReport_sparse c even a (check_initial G c _ result.value.property) size)
 
-end Karzanov.DoubleClique.SparseCapacityReduction
+end Multiflow.DoubleClique.SparseCapacityReduction

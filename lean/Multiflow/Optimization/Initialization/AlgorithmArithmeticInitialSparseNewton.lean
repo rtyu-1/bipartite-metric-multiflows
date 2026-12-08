@@ -4,7 +4,7 @@ import Batteries.Tactic.OpenPrivate
 /-! Matrix-free primal-dual Newton for an affine system stored as rational
 coordinate triples. Products by either orientation scan the input entries;
 conjugate gradients sees the same normal operator as the dense solver. -/
-namespace Karzanov.AlgorithmArithmetic.InitialCentral.SparseNewton
+namespace Multiflow.AlgorithmArithmetic.InitialCentral.SparseNewton
 open Matrix Finset AlgorithmArithmeticCG
 open InitialBox.Projection (Columns tableProduct)
 open private ratio residual multiplier normalTable normal scaled_apply table_spec
@@ -158,4 +158,4 @@ theorem step_ops (A : Entries m r) (x s : Fin m → ℚ) (μ h : ℚ) :
     Nat.zero_le (m*r),Nat.zero_le (m*A.length),Nat.zero_le (r*A.length),
     Nat.zero_le (m^2),Nat.zero_le (r^2),Nat.zero_le (A.length^2)]
 
-end Karzanov.AlgorithmArithmetic.InitialCentral.SparseNewton
+end Multiflow.AlgorithmArithmetic.InitialCentral.SparseNewton

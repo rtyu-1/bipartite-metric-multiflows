@@ -2,7 +2,7 @@ import Multiflow.Existence.InternalEdges.DoubleCliqueComponentTests
 
 /-! The graph, actual root labels, and one locally strict stock needed to
 generate the active balance rows of a component. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 open CutParity CutParity.Restriction PortGeometry SignedRows
 variable {n m : ℕ}
 
@@ -65,4 +65,4 @@ def ComponentTest.toLayout {U : Component P.G P.c} (T : ComponentTest P U fallba
     LayoutTest P.layout U fallback :=
   ⟨T.base,T.ordinary,T.vertices,T.p,T.q,T.label,T.site,T.chosen.toLayout,T.strictStock,T.tags⟩
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

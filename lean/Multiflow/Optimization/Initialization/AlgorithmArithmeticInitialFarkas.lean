@@ -4,7 +4,7 @@ import Multiflow.Algorithm.Certificates.AlgorithmOracle
 /-! A Farkas multiplier on the initial nonnegative arc-and-slack equality
 system yields the original-graph infeasibility certificate expected by the
 constructor. All row signs use the emitted sparse incidence matrix. -/
-namespace Karzanov.AlgorithmArithmetic.InitialBox.Physical
+namespace Multiflow.AlgorithmArithmetic.InitialBox.Physical
 open AlgorithmCertificate AlgorithmCertificate.LP AlgorithmArithmetic.Residue Finset
 variable {G : Instance}
 
@@ -81,4 +81,4 @@ def negativeAnswer (y : Row G→ℚ) (separates : Farkas y) : Algorithm.LPAnswer
 theorem farkas_infeasible (y : Row G→ℚ) (separates : Farkas y) : ¬G.FractionallyFeasible :=
   checkDual_sound ((farkas_iff y).mp separates)
 
-end Karzanov.AlgorithmArithmetic.InitialBox.Physical
+end Multiflow.AlgorithmArithmetic.InitialBox.Physical

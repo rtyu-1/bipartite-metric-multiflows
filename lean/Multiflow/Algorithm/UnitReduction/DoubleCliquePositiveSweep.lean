@@ -2,7 +2,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveEdgeStep
 
 /-! Scan all ordinary unit edges. Stop as soon as a pure child restores the
 parent. If all tests fail, return the physical edges to cut simultaneously. -/
-namespace Karzanov.DoubleClique.Island.PositiveSweep
+namespace Multiflow.DoubleClique.Island.PositiveSweep
 
 open PositiveEdgeStep EdgePriceQuery
 
@@ -114,4 +114,4 @@ theorem run_correct (hn : 2 ≤ n) (hm : 2 ≤ m) (c : Fin G.nE → ℕ)
     obtain ⟨_,_,F,opt,_,slack⟩ := all_minimizers_price c (dual G)
     exact ⟨listSpec,half,F,opt,half F opt,slack⟩
 
-end Karzanov.DoubleClique.Island.PositiveSweep
+end Multiflow.DoubleClique.Island.PositiveSweep

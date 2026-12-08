@@ -4,7 +4,7 @@ import Multiflow.Complexity.Pricing.DoubleCliqueGramAnswer
 /-! Construct the lattice frame with one determinant and one exact rational
 Gram solve per column. The signed division used to initialize its residue
 table is the same counted binary routine as in the original frame. -/
-namespace Karzanov.Algorithm.ArithmeticCone
+namespace Multiflow.Algorithm.ArithmeticCone
 
 open Matrix ArithmeticDivision AlgorithmArithmetic
 open AlgorithmArithmeticCG (Work)
@@ -138,4 +138,4 @@ theorem Frame.fastWork_height (A : Mat p) (nz : A.det≠0) (H : ℕ) (height : �
     rw [←Int.natCast_natAbs] at q
     exact_mod_cast q
 
-end Karzanov.Algorithm.ArithmeticCone
+end Multiflow.Algorithm.ArithmeticCone

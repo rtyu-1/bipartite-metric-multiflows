@@ -3,7 +3,7 @@ import Multiflow.Center.AdjacentVertices.DoubleStarBounds
 /-! A two-star cost certificate only uses distances between the named
 sites. Its interpretation therefore works even when the physical network
 has fewer than five terminals of a color. -/
-namespace Karzanov.DoubleClique.DoubleStar
+namespace Multiflow.DoubleClique.DoubleStar
 open Island Island.SitePrice
 variable {n m a b : ℕ}
 variable (f : Site n m → Site a b) (S : Site n m → Prop)
@@ -132,4 +132,4 @@ theorem seedsFor_map (pat : List (Site n m)) (sp : ∀ z ∈ pat, S z) :
       rfl
     · rfl
 
-end Karzanov.DoubleClique.DoubleStar
+end Multiflow.DoubleClique.DoubleStar

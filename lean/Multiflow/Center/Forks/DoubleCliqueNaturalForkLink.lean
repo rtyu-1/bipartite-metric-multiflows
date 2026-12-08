@@ -4,7 +4,7 @@ import Multiflow.Center.SplitPrices.DoubleCliquePriceThreeInitialGeometry
 
 /-! Project the two split vertices into the link of the original natural
 label. This works at every nonnegative capacity on their joining edge. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 open SitePrice (meet join meet_self join_self edge_inequality)
 open private combine exterior_inequality from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorUncrossing
 open private projected_diameter from Multiflow.Center.SplitPrices.DoubleCliquePriceThreeInitialGeometry
@@ -104,4 +104,4 @@ theorem localize (D : FourFork G c v) (f : Pinned G) (minim : f∈minimizers G c
     (congrArg (linkedCost D w h) same).trans (linked_diag D w h _)
   exact (not_lt_of_ge ((mem_minimizers _ _).mp minim _)) (pay ▸ cheaper)
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

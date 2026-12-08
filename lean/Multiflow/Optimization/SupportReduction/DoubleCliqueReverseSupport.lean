@@ -4,13 +4,13 @@ import Multiflow.Optimization.Pricing.DoubleCliqueSparseSetup
 /-! Find a path from any positive imbalance to a single selected negative
 imbalance in the oriented physical support. A single backwards reached set
 and a suffix vector replace the search over ordered terminal pairs. -/
-namespace Karzanov.DoubleClique.ReverseSupport
+namespace Multiflow.DoubleClique.ReverseSupport
 
-open Karzanov.ThreeTerminal Karzanov.ThreeTerminal.Paths Karzanov.AlgorithmFlow
+open Multiflow.ThreeTerminal Multiflow.ThreeTerminal.Paths Multiflow.AlgorithmFlow
 open LineFlow
 open private crossing from Multiflow.Algorithm.Certificates.AlgorithmFlowPath
 open private surplus_path div_total from Multiflow.Algorithm.LineMetrics.DoubleCliqueLineDecomposition
-open Karzanov.AlgorithmArithmeticSparse (Work)
+open Multiflow.AlgorithmArithmeticSparse (Work)
 open OptimizedPricing.SparseNewton.Prepared (owners owner_some)
 variable {n m : ℕ} {G : Network n m}
 
@@ -269,4 +269,4 @@ def findPath (G : Network n m) (tail head : E G → V G) (c : E G → ℕ)
       obtain ⟨s,plus,es,walk,_⟩ := surplus_path tail head c t below
       exact no s (by simpa [pos,d,net_get] using plus) ⟨es,walk⟩
 
-end Karzanov.DoubleClique.ReverseSupport
+end Multiflow.DoubleClique.ReverseSupport

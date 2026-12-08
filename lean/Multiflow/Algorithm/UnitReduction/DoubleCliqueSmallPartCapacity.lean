@@ -5,7 +5,7 @@ import Multiflow.Algorithm.LineMetrics.DoubleCliqueLineHalf
 /-! Sharp grids for the small terminal parts. The normalized two-pole solver
 constructs original-ID integer paths. A padded or transposed network keeps
 all physical edge IDs, so each returned count can be pulled back unchanged. -/
-namespace Karzanov.DoubleClique.SmallPartCapacity
+namespace Multiflow.DoubleClique.SmallPartCapacity
 
 open AlgorithmCorrect GeneratorAssembly Island
 open private fractional fractional_ok from Multiflow.Algorithm.Recursion.DoubleCliqueAlgorithmCorrect
@@ -97,4 +97,4 @@ theorem solveGeneral_length_of_line (hn : 0 < n) (hm : 0 < m) (small : min n m â
     LineFlow.roundCounts_length LineFlow.shortScore (LineFlow.shortScore_metric hn hm line)
       out.val c out.property.1
 
-end Karzanov.DoubleClique.SmallPartCapacity
+end Multiflow.DoubleClique.SmallPartCapacity

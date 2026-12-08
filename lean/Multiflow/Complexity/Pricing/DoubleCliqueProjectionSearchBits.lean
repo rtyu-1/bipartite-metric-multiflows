@@ -7,13 +7,13 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueStrongSparseSpectrum
 oracle: the lists recorded here are the actual lists used by that search.
 In the quarter-grid solver, the bound is expressed using the capacities
 before they are doubled. -/
-namespace Karzanov.DoubleClique.ProjectionSearchBits
+namespace Multiflow.DoubleClique.ProjectionSearchBits
 
 open CapacityRays RawPriceProgress RawPriceLoop RawPriceProjection
 open OptimizedPricing ProjectionGramBits ProjectionLayerBits ProjectionQueryBits
-open Karzanov.AlgorithmArithmeticCG (Fits ZVec castVec)
+open Multiflow.AlgorithmArithmeticCG (Fits ZVec castVec)
 open private frame applyFrame Decomp Decomp.residual from Multiflow.Complexity.Pricing.DoubleCliqueRawPriceProjection
-open private Karzanov.DoubleClique.RawStepWork.rows_spec from Multiflow.Optimization.Pricing.DoubleCliqueRawStepWork
+open private Multiflow.DoubleClique.RawStepWork.rows_spec from Multiflow.Optimization.Pricing.DoubleCliqueRawStepWork
 variable {n m : ℕ} {G : Network n m}
 
 def sites (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) :=
@@ -90,7 +90,7 @@ theorem reached_round (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ)
   have small : p.den ≤ 2^K.size := den ▸ (Nat.lt_size_self K).le
   have pos : 0 < p.den := den ▸ GridArcs.denominator_pos G
   have scan := (RawProjectionBits.choose_amounts_fits pos small caps p.valid).2
-  rw [(Karzanov.DoubleClique.RawStepWork.rows_spec b p.den p.paths).1] at scan
+  rw [(Multiflow.DoubleClique.RawStepWork.rows_spec b p.den p.paths).1] at scan
   exact ⟨fun part sub e => RawProjectionBits.partial_load_fits pos small caps p.valid sub e,scan⟩
 
 private theorem input_bound (c : Fin G.nE → ℕ) (e : Fin G.nE) :
@@ -114,4 +114,4 @@ theorem general_search (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) :
   rw [StrongSparseSpectrum.doubledTable_eq, doubleCapacity, pow_succ, Nat.mul_comm]
   exact Nat.mul_le_mul_right 2 (input_bound c e)
 
-end Karzanov.DoubleClique.ProjectionSearchBits
+end Multiflow.DoubleClique.ProjectionSearchBits

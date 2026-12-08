@@ -2,9 +2,9 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourTurnBill
 
 /-! Each of the four admissible turns at a remote mixed gate carries
 exactly one half in the physical stock. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceFour.Mixed
+namespace Multiflow.DoubleClique.Island.PriceFour.Mixed
 noncomputable section
 open scoped Classical
 open Finset CenterSplit SplitMetric
@@ -117,4 +117,4 @@ theorem half_turns (B : CenterCase n m centerOrigin) (dual : ∀ H : Network n m
     by linarith only [row,first,second,col1],by linarith only [row,first,second,col3]⟩
 
 end
-end Karzanov.DoubleClique.Island.PriceFour.Mixed
+end Multiflow.DoubleClique.Island.PriceFour.Mixed

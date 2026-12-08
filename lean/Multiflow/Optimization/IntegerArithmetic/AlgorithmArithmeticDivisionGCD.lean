@@ -1,7 +1,7 @@
 import Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionMultiplier
 
 /-! Cyclic-order preprocessing uses Euclid only on bounded graph integers. -/
-namespace Karzanov.Algorithm.ArithmeticDivision
+namespace Multiflow.Algorithm.ArithmeticDivision
 
 /-- Euclid with the quotient-free remainder routine. -/
 def boundedGCD (a b : Nat) : IntervalCount :=
@@ -114,4 +114,4 @@ theorem common_work {d K : Nat} (pos : 0<d) (bound : d<2^K)
     rw [List.length_cons,Nat.succ_mul]
     dsimp only [common];omega
 
-end Karzanov.Algorithm.ArithmeticDivision
+end Multiflow.Algorithm.ArithmeticDivision

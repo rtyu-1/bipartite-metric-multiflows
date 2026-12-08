@@ -7,7 +7,7 @@ import Multiflow.Algorithm.TerminalCuts.DoubleCliqueActiveTerminalMass
 before the first pairing probe. Midpoints keep their four named poles and
 erase unused edges. The physical checker accepts the rows and dual restored
 from each compact solve. -/
-namespace Karzanov.DoubleClique.Island.Frozen.CompactEdges
+namespace Multiflow.DoubleClique.Island.Frozen.CompactEdges
 
 open LocalReports AlgorithmArithmeticSparse
 open private fee_mono from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenUnitBudget
@@ -129,4 +129,4 @@ theorem midpoint_work (G : Network 2 2) (c : Fin G.nE → Nat) (unit : ∀e,c e�
   apply (Nat.add_le_add main (restore_bound c unit _ s S live (pos.trans small) original)).trans
   nlinarith
 
-end Karzanov.DoubleClique.Island.Frozen.CompactEdges
+end Multiflow.DoubleClique.Island.Frozen.CompactEdges

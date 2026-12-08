@@ -4,7 +4,7 @@ import Mathlib.Data.Nat.ModEq
 /-! Initial density bound for the cyclic multiplier search, including
 noncoprime slopes. A fibre of identical residues is spread over the adjacent
 block of gcd(q,a) slots, giving an injection into the entire upper tail. -/
-namespace Karzanov.Algorithm.ArithmeticDivision
+namespace Multiflow.Algorithm.ArithmeticDivision
 open Finset
 
 theorem upper_tail (q a h : Nat) (hq : 0<q) (hh : h≤q) :
@@ -143,4 +143,4 @@ theorem goodMultiplier_work {q K : Nat} (hq : 2≤q) (hm : q<2^K)
   dsimp only [goodMultiplier,threshold] at b ⊢
   constructor <;> omega
 
-end Karzanov.Algorithm.ArithmeticDivision
+end Multiflow.Algorithm.ArithmeticDivision

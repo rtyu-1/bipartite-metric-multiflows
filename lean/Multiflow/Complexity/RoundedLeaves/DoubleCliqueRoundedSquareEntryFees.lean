@@ -5,7 +5,7 @@ import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedIndexedSquare
 always prices its compact graph. The indexed bank of a rich bridge prices
 its opening only when its direct-edge peel leaves a positive capacity. A
 local midpoint carries the parent's previously computed opening price. -/
-namespace Karzanov.DoubleClique.Island.RoundedMidpointLeaf.Visits
+namespace Multiflow.DoubleClique.Island.RoundedMidpointLeaf.Visits
 open AlgorithmArithmeticSparse OptimizedPricing GeneratorAssembly Frozen
 open SelectorPriceVisits (Query)
 open private baseReport base_exact unitAt onEq indexedSquare from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedIndexedSquare
@@ -87,4 +87,4 @@ theorem compact_fee (G : Network 2 2) (c : Fin G.nE→ℕ) (u : ∀e,c e≤1) (e
   simp only [compactMidpoint,h.1,h.2,true_and]
   omega
 
-end Karzanov.DoubleClique.Island.RoundedMidpointLeaf.Visits
+end Multiflow.DoubleClique.Island.RoundedMidpointLeaf.Visits

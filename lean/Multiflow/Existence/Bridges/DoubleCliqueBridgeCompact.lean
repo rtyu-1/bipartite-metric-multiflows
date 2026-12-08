@@ -4,7 +4,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeStep
 /-! Discarding isolated ordinary vertices restores four-valence on a tagged
 bridge child. Positive edge slots and all true terminals survive, so the
 recursive call has strictly less ordinary mass even after compaction. -/
-namespace Karzanov.DoubleClique.Island.BridgeRouting
+namespace Multiflow.DoubleClique.Island.BridgeRouting
 open BridgeRepair GateQuery EdgePriceQuery BridgeSew
 variable {n m : ℕ} {G : Network n m}
 
@@ -88,4 +88,4 @@ theorem recursive_step_unit_four (hn : 2≤n) (hm : 2≤m) (stock : Fin G.nE →
     (by decide) d unit degrees
   exact lift (recur H cap norm (size.trans_lt (child_smaller stock e w t (one e) ord side)))
 
-end Karzanov.DoubleClique.Island.BridgeRouting
+end Multiflow.DoubleClique.Island.BridgeRouting

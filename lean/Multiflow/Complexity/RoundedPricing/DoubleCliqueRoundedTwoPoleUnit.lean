@@ -6,7 +6,7 @@ import Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorReturnedRo
 /-! Integral unit pieces for a network with two red terminals. The first
 rounded label supplies the attained scalar. Each subsequent road pairing
 tests a scalar and stops at its first successful candidate. -/
-namespace Karzanov.DoubleClique.RoundedTwoPoleUnit
+namespace Multiflow.DoubleClique.RoundedTwoPoleUnit
 open Island OptimizedPricing GeneratorAssembly GeneratorChannels GeneratorUnitRate
 open AlgorithmArithmeticSparse (Work)
 open Island.RoundedMidpointLeaf
@@ -116,4 +116,4 @@ theorem generator_work {l : Fin G.nE→ℝ} {c : Fin G.nE→ℕ} {p : ℕ}
       exact (Nat.add_le_add (piece_work w.piece adm) ih).trans_eq (Nat.add_comm ..)
   exact (total rays.pieces).trans ((Nat.mul_le_mul_right k (rays.size S)).trans (aggregate G coefficient 6))
 
-end Karzanov.DoubleClique.RoundedTwoPoleUnit
+end Multiflow.DoubleClique.RoundedTwoPoleUnit

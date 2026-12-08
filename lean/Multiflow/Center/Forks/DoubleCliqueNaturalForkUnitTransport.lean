@@ -5,7 +5,7 @@ import Multiflow.Model.Duality.DoubleCliquePinnedPadding
 root. Two additional names suffice to test a route without identifying any
 of its endpoints with each other or a named vertex. -/
 
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 open private swapRoots swapRoots_dist from Multiflow.Model.Duality.DoubleCliquePinnedPadding
 
 namespace UnitTransport
@@ -244,4 +244,4 @@ theorem transfer_unit_certificates {n m : ℕ}
     UnitLinkCertificate s q :=
   transfer_normalized_unit_certificates (fun q _ => compact q) s q unit
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

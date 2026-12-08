@@ -2,9 +2,9 @@ import Multiflow.Optimization.Pricing.DoubleCliqueSparseSwitchDegree
 import Multiflow.Existence.Splitting.DoubleCliqueFourValentTransport
 
 /-! Simultaneous forward transport through the physical sparse switch. -/
-namespace Karzanov.DoubleClique.SparseTurns.SwitchGraph
+namespace Multiflow.DoubleClique.SparseTurns.SwitchGraph
 
-open Karzanov.DegreeFour (Reach)
+open Multiflow.DegreeFour (Reach)
 open FourValent Island
 open private number base entrance owner_port terminal from Multiflow.Optimization.Pricing.DoubleCliqueOptimizedSize
 open private joins_ends from Multiflow.Existence.Splitting.DoubleCliqueFourValentWiring
@@ -215,4 +215,4 @@ theorem padded_lift_optimal (locality : Local G rows) (euler : InnerEuler G (fun
   exact ⟨P,⟨hP,fun K hk => (bound K hk).trans up⟩,(le_antisymm (bound P hP) up).trans eq,
     fun k hg => onGrid k (grid k hg)⟩
 
-end Karzanov.DoubleClique.SparseTurns.SwitchGraph
+end Multiflow.DoubleClique.SparseTurns.SwitchGraph

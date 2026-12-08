@@ -8,9 +8,9 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliquePhysicalCornerRecovery
 capacities forces both true-arm turns to have exactly half a unit.
 The preferred shortcut stock on the same indexed survivor graph now
 follows from pinned duality. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 noncomputable section
 open scoped Classical
 open Finset CenterSplit SplitMetric PriceFour.Mixed
@@ -130,4 +130,4 @@ theorem no_original_third_stock (dual : ∀ H : Network n m, PinnedDuality H)
     (((ceiling_iff_saturated feas).mpr sat).symm.le.trans gain)
 
 end
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

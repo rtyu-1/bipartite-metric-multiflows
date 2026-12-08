@@ -3,7 +3,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkFamily
 /-! Parse the whole physical trace table at once. Each emitted open chain
 earns its true terminal distance exactly once, even when erasing cycles
 changes its list of physical edges. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
 
 open GeneratorAssembly
 variable {n m a : ℕ} {G : Network n m}
@@ -194,4 +194,4 @@ theorem countedPaths_twice_reward (ok : A.valid = true)
     _ = ∑ p, w p := Finset.sum_congr rfl (fun p _ => pair p)
 
 end Input
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

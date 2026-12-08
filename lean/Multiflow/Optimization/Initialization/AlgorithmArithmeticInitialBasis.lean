@@ -5,7 +5,7 @@ import Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialFarkas
 each basic numerator from the original right hand side once, assign zero to
 the nonbasic arcs, then check all original unscaled balance/capacity rows.
 Rank search and computation of the stored adjugate precede this decoder. -/
-namespace Karzanov.AlgorithmArithmetic.InitialBox.Physical
+namespace Multiflow.AlgorithmArithmetic.InitialBox.Physical
 open Matrix AlgorithmCertificate AlgorithmCertificate.LP AlgorithmFlow AlgorithmArithmetic.Residue
 variable {G : Instance}
 
@@ -123,4 +123,4 @@ theorem CertifiedMinor.accepts :
     · simp_all
   · simp_all
 
-end Karzanov.AlgorithmArithmetic.InitialBox.Physical
+end Multiflow.AlgorithmArithmetic.InitialBox.Physical

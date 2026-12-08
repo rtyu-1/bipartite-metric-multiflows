@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueClassifiedOriginal
 /-! Bound the number of rows in the actual original-capacity answer by
 the charge of the same call. On an immediate return the grid converter
 handled every returned row. On a generator return the output writer did. -/
-namespace Karzanov.DoubleClique.ChargedRows
+namespace Multiflow.DoubleClique.ChargedRows
 
 open GeneratorAssembly ClassifiedOriginal CapacityRays SparseCapacityReduction Island.EdgePriceQuery
 open private GridReweight.scale GridReweight.multiple GridReweight.boundedRows
@@ -130,4 +130,4 @@ theorem general (solve : UnitMethod n m) (G : Network n m) (c : Fin G.nE→ℕ) 
     r.originalReadOps+r.switchOps+r.outputOps+G.nE
   omega
 
-end Karzanov.DoubleClique.ChargedRows
+end Multiflow.DoubleClique.ChargedRows

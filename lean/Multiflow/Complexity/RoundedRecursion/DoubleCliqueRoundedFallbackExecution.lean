@@ -7,10 +7,10 @@ import Multiflow.Algorithm.TerminalCuts.DoubleCliqueCachedParityInput
 and one generator run. The same original-input polynomial bounds determinant
 elimination, all dense solves, every visited cone frame and its final reads,
 also when the general solver doubles the capacities. -/
-namespace Karzanov.DoubleClique.RoundedFallbackExecution
+namespace Multiflow.DoubleClique.RoundedFallbackExecution
 
 open CapacityRays CapacityDecompositionBits InputPolynomial GeneratorAssembly GeneratorChannels
-open RoundedConeExecution Karzanov.Algorithm.ArithmeticCone
+open RoundedConeExecution Multiflow.Algorithm.ArithmeticCone
 open private assembleWith from Multiflow.Algorithm.Recursion.DoubleCliqueClassifiedOriginal
 open private initial check_initial from Multiflow.Optimization.Pricing.DoubleCliqueSparseGeneral
 open private admissible from Multiflow.Algorithm.UnitReduction.DoubleCliqueSparseCapacityReduction
@@ -51,7 +51,7 @@ private theorem elimination_mono {p u w : ℕ} {A : Matrix (Fin p) (Fin p) ℤ}
   ⟨checked.1,checked.2.1,fun op mem x hx => (checked.2.2 op mem x hx).trans le⟩
 
 private theorem dense_mono {p u w : ℕ} {A out : Matrix (Fin p) (Fin p) ℤ}
-    {rows : Fin p → Karzanov.AlgorithmArithmeticCG.Vec p} {d : ℤ}
+    {rows : Fin p → Multiflow.AlgorithmArithmeticCG.Vec p} {d : ℤ}
     (checked : DenseColumnExecution.Checked A rows d out u) (le : u≤w) :
     DenseColumnExecution.Checked A rows d out w := by
   intro j order
@@ -62,7 +62,7 @@ private theorem dense_mono {p u w : ℕ} {A out : Matrix (Fin p) (Fin p) ℤ}
   exact ⟨a.trans le,b.trans le,c.trans le,out⟩
 
 private theorem inputs_mono {p u w : ℕ} {A : Matrix (Fin p) (Fin p) ℤ}
-    {rows : Fin p → Karzanov.AlgorithmArithmeticCG.Vec p}
+    {rows : Fin p → Multiflow.AlgorithmArithmeticCG.Vec p}
     (checked : DenseColumnExecution.Inputs A rows u) (le : u≤w) : DenseColumnExecution.Inputs A rows w :=
   ⟨fun i j => (checked.1 i j).trans le,fun j i => (checked.2 j i).trans le⟩
 
@@ -171,4 +171,4 @@ theorem original :
     refine ⟨ok,target.trans (add.trans ((simple G c).1.trans rs)),
       fun j => (rays j).trans ((simple G c).2.trans rs)⟩
 
-end Karzanov.DoubleClique.RoundedFallbackExecution
+end Multiflow.DoubleClique.RoundedFallbackExecution

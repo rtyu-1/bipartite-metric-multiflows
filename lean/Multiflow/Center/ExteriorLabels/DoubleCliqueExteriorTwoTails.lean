@@ -3,7 +3,7 @@ import Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorThreeOwner
 /-! In any split witness at exterior price minus four, the two ordinary
 ports paired with each other have identical labels. This calculation uses
 the already established price-four gate and the two local price-three rules. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 namespace PairScan
 variable {n m : ℕ}
 
@@ -69,4 +69,4 @@ theorem equal_tails (s : Terminal n m) (p q r : Site n m)
     | check_partition
 
 end PairScan
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

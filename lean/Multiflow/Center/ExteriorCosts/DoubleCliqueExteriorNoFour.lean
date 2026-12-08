@@ -4,9 +4,9 @@ import Multiflow.Center.Configuration.DoubleCliqueNoPriceFour
 /-! Restoring a star on an actual minimum exterior extension produces a
 pin on the original graph. An ordinary port of doubled price four then
 forces at least four units of doubled slack for this trial. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 
 open CutParity
 open private price_arm from Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourMatching
@@ -75,4 +75,4 @@ theorem four_lower_relabel {a b : ℕ} (S : SingleArm D s) (dual : ∀ H : Netwo
   simpa [star,fill_relabel] using bound
 
 end SingleArm
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

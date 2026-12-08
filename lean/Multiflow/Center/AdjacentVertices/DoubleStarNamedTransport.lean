@@ -4,7 +4,7 @@ import Multiflow.Center.AdjacentVertices.DoubleStarPaletteNames
 
 /-! Pull back the actual exterior price along a realization of the chosen
 canonical names. All costs in the certificate use supported labels. -/
-namespace Karzanov.DoubleClique.DoubleStar
+namespace Multiflow.DoubleClique.DoubleStar
 open Island Island.SitePrice
 variable {n m : ℕ}
 
@@ -65,4 +65,4 @@ theorem namedLaws_of_interpretation {p : List ℤ} {decode : ℤ → Terminal n 
     simpa only [rowMeet,rowJoin,eqMeet,eqJoin,eqReverse] using
       law.uncross _ _ (len _ hx) (len _ hy)
 
-end Karzanov.DoubleClique.DoubleStar
+end Multiflow.DoubleClique.DoubleStar

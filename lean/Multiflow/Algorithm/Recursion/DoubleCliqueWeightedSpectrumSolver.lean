@@ -2,7 +2,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueSmallPartCapacity
 
 /-! Select the sharp output grid for every pair of nonempty terminal parts.
 Only the large-part case uses the positive center classification. -/
-namespace Karzanov.DoubleClique.WeightedSpectrumSolver
+namespace Multiflow.DoubleClique.WeightedSpectrumSolver
 
 open AlgorithmCorrect SmallPartCapacity
 variable {n m : ℕ}
@@ -37,4 +37,4 @@ noncomputable def general (hn : 0 < n) (hm : 0 < m) (lp : LP) (ok : Checked lp)
     simp only [denominators,if_neg total,if_neg small]
     exact AlgorithmCorrect.solveGeneral (by omega) (by omega) lp ok (centers a b) G c
 
-end Karzanov.DoubleClique.WeightedSpectrumSolver
+end Multiflow.DoubleClique.WeightedSpectrumSolver

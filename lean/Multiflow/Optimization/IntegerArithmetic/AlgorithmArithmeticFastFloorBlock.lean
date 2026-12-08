@@ -1,7 +1,7 @@
 import Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticFastFloorRun
 
 /-! Cached dyadic input to both shifted floor sums at a bisection node. -/
-namespace Karzanov.Algorithm.ArithmeticDivision.FastFloor
+namespace Multiflow.Algorithm.ArithmeticDivision.FastFloor
 open Finset
 
 private def initial (q a n b Q R : ℕ) (slope : a<q) (start : b<q) (rem : R<q)
@@ -102,4 +102,4 @@ theorem blockBad_error (q a n b Q R h E : ℕ) (slope : a<q) (start : b<q) (rem 
     change |(n:ℚ)+_-_-(_+_-_)|≤_
     exact abs_le.mpr ⟨by linarith only [high.1,low.2,nn],by linarith only [high.2,low.1,nn]⟩
 
-end Karzanov.Algorithm.ArithmeticDivision.FastFloor
+end Multiflow.Algorithm.ArithmeticDivision.FastFloor

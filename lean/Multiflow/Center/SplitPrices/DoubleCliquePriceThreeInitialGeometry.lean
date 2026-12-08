@@ -2,7 +2,7 @@ import Multiflow.Center.SplitPrices.DoubleCliquePriceThreeRoutes
 
 /-! Centering a (2,b,c) tight trial with b+c=4 against the original
 three-price pin leaves too little to restore a noncentral original pin. -/
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 open SitePrice (meet)
 variable {n m : ℕ}
 open Lean Elab Tactic Meta
@@ -57,4 +57,4 @@ theorem initial_meet_budget {x y : Site n m} {s t : Terminal n m} (pair : RootPa
     obtain ⟨ordinary,hi,one⟩ := cheap_projection pair u v q two path (by omega) turn (by omega)
     exact ⟨ordinary,by by_cases eq : siteDist (meet x u) (meet y v)=2 <;> omega⟩
 
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

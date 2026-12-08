@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeRepair
 /-! The exact saturation test for one tagged recursive call. If its target
 root is not tight on the shore, the tagged optimum strictly increases.
 Inner Euler parity turns this strict increase into exactly one. -/
-namespace Karzanov.DoubleClique.Island.BridgeRepair
+namespace Multiflow.DoubleClique.Island.BridgeRepair
 open GateQuery
 open private pasted from Multiflow.Existence.Bridges.DoubleCliqueBridgeShoreSewing
 variable {n m : ℕ} {G : Network n m}
@@ -121,4 +121,4 @@ theorem tagged_value (c : Fin G.nE → ℕ) (nd : NoSleeves.NoDirect c) (e : Fin
     exact_mod_cast Nat.succ_le_of_lt better
   exact upper.antisymm step
 
-end Karzanov.DoubleClique.Island.BridgeRepair
+end Multiflow.DoubleClique.Island.BridgeRepair

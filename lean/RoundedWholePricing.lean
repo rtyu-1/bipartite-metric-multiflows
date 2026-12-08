@@ -3,7 +3,7 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedWholePrice
 
 /-! One bound in the original capacity encoding controls the scalar calls of
 every recursive mixed solver entered by either public half/quarter constructor. -/
-namespace Karzanov.DoubleClique.RoundedWholePricing
+namespace Multiflow.DoubleClique.RoundedWholePricing
 
 open Island GeneratorRootBits RoundedMixed RoundedMixed.FrameVisits
 open private backend from RoundedRootVisits
@@ -64,4 +64,4 @@ run_cmd do
     unless ax.all allowed.contains do
       throwError "Unexpected axioms in {decl}: {ax}"
 
-end Karzanov.DoubleClique.RoundedWholePricing
+end Multiflow.DoubleClique.RoundedWholePricing

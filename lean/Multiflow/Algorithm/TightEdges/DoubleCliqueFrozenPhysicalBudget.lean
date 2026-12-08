@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenUnitBudget
 /-! Sum the costs of the unit two-pole solvers that the computed frozen
 catalog actually ran. Each island keeps two copies of every original edge.
 The number of independently solved islands is at most the original vertex count. -/
-namespace Karzanov.DoubleClique.Island.Frozen.PhysicalBlock
+namespace Multiflow.DoubleClique.Island.Frozen.PhysicalBlock
 
 open CutParity GeneratorAssembly
 open private localReport from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenPhysicalSolve
@@ -349,4 +349,4 @@ theorem measured_work_shared (B : Instance n m) (normal : UnitFour B.G B.c) (con
   exact (Nat.le_add_right _ _).trans ((Nat.le_add_right _ _).trans
     (measured_all_work_shared B normal connected nonempty hn hm nd S ambient))
 
-end Karzanov.DoubleClique.Island.Frozen.PhysicalBlock
+end Multiflow.DoubleClique.Island.Frozen.PhysicalBlock

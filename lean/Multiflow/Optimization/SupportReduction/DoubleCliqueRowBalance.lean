@@ -3,8 +3,8 @@ import Multiflow.Optimization.Pricing.DoubleCliqueRowDualGap
 /-! Read arc loads and vertex imbalances from the actual rows of the sparse
 coordinate LP. Every row index is summed independently, including the two
 directions of a loop and parallel edges with identical endpoint labels. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual
-open Karzanov.AlgorithmArithmeticSparse
+namespace Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual
+open Multiflow.AlgorithmArithmeticSparse
 open Barrier (RowIndex row)
 variable {n m : ℕ} {G : Network n m}
 
@@ -220,4 +220,4 @@ theorem total_ordinary_imbalance (G : Network n m) (c : Fin G.nE → ℕ) (w : R
   | false => simpa using ordinary_imbalance_le G c w nn station i v h
   | true => simpa using add_nonneg (mass_nonneg G w nn _) (mass_nonneg G w nn _)
 
-end Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual
+end Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual

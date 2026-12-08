@@ -7,7 +7,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueForkGridPhase
 most four. Strip all positive loops, repeatedly replace a degree-two pair
 by its indexed unit chord, then compact the remaining unit-four core.
 Each replacement consumes one unit of total capacity. -/
-namespace Karzanov.DoubleClique.Island.UnitCleanup
+namespace Multiflow.DoubleClique.Island.UnitCleanup
 open EdgePriceQuery GeneratorAssembly PairRowsRead OptimizedPricing
 open private base_eq attained from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkGridPhase
 open private stepSum step_volume from Multiflow.Complexity.Arithmetic.DoubleCliqueCompressedReadVolume
@@ -205,4 +205,4 @@ theorem degrees_of_trace {H : Network n m} {z : Fin H.nE→ℕ} {p q : ℕ}
     rw [corner_degree _ e one red blue r x ord]
     exact start _ ord
 
-end Karzanov.DoubleClique.Island.UnitCleanup
+end Multiflow.DoubleClique.Island.UnitCleanup

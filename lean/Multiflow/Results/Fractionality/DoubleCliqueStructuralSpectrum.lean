@@ -6,7 +6,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueReducedSpectrum
 Each large instance supplies both smaller integrality bounds and square
 duality by restriction. For the full table it suffices to classify the
 large instances with equal part sizes. -/
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 open Island
 
 /-- The entire middle row, including stars with one terminal in one part,
@@ -90,4 +90,4 @@ theorem triangle_of_diagonal_classification
     (spectrum_of_diagonal_classification dual single classify) lower
   exact ⟨fixedTriangle_joint_exact lower half,quarter⟩
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

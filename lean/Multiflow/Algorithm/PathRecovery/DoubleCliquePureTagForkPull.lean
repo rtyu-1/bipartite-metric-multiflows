@@ -2,7 +2,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliquePureTagForkCache
 
 /-! Recover a remote fork from the tagged graph in the original arm order.
 The four fresh edge IDs meet only the gates or physical terminals. -/
-namespace Karzanov.DoubleClique.Island.PureTagForkCache
+namespace Multiflow.DoubleClique.Island.PureTagForkCache
 
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE→ℕ} {v : Fin G.nV}
 variable (e : Fin G.nE) (red : Bool→Fin n) (blue : Bool→Fin m) (r : Bool)
@@ -61,4 +61,4 @@ theorem carry_pullFork : carry (pullFork e red blue r far Q') e red blue r far=Q
 theorem remote_pull : ∃ Q : FourFork G c v, carry Q e red blue r far=Q' :=
   ⟨pullFork e red blue r far Q',carry_pullFork e red blue r far Q'⟩
 
-end Karzanov.DoubleClique.Island.PureTagForkCache
+end Multiflow.DoubleClique.Island.PureTagForkCache

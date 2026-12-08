@@ -3,7 +3,7 @@ import Multiflow.Model.Networks.Minimum
 
 /-! Splitting the physical graph along saturated terminals. Each positive ordinary
 vertex has all its incident positive edges on one side of the partition. -/
-namespace Karzanov.Components
+namespace Multiflow.Components
 open Finset SaturatedTerminals
 
 abbrev Terminal (G : Instance) (v : Fin G.nV) := ∃ i j, G.terminal i j = v
@@ -372,4 +372,4 @@ theorem normalized_piece (G : Instance) (tag : Fin G.nE → Bool) (b : Bool)
       Enlarged.JointEuler (piece G tag b) :=
   piece_data G tag b sep orig euler sat
 
-end Karzanov.Components
+end Multiflow.Components

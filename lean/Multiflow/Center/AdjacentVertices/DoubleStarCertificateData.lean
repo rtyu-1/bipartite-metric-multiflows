@@ -4,7 +4,7 @@ import Multiflow.Center.AdjacentVertices.DoubleStarCertificateRules
 ordered root profile and its entire trace. Row indices refer to the stack of
 seeds and previously derived bounds. The checker recomputes every local
 cost and uncrossing operation. -/
-namespace Karzanov.DoubleClique.DoubleStar.Cases
+namespace Multiflow.DoubleClique.DoubleStar.Cases
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 3000000
@@ -450,4 +450,4 @@ def batch18 : List ((List ℤ) × List (Certificate.Step ExtensionTest)) := [
 
 theorem batch18_checked : (batch18.all (fun e => Certificate.check (testRules e.1) e.2)) = true := by rfl
 
-end Karzanov.DoubleClique.DoubleStar.Cases
+end Multiflow.DoubleClique.DoubleStar.Cases

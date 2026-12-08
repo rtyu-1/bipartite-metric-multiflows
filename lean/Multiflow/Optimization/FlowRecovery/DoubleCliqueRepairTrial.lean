@@ -5,11 +5,11 @@ import Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialPhaseOne
 consists of unit-box slacks, rounded sign slacks, and both signs of each
 equation residual. Its identity block keeps the direction map injective even
 when the equation matrix has redundant or zero rows. -/
-namespace Karzanov.DoubleClique.RepairTrial
+namespace Multiflow.DoubleClique.RepairTrial
 open Matrix Finset
-open Karzanov.AlgorithmArithmetic
+open Multiflow.AlgorithmArithmetic
 open InitialBox (AuxiliaryAnswer mass l1)
-open Karzanov.AlgorithmArithmetic.InitialCentral
+open Multiflow.AlgorithmArithmetic.InitialCentral
 variable {d E : ℕ}
 
 private abbrev Row (E d : ℕ) := Fin 1 ⊕ (Fin d ⊕ (Fin d ⊕ (Fin d ⊕ (Fin E ⊕ Fin E))))
@@ -72,7 +72,7 @@ private def tol (E d Q : ℕ) : ℚ := 1/(2*(Q:ℚ)*(count E d+1))
 def budget (E d Q : ℕ) :=
   let n := count E d
   let k := InitialCentral.symDim n
-  Karzanov.AlgorithmArithmeticSparse.Newton.Schedule.steps k ((4/9)/PhaseOne.tolerance n 16 (tol E d Q))
+  Multiflow.AlgorithmArithmeticSparse.Newton.Schedule.steps k ((4/9)/PhaseOne.tolerance n 16 (tol E d Q))
     * (24*(k+1)^3) + PhaseOne.setupBudget n d + 8+d*6+n*(d+3)
 
 /-- Read a rounded, bounded-affine trial from any realized Phase I kernel
@@ -80,7 +80,7 @@ that computes the specified central-path point. -/
 @[inline] def trialUsing (C : Matrix (Fin E) (Fin d) ℚ) (q : Fin d → ℚ) (Q : ℕ) (pos : 0<Q)
     (hr : ∀ i, |q i| ≤ 1)
     (feasible : ∃ v, C.mulVec v=0 ∧ (∀ i, |v i|≤1) ∧ ∀ i, -v i≤q i)
-    (kernel : Unit → Karzanov.AlgorithmArithmeticCG.Work (Point (symDim (count E d))))
+    (kernel : Unit → Multiflow.AlgorithmArithmeticCG.Work (Point (symDim (count E d))))
     (agrees : (kernel ()).value = (PhaseOne.iterate (A C) (b (E:=E) q) 16 (tol E d Q)).value)
     (cap : ℕ) (cost : (kernel ()).ops ≤ cap) :
     {t : Trial C q Q // t.ops ≤ cap + PhaseOne.setupBudget (count E d) d + 8+d*6+(count E d)*(d+3)} := by
@@ -168,4 +168,4 @@ def trial (C : Matrix (Fin E) (Fin d) ℚ) (q : Fin d → ℚ) (Q : ℕ) (pos : 
   trialUsing C q Q pos hr feasible (fun _ => PhaseOne.iterate (A C) (b (E:=E) q) 16 (tol E d Q))
     rfl _ (PhaseOne.iterate_ops _ (independent C) _ _ _)
 
-end Karzanov.DoubleClique.RepairTrial
+end Multiflow.DoubleClique.RepairTrial

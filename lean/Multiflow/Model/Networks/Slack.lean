@@ -4,7 +4,7 @@ import Mathlib.Tactic.Linarith
 /-! Simultaneous strict slack on an arbitrary selected set of edges. The
 construction repeatedly mixes actual feasible path stocks on the same graph;
 the resulting witness preserves the six prescribed quotas. -/
-namespace Karzanov
+namespace Multiflow
 
 namespace RealStock
 variable {G : Instance}
@@ -81,4 +81,4 @@ theorem simultaneous_slack (G : Instance) (edges : List (Fin G.nE))
     · linarith [hh.2.2 i]
     · linarith [hf.2.2 i, hall i h]
 
-end Karzanov
+end Multiflow

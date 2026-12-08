@@ -5,7 +5,7 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueGridCopies
 /-! Recover the first arm, the internal walk, and the final arm of a route
 in a physical doubled island. Root identifications affect only the labels:
 each boundary arm retains its physical gate, outside endpoint and copy index. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery
+namespace Multiflow.DoubleClique.CutParity.Recovery
 open Sewing
 
 variable {n m p q : ℕ} (G : Network n m) (U : Finset (Fin G.nV))
@@ -199,4 +199,4 @@ theorem recover_route (r : Route (localNetwork G U label)) :
     obtain ⟨b,w,ht,keys⟩ := strip_to_root G U label xs a.gate r.dst tail ordinary
     exact ⟨⟨a,b,w⟩,hs,ht,by simp [Segment.keys,keys,hk]⟩
 
-end Karzanov.DoubleClique.CutParity.Recovery
+end Multiflow.DoubleClique.CutParity.Recovery

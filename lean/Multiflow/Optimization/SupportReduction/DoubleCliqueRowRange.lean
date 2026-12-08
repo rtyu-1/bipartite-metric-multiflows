@@ -4,9 +4,9 @@ import Multiflow.Optimization.Rounding.DoubleCliqueRowArcs
 /-! A uniform physical range for all the signed arc coordinates of the
 computed pricing dual. At the comparison embedding the physical lengths are
 at most two, leaving slack at least six in every upper length constraint. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual
+namespace Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual
 
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 open Barrier (RowIndex row)
 open Island EdgePriceQuery
 variable {n m : ℕ} {G : Network n m}
@@ -82,4 +82,4 @@ theorem solve_net_bound (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ)
   change |net G w i e| ≤ _
   linarith only [single,bound]
 
-end Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual
+end Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual

@@ -3,7 +3,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkLoadRows
 /-! Count local fragment visits in both orientations of every open chain.
 The bound concerns visits during traversal. Port lookup, input validation
 and loop erasure have their own costs. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
 
 variable {n m a : ℕ} {G : Network n m}
 
@@ -106,4 +106,4 @@ theorem runAllCounted_visits : A.runAllCounted.2 ≤ 2*a := by
   next => exact Nat.zero_le _
 
 end Input
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

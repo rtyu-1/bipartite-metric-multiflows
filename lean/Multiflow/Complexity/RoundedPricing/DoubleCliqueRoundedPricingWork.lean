@@ -5,12 +5,12 @@ All coordinate resets below use the actual comparison bisection. The precision
 metadata (a function of the stored reduced numerators, integers and their binary
 lengths) is separate from the rational instructions counted here. -/
 
-namespace Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier.RoundedWork
+namespace Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier.RoundedWork
 
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 open Newton.Schedule (State Phase factor steps budget)
 open RoundedSchedule (coolingSteps pricingSteps phaseStepBound geometryBits callPositionBits)
-open private Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier.RoundedSchedule.change_bounds
+open private Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier.RoundedSchedule.change_bounds
   from Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedSchedule
 
 variable {n m : ℕ}
@@ -63,7 +63,7 @@ theorem advance_value (G : Network n m) (phase : Phase) (s : State (dim G))
   let a := Newton.Schedule.change phase R
   let q := Newton.scale (1+a) s.2
   obtain ⟨lo, hi, speed⟩ :=
-    Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier.RoundedSchedule.change_bounds phase R
+    Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier.RoundedSchedule.change_bounds phase R
   have inter := (short_step G hs.1 s.2 hs.2 a lo hi speed).1
   exact congrArg (fun z => (z,q)) (reset_value G inter q)
 
@@ -196,4 +196,4 @@ theorem pricePoint_ops (G : Network n m) (p : Vec (dim G)) (B L : ℕ)
   dsimp only [d, R] at *
   omega
 
-end Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier.RoundedWork
+end Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier.RoundedWork

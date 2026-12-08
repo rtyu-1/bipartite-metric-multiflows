@@ -3,9 +3,9 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorStrongSplit
 
 /-! Interpret each uncrossing round in the same physical exterior table
 at the two kept ports and the remaining port. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SingleArm SitePrice JointCheck
 open private natural_join from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorBarrier
 variable {n m : ℕ} {B : CenterCase n m centerOrigin} {v : Fin B.G.nV}
@@ -69,4 +69,4 @@ theorem SingleArm.cornerBound_sound (S : SingleArm D s) (hn : 3≤n) (hm : 3≤m
     apply max_le (ih U)
     exact max_le (first ▸ step i pi) (second ▸ step j pj)
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

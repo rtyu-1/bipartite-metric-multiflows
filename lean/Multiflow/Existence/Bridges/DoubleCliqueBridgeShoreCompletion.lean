@@ -4,7 +4,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeBankCounts
 
 /-! Extract the two terminal-to-gate half-copies on a prescribed shore
 from the actual optimal tagged stock of a smaller Eulerian instance. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open BridgeSew
@@ -93,4 +93,4 @@ theorem UniqueCenterFailure.bridge_shore_data (B : UniqueCenterFailure n m)
       exact Nat.zero_le _
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

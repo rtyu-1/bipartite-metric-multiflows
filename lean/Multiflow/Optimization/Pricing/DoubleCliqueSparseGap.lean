@@ -4,10 +4,10 @@ import Multiflow.Optimization.Pricing.AlgorithmArithmeticSchedule
 /-! Exact path-following and a dual certificate for the bounded binary-coordinate
 LP on an arbitrary double-clique network. The Newton equations use the same
 metered sparse Hessian solve as the physical LP. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier
+namespace Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier
 
-open Karzanov.AlgorithmArithmeticSparse
-open Karzanov.AlgorithmArithmeticCG (coordinates)
+open Multiflow.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticCG (coordinates)
 variable {n m : ℕ}
 
 abbrev interior (G : Network n m) (x : Vec (dim G)) :=
@@ -19,7 +19,7 @@ private abbrev barrierRows (G : Network n m) (x : Vec (dim G)) := (rows G).map (
 def direction (G : Network n m) (x q : Vec (dim G)) : Work (Vec (dim G)) :=
   (prepare x (rows G)).bind fun rs =>
     (Newton.rhs rs q).bind fun b =>
-      let out := Karzanov.AlgorithmArithmeticCG.solve (Newton.realize rs) b
+      let out := Multiflow.AlgorithmArithmeticCG.solve (Newton.realize rs) b
       ⟨out.value, out.ops⟩
 
 theorem direction_correct (G : Network n m) {x : Vec (dim G)} (inter : interior G x)
@@ -454,4 +454,4 @@ theorem pricePhase_ops (G : Network n m) (c x : Vec (dim G)) (t₀ : ℚ) :
         (2*dim G + 81*((1+k n m)*(1+G.nV+G.nE))^2) := run_ops G _ _ _
 
 end Schedule
-end Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier
+end Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier

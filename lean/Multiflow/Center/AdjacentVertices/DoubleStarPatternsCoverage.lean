@@ -2,7 +2,7 @@ import Multiflow.Center.AdjacentVertices.DoubleStarPatternsTransport
 
 /-! The repeated-label patterns of Lemma C.5 on actual terminals are represented in the finite table for Lemma C.6.
 The completeness proof does not bound the number of terminals in the graph. -/
-namespace Karzanov.DoubleClique.DoubleStarPatterns
+namespace Multiflow.DoubleClique.DoubleStarPatterns
 
 def CompleteCells : Prop := ∀ l∈headers, ∀ d, d=3 ∨ d=4 →
   checkGrow (counts 0 0 l).1 (counts 0 0 l).2 d (good l)=true
@@ -76,4 +76,4 @@ theorem two_from_cells (cells : CompleteCells) {r : Terminal n m} (u : Fin 3→T
   apply valid.trans
   simp [twoOK,relative,ab,az,bz,←ca,←cz]
 
-end Karzanov.DoubleClique.DoubleStarPatterns
+end Multiflow.DoubleClique.DoubleStarPatterns

@@ -12,7 +12,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeChildTerminals
 
 /-! Solve a nonempty connected frozen boundary from its archived physical
 edge certificates. No block labels, local reports, or owner are inputs. -/
-namespace Karzanov.DoubleClique.Island.ArchivedFrozenLeaf
+namespace Multiflow.DoubleClique.Island.ArchivedFrozenLeaf
 open GeneratorAssembly CutParity NoSleeves LiveCore ForkGridPhase Frozen
 open OptimizedPricing.SparseNewton
 open private attained from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkGridPhase
@@ -98,4 +98,4 @@ theorem finishMeasured_work (hn : 2≤n) (hm : 2≤m) (grid : EulerBound n m 2) 
 def finish (hn : 2≤n) (hm : 2≤m) (grid : EulerBound n m 2) : Finish n m 2 :=
   fun _ _ base data => (finishMeasured hn hm grid base data).answer
 
-end Karzanov.DoubleClique.Island.ArchivedFrozenLeaf
+end Multiflow.DoubleClique.Island.ArchivedFrozenLeaf

@@ -78,7 +78,7 @@ def check_link(root, document, url):
 
 def review_commands(document):
     # Review commands in the guides ask Lean for the names audited by PaperClaims.
-    command = re.compile(r"^\s*#(?:check|print axioms)\s+(Karzanov\.[A-Za-z0-9_.]+)\s*$")
+    command = re.compile(r"^\s*#(?:check|print axioms)\s+(Multiflow\.[A-Za-z0-9_.]+)\s*$")
     for number, line in enumerate(document.read_text(encoding="utf-8").splitlines(), 1):
         match = command.match(line)
         if match:
@@ -132,7 +132,7 @@ def main():
     root = args.root.resolve()
     documents = public_documents(root)
     entry = (root / "lean/PaperClaims.lean").read_text(encoding="utf-8")
-    audited = set(re.findall(r"``(Karzanov\.[A-Za-z0-9_.]+)", entry))
+    audited = set(re.findall(r"``(Multiflow\.[A-Za-z0-9_.]+)", entry))
     errors = []
     count = 0
     commands = 0
@@ -151,7 +151,7 @@ def main():
     print(f"Checked {count} Markdown links and {commands} references to PaperClaims audit entries in {len(documents)} guides.")
     for lang, suffix in (("en", ".md"), ("zh", ".zh-CN.md")):
         quotes = check_walkthrough(root / "docs" / ("MAIN_THEOREM" + suffix))
-        statements = check_index(root / "docs" / ("LEMMA_INDEX" + suffix), root / "paper/pdf/karzanov-en.pdf")
+        statements = check_index(root / "docs" / ("LEMMA_INDEX" + suffix), root / "paper/pdf/multiflow-en.pdf")
         print(f"{lang}: {quotes} exact Lean excerpts and {statements} numbered paper statements match their sources.")
     english = lean_sessions(root / "docs/VERIFY.md")
     if not english or english != lean_sessions(root / "docs/VERIFY.zh-CN.md"):

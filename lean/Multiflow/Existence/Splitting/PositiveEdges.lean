@@ -4,7 +4,7 @@ import Mathlib.Data.List.Nodup
 
 /-! Delete every zero-capacity edge. Edge identities on the retained graph
 index exactly the positive-capacity edges of the original multigraph. -/
-namespace Karzanov.PositiveEdges
+namespace Multiflow.PositiveEdges
 
 noncomputable section
 
@@ -261,4 +261,4 @@ theorem exists_positive_enlarged (G : Instance) : ∃ H : Instance, (∀ e, 0 < 
   ⟨graph G, positive G, Iff.rfl, enlarged_euler_iff G, enlarged_fractional_iff G, enlarged_half_iff G⟩
 
 end
-end Karzanov.PositiveEdges
+end Multiflow.PositiveEdges

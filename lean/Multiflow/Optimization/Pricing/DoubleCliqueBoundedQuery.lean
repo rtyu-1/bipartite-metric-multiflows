@@ -6,7 +6,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueSparseQueryBudget
 multiflows. The physical graph and capacities are its only data inputs.
 The LP has no target-grid assumption. The strict inequalities used in
 rounding follow from its two-phase exact rational barrier run. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.BoundedQuery
+namespace Multiflow.DoubleClique.OptimizedPricing.BoundedQuery
 open Island EdgePriceQuery AlgorithmArithmeticSparse SparseNewton SparseValue
 open SparseNewton.Barrier.Schedule
 variable {n m : ℕ} {G : Network n m}
@@ -162,4 +162,4 @@ theorem scan_correct (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ)
       (scan hn hm c U).2 ≤ (BatchPriceQuery.support c U).card+1 :=
   BatchPriceQuery.scan_correct _ (exact_value hn hm) _ (labels_minimize hn hm) c U live
 
-end Karzanov.DoubleClique.OptimizedPricing.BoundedQuery
+end Multiflow.DoubleClique.OptimizedPricing.BoundedQuery

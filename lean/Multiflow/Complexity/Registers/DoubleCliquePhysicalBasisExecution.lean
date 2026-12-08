@@ -5,7 +5,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliquePhysicalLoadExecution
 /-! The physical-capacity fallback first forms and filters its path/slack
 pool. The resulting weights feed the insertion stream. The same returned
 basis is completed by the physical slack tests, including zero-weight writes. -/
-namespace Karzanov.DoubleClique.PhysicalBasisExecution
+namespace Multiflow.DoubleClique.PhysicalBasisExecution
 
 open CapacityRays GeneratorAssembly ProjectionArithmeticExecution
 open StreamingPivotExecution (Bounded)
@@ -268,4 +268,4 @@ theorem setup_charge (c : Fin G.nE → ℕ) (even : InnerEuler G c) (a : Capacit
       rfl
   exact chargeAt _ _
 
-end Karzanov.DoubleClique.PhysicalBasisExecution
+end Multiflow.DoubleClique.PhysicalBasisExecution

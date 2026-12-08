@@ -2,8 +2,8 @@ import Multiflow.Complexity.Registers.DoubleCliquePolynomialWidths
 
 /-! The CG recurrence, the initial dot product, and both sparse matrix
 passes use polynomially many bits at every recursive price call. -/
-namespace Karzanov.DoubleClique.PolynomialWidths
-open Karzanov.AlgorithmArithmeticCG OptimizedPricing.RecursivePriceScope
+namespace Multiflow.DoubleClique.PolynomialWidths
+open Multiflow.AlgorithmArithmeticCG OptimizedPricing.RecursivePriceScope
 open private Bounded const add mul pow maximum cg_solution from Multiflow.Complexity.Registers.DoubleCliquePolynomialWidths
 
 private def sparseMaximum (S : ℕ) := max (prepareBits S) (max (multiplyBits S) (initialDotBits S))
@@ -52,4 +52,4 @@ theorem price_covers (N : ℕ) :
     ((le_max_left ..).trans (le_max_right ..)).trans (le_max_right ..),
     ((le_max_right ..).trans (le_max_right ..)).trans (le_max_right ..)⟩
 
-end Karzanov.DoubleClique.PolynomialWidths
+end Multiflow.DoubleClique.PolynomialWidths

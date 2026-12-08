@@ -2,7 +2,7 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedOriginalSolver
 import Multiflow.Algorithm.PathRecovery.DoubleCliqueGridHitPathCount
 import Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorReturnedRows
 
-namespace Karzanov.DoubleClique.RoundedOriginalSolver
+namespace Multiflow.DoubleClique.RoundedOriginalSolver
 
 open CompactTightSystem GeneratorAssembly ClassifiedOriginal Island Island.EdgePriceQuery
 open private initial check_initial from Multiflow.Optimization.Pricing.DoubleCliqueSparseGeneral
@@ -37,4 +37,4 @@ theorem finish_length (solve : UnitMethod n m) (c : Fin G.nE → ℕ) (even : In
       (SparseCapacityReduction.prepareCone c even a ok).generators
       (SparseCapacityReduction.admissible a ok)
 
-end Karzanov.DoubleClique.RoundedOriginalSolver
+end Multiflow.DoubleClique.RoundedOriginalSolver

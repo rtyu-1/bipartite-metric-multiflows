@@ -6,7 +6,7 @@ import Multiflow.Model.TerminalMetrics.DoubleCliqueSplitMetric
 /-! To establish finite pinned duality on a topology, it is enough to
 certify equality for integer inner-Eulerian capacities. The rounding
 error under every pinned potential is at most two per physical edge. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open Finset
 open private scale_nonneg from Multiflow.Results.Fractionality.DoubleCliqueScaling
@@ -84,4 +84,4 @@ theorem pinnedDuality_of_euler_integer (integer : ∀ c : Fin G.nE → ℕ, Inne
   pinnedDuality_of_even_integer fun c even => integer c (fun v _ => even v)
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

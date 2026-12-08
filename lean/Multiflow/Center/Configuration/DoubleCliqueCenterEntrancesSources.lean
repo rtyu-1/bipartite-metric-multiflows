@@ -2,7 +2,7 @@ import Multiflow.Center.Configuration.DoubleCliqueCenterEntrancesContacts
 
 /-! At a bank entrance the unassigned incoming column consists exactly
 of other bank entrances and of the two contacts of each central record. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island Island.PortGeometry
 open scoped Classical
 set_option maxHeartbeats 500000
@@ -108,4 +108,4 @@ theorem marked_bank_source (i : D.CBank classify)
   simp_rw [val]
   rfl
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

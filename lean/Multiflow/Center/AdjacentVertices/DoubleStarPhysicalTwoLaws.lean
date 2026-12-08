@@ -5,9 +5,9 @@ import Multiflow.Model.Duality.DoubleCliquePinnedMinMax
 
 /-! Realize the one-arm / two-arm model on the original graph. The same
 third terminal supplies the all-equal witness in every ordering of both ends. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.DoubleStarExterior
+namespace Multiflow.DoubleClique.DoubleStarExterior
 open Island Island.ExteriorPrice Island.ExteriorPrice.SingleArm DoubleStarWitness DoubleStar
 variable {n m : ℕ} {B : CenterCase n m centerOrigin} {v w : Fin B.G.nV}
   {D : FourFork B.G B.c v} {E : FourFork B.G B.c w} {s : Terminal n m} {S : SingleArm D s}
@@ -59,4 +59,4 @@ theorem oneTwoLaws (hn : 3≤n) (hm : 3≤m) (W : NaturalArmWitnesses S) (i : Fi
   · rw [price_eq]
     exact bounds flip rev
 
-end Karzanov.DoubleClique.DoubleStarExterior
+end Multiflow.DoubleClique.DoubleStarExterior

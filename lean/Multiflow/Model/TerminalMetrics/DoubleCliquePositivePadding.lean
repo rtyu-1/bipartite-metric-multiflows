@@ -4,7 +4,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueForkGridPhase
 /-! Bounded-size isolated terminal padding with direct inverses on the
 physical vertex and terminal names. Projecting a route keeps the complete
 original edge list and visits each vertex exactly once. -/
-namespace Karzanov.DoubleClique.PositivePadding
+namespace Multiflow.DoubleClique.PositivePadding
 open GeneratorAssembly Island
 variable {n m p q u v : ℕ} {G : Network n m}
 
@@ -111,4 +111,4 @@ def answer {k : ℕ} (c : Fin G.nE→ℕ) (r : ForkGridPhase.Answer D.toPadding.
     ((opt.2 _ ((D.toPadding.feasible c J).mpr valid)).trans_eq (D.toPadding.values _))⟩
 
 end View
-end Karzanov.DoubleClique.PositivePadding
+end Multiflow.DoubleClique.PositivePadding

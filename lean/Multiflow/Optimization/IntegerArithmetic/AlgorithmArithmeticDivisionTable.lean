@@ -7,7 +7,7 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 quotient of the selected numerator is shared by all p rows of the column.
 The entrywise cost counts arithmetic on integers, including the row-index
 comparison. -/
-namespace Karzanov.Algorithm.ArithmeticDivision
+namespace Multiflow.Algorithm.ArithmeticDivision
 open Finset
 variable {p : Nat}
 
@@ -149,4 +149,4 @@ theorem table_work (i : Fin p) {d g : Int} {L K : Nat} (hd : 0<d) (db : d < 2^L)
       simpa [table] using column_work i hd db hg (size k) W (R · k) weights (residues · k)
     _ = _ := by simp
 
-end Karzanov.Algorithm.ArithmeticDivision
+end Multiflow.Algorithm.ArithmeticDivision

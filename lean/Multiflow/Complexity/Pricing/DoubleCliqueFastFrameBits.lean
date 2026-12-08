@@ -5,8 +5,8 @@ import Multiflow.Complexity.Recursion.DoubleCliquePhysicalFrameSetup
 definite Gram system per row of the integral basis. Bound the exact
 column right-hand sides and the matrix actually stored by the frame
 before bounding its CG steps and determinant scaling. -/
-namespace Karzanov.DoubleClique.FastFrameBits
-open Matrix Algorithm.ArithmeticCone Karzanov.AlgorithmArithmeticCG Karzanov.AlgorithmArithmetic
+namespace Multiflow.DoubleClique.FastFrameBits
+open Matrix Algorithm.ArithmeticCone Multiflow.AlgorithmArithmeticCG Multiflow.AlgorithmArithmetic
 open CompactRecoveryBits CapacityRays
 open private solveColumn fastAdj fastAdj_eq cast_columns column_spec from Multiflow.Optimization.IntegerArithmetic.DoubleCliqueFastFrame
 open private gram_spd multiply from Multiflow.Complexity.Pricing.DoubleCliqueGramAnswer
@@ -266,4 +266,4 @@ theorem measured_start (B : FullBasis G c l) (even : InnerEuler G c) :
   let f := (measuredStart B even).value.f
   exact ⟨detail,fun i j => ⟨detail.residue i j,(f.residue i j).trans (signed_spec _ _).2.symm⟩⟩
 
-end Karzanov.DoubleClique.FastFrameBits
+end Multiflow.DoubleClique.FastFrameBits

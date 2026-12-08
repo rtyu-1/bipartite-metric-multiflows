@@ -4,7 +4,7 @@ import Multiflow.Existence.Reductions.DoubleCliqueSaturatedUnitExpansion
 /-! The degree-four normalization preserves the degree at every true terminal.
 Thus a saturated free pairing lifts, and a saturated grid pairing projects
 with its grid unchanged, even though transport may cut intermediate walks. -/
-namespace Karzanov.DoubleClique.FourValent
+namespace Multiflow.DoubleClique.FourValent
 noncomputable section
 variable {n m k : ℕ} {G H : Network n m} {c : Fin G.nE → ℕ} {d : Fin H.nE → ℕ}
 
@@ -69,5 +69,5 @@ theorem normalize_saturated (G : Network n m) (c : Fin G.nE → ℕ) (he : Inner
     exact SaturatedUnitExpansion.project_saturated_grid G c Ustock uvalid usat ug
 
 end
-end Karzanov.DoubleClique.FourValent
+end Multiflow.DoubleClique.FourValent
 

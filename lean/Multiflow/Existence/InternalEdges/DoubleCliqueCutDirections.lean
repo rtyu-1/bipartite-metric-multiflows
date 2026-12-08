@@ -3,7 +3,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueLabeledCut
 
 /-! The original red and blue signed rows are precisely the derivatives
 of the measured dominance in the doubled test network. -/
-namespace Karzanov.DoubleClique.Island.SignedRows
+namespace Multiflow.DoubleClique.Island.SignedRows
 
 open Finset CutParity
 
@@ -66,4 +66,4 @@ theorem labeled_direction (site : Site L.p L.q) (unit : ∀ e : {j // P j}, c e.
   rw [rz,bz,r0,b0]
   simp only [dot,mul_zero,sum_const_zero,add_zero,mul_add,add_sub_cancel_left,and_self]
 
-end Karzanov.DoubleClique.Island.SignedRows
+end Multiflow.DoubleClique.Island.SignedRows

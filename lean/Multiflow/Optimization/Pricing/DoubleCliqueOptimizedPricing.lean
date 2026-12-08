@@ -4,7 +4,7 @@ import Mathlib.Data.Fintype.Sum
 /-! Logarithmic-size potential formulation for pricing the free double-clique
 metric. Each signed potential has one scalar per vertex and two inequalities
 per physical edge. Projection to the edge-length variables is exact. -/
-namespace Karzanov.DoubleClique.OptimizedPricing
+namespace Multiflow.DoubleClique.OptimizedPricing
 
 variable {n m : ℕ}
 
@@ -217,4 +217,4 @@ theorem size (G : Network n m) :
   simp [Coordinate, Terminal, Nat.add_assoc, Nat.mul_assoc, Nat.mul_comm,
     Nat.mul_left_comm]
 
-end Karzanov.DoubleClique.OptimizedPricing
+end Multiflow.DoubleClique.OptimizedPricing

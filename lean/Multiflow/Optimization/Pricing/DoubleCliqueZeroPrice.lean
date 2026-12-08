@@ -5,7 +5,7 @@ import Multiflow.Existence.Reassembly.IslandBalance
 /-! Sensitivity of the free optimum to lowering one physical capacity. This
 uses the finite-potential primal/dual equality at real capacities, including
 the perturbed capacity. -/
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 
 variable {n m : ℕ} {G : Network n m} {Q : Type*} [Fintype Q]
 
@@ -71,4 +71,4 @@ theorem simultaneous_zero_price_slack (c : Fin G.nE → ℕ) (l : Q → Fin G.nE
     ⟨F, optimal_of_dual (adm q) ⟨hn,hc⟩ eq⟩ S
     (fun e he => slack_of_all_minimizers_zero c l adm duality e (pos e he) (zero e he))
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

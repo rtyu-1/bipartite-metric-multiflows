@@ -4,7 +4,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-! The common finite threshold represents the absolute displacement
 of any two signed coordinates whose magnitudes are breakpoints. -/
-namespace Karzanov.DoubleClique.Threshold
+namespace Multiflow.DoubleClique.Threshold
 noncomputable section
 open Finset
 
@@ -51,4 +51,4 @@ theorem abs_step (a b : ℝ) (ha : a=0 ∨ |a|∈grid) (hb : b=0 ∨ |b|∈grid)
 
 end Law
 end
-end Karzanov.DoubleClique.Threshold
+end Multiflow.DoubleClique.Threshold

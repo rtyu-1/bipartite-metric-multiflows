@@ -6,7 +6,7 @@ import Mathlib.Algebra.BigOperators.Fin
 /-! Build the tight capacity cone from a rational physical optimum. Path
 columns use their edge IDs, slack columns are twice a single edge so they
 belong to the inner-Euler lattice. No numerical expansion of the input. -/
-namespace Karzanov.DoubleClique.CapacityRays
+namespace Multiflow.DoubleClique.CapacityRays
 
 open GeneratorAssembly
 variable {n m : ℕ} {G : Network n m}
@@ -98,4 +98,4 @@ theorem positive_tight (c : Fin G.nE → ℕ) (den : ℕ) (ps : Counts G) (l : F
     rw [eq] at pos
     linarith
 
-end Karzanov.DoubleClique.CapacityRays
+end Multiflow.DoubleClique.CapacityRays

@@ -5,7 +5,7 @@ import Multiflow.Optimization.ConjugateGradient.AlgorithmArithmeticCG
 The elimination table spans the surviving kernel and fixes every vector in
 it. Hence a nonzero table row is a usable pivot direction, and a zero table
 certifies that the columns in the support are independent. -/
-namespace Karzanov.AlgorithmArithmetic.InitialBox.Physical
+namespace Multiflow.AlgorithmArithmetic.InitialBox.Physical
 open AlgorithmCertificate.LP AlgorithmArithmetic.Residue Matrix
 
 private def touched {G : Instance} : Column G → List (Row G)
@@ -359,4 +359,4 @@ theorem dependentDirection_none_iff {G : Instance} (x : Vec (Width G)) :
     obtain ⟨hw,inc,nz⟩ := dependentDirection_some found
     exact False.elim (trivial w hw inc nz)
 
-end Karzanov.AlgorithmArithmetic.InitialBox.Physical
+end Multiflow.AlgorithmArithmetic.InitialBox.Physical

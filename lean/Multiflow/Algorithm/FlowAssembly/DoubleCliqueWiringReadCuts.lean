@@ -4,7 +4,7 @@ import Batteries.Tactic.OpenPrivate
 
 /-! Cut a simple physical walk at successive true terminals. Each step
 belongs to exactly one resulting route, in its original order. -/
-namespace Karzanov.DoubleClique.Sewing
+namespace Multiflow.DoubleClique.Sewing
 
 open private terminalAt terminalAt_root from Multiflow.Optimization.SupportReduction.DoubleCliqueRawPaths
 open private cut_walk triangle from Multiflow.Existence.Reassembly.DoubleCliqueSewnRoutes
@@ -103,4 +103,4 @@ theorem cutRoutes_length_le (s t : Terminal n m) (xs : Steps G)
       omega
   simpa only [(cutRoutes s t xs hw nd).property.1] using bound (cutRoutes s t xs hw nd).val
 
-end Karzanov.DoubleClique.Sewing
+end Multiflow.DoubleClique.Sewing

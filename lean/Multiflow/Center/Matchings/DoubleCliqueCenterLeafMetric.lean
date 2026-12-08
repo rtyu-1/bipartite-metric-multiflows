@@ -2,7 +2,7 @@ import Multiflow.Existence.InternalEdges.DoubleCliqueCutRoutes
 
 /-! Three equidistant natural gates beyond a bridge give an admissible
 mean edge length even after its bridge length is set to zero. -/
-namespace Karzanov.DoubleClique.Island.LeafMetric
+namespace Multiflow.DoubleClique.Island.LeafMetric
 noncomputable section
 open scoped Classical
 open private twice_prices from Multiflow.Existence.InternalEdges.DoubleCliqueCutRoutes
@@ -149,4 +149,4 @@ theorem mean_cost (c : Fin G.nE → ℕ) (e : Fin G.nE) (f g h : Pinned G) :
   ring
 
 end
-end Karzanov.DoubleClique.Island.LeafMetric
+end Multiflow.DoubleClique.Island.LeafMetric

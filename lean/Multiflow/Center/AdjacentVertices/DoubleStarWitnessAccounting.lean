@@ -3,7 +3,7 @@ import Multiflow.Center.TerminalArms.DoubleCliqueActiveDoubleArmPin
 
 /-! Removing two adjacent four-arm stars, edge by edge.  Shared neighbors
 outside the two stars may occur more than once among the outer incidences. -/
-namespace Karzanov.DoubleClique.DoubleStarWitness
+namespace Multiflow.DoubleClique.DoubleStarWitness
 open Island Island.ExteriorPrice
 open scoped Classical
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v w : Fin G.nV}
@@ -78,4 +78,4 @@ theorem exterior_eq (S : Shared D E i j) (f : Pinned G) :
   intro e _
   by_cases h : e∈D.armSet <;> by_cases k : e∈E.armSet <;> simp [h,k,fee]
 
-end Karzanov.DoubleClique.DoubleStarWitness
+end Multiflow.DoubleClique.DoubleStarWitness

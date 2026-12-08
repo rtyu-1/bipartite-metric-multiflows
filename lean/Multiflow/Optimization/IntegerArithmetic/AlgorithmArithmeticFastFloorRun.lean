@@ -1,6 +1,6 @@
 import Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticFastFloor
 
-namespace Karzanov.Algorithm.ArithmeticDivision.FastFloor
+namespace Multiflow.Algorithm.ArithmeticDivision.FastFloor
 open Finset
 open private smooth smooth_error from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionFloorApprox
 
@@ -128,4 +128,4 @@ def run (N E : ℕ) (s : State) (start : s.n≤N) : Report N E s := by
 termination_by s.M
 decreasing_by exact mv.short.1.trans_lt s.slope
 
-end Karzanov.Algorithm.ArithmeticDivision.FastFloor
+end Multiflow.Algorithm.ArithmeticDivision.FastFloor

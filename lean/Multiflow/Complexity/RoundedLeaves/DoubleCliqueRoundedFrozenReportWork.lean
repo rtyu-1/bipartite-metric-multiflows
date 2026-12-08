@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenPhysicalBudget
 
 /-! The rounded pairing and readback charges for each compacted physical
 island. Only its retained vertices and edges contribute pairing iterations. -/
-namespace Karzanov.DoubleClique.Island.RoundedFrozenPhysical
+namespace Multiflow.DoubleClique.Island.RoundedFrozenPhysical
 open GeneratorAssembly Frozen CompactEdges OptimizedPricing
 open Frozen.LocalReports hiding unitCenterMeasured
 open private unitRed unitBlue unitCenterMeasured compactCenter centerOn midpointOn indexedReport
@@ -208,4 +208,4 @@ theorem indexed_cost (normal : UnitFour B.G B.c) (hn : 2≤n) (hm : 2≤m) (P : 
       exact compact_midpoint_ops P.graph P.caps P.unit P.innerEuler (degree_eight normal P) (compactSlots P) _ bound fits.1 fits.2
     · exact I.setupBound
 
-end Karzanov.DoubleClique.Island.RoundedFrozenPhysical
+end Multiflow.DoubleClique.Island.RoundedFrozenPhysical

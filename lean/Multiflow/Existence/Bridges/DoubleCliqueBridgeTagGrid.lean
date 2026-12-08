@@ -3,7 +3,7 @@ import Multiflow.Existence.Bridges.DoubleCliqueBridgeTagPrice
 /-! One free target of a common color on each bank of a bridge gives
 an Eulerian tagged instance of strictly smaller ordinary mass, with an
 actual saturated half-integral stock. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open private skipEdge from Multiflow.Center.Matchings.DoubleCliqueCenterTopologyLeafPins
@@ -87,4 +87,4 @@ theorem UniqueCenterFailure.bridge_tag_saturated (dual : ∀ H : Network n m, Pi
   rwa [corner_terminalCeiling B.c e oe]
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

@@ -4,10 +4,10 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedRunBounds
 searches the program forms a rate, adds one, takes the initial reciprocal
 and repeatedly multiplies the accumulator by the same factor. Record the
 two operands of each of these field operations along with its opcode. -/
-namespace Karzanov.DoubleClique.MultiplierScaleExecution
+namespace Multiflow.DoubleClique.MultiplierScaleExecution
 
 open OptimizedPricing SparseNewton Barrier RecursiveRoundedPriceBits
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 open RoundedSchedule (pricingSteps)
 open ProjectionIntermediateReads (scaleTrace)
 open private rootFrom logCost rootFrom_spec logCost_value step_nat hot_ratio
@@ -146,4 +146,4 @@ theorem outer {hn : 0<n} {hm : 0<m} {c : Fin G.nE → ℕ} {W : ℕ}
   obtain ⟨i,hit,rfl⟩ := List.mem_map.mp hz
   exact (operands stages d mode a ha i hit).2.2
 
-end Karzanov.DoubleClique.MultiplierScaleExecution
+end Multiflow.DoubleClique.MultiplierScaleExecution

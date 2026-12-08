@@ -5,13 +5,13 @@ import Batteries.Tactic.OpenPrivate
 /-! The sparse LP's all-fours point is an exact center for a computed
 auxiliary objective. Cooling this objective allows a one-step transfer to
 a small multiple of the physical objective. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier
+namespace Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier
 
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 open Newton.Schedule (squared squared_nonneg squared_sub budget budget_pos small_scaled)
-open private Karzanov.AlgorithmArithmeticSparse.Newton.sum_abs_bound from Multiflow.Optimization.Pricing.AlgorithmArithmeticAuxiliary
-open private Karzanov.AlgorithmArithmeticSparse.lower_charge from Multiflow.Optimization.ConjugateGradient.AlgorithmArithmeticSparseEnergy
-open private Karzanov.AlgorithmArithmeticSparse.Newton.Schedule.cauchy Karzanov.AlgorithmArithmeticSparse.Newton.Schedule.pairing_sub from Multiflow.Optimization.Pricing.AlgorithmArithmeticSwitch
+open private Multiflow.AlgorithmArithmeticSparse.Newton.sum_abs_bound from Multiflow.Optimization.Pricing.AlgorithmArithmeticAuxiliary
+open private Multiflow.AlgorithmArithmeticSparse.lower_charge from Multiflow.Optimization.ConjugateGradient.AlgorithmArithmeticSparseEnergy
+open private Multiflow.AlgorithmArithmeticSparse.Newton.Schedule.cauchy Multiflow.AlgorithmArithmeticSparse.Newton.Schedule.pairing_sub from Multiflow.Optimization.Pricing.AlgorithmArithmeticSwitch
 variable {n m : ℕ}
 
 /-- Exact auxiliary objective from the physical rows at the starting point. -/
@@ -57,7 +57,7 @@ theorem seed_bound (G : Network n m) : budget (seed G).value ≤ coolingRatio G 
   let B : ℚ := (3*(rows G).length : ℕ)
   have coord (i : Fin (dim G)) : |(seed G).value[i.val]| ≤ B := by
     rw [seed_coord]
-    apply (Karzanov.AlgorithmArithmeticSparse.Newton.sum_abs_bound rs i ?_).trans (by dsimp only [B]; exact_mod_cast en)
+    apply (Multiflow.AlgorithmArithmeticSparse.Newton.sum_abs_bound rs i ?_).trans (by dsimp only [B]; exact_mod_cast en)
     intro r hr
     obtain ⟨c,h,rfl⟩ := List.mem_map.mp hr
     exact start_slack G c h
@@ -93,7 +93,7 @@ theorem box_coercive (G : Network n m) {x : Vec (dim G)} (inter : interior G x)
     induction xs with
     | nil => simp
     | cons a xs ih =>
-      have lower := Karzanov.AlgorithmArithmeticSparse.lower_charge (x:=x) p a (limits a).1 (limits a).2
+      have lower := Multiflow.AlgorithmArithmeticSparse.lower_charge (x:=x) p a (limits a).1 (limits a).2
       change _ ≤ f _ at lower
       have upper := nonneg (upper a)
       simp only [List.flatMap_cons,List.cons_append,List.nil_append,List.map_cons,List.sum_cons]
@@ -128,7 +128,7 @@ theorem change_bound (G : Network n m) {x : Vec (dim G)} (inter : interior G x)
   have eqn : A=h+u := by
     change h=_ at old
     change (∑ j : RowIndex G,a j*a j)=_ at newton
-    have au : u=pairing z q-pairing z p := Karzanov.AlgorithmArithmeticSparse.Newton.Schedule.pairing_sub ..
+    have au : u=pairing z q-pairing z p := Multiflow.AlgorithmArithmeticSparse.Newton.Schedule.pairing_sub ..
     change (∑ j : RowIndex G,(a j)^2)=h+u
     simp only [sq]
     linarith
@@ -139,7 +139,7 @@ theorem change_bound (G : Network n m) {x : Vec (dim G)} (inter : interior G x)
     have hz := box_coercive G inter z
     change squared z/64≤A at hz
     linarith
-  have u2 : u^2≤64*A*D := (Karzanov.AlgorithmArithmeticSparse.Newton.Schedule.cauchy z (Newton.difference q p)).trans (mul_le_mul_of_nonneg_right norm nn)
+  have u2 : u^2≤64*A*D := (Multiflow.AlgorithmArithmeticSparse.Newton.Schedule.cauchy z (Newton.difference q p)).trans (mul_le_mul_of_nonneg_right norm nn)
   have total : A^2≤A*(2*B+128*D) := by
     calc
       A^2 = (h+u)^2 := congrArg (·^2) eqn
@@ -270,4 +270,4 @@ theorem budget_of_abs {d U : ℕ} (p : Vec d) (bound : ∀ i : Fin d, |p[i.val]|
 
 end Schedule
 
-end Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier
+end Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier

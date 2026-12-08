@@ -4,7 +4,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueStrongBackendDispatch
 /-! A passed tagged corner proves the value of the parent even when its
 candidate label was obtained before changing a remote fork. The rational
 physical optimum supplies an auxiliary grid only inside the proof. -/
-namespace Karzanov.DoubleClique.Island.PureTagForkCache
+namespace Multiflow.DoubleClique.Island.PureTagForkCache
 open EdgePriceQuery OptimizedPricing GeneratorAssembly
 variable {n m : ℕ} {G : Network n m}
 
@@ -50,4 +50,4 @@ theorem value_of_corner (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) (e : Fin G.nE
     rw [eq,gain,bill_cast];ring
   exact ⟨le.antisymm (by exact_mod_cast rev),by exact_mod_cast same⟩
 
-end Karzanov.DoubleClique.Island.PureTagForkCache
+end Multiflow.DoubleClique.Island.PureTagForkCache

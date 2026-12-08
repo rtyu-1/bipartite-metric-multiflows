@@ -8,12 +8,12 @@ import Multiflow.Optimization.Rounding.DoubleCliqueRepairCentralRounding
 phase-I solver. The starting point stays fixed while the two independently
 rounded displacements are projected onto the original direction spaces. -/
 
-namespace Karzanov.DoubleClique.RepairAffineRounding
+namespace Multiflow.DoubleClique.RepairAffineRounding
 
-open Matrix Finset Karzanov.AlgorithmArithmetic.InitialCentral
-open Karzanov.AlgorithmArithmeticCG (coordinates Fits)
-open Karzanov.AlgorithmArithmetic.InitialBox.Projection (Columns independent)
-open Karzanov.AlgorithmArithmetic.InitialBox.Projection (foot coefficients normal_eq)
+open Matrix Finset Multiflow.AlgorithmArithmetic.InitialCentral
+open Multiflow.AlgorithmArithmeticCG (coordinates Fits)
+open Multiflow.AlgorithmArithmetic.InitialBox.Projection (Columns independent)
+open Multiflow.AlgorithmArithmetic.InitialBox.Projection (foot coefficients normal_eq)
 variable {m r : ℕ}
 
 /-- Exact feasibility relative to the starting point of phase I. -/
@@ -135,54 +135,54 @@ theorem reset_error (C : Columns (Fin m) r) (full : independent C) (base z : Poi
   exact ⟨ax,as⟩
 
 
-open Karzanov.AlgorithmArithmeticCG (TraceBits.Input TraceBits.solutionBits)
-open Karzanov.AlgorithmArithmetic.InitialBox.Projection (gramTable tableProduct)
-open private Karzanov.AlgorithmArithmetic.InitialBox.Projection.model
-  Karzanov.AlgorithmArithmetic.InitialBox.Projection.gram_spd
+open Multiflow.AlgorithmArithmeticCG (TraceBits.Input TraceBits.solutionBits)
+open Multiflow.AlgorithmArithmetic.InitialBox.Projection (gramTable tableProduct)
+open private Multiflow.AlgorithmArithmetic.InitialBox.Projection.model
+  Multiflow.AlgorithmArithmetic.InitialBox.Projection.gram_spd
   from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialProjection
-open private Karzanov.AlgorithmArithmeticCG.TraceBits.sumFits
-  Karzanov.AlgorithmArithmeticCG.TraceBits.from_sizes from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
+open private Multiflow.AlgorithmArithmeticCG.TraceBits.sumFits
+  Multiflow.AlgorithmArithmeticCG.TraceBits.from_sizes from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
 
 /-- Encoding bound for the projector's Gram entries and its actual right-hand
 side when entries of the input matrix fit L and dyadic displacements fit A. -/
 def gramBits (m r L A : ℕ) := r.size+(L+L+1)*m+(L+A+1)*m
 
 def coefficientBits (m r L A : ℕ) :=
-  Karzanov.AlgorithmArithmeticCG.TraceBits.solutionBits r r (gramBits m r L A)
+  Multiflow.AlgorithmArithmeticCG.TraceBits.solutionBits r r (gramBits m r L A)
 
 private theorem gram_input (C : Columns (Fin m) r) (full : independent C)
     (v : Fin m → ℚ) (L A : ℕ) (mat : ∀ i j, Fits L (C i j)) (vec : ∀ i, Fits A (v i)) :
-    Karzanov.AlgorithmArithmeticCG.TraceBits.Input (tableProduct (gramTable C))
+    Multiflow.AlgorithmArithmeticCG.TraceBits.Input (tableProduct (gramTable C))
       (C.transpose*C).mulVecLin (C.transpose*C) (Vector.ofFn (C.transpose *ᵥ v)) (gramBits m r L A) := by
-  refine ⟨Karzanov.AlgorithmArithmetic.InitialBox.Projection.model C,fun _ => rfl,
-    Karzanov.AlgorithmArithmetic.InitialBox.Projection.gram_spd C full,
+  refine ⟨Multiflow.AlgorithmArithmetic.InitialBox.Projection.model C,fun _ => rfl,
+    Multiflow.AlgorithmArithmetic.InitialBox.Projection.gram_spd C full,
     (Nat.lt_size_self r).le.trans (Nat.pow_le_pow_right (by decide : 0<2)
       (by dsimp only [gramBits]; omega)), ?_, ?_⟩
   · intro i j
-    exact (Karzanov.AlgorithmArithmeticCG.TraceBits.sumFits _ _ (fun e =>
+    exact (Multiflow.AlgorithmArithmeticCG.TraceBits.sumFits _ _ (fun e =>
       Fits.product (mat e i) (mat e j))).widen (by dsimp only [gramBits]; omega)
   · intro i
     change Fits _ (Vector.ofFn (C.transpose *ᵥ v))[i.val]
     rw [Vector.getElem_ofFn]
-    exact (Karzanov.AlgorithmArithmeticCG.TraceBits.sumFits _ _ (fun e =>
+    exact (Multiflow.AlgorithmArithmeticCG.TraceBits.sumFits _ _ (fun e =>
       Fits.product (mat e i) (vec e))).widen (Nat.le_add_left ((L+A+1)*m) (r.size+(L+L+1)*m))
 
 private theorem coeff_fits (C : Columns (Fin m) r) (full : independent C) (v : Fin m → ℚ)
     (L A : ℕ) (mat : ∀ i j, Fits L (C i j)) (vec : ∀ i, Fits A (v i)) (j : Fin r) :
     Fits (coefficientBits m r L A) (coordinates (coefficients C v).value j) :=
-  Karzanov.AlgorithmArithmeticCG.TraceBits.solution_fits (gram_input C full v L A mat vec)
+  Multiflow.AlgorithmArithmeticCG.TraceBits.solution_fits (gram_input C full v L A mat vec)
     (k:=r) (K:=r) le_rfl j
 
 private theorem image_fits (C : Columns (Fin m) r) (full : independent C) (v : Fin m → ℚ)
     (L A : ℕ) (mat : ∀ i j, Fits L (C i j)) (vec : ∀ i, Fits A (v i)) (i : Fin m) :
     Fits ((L+coefficientBits m r L A+1)*r) (image C v i) :=
-  Karzanov.AlgorithmArithmeticCG.TraceBits.sumFits _ _ fun j =>
+  Multiflow.AlgorithmArithmeticCG.TraceBits.sumFits _ _ fun j =>
     Fits.product (mat i j) (coeff_fits C full v L A mat vec j)
 
 private theorem rounded_fits (k P : ℕ) (v : Fin m → ℚ) (bound : ∀ i, |v i| ≤ (2:ℚ)^P)
     (i : Fin m) : Fits (P+k+1) (dyadic k v i) := by
   obtain ⟨a,b⟩ := BitRounding.roundDown_bits k P (v i) (bound i)
-  exact Karzanov.AlgorithmArithmeticCG.TraceBits.from_sizes a (b.trans (by omega))
+  exact Multiflow.AlgorithmArithmeticCG.TraceBits.from_sizes a (b.trans (by omega))
 
 /-- The output bound depends on the magnitude of the displacement before
 rounding. Its old numerator and denominator lengths are absent. -/
@@ -243,17 +243,17 @@ theorem reset_bits_of_near (C : Columns (Fin m) r) (full : independent C) (base 
     exact (abs_sub _ _).trans ((add_le_add a.2
       (by rw [abs_of_nonneg (by linarith only [ab.2.2.1])]; exact ab.2.2.2)).trans bound)
 
-open private Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.extended
-  Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.extended_independent
-  Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.swapped
-  Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.blocks from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialPhaseOne
+open private Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.extended
+  Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.extended_independent
+  Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.swapped
+  Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.blocks from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialPhaseOne
 
 def anchorBits (m L T : ℕ) := 3 + (L + (1+T+(L+1)*m)) + 1
 
 /-- Binary height of the actual fixed anchor of the three-block system. -/
 theorem anchor_bits (p : Fin m → ℚ) (K : ℚ) (L T : ℕ)
     (hp : ∀ j, Fits L (p j)) (hK : Fits T K) (i : Fin (symDim m)) :
-    let b := Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.swapped p K
+    let b := Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.swapped p K
     Fits (anchorBits m L T) (coordinates b.x i) ∧ Fits (anchorBits m L T) (coordinates b.s i) := by
   have zero : Fits L 0 := (show Fits 0 0 by norm_num [Fits]).widen (Nat.zero_le _)
   have two : Fits 1 (2:ℚ) := by norm_num [Fits]
@@ -263,33 +263,33 @@ theorem anchor_bits (p : Fin m → ℚ) (K : ℚ) (L T : ℕ)
     · simpa only [deviation,Fin.addCases_left] using hp j
     · simpa only [deviation,Fin.addCases_right,Fin.addCases_left] using zero
     · simpa only [deviation,Fin.addCases_right] using Fits.opposite (hp j)
-  have sum : Fits ((L+1)*m) (Karzanov.AlgorithmArithmetic.InitialBox.l1 p) :=
-    Karzanov.AlgorithmArithmeticCG.TraceBits.sumFits _ _ (fun j => by
+  have sum : Fits ((L+1)*m) (Multiflow.AlgorithmArithmetic.InitialBox.l1 p) :=
+    Multiflow.AlgorithmArithmeticCG.TraceBits.sumFits _ _ (fun j => by
       by_cases h : 0 ≤ p j
       · simpa only [abs_of_nonneg h] using hp j
       · simpa only [abs_of_neg (lt_of_not_ge h)] using Fits.opposite (hp j))
   have diff := Fits.quotient dev (Fits.product (Fits.product two hK) sum)
   have src := Fits.addends third diff
   change Fits _ (Vector.replicate (symDim m) (2/3:ℚ))[i.val] ∧
-    Fits _ (Vector.ofFn fun j => (2/3:ℚ) + deviation p j / (2*K*Karzanov.AlgorithmArithmetic.InitialBox.l1 p))[i.val]
+    Fits _ (Vector.ofFn fun j => (2/3:ℚ) + deviation p j / (2*K*Multiflow.AlgorithmArithmetic.InitialBox.l1 p))[i.val]
   simp only [Vector.getElem_replicate,Vector.getElem_ofFn,Fin.eta]
   exact ⟨third.widen (by dsimp only [anchorBits]; omega),src⟩
 
 
 private theorem blocks_fits (a b c : Fin m → ℚ) (H : ℕ) (ha : ∀ i, Fits H (a i))
     (hb : ∀ i, Fits H (b i)) (hc : ∀ i, Fits H (c i)) (i : Fin (symDim m)) :
-    Fits H (Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.blocks a b c i) :=
-  Fin.addCases (motive := fun j => Fits H (Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.blocks a b c j))
-    (fun j => by simpa only [Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.blocks,Fin.addCases_left] using ha j)
-    (Fin.addCases (fun j => by simpa only [Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.blocks,
+    Fits H (Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.blocks a b c i) :=
+  Fin.addCases (motive := fun j => Fits H (Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.blocks a b c j))
+    (fun j => by simpa only [Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.blocks,Fin.addCases_left] using ha j)
+    (Fin.addCases (fun j => by simpa only [Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.blocks,
         Fin.addCases_right,Fin.addCases_left] using hb j)
-      (fun j => by simpa only [Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.blocks,Fin.addCases_right] using hc j)) i
+      (fun j => by simpa only [Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.blocks,Fin.addCases_right] using hc j)) i
 
 /-- The sparse three-block extension introduces only signs, zeros, ones
 and the fixed coefficient -1/2. -/
 private theorem extended_fits (B : Columns (Fin m) r) (L : ℕ)
     (mat : ∀ i j, Fits L (B i j)) (i : Fin (symDim m)) (j : Fin (r+m)) :
-    Fits (L+1) (Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.extended B i j) := by
+    Fits (L+1) (Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.extended B i j) := by
   have hm (i j) : Fits (L+1) (B i j) := (mat i j).widen (Nat.le_succ _)
   have zero : Fits (L+1) 0 := (show Fits 0 (0:ℚ) by norm_num [Fits]).widen (Nat.zero_le _)
   have one : Fits (L+1) 1 := (show Fits 0 (1:ℚ) by norm_num [Fits]).widen (Nat.zero_le _)
@@ -297,11 +297,11 @@ private theorem extended_fits (B : Columns (Fin m) r) (L : ℕ)
     have t := Fits.opposite (Fits.inverse (show Fits 1 (2:ℚ) by norm_num [Fits]))
     simpa only [one_div] using t.widen (show 1 ≤ L+1 by omega)
   refine Fin.addCases (motive:=fun j =>
-    Fits (L+1) (Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.extended B i j))
+    Fits (L+1) (Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.extended B i j))
     (fun j => ?_) (fun j => ?_) j
-  · simp only [Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.extended,Fin.addCases_left]
+  · simp only [Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.extended,Fin.addCases_left]
     exact blocks_fits _ _ _ _ (fun t => hm t j) (fun _ => zero) (fun t => Fits.opposite (hm t j)) i
-  · simp only [Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.extended,Fin.addCases_right]
+  · simp only [Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.extended,Fin.addCases_right]
     exact blocks_fits _ _ _ _ (fun _ => by split <;> assumption) (fun _ => by split <;> assumption)
       (fun _ => by split <;> assumption) i
 
@@ -316,18 +316,18 @@ has no dependence on prior fraction encodings, even after many iterations. -/
 theorem phase_reset_bits (A : SparseNewton.Entries m r) (p : Fin m → ℚ) (K : ℚ)
     (L P T k : ℕ) (full : independent (SparseNewton.matrix A))
     (mat : ∀ i j, Fits L (SparseNewton.matrix A i j)) (hp : ∀ j, Fits P (p j)) (hK : Fits T K)
-    (large : 16 ≤ K) (nonzero : 0 < Karzanov.AlgorithmArithmetic.InitialBox.l1 p)
+    (large : 16 ≤ K) (nonzero : 0 < Multiflow.AlgorithmArithmetic.InitialBox.l1 p)
     (z : Point (symDim m)) (nz : Near z) (small : z.μ ≤ 1)
     (feasible : Affine (SparseNewton.matrix (SparseNewton.extendEntries A))
-      (Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.swapped p K) z) (i : Fin (symDim m)) :
+      (Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.swapped p K) z) (i : Fin (symDim m)) :
     let C := SparseNewton.matrix (SparseNewton.extendEntries A)
-    let base := Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.swapped p K
+    let base := Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.swapped p K
     let out := reset C base z k
     let H := resetBits (symDim m) (r+m) (L+1) (anchorBits m P T) (6*symDim m+1).size k
     Fits H (coordinates out.x i) ∧ Fits H (coordinates out.s i) := by
   have ind : independent (SparseNewton.matrix (SparseNewton.extendEntries A)) := by
     rw [SparseNewton.extend_matrix]
-    exact Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.extended_independent _ full
+    exact Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.extended_independent _ full
   exact reset_bits_of_near _ ind _ z (RepairRounding.swapped_box p K large nonzero) nz small feasible
     _ _ k (extended_bits A L mat) (fun j => (anchor_bits p K P T hp hK j).1)
     (fun j => (anchor_bits p K P T hp hK j).2) i
@@ -352,10 +352,10 @@ theorem projection_step_trace (C : Columns (Fin m) r) (full : independent C)
     (box : ∀ j, |v j| ≤ (2:ℚ)^P) (within : t+1 ≤ r) :
     let a := dyadic k v
     let op := tableProduct (gramTable C)
-    let state := Karzanov.AlgorithmArithmeticCG.TraceBits.run op (Vector.ofFn (C.transpose *ᵥ a)) t
-    let B := Karzanov.AlgorithmArithmeticCG.TraceBits.traceBits r r (gramBits m r L (P+k+1))
-    state.rho ≠ 0 → Karzanov.AlgorithmArithmeticCG.TraceBits.StepTrace op state B :=
-  Karzanov.AlgorithmArithmeticCG.TraceBits.active_step_trace
+    let state := Multiflow.AlgorithmArithmeticCG.TraceBits.run op (Vector.ofFn (C.transpose *ᵥ a)) t
+    let B := Multiflow.AlgorithmArithmeticCG.TraceBits.traceBits r r (gramBits m r L (P+k+1))
+    state.rho ≠ 0 → Multiflow.AlgorithmArithmeticCG.TraceBits.StepTrace op state B :=
+  Multiflow.AlgorithmArithmeticCG.TraceBits.active_step_trace
     (gram_input C full _ L _ mat (rounded_fits k P v box)) within
 
-end Karzanov.DoubleClique.RepairAffineRounding
+end Multiflow.DoubleClique.RepairAffineRounding

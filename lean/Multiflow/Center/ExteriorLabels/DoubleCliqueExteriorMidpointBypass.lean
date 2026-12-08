@@ -3,7 +3,7 @@ import Multiflow.Existence.InternalEdges.DoubleCliqueCutRoutes
 
 /-! On a walk outside the four fork arms, the midpoint bill pays the sum
 of the distances of the three pinned maps. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open private twice_prices from Multiflow.Existence.InternalEdges.DoubleCliqueCutRoutes
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
 
@@ -28,4 +28,4 @@ theorem midpointBill_walk_lower (D : FourFork G c v) (f : Fin 3 → Pinned G)
     simp only [List.map_cons,List.sum_cons,mul_add,Finset.sum_add_distrib,rest]
     rw [midpointBill,if_neg hz,Finset.mul_sum]
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

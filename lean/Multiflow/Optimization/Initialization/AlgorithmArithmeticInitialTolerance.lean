@@ -6,7 +6,7 @@ import Mathlib.Tactic.Positivity
 /-! The relative error supplied to the auxiliary LP implies the original
 near-feasibility and proximity guarantees, including the projected-anchor
 constant. All scalar inequalities are over the rational field. -/
-namespace Karzanov.AlgorithmArithmetic.InitialBox
+namespace Multiflow.AlgorithmArithmetic.InitialBox
 open Finset
 variable {n : Nat}
 
@@ -106,4 +106,4 @@ theorem recover_relative (W : Vec n→Prop) (d : Vec n) (K ε : ℚ) (k : 1≤K)
   refine ⟨hw,hm.trans_lt err,fun i=>(shift i).trans_eq ?_⟩
   ring
 
-end Karzanov.AlgorithmArithmetic.InitialBox
+end Multiflow.AlgorithmArithmetic.InitialBox

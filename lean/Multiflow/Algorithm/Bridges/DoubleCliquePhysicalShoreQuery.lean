@@ -5,7 +5,7 @@ import Multiflow.Model.Duality.DoubleCliqueWeightedUncrossing
 /-! On real inputs with a unique center, the gate tests are performed on
 the individual physical shores. The minimizing pins on the two shores
 can be assembled independently after the unit bridge has been erased. -/
-namespace Karzanov.DoubleClique.Island.GateQuery
+namespace Multiflow.DoubleClique.Island.GateQuery
 open EdgePriceQuery
 open private pasted from Multiflow.Existence.Bridges.DoubleCliqueBridgeShoreSewing
 variable {n m : ℕ} {G : Network n m}
@@ -194,4 +194,4 @@ theorem physical_roots_monochrome (v : Fin G.nV) (join : G.Joins e v w) (ov : Cu
   rw [SaturatedCenter.pin_ordinary ov,mw] at d
   exact (by decide : ¬ 2 ≤ 1) d
 
-end Karzanov.DoubleClique.Island.GateQuery
+end Multiflow.DoubleClique.Island.GateQuery

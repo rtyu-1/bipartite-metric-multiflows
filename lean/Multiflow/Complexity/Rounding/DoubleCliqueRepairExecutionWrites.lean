@@ -4,11 +4,11 @@ import Multiflow.Complexity.Rounding.DoubleCliqueRepairResetWrites
 comparison-grid search. Instrument that search, including the arithmetic
 after a successful digit test. Erasing the trace gives the production
 result and its length is exactly the charge of the production routine. -/
-namespace Karzanov.DoubleClique.RepairExecutionWrites
+namespace Multiflow.DoubleClique.RepairExecutionWrites
 
-open Karzanov.AlgorithmArithmetic.InitialCentral
-open Karzanov.AlgorithmArithmeticCG (Fits)
-open Karzanov.AlgorithmArithmeticSparse.Newton.Schedule (rate steps)
+open Multiflow.AlgorithmArithmetic.InitialCentral
+open Multiflow.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticSparse.Newton.Schedule (rate steps)
 open RepairComparisonGrid (Grid setup roundCell runWith)
 open RepairComparisonGridBits (SearchFits CellTrace cellBits)
 open RepairNewtonBits RepairInputRegisters RepairExecutionWork CompactTightSystem
@@ -190,8 +190,8 @@ theorem both :
   obtain ⟨C,k,h⟩ := RepairInputRegisters.both
   exact ⟨C,k,fun hn hm c => ⟨of_registers (h hn hm c).1,of_registers (h hn hm c).2⟩⟩
 
-open Karzanov.AlgorithmArithmetic.InitialBox.Projection (Table tableProduct)
-open Karzanov.AlgorithmArithmeticCG (coordinates)
+open Multiflow.AlgorithmArithmetic.InitialBox.Projection (Table tableProduct)
+open Multiflow.AlgorithmArithmeticCG (coordinates)
 open RepairComparisonGridBits (gridVector)
 open private CachedRepairProjection.readTable from Multiflow.Optimization.Rounding.DoubleCliqueCachedRepairProjection
 open private InputPolynomial.fits_length from Multiflow.Complexity.Registers.DoubleCliqueInputPolynomial
@@ -208,14 +208,14 @@ theorem reset_cost {M : ℕ} (g : Grid) (T : Table M) (base trial : Point M) :
 
 /-- Every addition register is a sum over part of the row. This bound
 therefore works with any enumeration of the finite sum in tableProduct. -/
-def Dense {M : ℕ} (T : Table M) (v : Karzanov.AlgorithmArithmeticCG.Vec M) (W : ℕ) : Prop :=
+def Dense {M : ℕ} (T : Table M) (v : Multiflow.AlgorithmArithmeticCG.Vec M) (W : ℕ) : Prop :=
   ∀ i : Fin M, (∀ j : Fin M, InputPolynomial.numdenWidth
     (CachedRepairProjection.readTable T i j * coordinates v j) ≤ W) ∧
     (∀ S : Finset (Fin M), InputPolynomial.numdenWidth
       (∑ j ∈ S, CachedRepairProjection.readTable T i j * coordinates v j) ≤ W) ∧
     InputPolynomial.numdenWidth (tableProduct T v).value[i] ≤ W
 
-private theorem dense {M a b W : ℕ} {T : Table M} {v : Karzanov.AlgorithmArithmeticCG.Vec M}
+private theorem dense {M a b W : ℕ} {T : Table M} {v : Multiflow.AlgorithmArithmeticCG.Vec M}
     (tr : CachedRepairProjectionBits.DenseTrace T v a b) (term : a+b+1≤W)
     (sum : (a+b+1)*M+1≤W) : Dense T v W := by
   intro i
@@ -293,11 +293,11 @@ theorem resets_both :
   rw [Nat.mul_assoc]
   exact ⟨resets_of_registers (h hn hm c).1,resets_of_registers (h hn hm c).2⟩
 
-open private Karzanov.AlgorithmArithmeticCG.TraceBits.from_sizes from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
+open private Multiflow.AlgorithmArithmeticCG.TraceBits.from_sizes from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
 open private CachedRepairProjection.apply_value from Multiflow.Optimization.Rounding.DoubleCliqueCachedRepairProjection
 
 private theorem fits_of_width {q : ℚ} {W : ℕ} (h : InputPolynomial.numdenWidth q≤W) : Fits W q :=
-  Karzanov.AlgorithmArithmeticCG.TraceBits.from_sizes ((le_max_left ..).trans h) ((le_max_right ..).trans h)
+  Multiflow.AlgorithmArithmeticCG.TraceBits.from_sizes ((le_max_left ..).trans h) ((le_max_right ..).trans h)
 
 /-- For one finite sum, add the terms from the end of the list back to the
 front. Each term contributes its multiplication result and one accumulator
@@ -339,10 +339,10 @@ private theorem rowSum_bounded {M W : ℕ} (f : Fin M → ℚ) (js : List (Fin M
 
 /-- Production represents a matrix row as a Finset sum. Use the finite-index
 list to order its independent additions in this external trace. -/
-def dotRow {M : ℕ} (T : Table M) (v : Karzanov.AlgorithmArithmeticCG.Vec M) (i : Fin M) :=
+def dotRow {M : ℕ} (T : Table M) (v : Multiflow.AlgorithmArithmeticCG.Vec M) (i : Fin M) :=
   rowSum (fun j : Fin M => CachedRepairProjection.readTable T i j * coordinates v j) (List.finRange M)
 
-theorem dotRow_value {M : ℕ} (T : Table M) (v : Karzanov.AlgorithmArithmeticCG.Vec M) (i : Fin M) :
+theorem dotRow_value {M : ℕ} (T : Table M) (v : Multiflow.AlgorithmArithmeticCG.Vec M) (i : Fin M) :
     (dotRow T v i).1 = (tableProduct T v).value[i] := by
   unfold dotRow
   rw [rowSum_value _ _ (List.nodup_finRange M)]
@@ -350,11 +350,11 @@ theorem dotRow_value {M : ℕ} (T : Table M) (v : Karzanov.AlgorithmArithmeticCG
   rw [full]
   exact (congrFun (CachedRepairProjection.apply_value T v) i).symm
 
-private theorem dotRow_length {M : ℕ} (T : Table M) (v : Karzanov.AlgorithmArithmeticCG.Vec M) (i : Fin M) :
+private theorem dotRow_length {M : ℕ} (T : Table M) (v : Multiflow.AlgorithmArithmeticCG.Vec M) (i : Fin M) :
     (dotRow T v i).2.length=2*M := by
   simp only [dotRow,rowSum_length,List.length_finRange]
 
-private theorem dotRow_bounded {M W : ℕ} {T : Table M} {v : Karzanov.AlgorithmArithmeticCG.Vec M}
+private theorem dotRow_bounded {M W : ℕ} {T : Table M} {v : Multiflow.AlgorithmArithmeticCG.Vec M}
     (h : Dense T v W) (i : Fin M) : bounded W (dotRow T v i).2 :=
   rowSum_bounded _ _ (List.nodup_finRange M) (fun j => fits_of_width ((h i).1 j))
     (fun s => fits_of_width ((h i).2.1 s))
@@ -376,14 +376,14 @@ private def displacement (g : Grid) (a b : ℚ) : List Event :=
   .write (a-b) :: (cell g (a-b)).2
 
 private def finishWrites {M : ℕ} (T : Table M) (base : Point M)
-    (x s : Karzanov.AlgorithmArithmeticCG.Vec M) (i : Fin M) : List Event :=
+    (x s : Multiflow.AlgorithmArithmeticCG.Vec M) (i : Fin M) : List Event :=
   let residual := x[i]-(dotRow T x i).1
   [.write residual,.write (base.x[i]+residual),.write (base.s[i]+(dotRow T s i).1)]
 
-private def displacementVector {M : ℕ} (g : Grid) (a b : Karzanov.AlgorithmArithmeticCG.Vec M) :=
+private def displacementVector {M : ℕ} (g : Grid) (a b : Multiflow.AlgorithmArithmeticCG.Vec M) :=
   Vector.ofFn fun i : Fin M => (cell g (a[i]-b[i])).1
 
-private theorem displacementVector_eq {M : ℕ} (g : Grid) (a b : Karzanov.AlgorithmArithmeticCG.Vec M) :
+private theorem displacementVector_eq {M : ℕ} (g : Grid) (a b : Multiflow.AlgorithmArithmeticCG.Vec M) :
     displacementVector g a b = gridVector g a b := by
   have val (q : ℚ) := (cell_spec g q).1
   apply Vector.ext
@@ -471,4 +471,4 @@ theorem resetWrites_width {M W : ℕ} {g : Grid} {T : Table M} {base trial out :
   | test t x => exact InputPolynomial.fits_length b.2
   | write x => exact InputPolynomial.fits_length b
 
-end Karzanov.DoubleClique.RepairExecutionWrites
+end Multiflow.DoubleClique.RepairExecutionWrites

@@ -3,7 +3,7 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedRichBridge
 
 /-! An untagged rich bank prices its actual doubled, compacted, reindexed
 square and charges the same restoration when those query fees are varied. -/
-namespace Karzanov.DoubleClique.Island.RoundedRichBridge
+namespace Multiflow.DoubleClique.Island.RoundedRichBridge
 open AlgorithmArithmeticSparse OptimizedPricing GeneratorAssembly BridgePacketRead RoundedMidpointLeaf
 open private UnitGraph resized dims localEuler from Multiflow.Existence.Bridges.DoubleCliqueBridgeRichCompact
 open private tag_separates swap_dist from Multiflow.Existence.Bridges.DoubleCliqueBridgeShoreRounding
@@ -91,4 +91,4 @@ theorem intervals_fee (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) (s t : Terminal
         · change dist (.inr a : Terminal n m).swap z.1.dst.swap + dist (.inr b : Terminal n m).swap z.1.dst.swap = 2
           simpa only [swap_dist] using ends.2
 
-end Karzanov.DoubleClique.Island.RoundedRichBridge
+end Multiflow.DoubleClique.Island.RoundedRichBridge

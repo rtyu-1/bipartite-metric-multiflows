@@ -6,7 +6,7 @@ import Multiflow.Complexity.Recursion.DoubleCliquePersistentScan
 /-! The running fork worklist on stable physical IDs. A successful vertex
 pays only for the pairings tested up to the first equality and exposes its
 four neighbors. Failed vertices disappear from the pending suffix. -/
-namespace Karzanov.DoubleClique.Island.PersistentForkLoop
+namespace Multiflow.DoubleClique.Island.PersistentForkLoop
 open EdgePriceQuery ForkValueScan PersistentScan
 open private incident mem_incident distinct portIndex portIndex_bijective from
   Multiflow.Algorithm.UnitReduction.DoubleCliquePhysicalForks
@@ -494,4 +494,4 @@ theorem phase_no_split (G : Network n m) (c : Fin G.nE → ℕ) :
     exact (absent (List.mem_finRange v)).elim
   · omega
 
-end Karzanov.DoubleClique.Island.PersistentForkLoop
+end Multiflow.DoubleClique.Island.PersistentForkLoop

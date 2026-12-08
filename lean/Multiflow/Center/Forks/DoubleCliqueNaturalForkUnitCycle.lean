@@ -3,7 +3,7 @@ import Multiflow.Center.Forks.DoubleCliqueNaturalForkIntervals
 /-! One side of every unit restoring link identifies the adjacent true
 endpoint of each crossing. The same root cannot traverse a nonzero
 second link in both directions as the first endpoint of a geodesic. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 open private reverse_path from Multiflow.Center.Forks.DoubleCliqueNaturalForkIntervals
 variable {n m : ℕ}
 
@@ -48,4 +48,4 @@ theorem CriticalLink.named_unit_end {G : Network n m} {c : Fin G.nE → ℕ} {v 
   · exact (atSide b a h.reverse).symm
   · exact (ij rfl).elim
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

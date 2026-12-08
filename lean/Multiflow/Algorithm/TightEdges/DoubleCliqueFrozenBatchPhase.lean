@@ -3,7 +3,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenEdgeArchive
 
 /-! Join a newly selected batch to the stable physical archive. Untested
 slots at the end of a regular visit have zero optimal price. -/
-namespace Karzanov.DoubleClique.Island.FrozenBatchPhase
+namespace Multiflow.DoubleClique.Island.FrozenBatchPhase
 open PersistentForkLoop ForkTagPhases FrozenBatchSelector FrozenEdgeArchive FrozenColorCache OptimizedPricing
 open private ordinaryList ordinaryList_spec from Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveSweepWork
 variable {n m : ℕ}
@@ -62,4 +62,4 @@ def read (hn : 2≤n) (hm : 2≤m) (o : Output n m)
     have sq := Nat.mul_le_mul_left 12 (Nat.pow_le_pow_left (Nat.add_le_add_right E 1) 2)
     exact (Nat.add_le_add bill sq).trans_eq (Nat.add_comm ..)
 
-end Karzanov.DoubleClique.Island.FrozenBatchPhase
+end Multiflow.DoubleClique.Island.FrozenBatchPhase

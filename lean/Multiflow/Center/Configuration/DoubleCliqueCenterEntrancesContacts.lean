@@ -3,7 +3,7 @@ import Multiflow.Center.Configuration.DoubleCliqueCenterEntrances
 /-! The contact marginals at a positive neutral or pure cross record are
 its native mass. In particular, putting its two ends together requires
 no assumption on the endpoint distributions or on their labels. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island Island.PortGeometry
 open scoped Classical
 set_option maxHeartbeats 800000
@@ -146,4 +146,4 @@ theorem localCenterWeight_right (crossings : D.HasCrossings sleeve) (complete : 
       mul_div_cancel_right₀ _ (D.core_mass classify h).ne']
   · simp [localCenterWeight,h]
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

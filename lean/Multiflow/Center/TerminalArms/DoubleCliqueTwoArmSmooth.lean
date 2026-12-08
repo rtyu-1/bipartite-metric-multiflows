@@ -5,7 +5,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueBoundedQuery
 /-! Strip all positive loops and suppress an ordinary pair of unit arms. The
 new physical chord expands through the two saved original edge IDs. The
 same doubled optimal value is retained, independently of its label witness. -/
-namespace Karzanov.DoubleClique.Island.TwoArmSmooth
+namespace Multiflow.DoubleClique.Island.TwoArmSmooth
 open EdgePriceQuery ForkValueScan PairRowsRead GeneratorAssembly OptimizedPricing
 open private incident mem_incident distinct from Multiflow.Algorithm.UnitReduction.DoubleCliquePhysicalForks
 variable {n m k : ℕ} {G : Network n m} {c : Fin G.nE→ℕ} {v : Fin G.nV}
@@ -224,4 +224,4 @@ theorem inspect_ops (t : Terminal n m) (u : ∀i,c i≤1) (free : PhysicalForks.
     (inspectWithWork t u free).2≤G.nV*(n+m+4*G.nE+8) :=
   Nat.mul_le_mul_right _ ((scan_spec _ _).2.trans_eq List.length_finRange)
 
-end Karzanov.DoubleClique.Island.TwoArmSmooth
+end Multiflow.DoubleClique.Island.TwoArmSmooth

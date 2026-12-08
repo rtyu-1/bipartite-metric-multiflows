@@ -4,7 +4,7 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedBoundaryVisits
 /-! The rounded pricing sites of a mixed frame, in the order of its warm
 phases, final boundary, disconnected-bin solve and physical component calls.
 Recursive children have their own frame surveys and inherit their queue price. -/
-namespace Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+namespace Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits
 open GeneratorRootBits RecursiveInputRegisters OptimizedPricing BridgeMassOrder ScopedFrozenBins
 open LiveCore GeneratorAssembly SelectorPriceVisits
 open private classified from Multiflow.Algorithm.Recursion.DoubleCliqueWarmSurveyBounds
@@ -139,4 +139,4 @@ theorem original_recursive_pricing :
       fun {_} p _ q _ => (all ha hb G c).2 root used p.history q.valid⟩
   exact ⟨fun root used => every root (.inl used),fun eu root used => every root (.inr ⟨eu,used⟩)⟩
 
-end Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+end Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits

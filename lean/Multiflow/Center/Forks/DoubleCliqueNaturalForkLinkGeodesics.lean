@@ -5,9 +5,9 @@ import Multiflow.Center.SplitPrices.DoubleCliquePriceThreeCrossSwap
 /-! If the realized crossing load equals the restoring capacity, every
 positive through-route is geodesic through the two critical site labels
 in the order of its physical visit to the fork. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 open CenterSplit SplitMetric
-open Karzanov.SplitLoss.Physical (left right)
+open Multiflow.SplitLoss.Physical (left right)
 open private d_triangle d_nonneg d_symm from Multiflow.Model.TerminalMetrics.DoubleCliqueSplitMetric
 open private use_iff from Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourLocked
 open private equal_on from Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourMarginals
@@ -70,4 +70,4 @@ theorem CriticalLink.through_interval {D : FourFork G c v} {f : Pinned G} {s : T
   rw [natural_distance] at b
   exact ub.antisymm (by omega)
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

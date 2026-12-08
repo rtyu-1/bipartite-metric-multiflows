@@ -5,9 +5,9 @@ import Multiflow.Optimization.Rounding.DoubleCliqueGridPricingWork
 /-! Cost of the primal-dual numerical certificates used by the opening search on original
 capacities. The sum follows the projection driver's actual visits, including
 its terminating query. Mesh metadata is accounted for separately. -/
-namespace Karzanov.DoubleClique.RoundedProjectionCost
+namespace Multiflow.DoubleClique.RoundedProjectionCost
 
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 open OptimizedPricing SparseNewton Barrier ProjectionQueryBits
 variable {n m : ℕ} {G : Network n m}
 
@@ -99,8 +99,8 @@ theorem original_search (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) :
     exact (RoundedWork.original_query_mesh_with_row_count G (queryAt c a.rays)
       (queryAt_legal c a.rays a.dimension)).1
 
-open private Karzanov.DoubleClique.OptimizedPricing.GridPricing.lanes from Multiflow.Optimization.Rounding.DoubleCliqueGridPricingWork
-open private Karzanov.DoubleClique.OptimizedPricing.SparseNewton.QueryBudget.log_monomial
+open private Multiflow.DoubleClique.OptimizedPricing.GridPricing.lanes from Multiflow.Optimization.Rounding.DoubleCliqueGridPricingWork
+open private Multiflow.DoubleClique.OptimizedPricing.SparseNewton.QueryBudget.log_monomial
   from Multiflow.Optimization.Pricing.DoubleCliqueSparseQueryBudget
 
 private theorem physical_budgets (G : Network n m) :
@@ -118,10 +118,10 @@ private theorem physical_budgets (G : Network n m) :
   have hs : 1≤s := by dsimp [s]; omega
   have hL : 1≤L := by dsimp [L]; omega
   have dim : D ≤ 4*s*L :=
-    (Nat.mul_le_mul_right s (Karzanov.DoubleClique.OptimizedPricing.GridPricing.lanes G).1).trans_eq (by ring)
+    (Nat.mul_le_mul_right s (Multiflow.DoubleClique.OptimizedPricing.GridPricing.lanes G).1).trans_eq (by ring)
   have coarse : D ≤ 2^3*s^2*1^0 :=
-    (Nat.mul_le_mul_right s (Karzanov.DoubleClique.OptimizedPricing.GridPricing.lanes G).2).trans_eq (by ring)
-  have logarithm := Karzanov.DoubleClique.OptimizedPricing.SparseNewton.QueryBudget.log_monomial D s 1 3 2 0 coarse
+    (Nat.mul_le_mul_right s (Multiflow.DoubleClique.OptimizedPricing.GridPricing.lanes G).2).trans_eq (by ring)
+  have logarithm := Multiflow.DoubleClique.OptimizedPricing.SparseNewton.QueryBudget.log_monomial D s 1 3 2 0 coarse
   have logSize : T≤4*L := by dsimp only [T,L]; omega
   have root : D.sqrt+1 ≤ 2*(4*s*L) := by
     have := Nat.sqrt_le_self D
@@ -186,4 +186,4 @@ theorem original_physical (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) :
   change _ ≤ 821000000000000*s^4*L^6
   exact total.trans (by ring_nf; omega)
 
-end Karzanov.DoubleClique.RoundedProjectionCost
+end Multiflow.DoubleClique.RoundedProjectionCost

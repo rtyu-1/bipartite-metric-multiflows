@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueMixedBoundaryIds
 
 /-! Arithmetic and disjoint connected calls made by the mass-scoped direct
 peel and ordinary-component dispatcher. -/
-namespace Karzanov.DoubleClique.Island.ScopedFrozenBins
+namespace Multiflow.DoubleClique.Island.ScopedFrozenBins
 open CutParity EdgePriceQuery OptimizedPricing ForkGridPhase GeneratorAssembly LiveCore
 open BridgeMassOrder
 open private one splitWithin noDirect from Multiflow.Algorithm.TightEdges.DoubleCliqueScopedFrozenBins
@@ -374,4 +374,4 @@ theorem run_score_envelope (hn : 0<n) (hm : 0<m) (hk : 0<k) (G : Network n m) (c
   run_under_envelope hn hm hk G c base old (withScore finish) ⟨le_rfl,le_rfl⟩ P D
     (fun H d b x nd conn bounds fits => paid H d b x nd conn bounds.1 bounds.2 fits) room
 
-end Karzanov.DoubleClique.Island.ScopedFrozenBins
+end Multiflow.DoubleClique.Island.ScopedFrozenBins

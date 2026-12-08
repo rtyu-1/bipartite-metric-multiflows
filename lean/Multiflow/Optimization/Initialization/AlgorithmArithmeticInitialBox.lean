@@ -8,7 +8,7 @@ import Mathlib.Data.Fintype.Card
 /-! Boxed feasibility for the initial six-commodity LP. At an affine
 offset d with total negative mass τ, the box has half-width 2R for R=Kτ.
 Only dᵢ ≤ 3R gets an explicit original nonnegativity coordinate. -/
-namespace Karzanov.AlgorithmArithmetic.InitialBox
+namespace Multiflow.AlgorithmArithmetic.InitialBox
 open Finset
 variable {n : Nat}
 
@@ -154,4 +154,4 @@ theorem rows_le (d : Vec n) (R : ℚ) : Fintype.card (Index d R)≤3*n := by
   simp only [Fintype.card_fin] at h
   omega
 
-end Karzanov.AlgorithmArithmetic.InitialBox
+end Multiflow.AlgorithmArithmetic.InitialBox

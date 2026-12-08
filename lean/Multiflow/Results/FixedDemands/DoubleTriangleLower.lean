@@ -4,7 +4,7 @@ import Multiflow.Results.FixedDemands.DoubleTriangleLowerFeasible
 /-! Every routing of the four-tree integer demand instance saturates its 36
 unit edges. The signed prices on its first tree recover four times the
 integer numerator on the marked red paths. -/
-namespace Karzanov.FixedLower
+namespace Multiflow.FixedLower
 open Finset
 
 private def bill (F : NatStock supply) (f : Route supply → ℕ) : ℕ :=
@@ -101,9 +101,9 @@ theorem denominator_dvd (k : ℕ) (F : NatStock supply)
   rw [pos,neg] at signed
   exact ⟨Stock.weightWhere F marked,by omega⟩
 
-end Karzanov.FixedLower
+end Multiflow.FixedLower
 
-namespace Karzanov
+namespace Multiflow
 
 /-- The four-tree integer demand instance forces a multiple of four in every
 universal fixed-demand denominator. -/
@@ -115,4 +115,4 @@ theorem fixedTriangleLower : FixedTriangleLower := by
   intro k pos bound
   exact Nat.le_of_dvd pos (fixedTriangle_denominator_dvd bound)
 
-end Karzanov
+end Multiflow

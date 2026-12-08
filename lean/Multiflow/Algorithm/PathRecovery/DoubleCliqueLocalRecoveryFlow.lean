@@ -4,7 +4,7 @@ import Multiflow.Model.Duality.DoubleCliquePrice
 /-! Recover a whole local stock, conserving the load of each individual copy,
 including the marginal of each boundary arm. Integral packets keep the
 same endpoint labels as the actual routes used by the stock. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery
+namespace Multiflow.DoubleClique.CutParity.Recovery
 open Sewing
 variable {n m p q : ℕ} {G : Network n m} {U : Finset (Fin G.nV)}
   {label : Fin G.nE → Bool → Terminal p q}
@@ -80,4 +80,4 @@ theorem grid_segments {k : ℕ} (hk : 0 < k) (F : Stock (localNetwork G U label)
       simpa [List.map_map,Function.comp_def,mul_comm] using h
     exact ⟨loads,fun z hz => by simpa only [Segment.count_at_boundary _ z hz] using loads z⟩
 
-end Karzanov.DoubleClique.CutParity.Recovery
+end Multiflow.DoubleClique.CutParity.Recovery

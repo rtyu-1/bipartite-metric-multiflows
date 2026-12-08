@@ -4,9 +4,9 @@ import Multiflow.Existence.Reassembly.DoubleCliquePortGeometryArm
 /-! The two sharp same-side pins at a retained pair of ports constrain
 every positive path through the opposite endpoint of their shared edge.
 The port order identifies the true terminal on each exterior fragment. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 noncomputable section
 open SingleArm CenterSplit SplitMetric Rooted PriceFour.Mixed
 open private chain framed edge_on from Multiflow.Center.Configuration.DoubleCliqueArmedSplitRootedRoute
@@ -225,4 +225,4 @@ theorem SingleArm.two_active_receiver (S : SingleArm D s) (R : SingleArm E t)
     · exact (ne (hs.symm.trans hc)).elim
 
 end
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

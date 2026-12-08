@@ -12,7 +12,7 @@ import Lean
 
 /-! Kernel audit for the compact manuscript, Lemmas 6.1, 6.2, 6.4,
 7.3, B.1, B.5 and C.5. -/
-open Lean Elab Command Karzanov Karzanov.DoubleClique in
+open Lean Elab Command Multiflow Multiflow.DoubleClique in
 run_cmd do
   let roots := [
     ``Island.MixedTagLift.exists_cutting_unit_edge, ``Island.MixedTagLift.cutting_unit_edge, ``Island.MixedTagLift.corner_smaller, ``Island.MixedTagLift.lift_simple_paths,
@@ -34,7 +34,7 @@ run_cmd do
     throwError "Unexpected axioms in the compact manuscript proofs: {unexpected}"
   logInfo m!"Audited {roots.length} compact manuscript declarations: {state.axioms.qsort Name.lt}"
 
-namespace Karzanov.DoubleClique.CompactLemmaChecks
+namespace Multiflow.DoubleClique.CompactLemmaChecks
 open ConstantCover Island.EdgePriceQuery
 
 private def unitEdge : Network 1 1 where
@@ -48,4 +48,4 @@ private def unitEdge : Network 1 1 where
 #guard (solveCover (G := unitEdge) (by decide) (by decide) (fun _ => 1) Finset.univ).any
   (fun f => decide (0 < edgeLength f ⟨0,by decide⟩))
 
-end Karzanov.DoubleClique.CompactLemmaChecks
+end Multiflow.DoubleClique.CompactLemmaChecks

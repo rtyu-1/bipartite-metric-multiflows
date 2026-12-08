@@ -5,7 +5,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueRowDualGap
 /-! Quantize signed physical edge flows on one graph-bounded grid, by comparisons.
 Every edge has two ends, including a loop, so the perturbation of the total
 ordinary imbalance can be bounded before summing over coordinates. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.GridArcs
+namespace Multiflow.DoubleClique.OptimizedPricing.GridArcs
 
 open SparseNewton SparseNewton.RowDual
 open RawPriceProgress (floorBits floorBits_spec)
@@ -189,4 +189,4 @@ theorem doubled_loss_lt_half :
   nlinarith [Nat.cast_nonneg (α:=ℚ) (k n m), Nat.cast_nonneg (α:=ℚ) G.nE,
     mul_nonneg (Nat.cast_nonneg (α:=ℚ) (k n m)) (Nat.cast_nonneg (α:=ℚ) G.nE)]
 
-end Karzanov.DoubleClique.OptimizedPricing.GridArcs
+end Multiflow.DoubleClique.OptimizedPricing.GridArcs

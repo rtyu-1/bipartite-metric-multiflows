@@ -12,7 +12,7 @@ import Mathlib.Tactic.SimpRw
 A feasible stock forces the cost of every naturally pinned map to be at
 least four times total demand. Equality forces geodesicity and saturation.
 -/
-namespace Karzanov.Gamma
+namespace Multiflow.Gamma
 open BigOperators
 
 def naturalLabel (side : Bool) (i : Fin 3) : Label :=
@@ -200,4 +200,4 @@ theorem tight_stock {G : Instance} (f : Fin G.nV → Label) (pin : NaturalPins G
     have zero : x.2 * (routeLength f x.1 - 4) = 0 := by linarith only [h, hse, hi, hp x hx]
     exact sub_eq_zero.mp ((mul_eq_zero.mp zero).resolve_left (ne_of_gt pos))
 
-end Karzanov.Gamma
+end Multiflow.Gamma

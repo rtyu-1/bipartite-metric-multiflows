@@ -4,7 +4,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveTagSelector
 /-! A permanent cache entry for a failed physical positive-edge candidate.
 It is enough to quantify over all rational grids: a released corner always
 has an optimal physical stock on such a grid. -/
-namespace Karzanov.DoubleClique.Island.FrozenColorCache
+namespace Multiflow.DoubleClique.Island.FrozenColorCache
 open CornerColorLedger EdgePriceQuery OptimizedPricing
 open private fee from Multiflow.Algorithm.PathRecovery.DoubleCliquePureTagColorPersistence
 open private grid_max from Multiflow.Algorithm.PathRecovery.DoubleCliquePureTagValue
@@ -74,4 +74,4 @@ theorem no_pass (hn : 0<n) (hm : 0<m) (e : Fin G.nE) (frozen : Frozen c e)
   change 1/2 ≤ tagColorLoad F (e.castAdd 4) (fun p => terminalBlue p.src) r at low
   cases r <;> linarith only [a,b,all,low,cap]
 
-end Karzanov.DoubleClique.Island.FrozenColorCache
+end Multiflow.DoubleClique.Island.FrozenColorCache

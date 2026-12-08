@@ -2,10 +2,10 @@ import Multiflow.Complexity.Pricing.DoubleCliqueCGWrites
 
 /-! All field operations and comparisons in a pricing Newton direction,
 from the first sparse slack to the last CG step. -/
-namespace Karzanov.DoubleClique.DirectionWrites
+namespace Multiflow.DoubleClique.DirectionWrites
 
-open Karzanov.AlgorithmArithmeticSparse
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open OptimizedPricing OptimizedPricing.SparseNewton RecursiveInputRegisters GeneratorRootBits
 open private Newton.negateAt Newton.gradientSum from Multiflow.Optimization.ConjugateGradient.AlgorithmArithmeticSparseDirection
 open private SparseNewton.lower_mem from Multiflow.Optimization.Pricing.DoubleCliqueSparseNewton
@@ -340,4 +340,4 @@ theorem seed_bits {W : ℕ} (regs : RecursiveScalarInput.SeedRegisters G W) :
     apply note r hr u t j
     simp [RecursiveScalarInput.seedValues,read_iff_slack]
 
-end Karzanov.DoubleClique.DirectionWrites
+end Multiflow.DoubleClique.DirectionWrites

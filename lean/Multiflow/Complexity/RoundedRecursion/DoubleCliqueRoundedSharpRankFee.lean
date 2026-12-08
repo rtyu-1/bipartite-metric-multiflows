@@ -5,7 +5,7 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedPriceLedger
 /-! Observe the live outer rank search of the sharp certificate and dual.
 A charge is added at the native bounded oracle, before the new column is
 chosen. The full ordered sum includes the final stationary query. -/
-namespace Karzanov.DoubleClique.RoundedSharpInput
+namespace Multiflow.DoubleClique.RoundedSharpInput
 open Island OptimizedPricing ProjectionExecution ProjectionQueryBits
 open private observed observed_eq visitCost sum_cost from Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedOracleVisits
 variable {n m : ℕ} {G : Network n m}
@@ -65,4 +65,4 @@ theorem RawRegisters.rank_quiet {hn : 0<n} {hm : 0<m} {c : Fin G.nE→ℕ} {W : 
   simp only [Prod.mk.injEq] at same ⊢
   exact ⟨same.1,same.2.1,same.2.2,fees⟩
 
-end Karzanov.DoubleClique.RoundedSharpInput
+end Multiflow.DoubleClique.RoundedSharpInput

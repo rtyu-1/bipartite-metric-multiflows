@@ -3,9 +3,9 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorBarrier
 /-! A same-side natural nomination can turn a midpoint nomination on
 another port into a natural one. The substituted row has a minimizing
 pin on the actual split child. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SitePrice
 open private barrier_chord natural_join from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorBarrier
 open private restrictPin recover from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorPrice
@@ -106,4 +106,4 @@ theorem SingleArm.realize_sharp (S : SingleArm D s) (dual : ∀ H : Network n m,
   change fill s U j = (D.atSite f .center).val (D.neighbor j)
   simpa [FourFork.atSite,D.away] using val.symm
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

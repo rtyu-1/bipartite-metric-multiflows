@@ -4,9 +4,9 @@ import Multiflow.Model.Duality.FiniteOptimalMultipliers
 
 /-! Finite-path LP duality with real capacities and arbitrary real rewards.
 Paths are simple and may traverse other terminals. -/
-namespace Karzanov.MetricThreeSplit
+namespace Multiflow.MetricThreeSplit
 open DoubleClique DoubleClique.HiraiPaths
-open Finset Karzanov.LinearProgramming
+open Finset Multiflow.LinearProgramming
 noncomputable section
 variable {n m : ℕ} {G : Network n m}
 
@@ -210,4 +210,4 @@ theorem weak_duality {μ : Terminal n m → Terminal n m → ℝ} (F : Paths G)
     _ ≤ _ := Finset.sum_le_sum fun e _ => mul_le_mul_of_nonneg_left (valid.2 e) (legal.1 e)
 
 end
-end Karzanov.MetricThreeSplit
+end Multiflow.MetricThreeSplit

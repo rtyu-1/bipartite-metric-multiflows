@@ -9,7 +9,7 @@ import Mathlib.Tactic.Positivity
 and the bounds on its reduced numerator and denominator apply to the same
 computed value, independently of the incoming denominator. -/
 
-namespace Karzanov.DoubleClique.BitRounding
+namespace Multiflow.DoubleClique.BitRounding
 
 open scoped BigOperators
 
@@ -181,4 +181,4 @@ theorem roundDown_row_feasible {ι : Type*} (s : Finset ι) (a x : ι → ℚ) (
   simp only [mul_sub, Finset.sum_sub_distrib] at hlo
   linarith
 
-end Karzanov.DoubleClique.BitRounding
+end Multiflow.DoubleClique.BitRounding

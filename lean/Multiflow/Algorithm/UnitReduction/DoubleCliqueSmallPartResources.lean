@@ -3,7 +3,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueSmallPartDriver
 /-! Original-edge accounting along the executable small-part driver. Costs are
 computed on the trail histories before cycle erasure, so parallel edges that
 share both endpoints still have separate resource budgets. -/
-namespace Karzanov.DoubleClique.Island.TwoSide.SmallPartDriver
+namespace Multiflow.DoubleClique.Island.TwoSide.SmallPartDriver
 
 open GeneratorAssembly
 variable {r : Nat} {G : Network 2 r}
@@ -191,4 +191,4 @@ theorem original_capacity (query : (H : Network 2 r) → (Fin H.nE → Nat) → 
   rw [Nat.one_mul]
   exact (reduce_spent _ _ _ _ found e).trans (init_atMost e c)
 
-end Karzanov.DoubleClique.Island.TwoSide.SmallPartDriver
+end Multiflow.DoubleClique.Island.TwoSide.SmallPartDriver

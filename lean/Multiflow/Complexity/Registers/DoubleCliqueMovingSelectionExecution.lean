@@ -3,7 +3,7 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedRunBounds
 /-! One outer moving round first builds a dyadic query, then builds the
 candidate pool and scans to the first accept. Record the second comparison
 only for rows that pass the first comparison. -/
-namespace Karzanov.DoubleClique.MovingSelectionExecution
+namespace Multiflow.DoubleClique.MovingSelectionExecution
 
 open CapacityRays RawPriceProgress RawPriceLoop OptimizedPricing
 open ProjectionQueryBits ProjectionSearchBits InputPolynomial RoundedActualReads
@@ -86,7 +86,7 @@ def poolWrites (b : Fin G.nE→ℕ) (d : ℕ) (ps : GeneratorAssembly.Counts G) 
 
 private theorem pool_width {hn : 0<n} {hm : 0<m} {b : Fin G.nE→ℕ} {B W : ℕ}
     (weights : let p := RoundedGridReply.reply hn hm b; ∀ z∈pool b p.den p.paths,
-      Karzanov.AlgorithmArithmeticCG.Fits B z.2)
+      Multiflow.AlgorithmArithmeticCG.Fits B z.2)
     (slack : ProjectionIntermediateReads.Slack hn hm b W) :
     let p := RoundedGridReply.reply hn hm b
     ∀ z∈poolWrites b p.den p.paths,numdenWidth z≤max (B+1) W := by
@@ -154,4 +154,4 @@ theorem original :
     · intro q used
       exact test_width full.2.2 q used
 
-end Karzanov.DoubleClique.MovingSelectionExecution
+end Multiflow.DoubleClique.MovingSelectionExecution

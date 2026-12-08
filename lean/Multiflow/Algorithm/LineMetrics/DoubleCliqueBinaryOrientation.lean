@@ -3,8 +3,8 @@ import Multiflow.Algorithm.LineMetrics.DoubleCliqueBinaryCutFlow
 
 /-! Every inner Eulerian capacitated physical network admits an optimal
 binary transshipment with the prescribed parity on every edge. -/
-namespace Karzanov.DoubleClique.LineFlow
-open Finset Karzanov.ThreeTerminal
+namespace Multiflow.DoubleClique.LineFlow
+open Finset Multiflow.ThreeTerminal
 variable {n m : ℕ}
 
 /-- The two-terminal shore and its signed flow certify the same binary profit. -/
@@ -35,4 +35,4 @@ theorem binary_optimum (G : Network n m) (c : E G → ℕ) (eu : InnerEuler G c)
   obtain ⟨X,j,hi,lo,feasible,parity,equality⟩ := binary_cut_certificate G c eu bits
   exact ⟨j,feasible,parity,fun x valid => (bin_cut_upper G bits c X hi lo x valid).trans_eq equality.symm⟩
 
-end Karzanov.DoubleClique.LineFlow
+end Multiflow.DoubleClique.LineFlow

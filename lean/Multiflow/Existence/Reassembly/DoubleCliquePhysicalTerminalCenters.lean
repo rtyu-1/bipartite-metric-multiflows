@@ -4,7 +4,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueLocalRecoveryTerminal
 /-! Terminal-to-terminal middle records. The walk keeps both physical
 arms and all original edges of the recovered interior, including their
 multiplicities. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery
+namespace Multiflow.DoubleClique.CutParity.Recovery
 
 open Island Island.PortGeometry Sewing RealSewing
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
@@ -73,4 +73,4 @@ theorem Segment.neutral_terminal_journey {blue : Bool} {r u : Terminal n m}
   rw [P.terminalJourney_bill, P.core.zero_price,el,er,score]
   omega
 
-end Karzanov.DoubleClique.CutParity.Recovery
+end Multiflow.DoubleClique.CutParity.Recovery

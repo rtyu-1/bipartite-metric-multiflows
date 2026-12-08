@@ -3,7 +3,7 @@ import Multiflow.Model.Duality.DoubleCliqueFreeDuality
 
 /-! A single positive threshold rounds all vertices of a finite network.
 The two breakpoints of each point suffice for every incident edge. -/
-namespace Karzanov.DoubleClique.Threshold
+namespace Multiflow.DoubleClique.Threshold
 open Island
 noncomputable section
 variable {n m : ℕ}
@@ -110,4 +110,4 @@ theorem exists_pinned_of_gap (G : Network n m) (P : Fin G.nV → Point n m)
   exact ⟨θ, h⟩
 
 end
-end Karzanov.DoubleClique.Threshold
+end Multiflow.DoubleClique.Threshold

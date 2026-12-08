@@ -4,7 +4,7 @@ import Multiflow.Optimization.SupportReduction.DoubleCliqueRawPaths
 /-! Read a pooled path against the original physical graph. Only the two
 ends of its first edge can be its source. The ordered edge IDs determine
 the rest of each attempted walk, even in the presence of parallel edges. -/
-namespace Karzanov.DoubleClique.Pooling
+namespace Multiflow.DoubleClique.Pooling
 open GeneratorAssembly RawPaths
 open private trace Trace.finish trace_walk from Multiflow.Optimization.SupportReduction.DoubleCliqueRawPaths
 variable {n m p q : ℕ} (G : Network n m) (tag : Terminal n m → Terminal p q)
@@ -69,4 +69,4 @@ theorem readRoute_uses (r : Route (network G tag)) (e : Fin G.nE) :
     (readRoute G tag r).val.uses e = r.uses e :=
   congrArg (fun es : List (Fin G.nE) => es.contains e) (readRoute G tag r).property.2.2
 
-end Karzanov.DoubleClique.Pooling
+end Multiflow.DoubleClique.Pooling

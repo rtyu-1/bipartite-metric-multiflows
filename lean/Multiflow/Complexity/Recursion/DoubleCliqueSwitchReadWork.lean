@@ -6,7 +6,7 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueCompressedReadVolume
 /-! Remove padding and undo the switch graph on physical IDs. Each compact
 crossing is assigned its original vertex once. Erasure, terminal cuts and
 all row copying share the lists subsequently returned to the outer reader. -/
-namespace Karzanov.DoubleClique.StockLanes
+namespace Multiflow.DoubleClique.StockLanes
 open SparseTurns SparseTurns.SwitchGraph GeneratorAssembly AlgorithmArithmeticSparse FourValent
 open OptimizedPricing.SparseNewton.Prepared
 open private readSteps read_walk from Multiflow.Optimization.Pricing.DoubleCliqueOptimizedSize
@@ -171,4 +171,4 @@ theorem recoverCompactWithWork_ops (G : Network n m) (ps : Counts G) (hk : 0<k)
   have out := volume.trans (Nat.add_le_add (Nat.mul_le_mul_left _ steps) (count.le.trans (rc.trans steps)))
   exact Nat.add_le_add (Nat.add_le_add_right (owner_table_ops G) _) (out.trans_eq (by ring))
 
-end Karzanov.DoubleClique.StockLanes
+end Multiflow.DoubleClique.StockLanes

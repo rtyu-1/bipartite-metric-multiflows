@@ -2,7 +2,7 @@ import Multiflow.Complexity.Pricing.DoubleCliqueRawPriceProjection
 
 /-! The lists of physical rays actually presented to the original-price projector.
 The observer follows the same decision and oracle reply as the measured run. -/
-namespace Karzanov.DoubleClique.ProjectionExecution
+namespace Multiflow.DoubleClique.ProjectionExecution
 
 open CapacityRays RawPriceProgress RawPriceLoop
 open private step run Outcome Outcome.done Outcome.add space_lt rank_le from Multiflow.Optimization.Pricing.DoubleCliqueRawPriceLoop
@@ -81,4 +81,4 @@ theorem visited_length (c : Fin G.nE → ℕ) (H : ℕ) (bounded : Oracle G H) :
     (visited c H bounded).length = (RawPriceProjection.solveMeasured c H bounded).2.1 :=
   observe_length .. 
 
-end Karzanov.DoubleClique.ProjectionExecution
+end Multiflow.DoubleClique.ProjectionExecution

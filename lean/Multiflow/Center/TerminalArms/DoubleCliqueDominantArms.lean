@@ -2,7 +2,7 @@ import Multiflow.Optimization.FlowRecovery.DoubleCliqueSaturation
 
 /-! When one red terminal accounts for half the red degree, every positive
 red route of a saturated stock has that terminal as an endpoint. -/
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -99,4 +99,4 @@ theorem dominant_red_incident {F : Stock G} {c : Fin G.nE → ℕ}
   simp [missed, missedEnds, hs, ht, hi, hj] at term
   linarith
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

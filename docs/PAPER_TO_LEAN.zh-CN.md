@@ -1,12 +1,12 @@
 # 论文结论与 Lean 声明对照
 
-[English](PAPER_TO_LEAN.md) · [论文摘要](../paper/pdf/karzanov-en.pdf#page=1) · [主要结果](../paper/pdf/karzanov-en.pdf#page=6) · [如何读 Lean 主定理](MAIN_THEOREM.zh-CN.md) · [逐条引理索引](LEMMA_INDEX.zh-CN.md)
+[English](PAPER_TO_LEAN.md) · [论文摘要](../paper/pdf/multiflow-en.pdf#page=1) · [主要结果](../paper/pdf/multiflow-en.pdf#page=6) · [如何读 Lean 主定理](MAIN_THEOREM.zh-CN.md) · [逐条引理索引](LEMMA_INDEX.zh-CN.md)
 
 本文档按论文第 3 节的编号顺序，将论文的四项主要结果逐一对应到 Lean 形式化声明，明确标出哪些结论由 Lean 完全无条件证得、哪些地方以显式前提接入外部文献，并在最后给出论文附录 A 中针对 Vanetik 断言 3.2 的七边反例说明。若你希望先了解问题背景与模型定义，可参阅[模型说明](MODEL.zh-CN.md)。
 
 ## 定理 3.1 与表 1：完全二部图度量加权最大多商品流的分数度
 
-在完全二部图度量加权最大多商品流问题中，终端划分为规模分别为 $p$ 和 $q$ 的两个非空组，同组不同终端间的流量计权 $2$，异组流量计权 $1$，目标是在无向供给图的整数边容量约束下最大化加权总流量。当 $p,q \ge 3$ 时，Hirai 此前证明内点欧拉条件下的分数度上界为 $12$，一般整数容量下为 $24$。定理 3.1 将上界分别降为 $2$ 和 $4$。下界 $2$ 可见于 Hirai 的六叶单位星，这个内点欧拉实例没有整数最优流。下界 $4$ 来自 Schrijver 专著第 1275 页记载的两个不交三角形上固定需求问题的下界，Hirai 的归约将它转到加权问题。添加孤立终端，就能把两个例子推广到所有 $p,q \ge 3$。Lean 用第 8.1 节图中的九边树验证这两个下界，并验证了表中全部 $p,q \ge 1$ 的精确分数度。[模型与记号](MODEL.zh-CN.md) · [分数度的 Lean 定义](../lean/Multiflow/Results/Fractionality/DoubleCliqueSpectrum.lean) · [分类定理](../lean/Multiflow/Results/Fractionality/DoubleCliqueExact.lean) · [第 8.1 节的文献出处](../paper/pdf/karzanov-en.pdf#page=28) · [Lean 中的下界证明](../lean/Multiflow/Results/Fractionality/DoubleCliqueSharpness.lean)
+在完全二部图度量加权最大多商品流问题中，终端划分为规模分别为 $p$ 和 $q$ 的两个非空组，同组不同终端间的流量计权 $2$，异组流量计权 $1$，目标是在无向供给图的整数边容量约束下最大化加权总流量。当 $p,q \ge 3$ 时，Hirai 此前证明内点欧拉条件下的分数度上界为 $12$，一般整数容量下为 $24$。定理 3.1 将上界分别降为 $2$ 和 $4$。下界 $2$ 可见于 Hirai 的六叶单位星，这个内点欧拉实例没有整数最优流。下界 $4$ 来自 Schrijver 专著第 1275 页记载的两个不交三角形上固定需求问题的下界，Hirai 的归约将它转到加权问题。添加孤立终端，就能把两个例子推广到所有 $p,q \ge 3$。Lean 用第 8.1 节图中的九边树验证这两个下界，并验证了表中全部 $p,q \ge 1$ 的精确分数度。[模型与记号](MODEL.zh-CN.md) · [分数度的 Lean 定义](../lean/Multiflow/Results/Fractionality/DoubleCliqueSpectrum.lean) · [分类定理](../lean/Multiflow/Results/Fractionality/DoubleCliqueExact.lean) · [第 8.1 节的文献出处](../paper/pdf/multiflow-en.pdf#page=28) · [Lean 中的下界证明](../lean/Multiflow/Results/Fractionality/DoubleCliqueSharpness.lean)
 
 | 两个终端组的规模（可互换） | 内点欧拉条件下的分数度 | 任意非负整数容量下的分数度 |
 | --- | ---: | ---: |
@@ -24,7 +24,7 @@
 
 ## 推论 3.3：需求图 $K_p+K_q$ 上的无权最大多商品流
 
-当 $p,q \ge 3$ 时，无权问题只允许同组不同终端之间传输流量，每单位流量计权 $1$。论文在内点欧拉条件下将 Hirai 定理 7.5(1) 取 $k=2$，从而把定理 3.1 的半整数上界转移到无权情形，再通过容量翻倍得到一般整数容量下的上界 $4$。一般情形的下界 $4$ 来自 Karzanov 1989 年给出的例子及其原问题与对偶问题分数度之间的不等式。将容量翻倍即可推出，内点欧拉条件下也无法保证有整数最优流。[推论 3.3](../paper/pdf/karzanov-en.pdf#page=7) · [第 8.4 节证明](../paper/pdf/karzanov-en.pdf#page=29)
+当 $p,q \ge 3$ 时，无权问题只允许同组不同终端之间传输流量，每单位流量计权 $1$。论文在内点欧拉条件下将 Hirai 定理 7.5(1) 取 $k=2$，从而把定理 3.1 的半整数上界转移到无权情形，再通过容量翻倍得到一般整数容量下的上界 $4$。一般情形的下界 $4$ 来自 Karzanov 1989 年给出的例子及其原问题与对偶问题分数度之间的不等式。将容量翻倍即可推出，内点欧拉条件下也无法保证有整数最优流。[推论 3.3](../paper/pdf/multiflow-en.pdf#page=7) · [第 8.4 节证明](../paper/pdf/multiflow-en.pdf#page=29)
 
 推论 3.3 在 Lean 中的证明如下。
 
@@ -48,7 +48,7 @@
 | 六项固定需求的可行性判定、至多 $12m$ 条路径、算术界与位长界 | `RoundedFixedTriangle.rational_iff`、`RoundedFixedTriangle.rational_isBigO`、`RoundedFixedTriangleExecution.original` |
 | 有理最优流证书、算术界与初始路径数 | `StrongOriginalBackend.solveCertified`、`StrongOriginalBackend.optimal_work`、`StrongOriginalBackend.solveCertified_length` |
 | 按表 1 分母构造最优流与返回路径数 | `AlgorithmFinal.solveEulerStrong_length`、`AlgorithmFinal.solveGeneralStrong_length` |
-| 原图上的最优路径流与构造它所需的运算次数 | `AlgorithmFinal.generalStrongReport_spec`、`AlgorithmFinal.generalStrongReport_isBigO`、`Karzanov.PaperClaims.euler_report_spec` |
+| 原图上的最优路径流与构造它所需的运算次数 | `AlgorithmFinal.generalStrongReport_spec`、`AlgorithmFinal.generalStrongReport_isBigO`、`Multiflow.PaperClaims.euler_report_spec` |
 | 全部非空终端组在表 1 中的分母、原图路径、对偶边长与同一次运行的运算次数 | `RoundedSharpWork.both`、`RoundedPaperAlgorithm.both` |
 | 递归求边长的实际调用与原始输入位长界 | `RoundedWholePricing.both`、`RoundedExecution.both` |
 

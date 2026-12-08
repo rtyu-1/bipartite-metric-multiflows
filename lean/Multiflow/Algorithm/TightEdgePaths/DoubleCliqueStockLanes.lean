@@ -3,7 +3,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueSparseLaneFlow
 
 /-! Extract physical lane records from an integer stock. A route keeps the
 same signed terminal coordinate from its first edge to its last edge. -/
-namespace Karzanov.DoubleClique.StockLanes
+namespace Multiflow.DoubleClique.StockLanes
 open SparseTurns SparseTurns.SwitchGraph GeneratorAssembly RawPaths
 open OptimizedPricing.SparseNewton.Prepared (owners owner_some owner_none)
 open private owner_port from Multiflow.Optimization.Pricing.DoubleCliqueOptimizedSize
@@ -239,4 +239,4 @@ theorem padded_of_counts (ps : Counts G) (D : ℕ) (pos : 0 < D)
     Prod.snd (sites G ps) (ordinary G) euler (interpret D ps) opt
   rw [reward,value_interpret]
 
-end Karzanov.DoubleClique.StockLanes
+end Multiflow.DoubleClique.StockLanes

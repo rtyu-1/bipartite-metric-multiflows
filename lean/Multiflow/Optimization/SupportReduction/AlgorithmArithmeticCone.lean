@@ -4,7 +4,7 @@ import Multiflow.Complexity.Arithmetic.AlgorithmArithmeticConeRounds
 /-! Complete containing-cone descent from a stored integral basis. Starting
 coefficients and their sign promise are the only input about the target.
 The returned columns include nonnegative coordinates in the starting rays. -/
-namespace Karzanov.Algorithm.ArithmeticCone
+namespace Multiflow.Algorithm.ArithmeticCone
 open Matrix ArithmeticDivision
 variable {p : Nat}
 
@@ -172,4 +172,4 @@ theorem Output.integral {f : Frame p} {x : Coords p} (out : Output f x)
   have nz : 0≤z := by exact_mod_cast (show 0≤(z:ℚ) from value.symm ▸ out.nonnegative i)
   exact ⟨z.toNat,by rw [←value,←Int.cast_natCast,Int.toNat_of_nonneg nz]⟩
 
-end Karzanov.Algorithm.ArithmeticCone
+end Multiflow.Algorithm.ArithmeticCone

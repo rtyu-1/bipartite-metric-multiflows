@@ -3,7 +3,7 @@ import Multiflow.Model.Networks.DoubleCliqueTerminalBankSystem
 /-! Transport half of each matched edge charge through the physical
 bank system. The potential of a private terminal arm is its negative
 fee, since its entire charge belongs to the local record that owns it. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island RealSewing
 open scoped Classical
 open private transfer weight_entrances from Multiflow.Existence.Reassembly.DoubleCliqueRealSewing
@@ -112,4 +112,4 @@ theorem correct_center_costs {J : Type} [Fintype J]
   simp only [mul_sub,mul_add,Finset.sum_sub_distrib,Finset.sum_add_distrib] at transfer ⊢
   linarith
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

@@ -3,10 +3,10 @@ import Multiflow.Algorithm.LineMetrics.DoubleCliqueLineArcs
 /-! Collapse like-valued terminals for a binary potential. The compressed
 incidence convention is reversed so that the divergence at the marked
 terminal is precisely the original gradient objective. -/
-namespace Karzanov.DoubleClique.LineFlow
+namespace Multiflow.DoubleClique.LineFlow
 noncomputable section
 open scoped Classical
-open Finset Karzanov.ThreeTerminal
+open Finset Multiflow.ThreeTerminal
 open private ordinary_zero inflow gradient_sum from Multiflow.Algorithm.LineMetrics.DoubleCliqueLineArcs
 variable {n m : ℕ} (G : Network n m) (bits : Terminal n m → Bool)
 
@@ -100,4 +100,4 @@ theorem bin_cut_upper (c : E G → ℕ) (X : Finset (V G ⊕ Bool)) (hi : Sum.in
       not_true_eq_false,not_false_eq_true,Int.cast_ite,Int.cast_zero,Int.cast_natCast] <;> linarith
 
 end
-end Karzanov.DoubleClique.LineFlow
+end Multiflow.DoubleClique.LineFlow

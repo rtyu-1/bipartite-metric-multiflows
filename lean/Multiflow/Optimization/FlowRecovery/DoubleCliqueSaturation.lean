@@ -6,7 +6,7 @@ import Mathlib.Data.Fintype.Sum
 /-! The terminal-saturated, free-pairing problem for *all* part sizes.
 Attaining the terminal capacity ceiling forces every terminal to be full
 and every positive path to have both endpoints in the same part. -/
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -205,4 +205,4 @@ theorem saturatedGrid_of_gridOpt {c : Fin G.nE → ℕ} {k : ℕ}
   rw [← (ceiling_iff_saturated hH).mpr sat]
   exact best H hH
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

@@ -4,9 +4,9 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourHalfTurns
 /-! Charge a route for the joining edge exactly when it uses both arm
 pairs. Any feasible stock supplies a restoring capacity at most equal
 to the weight of these crossing routes. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 open CenterSplit SplitMetric Finset
-open Karzanov.SplitLoss.Physical (left right)
+open Multiflow.SplitLoss.Physical (left right)
 open private d_nonneg d_triangle d_symm splice from Multiflow.Model.TerminalMetrics.DoubleCliqueSplitMetric
 open private exterior_paid from Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourHalfTurns
 open private bill_reward from Multiflow.Center.Configuration.DoubleCliqueCenterSplitRaw
@@ -117,4 +117,4 @@ theorem CriticalLink.capacity_le_crossingLoad {D : FourFork G c v} {f : Pinned G
     (tight : value F = pinnedCost c f) : (E.capacity : ℝ) ≤ crossingLoad D F :=
   (E.restores_iff _).mp fun h q => tight ▸ value_le_linkedCost D one F feas h q
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

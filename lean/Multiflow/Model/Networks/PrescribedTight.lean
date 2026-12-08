@@ -1,6 +1,6 @@
 import Multiflow.Model.Duality.GammaRecovery
 
-namespace Karzanov.Unarmed
+namespace Multiflow.Unarmed
 open Gamma
 
 /-- Equality for real capacities forces saturation and geodesicity. -/
@@ -38,4 +38,4 @@ theorem prescribed_tight {G : Instance} {c : Fin G.nE → ℝ} {d : Commodity �
     have z : detour x = 0 := by linarith only [de x mem,dsum.2 x mem,zero,h]
     exact sub_eq_zero.mp ((mul_eq_zero.mp z).resolve_left (ne_of_gt pos))
 
-end Karzanov.Unarmed
+end Multiflow.Unarmed

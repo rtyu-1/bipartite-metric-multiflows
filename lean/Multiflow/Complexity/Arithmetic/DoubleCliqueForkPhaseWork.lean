@@ -5,7 +5,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueSparseQueryBudget
 /-! Carry each actual scalar-query charge through the short-circuit fork
 phase. Old edge slots remain addressable; two new slots replace two units
 of live capacity, bounding every query, including failed trials. -/
-namespace Karzanov.DoubleClique.Island.ForkPhaseWork
+namespace Multiflow.DoubleClique.Island.ForkPhaseWork
 open AlgorithmArithmeticSparse ForkValueScan PersistentForkLoop
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ}
 
@@ -246,4 +246,4 @@ theorem boundedPhase_physical (hn : 0 < n) (hm : 0 < m) (G : Network n m)
   have count : 1+3*G.nV+6*G.nE ≤ 3*s := by dsimp [s]; omega
   exact (cost.trans (Nat.mul_le_mul_right B count)).trans_eq (by dsimp [B,s]; ring)
 
-end Karzanov.DoubleClique.Island.ForkPhaseWork
+end Multiflow.DoubleClique.Island.ForkPhaseWork

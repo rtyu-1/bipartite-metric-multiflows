@@ -4,8 +4,8 @@ import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedMidpointLeaf
 /-! Uniform bounds for the physical Newton registers inside the recursive
 unit generator. The same polynomial applies to every iteration, even on a
 normalized child of a frozen four-bank problem. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.RecursivePriceScope
-open Karzanov.AlgorithmArithmeticSparse Karzanov.AlgorithmArithmeticCG
+namespace Multiflow.DoubleClique.OptimizedPricing.RecursivePriceScope
+open Multiflow.AlgorithmArithmeticSparse Multiflow.AlgorithmArithmeticCG
 open Island SparseNewton SparseNewton.Barrier SparseNewton.Barrier.RoundedSchedule RecursiveRoundedPriceBits
 open private size_bounds from Multiflow.Optimization.Pricing.DoubleCliqueSparseQueryBudget
 open private choose scan_value from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedMidpointLeaf
@@ -106,7 +106,7 @@ private theorem widen_trace {d : ℕ} {h : Product d} {s : State d} {a b : ℕ} 
 all Newton solves of the actual rounded report. The outer bound only
 depends on the original physical space, including all bridge levels. -/
 theorem cg_registers_of_report {S : ℕ} (space : physical G≤S) (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ)
-    (rep : ReportTrace G hn hm c) {x q : Karzanov.AlgorithmArithmeticSparse.Vec (dim G)} (call : NewtonCall G c x q) (k : ℕ) (hk : k+1≤dim G) :
+    (rep : ReportTrace G hn hm c) {x q : Multiflow.AlgorithmArithmeticSparse.Vec (dim G)} (call : NewtonCall G c x q) (k : ℕ) (hk : k+1≤dim G) :
     let op := Newton.realize (cgRows G x)
     let rhs := (Newton.rhs (cgRows G x) q).value
     let s := TraceBits.run op rhs k
@@ -128,7 +128,7 @@ theorem cg_registers_of_report {S : ℕ} (space : physical G≤S) (hn : 0<n) (hm
 
 
 theorem cg_registers {S : ℕ} (space : physical G≤S) (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ)
-    (cap : ∀i,c i≤4*G.nE+1) {x q : Karzanov.AlgorithmArithmeticSparse.Vec (dim G)} (call : NewtonCall G c x q) (k : ℕ) (hk : k+1≤dim G) :
+    (cap : ∀i,c i≤4*G.nE+1) {x q : Multiflow.AlgorithmArithmeticSparse.Vec (dim G)} (call : NewtonCall G c x q) (k : ℕ) (hk : k+1≤dim G) :
     let op := Newton.realize (cgRows G x)
     let rhs := (Newton.rhs (cgRows G x) q).value
     let s := TraceBits.run op rhs k
@@ -160,7 +160,7 @@ def initialDotBits (S : ℕ) := (3*matrixBits S+1)*(lifted S+1)
 /-- Every row prefix of the sparse right-hand side and Hessian multiply,
 including divisions by the slack and the squared slack. -/
 theorem sparse_root_registers_of_report {S : ℕ} (space : physical G≤S) (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ)
-    (rep : ReportTrace G hn hm c) {x q : Karzanov.AlgorithmArithmeticSparse.Vec (dim G)} (call : NewtonCall G c x q)
+    (rep : ReportTrace G hn hm c) {x q : Multiflow.AlgorithmArithmeticSparse.Vec (dim G)} (call : NewtonCall G c x q)
     (k : ℕ) (hk : k≤dim G) (r : Constraint (dim G)) (hr : r∈rows G) (u t : ℕ) (j : Fin (dim G)) :
     let rs := (prepare x (rows G)).value
     let s := (minus (gather x r.terms 0).value r.rhs).value
@@ -198,7 +198,7 @@ theorem sparse_root_registers_of_report {S : ℕ} (space : physical G≤S) (hn :
     prod.1.widen hV,prod.2.1.widen hV,prod.2.2.1.widen hV,prod.2.2.2.1.widen hV,prod.2.2.2.2.widen hV⟩
 
 theorem sparse_root_registers {S : ℕ} (space : physical G≤S) (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ)
-    (cap : ∀i,c i≤4*G.nE+1) {x q : Karzanov.AlgorithmArithmeticSparse.Vec (dim G)} (call : NewtonCall G c x q)
+    (cap : ∀i,c i≤4*G.nE+1) {x q : Multiflow.AlgorithmArithmeticSparse.Vec (dim G)} (call : NewtonCall G c x q)
     (k : ℕ) (hk : k≤dim G) (r : Constraint (dim G)) (hr : r∈rows G) (u t : ℕ) (j : Fin (dim G)) :
     let rs := (prepare x (rows G)).value
     let s := (minus (gather x r.terms 0).value r.rhs).value
@@ -219,4 +219,4 @@ theorem sparse_root_registers {S : ℕ} (space : physical G≤S) (hn : 0<n) (hm 
       Fits (multiplyBits S) (scatter w (r.terms.take t) v').value[j.val]) :=
   sparse_root_registers_of_report space hn hm c (small_query G hn hm c cap) call k hk r hr u t j
 
-end Karzanov.DoubleClique.OptimizedPricing.RecursivePriceScope
+end Multiflow.DoubleClique.OptimizedPricing.RecursivePriceScope

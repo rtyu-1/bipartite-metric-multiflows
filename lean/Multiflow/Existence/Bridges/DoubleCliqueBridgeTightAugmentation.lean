@@ -5,7 +5,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueBoundedQuery
 /-! Exact tightness tests and approximate path witnesses on the actual
 singly augmented bridge shore. All costs in this module use the original
 flow reward unless the error is explicitly doubled. -/
-namespace Karzanov.DoubleClique.Island.BridgeTightAugmentation
+namespace Multiflow.DoubleClique.Island.BridgeTightAugmentation
 open BridgeRepair EdgePriceQuery OptimizedPricing
 open private shore_noDirect from Multiflow.Existence.Bridges.DoubleCliqueBridgeTagOptimum
 open private weightedLength interchange value_le_weighted weighted_le_cost from Multiflow.Model.Duality.DoubleCliquePrice
@@ -192,4 +192,4 @@ theorem heavy_of_near (c : Fin G.nE → ℕ) (nd : NoSleeves.NoDirect c) (e : Fi
   linarith
 
 
-end Karzanov.DoubleClique.Island.BridgeTightAugmentation
+end Multiflow.DoubleClique.Island.BridgeTightAugmentation

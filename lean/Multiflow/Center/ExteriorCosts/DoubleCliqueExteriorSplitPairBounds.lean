@@ -6,7 +6,7 @@ import Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorNameSupport
 In addition to restoring the star, each output of uncrossing can be split
 on that same next port. The selected root, its companion and the two
 variable sites in a sharp row use at most four names of each color. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SitePrice SingleArm
 
 namespace JointCheck
@@ -216,4 +216,4 @@ theorem filter_natural (s b c : Terminal n m) (p q r : Site n m)
       (shape.imp (congrArg swapRoots) (congrArg swapRoots))
 
 end JointCheck
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

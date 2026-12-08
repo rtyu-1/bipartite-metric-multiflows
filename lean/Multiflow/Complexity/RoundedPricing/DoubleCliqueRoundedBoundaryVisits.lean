@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueWarmSurveyBounds
 
 /-! Enumerate the capacity vectors tested when a warm frame finishes
 compacting its graph. Only nonempty batches issue a rounded price query. -/
-namespace Karzanov.DoubleClique.Island.RoundedLiveCore
+namespace Multiflow.DoubleClique.Island.RoundedLiveCore
 open OptimizedPricing BatchPriceQuery LiveCore GeneratorRootBits RecursiveInputRegisters
 open FrozenEdgeArchive
 open private boundary aux label from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedLiveCore
@@ -189,4 +189,4 @@ theorem final_registers :
   let x := out.endpoint.out
   exact (get ha hb J z).2 root live h (.connected x.data x.cheaper (.batch U))
 
-end Karzanov.DoubleClique.Island.RoundedLiveCore
+end Multiflow.DoubleClique.Island.RoundedLiveCore

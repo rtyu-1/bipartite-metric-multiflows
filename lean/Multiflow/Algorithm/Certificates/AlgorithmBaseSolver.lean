@@ -4,7 +4,7 @@ import Multiflow.Existence.Reassembly.TagStocks
 /-! A feasible real six-commodity stock earns the sum of the six spoke
 capacities. Every optimal integer five-terminal stock must saturate every
 spoke; the two triangle endpoint-degree systems then fix all six quotas. -/
-namespace Karzanov.AlgorithmBase
+namespace Multiflow.AlgorithmBase
 open Gamma
 variable {G : Instance}
 
@@ -136,4 +136,4 @@ theorem recover_length_le (F : List (FreeRoute G × Nat)) : (recover F).length�
     obtain ⟨r,w⟩ := x
     cases r <;> simp [recover] <;> omega
 
-end Karzanov.AlgorithmBase
+end Multiflow.AlgorithmBase

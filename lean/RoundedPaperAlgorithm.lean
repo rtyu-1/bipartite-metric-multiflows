@@ -8,7 +8,7 @@ import Multiflow.Complexity.Pricing.DoubleCliquePricePrimitiveExecution
 table and dual vector are results of one sharp-grid program. Its number of
 arithmetic operations depends on the graph alone. Its register-width
 polynomial is chosen before reading the graph, capacities or arities. -/
-namespace Karzanov.DoubleClique.RoundedPaperAlgorithm
+namespace Multiflow.DoubleClique.RoundedPaperAlgorithm
 open Island GeneratorAssembly InputPolynomial RatPrimitiveBits
 variable {n m : ℕ} {G : Network n m}
 
@@ -80,4 +80,4 @@ run_cmd do
   unless deps.all (#[``propext, ``Classical.choice, ``Quot.sound].contains) do
     throwError "Unexpected axioms in the rounded algorithm theorem: {deps}"
 
-end Karzanov.DoubleClique.RoundedPaperAlgorithm
+end Multiflow.DoubleClique.RoundedPaperAlgorithm

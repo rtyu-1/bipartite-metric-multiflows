@@ -4,17 +4,17 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedRunBounds
 /-! Recover every scalar field operation performed inside one full sparse
 Hessian multiplication. The row accumulator and its signed entry updates
 are those of the production multiplication, including repeated coordinates. -/
-namespace Karzanov.DoubleClique.HessianWrites
+namespace Multiflow.DoubleClique.HessianWrites
 
-open Karzanov.AlgorithmArithmeticSparse
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open OptimizedPricing OptimizedPricing.SparseNewton
 open GeneratorRootBits RecursiveInputRegisters
 
 variable {n m : ℕ} {G : Network n m}
 
 def search (G : Network n m) (x q : Vec (dim G)) (i : ℕ) :=
-  (Karzanov.AlgorithmArithmeticCG.TraceBits.run (Newton.realize (cgRows G x))
+  (Multiflow.AlgorithmArithmeticCG.TraceBits.run (Newton.realize (cgRows G x))
     (Newton.rhs (cgRows G x) q).value i).p
 
 def events (G : Network n m) (x q : Vec (dim G)) (i : ℕ) :=
@@ -115,4 +115,4 @@ theorem recursive {hn : 0<n} {hm : 0<m} {c : Fin G.nE → ℕ} {W : ℕ}
   obtain ⟨hn,hd⟩ := (h root start history probe).1 z (newton_read call hi seen)
   exact (max_le hn hd).trans hw
 
-end Karzanov.DoubleClique.HessianWrites
+end Multiflow.DoubleClique.HessianWrites

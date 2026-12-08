@@ -7,7 +7,7 @@ inner-Eulerian half-grid solver when the mixed unit algorithm is available
 at arities at least three. The same physical edge IDs and capacities are
 submitted through the padding. Its path and endpoint-table work is charged
 before the original generator aggregation. -/
-namespace Karzanov.DoubleClique.ClassifiedOriginal.PositiveArity
+namespace Multiflow.DoubleClique.ClassifiedOriginal.PositiveArity
 open AlgorithmArithmeticSparse GeneratorAssembly GeneratorUnitRate Island PositivePadding
 open private row_volume from Multiflow.Complexity.Recursion.DoubleCliqueLiveCoreRates
 variable {n m : ℕ}
@@ -138,4 +138,4 @@ theorem general_work (hn : 0<n) (hm : 0<m) (backend : Large) {C e : ℕ}
     (general hn hm backend G c).toCharges.ops≤totalBudget (coefficient C e) e G :=
   generalWith_total hn hm _ (unit_work hn hm backend bound positive) G c
 
-end Karzanov.DoubleClique.ClassifiedOriginal.PositiveArity
+end Multiflow.DoubleClique.ClassifiedOriginal.PositiveArity

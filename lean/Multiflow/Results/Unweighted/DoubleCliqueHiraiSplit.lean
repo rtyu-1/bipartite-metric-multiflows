@@ -4,7 +4,7 @@ import Multiflow.Existence.Splitting.DoubleCliqueNaturalReductionFork
 /-! Endpoint-preserving physical reductions for the nonmetric commodity
 and extended rewards. Loop erasure retains both true endpoints, including
 when the expanded path passes through other terminals. -/
-namespace Karzanov.DoubleClique.HiraiSplit
+namespace Multiflow.DoubleClique.HiraiSplit
 open HiraiPaths Island Sewing
 open private WalkExpansion.walk from Multiflow.Existence.Reductions.DoubleCliqueNaturalReduction
 variable {n m : ℕ} {G H : Network n m}
@@ -255,4 +255,4 @@ theorem indicator_iff (c : Fin G.nE → ℕ) (k : ℕ) :
 
 end Subdivide
 
-end Karzanov.DoubleClique.HiraiSplit
+end Multiflow.DoubleClique.HiraiSplit

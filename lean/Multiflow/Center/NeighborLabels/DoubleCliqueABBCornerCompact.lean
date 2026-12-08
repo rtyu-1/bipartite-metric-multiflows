@@ -1,7 +1,7 @@
 import Multiflow.Center.NeighborLabels.DoubleCliqueABBCornerTest
 import Multiflow.Center.TerminalArms.DoubleCliqueArmCornerSupport
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice.ABBCorner
+namespace Multiflow.DoubleClique.Island.ExteriorPrice.ABBCorner
 open SitePrice SingleArm JointCheck CornerCheck
 variable {n m a b : ℕ}
 
@@ -166,4 +166,4 @@ theorem universal (s c t u : Terminal n m) (same : dist s c = 2) (st : dist s t 
     (su : dist s u = 1) (tu : t≠u) (U : Triple n m) : check s c t u U :=
   transfer_four (@check) (fun e => map_check e) (fun ⟨p,q,r⟩ => small p q r) s c t u same st su tu U
 
-end Karzanov.DoubleClique.Island.ExteriorPrice.ABBCorner
+end Multiflow.DoubleClique.Island.ExteriorPrice.ABBCorner

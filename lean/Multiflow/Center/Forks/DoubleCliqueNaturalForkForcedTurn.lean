@@ -4,7 +4,7 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourMarginals
 /-! A priced arm outside every geodesic to an opposite root can turn only
 to a zero-price arm. When just one arm is available, unit capacity forces
 the two arms to carry exactly the same positive routes. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 open CenterSplit PriceFour.Mixed
 open private use_iff from Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourLocked
 open private equal_on measure_port from Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourMarginals
@@ -53,4 +53,4 @@ theorem forced_pair (D : FourFork G c v) (one : ∀ e, c e = 1) (f : Pinned G) (
   cases hb : z.1.uses (P.edge blocked) <;> cases hs : z.1.uses (P.edge spare) <;>
     norm_num [flag,single,mark,hb,hs] at h ⊢
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

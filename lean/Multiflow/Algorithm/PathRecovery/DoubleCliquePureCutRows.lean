@@ -2,7 +2,7 @@ import Multiflow.Existence.InternalEdges.DoubleCliqueComponentActive
 
 /-! Tight pinned rows at a pure midpoint, using the signs on the two
 physical sleeve copies. -/
-namespace Karzanov.DoubleClique.Island.SignedRows
+namespace Multiflow.DoubleClique.Island.SignedRows
 
 open Finset
 
@@ -61,4 +61,4 @@ theorem pure_active_direction (J : LocalIsland H) (C D : Fin H.nE → ℝ) (S : 
   rw [(J.active_eq_constant C S nn cap slack f tight).2 D]
   linarith
 
-end Karzanov.DoubleClique.Island.SignedRows
+end Multiflow.DoubleClique.Island.SignedRows

@@ -4,7 +4,7 @@ import Mathlib.Tactic.NormNum
 
 /-! Transfer of first-occurrence numbering to the actual terminal labels,
 including the order of the shared edge and the two exterior ports. -/
-namespace Karzanov.DoubleClique.DoubleStarPatterns
+namespace Multiflow.DoubleClique.DoubleStarPatterns
 variable {α β : Type} [DecidableEq α] [DecidableEq β]
 
 theorem name_embedding (c : α→Bool) (w : List α) :
@@ -133,4 +133,4 @@ theorem ok_of_natural (r s : Terminal n m) (u : Fin 3→Terminal n m) (hu : Natu
     all_goals simp_all [oneOK,pairOK,(same_info sa).1,(other_info sb).1,(other_info sd).1,
       ab,ad,bd,Ne.symm ab,Ne.symm ad,Ne.symm bd]
 
-end Karzanov.DoubleClique.DoubleStarPatterns
+end Multiflow.DoubleClique.DoubleStarPatterns

@@ -5,7 +5,7 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueRoutedStocks
 /-! Global physical edge accounting: a sleeve is shared by two disjoint
 components and is counted once. Other edges have at most one contributing
 component. A positive-price edge is saturated in this accounting. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island
 open scoped Classical
 open private CoreWalk.positive_edge_free from Multiflow.Algorithm.PathRecovery.DoubleCliqueLocalRecoveryAssembly
@@ -258,4 +258,4 @@ theorem physicalBill_records {sleeve : Fin G.nE → Bool}
   rw [← add_mul,← Nat.cast_add,core_count]
   exact fee_split sleeve e P.first.edge P.last.edge _ _ (fun hm => CoreWalk.positive_edge_free P.core (good e hm).2)
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

@@ -3,7 +3,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueDirectPeelFinish
 
 /-! Every live physical archive slot survives in the measured compact
 boundary. Its original number appears once in the compact edge table. -/
-namespace Karzanov.DoubleClique.Island.LiveCore.View
+namespace Multiflow.DoubleClique.Island.LiveCore.View
 open FrozenEdgeArchive
 open private boundary_mem from Multiflow.Algorithm.TightEdges.DoubleCliqueLiveCoreFrozen
 open private ordinaryEdge_iff from Multiflow.Algorithm.PathRecovery.DoubleCliqueDirectPeelFinish
@@ -21,4 +21,4 @@ theorem archive_live_boundary (T : View G c) (hn : 0<n) (hm : 0<m) (a : Archive 
     exact List.mem_map.mpr ⟨j,(boundary_mem T hn hm j).mpr ⟨ordinary,live,marked⟩,rfl⟩)
   simpa only [List.length_map] using h
 
-end Karzanov.DoubleClique.Island.LiveCore.View
+end Multiflow.DoubleClique.Island.LiveCore.View

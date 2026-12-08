@@ -2,7 +2,7 @@ import Multiflow.Existence.Splitting.UnitSplit
 import Multiflow.Existence.Splitting.UnitCopies
 
 /-! Transfer true route stocks through connected incidence gadgets in unit supply graphs. -/
-namespace Karzanov.DegreeFour
+namespace Multiflow.DegreeFour
 
 /-- Undirected reachability in the physical edges satisfying `allowed`. -/
 inductive Reach {V E : Type*} (edge : E → V × V) (allowed : E → Prop) : V → V → Prop where
@@ -293,4 +293,4 @@ theorem Wiring.feasibility {G H : Instance} (D : Wiring G H) :
    ⟨(backward D).enlarged_real,(forward D).enlarged_real⟩,
    ⟨(backward D).enlarged_half,(forward D).enlarged_half⟩⟩
 
-end Karzanov.DegreeFour
+end Multiflow.DegreeFour

@@ -4,7 +4,7 @@ import Multiflow.Existence.Reductions.DoubleCliqueNormalizationSize
 /-! Bound the input to every rounded LP call of the two-pole routine in
 terms of the graph before unit normalization. Road states include the
 pairings which are tested and rejected. -/
-namespace Karzanov.DoubleClique.RoundedPairingBounds
+namespace Multiflow.DoubleClique.RoundedPairingBounds
 
 open Island OptimizedPricing.RecursivePriceScope
 open TwoSide.SmallPartDriver
@@ -94,4 +94,4 @@ theorem generated_pairings :
   obtain ⟨_,even,small,deg⟩ := g.residual_spec adm
   exact fit hr G g.residual even small deg
 
-end Karzanov.DoubleClique.RoundedPairingBounds
+end Multiflow.DoubleClique.RoundedPairingBounds

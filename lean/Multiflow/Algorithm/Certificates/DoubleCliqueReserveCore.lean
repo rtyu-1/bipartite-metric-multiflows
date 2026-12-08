@@ -6,7 +6,7 @@ import Mathlib.Algebra.Order.Floor.Div
 /-! Reserve whole paths from a rational optimal generator.  Only the tail is
 sent to the bounded solver.  The capacity used there is the least integer
 above its load with the required residual parity. -/
-namespace Karzanov.DoubleClique.ReserveCore
+namespace Multiflow.DoubleClique.ReserveCore
 
 open GeneratorAssembly RawPaths SimpleQueryCount
 variable {n m : ℕ} {G : Network n m}
@@ -190,4 +190,4 @@ theorem restore_correct {c : Fin G.nE → ℕ} {d k : ℕ} (hd : 0 < d) (hk : 0 
     (by simpa [g] using split_value d hd ps) (by simpa [g] using bounded.1) (by simpa [g] using solved)
   simpa [assemble, g, restore, multiply, List.map_id_fun] using assembled
 
-end Karzanov.DoubleClique.ReserveCore
+end Multiflow.DoubleClique.ReserveCore

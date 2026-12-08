@@ -3,9 +3,9 @@ import Multiflow.Complexity.Rounding.DoubleCliqueRepairInputRegisters
 /-! Before a sign-repair phase can project a rounded point, it constructs
 the projection matrix one column at a time. The column order and every
 partial table here are those used by the cache constructor. -/
-namespace Karzanov.DoubleClique.RepairCacheInput
-open Karzanov.AlgorithmArithmetic.InitialCentral Karzanov.AlgorithmArithmeticCG
-open Karzanov.AlgorithmArithmetic.InitialBox.Projection (independent)
+namespace Multiflow.DoubleClique.RepairCacheInput
+open Multiflow.AlgorithmArithmetic.InitialCentral Multiflow.AlgorithmArithmeticCG
+open Multiflow.AlgorithmArithmetic.InitialBox.Projection (independent)
 open CachedRepairProjectionBits RepairNewtonBits CompactTightSystem
 open private unitVec from Multiflow.Complexity.Rounding.DoubleCliqueCachedRepairProjectionBits
 open private build unitColumn from Multiflow.Optimization.Rounding.DoubleCliqueCachedRepairProjection
@@ -129,4 +129,4 @@ theorem physical :
   · intro j before tail visit
     exact prepare_step_trace A j before tail visit full 1 (compact_phase_entries hn f)
 
-end Karzanov.DoubleClique.RepairCacheInput
+end Multiflow.DoubleClique.RepairCacheInput

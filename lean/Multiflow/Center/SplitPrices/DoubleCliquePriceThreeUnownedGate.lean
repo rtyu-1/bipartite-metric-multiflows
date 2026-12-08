@@ -3,9 +3,9 @@ import Multiflow.Center.SplitPrices.DoubleCliquePriceThreeUnownedArm
 /-! An arbitrary physical unowned natural end admits a standard fork:
 the main three-edge is port 0, the actual opposite terminal arm is
 port 2, and the remaining ports are common zero-price ordinary legs. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 noncomputable section
 open scoped Classical
 open CenterSplit PriceFour
@@ -60,4 +60,4 @@ theorem standard_unowned (dual : ∀ H : Network n m, PinnedDuality H) (e : Fin 
     fun g gs eq => ⟨lc.2 g gs (first ▸ eq),rc.2 g gs (first ▸ eq)⟩⟩
 
 end
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

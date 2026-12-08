@@ -8,7 +8,7 @@ import Mathlib.Data.Rat.Cast.Order
 /-! A sparse exact Hessian multiplication, measured at the field-operation
 instructions. Rows have signed entries with explicit dense coordinate indices.
 Repeated entries, including those on a loop, need no preprocessing. -/
-namespace Karzanov.AlgorithmArithmeticSparse
+namespace Multiflow.AlgorithmArithmeticSparse
 
 structure Work (α : Type) where
   value : α
@@ -162,4 +162,4 @@ theorem product_eq_hessian (rows : List (WeightedRow d)) (x : Vec d) (i : Fin d)
     intro j _
     ring
 
-end Karzanov.AlgorithmArithmeticSparse
+end Multiflow.AlgorithmArithmeticSparse

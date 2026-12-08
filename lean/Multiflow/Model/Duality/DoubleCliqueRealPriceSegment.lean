@@ -3,7 +3,7 @@ import Multiflow.Existence.Splitting.DoubleCliqueShavingInterpolation
 /-! First tight price on a real capacity segment. The endpoint can
 remove more than one unit in total when both ends of a bridge-free
 price-four edge are shaved. All original pins participate. -/
-namespace Karzanov.DoubleClique.Island.ShavingRegion
+namespace Multiflow.DoubleClique.Island.ShavingRegion
 noncomputable section
 open scoped Classical
 open Finset
@@ -87,4 +87,4 @@ theorem first_tight_pin (dual : PinnedDuality G) (a d : Fin G.nE → ℝ) (an : 
   linarith
 
 end
-end Karzanov.DoubleClique.Island.ShavingRegion
+end Multiflow.DoubleClique.Island.ShavingRegion

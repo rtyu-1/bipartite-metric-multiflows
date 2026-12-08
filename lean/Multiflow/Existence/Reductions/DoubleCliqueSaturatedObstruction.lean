@@ -5,7 +5,7 @@ import Multiflow.Center.Matchings.DoubleCliqueSaturatedFourValent
 stock, excludes every half-integral saturated stock, and can be chosen
 with exactly the original terminal supplies. All comparisons below use
 saturated pairings, including when a competitor is presented as a real stock. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 variable {n m : ℕ}
 
@@ -169,5 +169,5 @@ theorem half_failure_iff_minimal_center (hn : 3 ≤ n) (hm : 3 ≤ m)
     · exact Or.inr priced
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island
 

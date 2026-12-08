@@ -6,7 +6,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueOriginalAsymptotic
 /-! Optimal original-edge paths and their arithmetic bounds for every
 pair of nonempty terminal parts. The same run returns the path table and
 its operation count. The checked center proof covers every recursive shore. -/
-namespace Karzanov.DoubleClique.AlgorithmFinal
+namespace Multiflow.DoubleClique.AlgorithmFinal
 
 open Island ClassifiedOriginal Asymptotics
 variable {n m : ℕ}
@@ -74,4 +74,4 @@ theorem generalStrongReport_isBigO {ι : Type*} (f : Filter ι) (n m : ι → �
   generalWith_isBigO f n m hn hm (fun i => PositiveArity.unit (hn i) (hm i) (@mixed))
     strongUnitCoefficient 4 (fun i => PositiveArity.unit_work (hn i) (hm i) (@mixed) mixedBound mixedPositive) G c
 
-end Karzanov.DoubleClique.AlgorithmFinal
+end Multiflow.DoubleClique.AlgorithmFinal

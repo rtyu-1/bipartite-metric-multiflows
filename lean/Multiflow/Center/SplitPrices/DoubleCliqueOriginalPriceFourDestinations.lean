@@ -5,9 +5,9 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourCentered
 zero legs. The same minimizing child pin satisfies every resulting
 centered-label constraint, including when a leg has several
 destinations. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceFour.Mixed
+namespace Multiflow.DoubleClique.Island.PriceFour.Mixed
 noncomputable section
 open scoped Classical
 open CenterSplit SplitMetric Rooted
@@ -166,4 +166,4 @@ theorem actual_destinations (B : CenterCase n m centerOrigin) {v : Fin B.G.nV} (
     d_symm ((atPorts D g) 3) (natural (destination w.1 t)),d_symm ((atPorts D g) 1) (natural (destination z.1 t)),d_symm (natural t) ((atPorts D g) 3),d_symm (natural r) ((atPorts D g) 0)]
 
 end
-end Karzanov.DoubleClique.Island.PriceFour.Mixed
+end Multiflow.DoubleClique.Island.PriceFour.Mixed

@@ -4,9 +4,9 @@ import Multiflow.Optimization.FlowRecovery.DoubleCliqueGridPeelWork
 /-! Count the signed incidence accumulations, orient the odd physical edges,
 and remove whole bottlenecks with the measured reverse support search. The
 opposite orientation occurs only in the optimality proof. -/
-namespace Karzanov.DoubleClique.LineFlow
+namespace Multiflow.DoubleClique.LineFlow
 open GeneratorAssembly RawPaths
-open Karzanov.AlgorithmArithmeticSparse (Work)
+open Multiflow.AlgorithmArithmeticSparse (Work)
 open private LineFlow.signs from Multiflow.Algorithm.LineMetrics.DoubleCliqueLineNumerator
 open private LineFlow.endpoint_le from Multiflow.Algorithm.LineMetrics.DoubleCliqueLineFlow
 open private LineFlow.minimum from Multiflow.Algorithm.LineMetrics.DoubleCliqueLineDecomposeRead
@@ -60,7 +60,7 @@ private theorem numerator_ops (e : E G) (ps : Counts G) :
   | nil => simp [numeratorRead]
   | cons z ps ih =>
     rcases z with ⟨r,w⟩
-    have len : r.steps.length≤G.nE := by simpa using (Karzanov.DoubleClique.edges_nodup _ r.walksTo r.simple).length_le_card
+    have len : r.steps.length≤G.nE := by simpa using (Multiflow.DoubleClique.edges_nodup _ r.walksTo r.simple).length_le_card
     have one := incidence_ops e r.steps
     change _+_+10 ≤ (ps.length+1)*(5*G.nE+11)+1
     rw [Nat.add_mul,one_mul]
@@ -183,4 +183,4 @@ theorem roundCountsWithWork_bound (hn : 0<n) (hm : 0<m) (line : n+m≤3) (ps : C
   have p1 : s≤s^4 := by simpa only [pow_one] using Nat.pow_le_pow_right pos (by decide : 1≤4)
   nlinarith only [num,p3,p1]
 
-end Karzanov.DoubleClique.LineFlow
+end Multiflow.DoubleClique.LineFlow

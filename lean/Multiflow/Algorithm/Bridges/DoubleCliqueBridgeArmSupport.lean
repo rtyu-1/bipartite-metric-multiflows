@@ -4,7 +4,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueEdgePriceQuery
 /-! A returned physical pair bounds all tight gate labels of its own
 color. Summing one minimizing pin's prices over the two open arms and
 the already closed routes spends the same shore budget. -/
-namespace Karzanov.DoubleClique.Island.BridgeArmSupport
+namespace Multiflow.DoubleClique.Island.BridgeArmSupport
 
 open Sewing CornerPackets BridgeSew EdgePriceQuery
 variable {n m : ℕ} {G : Network n m}
@@ -85,4 +85,4 @@ theorem covers_color {c : Fin G.nE → ℕ} {w t} (S : ShoreData G c w t)
   have nb := ne.2.symm
   cases t <;> cases a <;> cases b <;> cases z <;> simp_all [dist]
 
-end Karzanov.DoubleClique.Island.BridgeArmSupport
+end Multiflow.DoubleClique.Island.BridgeArmSupport

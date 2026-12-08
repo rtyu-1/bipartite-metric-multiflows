@@ -2,7 +2,7 @@ import Multiflow.Center.AdjacentVertices.DoubleStarCertificateData
 import Multiflow.Center.AdjacentVertices.DoubleStarPatternsData
 import Multiflow.Center.AdjacentVertices.DoubleStarNamedLaws
 
-namespace Karzanov.DoubleClique.DoubleStar
+namespace Multiflow.DoubleClique.DoubleStar
 open Cases
 
 set_option maxRecDepth 100000
@@ -54,4 +54,4 @@ theorem exclude_named (p : List ℤ) (hp : p ∈ DoubleStarPatterns.representati
     exact ⟨validMeet p x y hx hy,validJoin p x y hx hy,validJoin p y x hy hx⟩
   · exact laws.uncross
 
-end Karzanov.DoubleClique.DoubleStar
+end Multiflow.DoubleClique.DoubleStar

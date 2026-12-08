@@ -3,8 +3,8 @@ import Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDyadicCache
 /-! Bisection over a stored table of dyadic lengths and slope products.
 The origin residues of the chosen half are carried into the next call.
 The reference estimator occurs only in the proof of the selected index. -/
-namespace Karzanov.Algorithm.ArithmeticDivision.DyadicCache
-open Karzanov.AlgorithmArithmeticCG (Work)
+namespace Multiflow.Algorithm.ArithmeticDivision.DyadicCache
+open Multiflow.AlgorithmArithmeticCG (Work)
 open private powers loop from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionDyadicSeek
 variable {p q : ℕ} {a : Fin p → ℕ}
 
@@ -89,4 +89,4 @@ theorem search_work (small : ∀ i, a i<q) (estimate : Estimate a q) (one : ℕ)
   rw [num] at h
   exact (Nat.add_le_add_left h _).trans_eq (by ring)
 
-end Karzanov.Algorithm.ArithmeticDivision.DyadicCache
+end Multiflow.Algorithm.ArithmeticDivision.DyadicCache

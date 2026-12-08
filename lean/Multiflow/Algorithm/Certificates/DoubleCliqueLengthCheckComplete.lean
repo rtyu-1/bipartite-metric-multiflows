@@ -4,7 +4,7 @@ import Multiflow.Model.TerminalMetrics.DoubleCliqueTerminalDistances
 /-! Completeness of the capped integer length checker. After one physical
 edge sweep for every vertex, each entry attains the minimum capped walk
 length, even in a disconnected graph or in the presence of zero lengths. -/
-namespace Karzanov.DoubleClique.OutputCheck
+namespace Multiflow.DoubleClique.OutputCheck
 open private terminals relax checkFrom from Multiflow.Algorithm.Certificates.DoubleCliqueLengthCheck
 variable {n m : ℕ} {G : Network n m}
 private abbrev V (G : Network n m) := Fin G.nV
@@ -182,4 +182,4 @@ theorem checkLengths_complete (den : ℕ) (pos : 0 < den) (L : Fin G.nE → ℕ)
       rw [Nat.mul_comm]
       exact_mod_cast h
 
-end Karzanov.DoubleClique.OutputCheck
+end Multiflow.DoubleClique.OutputCheck

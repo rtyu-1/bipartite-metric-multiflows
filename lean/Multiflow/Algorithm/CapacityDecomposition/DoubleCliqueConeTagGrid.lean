@@ -6,7 +6,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueSparseCapacityReduction
 /-! Assemble the sharp original-edge solution and the counters from the same
 physical unit-graph calls. The reported charges cover preparation, fork and
 color pricing, and their inverse path reads. -/
-namespace Karzanov.DoubleClique.ConeTagGrid
+namespace Multiflow.DoubleClique.ConeTagGrid
 open Island CapacityRays GeneratorChannels GeneratorAssembly CapacityReduction SparseCapacityReduction
 open private admissible from Multiflow.Algorithm.UnitReduction.DoubleCliqueSparseCapacityReduction
 variable {n m k p : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {l : Fin G.nE → ℝ}
@@ -94,4 +94,4 @@ def solveEuler (hn : 2≤n) (hm : 2≤m) (hk : 0<k) (leaf : SharpUnitMethod.Meth
     (c : Fin G.nE → ℕ) (eu : InnerEuler G c) (a : Fractional G) (ok : a.check c=true) : Report G c k :=
   fromPrepared hn hm hk leaf (prepareCone c eu a ok) (admissible a ok)
 
-end Karzanov.DoubleClique.ConeTagGrid
+end Multiflow.DoubleClique.ConeTagGrid

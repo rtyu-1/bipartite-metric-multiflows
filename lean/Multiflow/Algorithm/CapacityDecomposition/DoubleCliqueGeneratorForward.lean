@@ -3,7 +3,7 @@ import Multiflow.Existence.Reassembly.DoubleCliqueSharedSlotFlow
 
 /-! The physical forward map from a generator's tails onto the compressed
 unit graph, including packing of the shared slots. -/
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 open GeneratorAssembly
 variable {n m : ℕ} (G : Network n m) (D : ℕ) (ps : Counts G) (parity : Fin G.nE → Fin 2) (pos : 0<D)
 
@@ -17,4 +17,4 @@ theorem forwardCounts_spec :
   forwardRows_spec G D ps parity (slotFlow G D pos ps parity) (slot_total G D pos ps parity) pos
     (slot_capacity G D pos ps parity)
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

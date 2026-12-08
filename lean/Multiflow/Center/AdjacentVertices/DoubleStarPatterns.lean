@@ -3,7 +3,7 @@ import Multiflow.Center.AdjacentVertices.DoubleStarPatternsOrbit
 /-! Exhaustiveness of the 366 adjacent-star representatives. The output of
 each theorem contains the two incidence swaps and a color-preserving injection
 back into the named terminals of the original graph, for arbitrary arities. -/
-namespace Karzanov.DoubleClique.DoubleStarPatterns
+namespace Multiflow.DoubleClique.DoubleStarPatterns
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -73,4 +73,4 @@ theorem cover_two {r : Terminal n m} (u : Fin 3→Terminal n m)
       Represents r (orderOne r (u 0) (u 1) (u 2) l ++ orderTwo a b z h) k :=
   two_from_cells complete_cells u hu shared a b z ab az bz ca cz
 
-end Karzanov.DoubleClique.DoubleStarPatterns
+end Multiflow.DoubleClique.DoubleStarPatterns

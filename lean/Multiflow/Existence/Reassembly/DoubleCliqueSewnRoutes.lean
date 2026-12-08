@@ -2,7 +2,7 @@ import Multiflow.Model.Duality.DoubleCliquePrice
 
 /-! Erasing loops from a concatenation of physical path fragments. The
 surviving steps form a sublist on the original edge identifiers. -/
-namespace Karzanov.DoubleClique.Sewing
+namespace Multiflow.DoubleClique.Sewing
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -121,4 +121,4 @@ theorem routes_of_walk (s t : Terminal n m) (xs : List (Fin G.nE × Fin G.nV))
 termination_by xs.length
 decreasing_by all_goals (simp; omega)
 
-end Karzanov.DoubleClique.Sewing
+end Multiflow.DoubleClique.Sewing

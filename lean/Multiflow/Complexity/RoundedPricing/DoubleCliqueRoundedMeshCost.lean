@@ -6,9 +6,9 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueOriginalQueryBudget
 by the rank loop. Positive powers of the logarithm of the lifted graph size
 are shown explicitly. -/
 
-namespace Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier.RoundedWork
+namespace Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier.RoundedWork
 
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 open RoundedSchedule (geometryBits phaseStepBound seedBits callPositionBits)
 open QueryBudget (graphSize)
 open private size_bounds lifted_sqrt from Multiflow.Optimization.Pricing.DoubleCliqueSparseQueryBudget
@@ -426,4 +426,4 @@ theorem original_query_mesh_with_row_count (G : Network n m) (c : Fin G.nE â†’ â
     rw [(countRows_spec _).1]
     rfl
 
-end Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier.RoundedWork
+end Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier.RoundedWork

@@ -5,7 +5,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueForkTagPhases
 /-! The empty-cut decision only reads terminal degrees and the cached scalar.
 Keep its selected owners across the accepted branch. The four-bank solve
 then shares an indexed endpoint table and reports original-ID row reads. -/
-namespace Karzanov.DoubleClique.Island.MidpointLeafWork
+namespace Multiflow.DoubleClique.Island.MidpointLeafWork
 open AlgorithmArithmeticSparse GeneratorAssembly OptimizedPricing ForkGridPhase NoSleeves
 open private squareTag square_metric from Multiflow.Algorithm.TerminalCuts.DoubleCliqueMidpointSquare
 open private snapshot snapshot_eq from Multiflow.Optimization.Pricing.DoubleCliqueIndexedSquare
@@ -159,4 +159,4 @@ theorem solveHit_bound (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) (u : ∀e,c e�
   change ans.ops+(Pooling.readCountsWithWork G tag 2 ans.value.val).ops+16*D^2≤128*D*ForkTagPhases.rate S
   nlinarith
 
-end Karzanov.DoubleClique.Island.MidpointLeafWork
+end Multiflow.DoubleClique.Island.MidpointLeafWork

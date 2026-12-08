@@ -4,7 +4,7 @@ import Multiflow.Existence.Splitting.DoubleCliqueSleeveMatching
 
 /-! Real sleeve matching for occurrences of actual stock entries, followed
 by the native finite branching system on positively weighted records. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery
+namespace Multiflow.DoubleClique.CutParity.Recovery
 variable {n m p q p' q' : ℕ} {G : Network n m} {U V : Finset (Fin G.nV)}
   {label : Fin G.nE → Bool → Terminal p q} {label' : Fin G.nE → Bool → Terminal p' q'}
 
@@ -91,4 +91,4 @@ theorem neutral_center_shares {L R : Type} [Fintype L] [Fintype R]
   exact ⟨fun i j => div_nonneg (mul_nonneg (left_nn i) (right_nn j)) pos.le,
     rows,cols,by simpa only [rows] using left_total⟩
 
-end Karzanov.DoubleClique.CutParity.Recovery
+end Multiflow.DoubleClique.CutParity.Recovery

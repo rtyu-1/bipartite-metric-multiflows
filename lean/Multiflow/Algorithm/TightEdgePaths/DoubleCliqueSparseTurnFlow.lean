@@ -3,7 +3,7 @@ import Multiflow.Algorithm.LineMetrics.DoubleCliqueLineNumerator
 
 /-! Route weighted, class-labeled turn rows simultaneously. The flow on each
 physical wire segment is charged to the marginal of that wire's port. -/
-namespace Karzanov.DoubleClique.SparseTurns.SwitchGraph
+namespace Multiflow.DoubleClique.SparseTurns.SwitchGraph
 
 open FourValent LineFlow
 open private number base sum_add from Multiflow.Optimization.Pricing.DoubleCliqueOptimizedSize
@@ -275,4 +275,4 @@ theorem reports_turn_flow {κ : Type*} [DecidableEq κ] {k : ℕ}
       plan_potential G (atSite uses a.val (balance _ a.property)) (fun b => q (wireBase G table b))
   · simp [pay,sel,Function.comp_def,List.map_const']
 
-end Karzanov.DoubleClique.SparseTurns.SwitchGraph
+end Multiflow.DoubleClique.SparseTurns.SwitchGraph

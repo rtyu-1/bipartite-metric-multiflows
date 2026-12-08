@@ -5,18 +5,18 @@ import Mathlib.Algebra.BigOperators.Fin
 /-! The rejected mass test enters phase I with three blocks of deviations:
 p, zero and -p. All three use the same normalizing scalar. Record its factors,
 the quotient in each coordinate, and the resulting affine starting point. -/
-namespace Karzanov.DoubleClique.RepairStartExecution
+namespace Multiflow.DoubleClique.RepairStartExecution
 
-open Karzanov.AlgorithmArithmetic.InitialCentral
-open Karzanov.AlgorithmArithmetic.InitialBox (l1)
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmetic.InitialCentral
+open Multiflow.AlgorithmArithmetic.InitialBox (l1)
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open RepairExecutionWrites (Event)
 open private bounded_append from Multiflow.Complexity.Rounding.DoubleCliqueRepairExecutionWrites
 open CompactTightSystem
 open private PhaseOne.swapped from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialPhaseOne
 open private RepairNewtonBits.signBase_bits from Multiflow.Complexity.Rounding.DoubleCliqueRepairPhaseTrace
 open private RepairInputRegisters.phase_mem from Multiflow.Complexity.Rounding.DoubleCliqueRepairInputRegisters
-open private Karzanov.AlgorithmArithmeticCG.TraceBits.from_sizes from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
+open private Multiflow.AlgorithmArithmeticCG.TraceBits.from_sizes from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
 open private RepairTrial.base_l1 from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairTrial
 open private fits_length from Multiflow.Complexity.Registers.DoubleCliqueInputPolynomial
 
@@ -177,7 +177,7 @@ theorem entered {hn : 0<n} {hm : 0<m} {c : Fin G.nE → ℕ} {W : ℕ}
   have queries := (reg d mode).1 q inQueries
   have cap (i) : Fits W (q i) := by
     have sz := (queries i).2.trans hw
-    exact Karzanov.AlgorithmArithmeticCG.TraceBits.from_sizes ((le_max_left ..).trans sz)
+    exact Multiflow.AlgorithmArithmeticCG.TraceBits.from_sizes ((le_max_left ..).trans sz)
       ((le_max_right ..).trans sz)
   have guard := stages.guard d mode q inQueries
   let p := RepairWithAuxiliary.base (rowCount G) q
@@ -188,4 +188,4 @@ theorem entered {hn : 0<n} {hm : 0<m} {c : Fin G.nE → ℕ} {W : ℕ}
   exact ⟨build_value _,mul_pos (by norm_num) pos,
     fun j => fits_length (bound _ (quotient_written p j)),bound⟩
 
-end Karzanov.DoubleClique.RepairStartExecution
+end Multiflow.DoubleClique.RepairStartExecution

@@ -1,9 +1,9 @@
 import Multiflow.Existence.Reassembly.DoubleCliquePhysicalSeam
 
 /-! Recover the bank contacts at an actual matched neutral stock record. -/
-open private Karzanov.DoubleClique.CutParity.Recovery.LocalStocks.away_kind
+open private Multiflow.DoubleClique.CutParity.Recovery.LocalStocks.away_kind
   from Multiflow.Center.Matchings.DoubleCliquePhysicalEventRoles
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island Island.PortGeometry
 
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} (D : LocalStocks G c)
@@ -74,7 +74,7 @@ noncomputable def matched_neutral_contact (crossings : D.HasCrossings sleeve)
   have bRole := (D.port_map b.val (fun _ p => p.role c p.blue)).trans roleB
   obtain ⟨k,tag,valid⟩ := D.chosenKind_valid classify (D.recordOf b.val)
     (lt_of_lt_of_le flow (M.traffic_le_mass a b))
-  obtain ⟨colorB,kEq,_⟩ := Karzanov.DoubleClique.CutParity.Recovery.LocalStocks.away_kind
+  obtain ⟨colorB,kEq,_⟩ := Multiflow.DoubleClique.CutParity.Recovery.LocalStocks.away_kind
     (D.islandSegment (D.recordOf b.val)) valid bOrd bRole
   rw [kEq] at tag
   let i : D.BankState (D.chosenKind classify) := ⟨(D.recordOf b.val,b.val.2.2,colorB,root),tag⟩
@@ -126,4 +126,4 @@ noncomputable def matched_neutral_center (crossings : D.HasCrossings sleeve)
   have right := d.half
   omega
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

@@ -11,7 +11,7 @@ This file proves a denominator lower bound for this scalar barrier, and
 the doubly exponential decrement bound for the implemented zero-objective
 iteration. -/
 
-namespace Karzanov.DoubleClique.ExactNewtonDenominator
+namespace Multiflow.DoubleClique.ExactNewtonDenominator
 
 private def cubic {R : Type*} [Ring R] (a b : R) : R :=
   6*a^3 - 44*a^2*b - a*b^2 + 4*b^3
@@ -160,7 +160,7 @@ theorem denominator_bits (x : ℚ) (lo : 1 < x) (hi : x < 8) (i : ℕ)
   have h := Nat.lt_size_self x.den
   omega
 
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 open OptimizedPricing.SparseNewton
 open OptimizedPricing.SparseNewton.Barrier
 
@@ -197,4 +197,4 @@ theorem exact_zero_run {p q : ℕ} (G : Network p q) (r : ℚ)
     rw [pow_succ (2:ℕ) i, pow_mul]
     exact next
 
-end Karzanov.DoubleClique.ExactNewtonDenominator
+end Multiflow.DoubleClique.ExactNewtonDenominator

@@ -2,7 +2,7 @@ import Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueCapacityFrame
 
 /-! Coordinates for the lattice of edge capacities even at ordinary vertices.
 The chart depends only on the incidence matrix of the physical graph. -/
-namespace Karzanov.DoubleClique.CapacityRays
+namespace Multiflow.DoubleClique.CapacityRays
 
 variable {n m : ℕ}
 
@@ -15,4 +15,4 @@ structure ParityChart (G : Network n m) where
   even : ∀ v, (∀ t, v ≠ G.terminal t) → ∀ j,
     (2:ℤ) ∣ ∑ e, incidence G v e * E e j
 
-end Karzanov.DoubleClique.CapacityRays
+end Multiflow.DoubleClique.CapacityRays

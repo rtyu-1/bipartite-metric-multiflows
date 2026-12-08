@@ -5,7 +5,7 @@ import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 /-! One private leaf at each physical vertex absorbs the signed imbalance
 at ordinary vertices. All private leaves are terminals, so the bottleneck
 decomposition has at most one row per augmented edge. -/
-namespace Karzanov.DoubleClique.LeakDecomposition
+namespace Multiflow.DoubleClique.LeakDecomposition
 
 open LineFlow GeneratorAssembly
 open OptimizedPricing.SparseNewton (fixed)
@@ -328,4 +328,4 @@ theorem emitted_steps (G : Network n m) (z : Fin G.nE → ℚ) :
       exact (Nat.add_le_add (by omega : a.1.steps.length ≤ 2*G.nV) ih).trans_eq (by ring)
   exact (bound _).trans (Nat.mul_le_mul_right _ (routes_count G z))
 
-end Karzanov.DoubleClique.LeakDecomposition
+end Multiflow.DoubleClique.LeakDecomposition

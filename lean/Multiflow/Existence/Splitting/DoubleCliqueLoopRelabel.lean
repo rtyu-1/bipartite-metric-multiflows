@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueOriginalBackend
 /-! Moving a self-loop to a different vertex cannot change a proper simple
 path or its edge IDs. This preserves the serialized primal/dual checker
 even when either loop has length or capacity zero. -/
-namespace Karzanov.DoubleClique.LoopRelabel
+namespace Multiflow.DoubleClique.LoopRelabel
 open GeneratorAssembly RawPaths OutputCheck
 open private parsed_positive from Multiflow.Algorithm.Recursion.DoubleCliqueOriginalBackend
 variable {n m V E : Nat} {ends ends' : Fin E → Fin V × Fin V}
@@ -93,4 +93,4 @@ theorem check (eq : Equivalent ends ends') (c : Fin E → Nat) (k : Nat)
     rw [reward]
     exact tight
 
-end Karzanov.DoubleClique.LoopRelabel
+end Multiflow.DoubleClique.LoopRelabel

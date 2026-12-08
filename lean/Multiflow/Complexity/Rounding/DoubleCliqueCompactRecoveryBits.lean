@@ -5,9 +5,9 @@ import Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
 Gaussian elimination. Even after a row exchange, every minor of the remaining
 table is a minor of the input divided by the same nonzero integer. This also
 controls the fractions used to form the next table and the products on return. -/
-namespace Karzanov.DoubleClique.CompactRecoveryBits
+namespace Multiflow.DoubleClique.CompactRecoveryBits
 
-open Matrix Karzanov.AlgorithmArithmetic Karzanov.AlgorithmArithmeticCG
+open Matrix Multiflow.AlgorithmArithmetic Multiflow.AlgorithmArithmeticCG
 open private Rows entries trailing eliminateRows firstPivot expand from Multiflow.Optimization.SupportReduction.AlgorithmArithmeticMinorDet
 open private det_pow from Multiflow.Optimization.ConjugateGradient.AlgorithmArithmeticCGHeight
 open private of_rep from Multiflow.Complexity.Pricing.DoubleCliqueLinearBitSize
@@ -363,4 +363,4 @@ theorem compact_encode_bits {E d : ℕ} (C : Matrix (Fin E) (Fin d) ℤ)
     rw [num]
     exact (w.2.2.2.2 i).trans bound
 
-end Karzanov.DoubleClique.CompactRecoveryBits
+end Multiflow.DoubleClique.CompactRecoveryBits

@@ -4,7 +4,7 @@ import Multiflow.Center.AdjacentVertices.DoubleStarPalette
 /-! The certificate operates entirely on rows of the right arity whose root
 names occur in the two-star pattern. These rows are closed under the two
 uncrossing operations. -/
-namespace Karzanov.DoubleClique.DoubleStar
+namespace Multiflow.DoubleClique.DoubleStar
 open Island Island.SitePrice
 
 theorem validRow_iff {p : List ℤ} {r : Row} :
@@ -76,4 +76,4 @@ structure NamedLaws (p : List ℤ) (H : Row → ℤ) : Prop where
   uncross : ∀ x y, validRow p x = true → validRow p y = true →
     2*H (rowMeet x y) + H (rowJoin x y) + H (rowJoin y x) ≤ 2*(H x + H y)
 
-end Karzanov.DoubleClique.DoubleStar
+end Multiflow.DoubleClique.DoubleStar

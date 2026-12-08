@@ -2,7 +2,7 @@ import Multiflow.Existence.InternalEdges.DoubleCliqueComponentRows
 import Multiflow.Existence.InternalEdges.DoubleCliqueNeutralCutRows
 
 /-! Actual local pinned rows for a center target in the priced branch. -/
-namespace Karzanov.DoubleClique.Island.LayoutTest
+namespace Multiflow.DoubleClique.Island.LayoutTest
 
 open Finset CutParity SignedRows
 variable {n m : ℕ} {B : LayoutCore n m} {U : Component B.G B.c} {fallback : Terminal n m}
@@ -72,9 +72,9 @@ theorem measured_active (hs : T.site = .center) :
     rw [← hs]
     exact T.target_change z
 
-end Karzanov.DoubleClique.Island.LayoutTest
+end Multiflow.DoubleClique.Island.LayoutTest
 
-namespace Karzanov.DoubleClique.Island.ComponentTest
+namespace Multiflow.DoubleClique.Island.ComponentTest
 
 open Finset CutParity SignedRows
 variable {n m : ℕ} {B : PricedCore n m} {U : Component B.G B.c} {fallback : Terminal n m}
@@ -115,4 +115,4 @@ theorem measured_active (hs : T.site = .center) :
           (shareRows N.graph N.slope N.targetSlope).mulVec z f = 0 :=
   T.toLayout.measured_active hs
 
-end Karzanov.DoubleClique.Island.ComponentTest
+end Multiflow.DoubleClique.Island.ComponentTest

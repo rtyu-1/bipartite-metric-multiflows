@@ -5,9 +5,9 @@ import Multiflow.Algorithm.LineMetrics.DoubleCliqueOrientTrails
 Each odd edge receives its orientation sign. Both this flow and the original
 integer flow have the same divergence modulo two, so a discrepancy of at
 most one at an ordinary vertex forces exact conservation there. -/
-namespace Karzanov.DoubleClique.LineFlow
+namespace Multiflow.DoubleClique.LineFlow
 
-open Karzanov.ThreeTerminal
+open Multiflow.ThreeTerminal
 
 private def signs {N : ℕ} (rs : List (Fin N × Bool)) : Vector ℤ N :=
   rs.foldr (fun z a => a.set z.1.val (if z.2 then 1 else -1) z.1.isLt) (Vector.replicate N 0)
@@ -121,4 +121,4 @@ def oddOrientation (G : Network n m) (x : Fin G.nE → ℤ)
   let r := oddOrientationWithWork G x balanced
   ⟨r.val,r.property⟩
 
-end Karzanov.DoubleClique.LineFlow
+end Multiflow.DoubleClique.LineFlow

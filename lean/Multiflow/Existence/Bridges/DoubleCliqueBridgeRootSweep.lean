@@ -3,7 +3,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueBoundedQuery
 
 /-! Compute each tight-root list once, including its shared price baseline,
 and add the reports from the scalar probes on the contracted networks. -/
-namespace Karzanov.DoubleClique.Island.BridgeRootSweep
+namespace Multiflow.DoubleClique.Island.BridgeRootSweep
 
 open AlgorithmArithmeticSparse OptimizedPricing GateQuery
 open private roots from Multiflow.Algorithm.Bridges.DoubleCliqueGateQuery
@@ -61,4 +61,4 @@ theorem run_ops (hn : 0<n) (hm : 0<m) (gate : Fin G.nV) (c : Fin G.nE → ℕ)
   rw [Nat.add_mul,one_mul]
   omega
 
-end Karzanov.DoubleClique.Island.BridgeRootSweep
+end Multiflow.DoubleClique.Island.BridgeRootSweep

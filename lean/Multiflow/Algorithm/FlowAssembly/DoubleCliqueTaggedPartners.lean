@@ -1,7 +1,7 @@
 import Multiflow.Existence.InternalEdges.DoubleCliqueCutRoutes
 
 /-! Partner labels on a tight path using a physical tag arm. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -124,4 +124,4 @@ theorem center_tag_partner {e v} {tag : Terminal n m} (arm : G.Joins e v (G.term
   have r : siteDist .center (natural t) = 2 := by cases t <;> rfl
   omega
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

@@ -3,12 +3,12 @@ import Multiflow.Complexity.Registers.DoubleCliqueInputPolynomial
 
 /-! Polynomial bit bounds for the physical rounds of the original pricing
 search. The size parameter uses the capacity table before doubling. -/
-namespace Karzanov.DoubleClique.ProjectionInputBits
+namespace Multiflow.DoubleClique.ProjectionInputBits
 
 open CapacityRays RawPriceProgress RawPriceLoop OptimizedPricing SparseNewton
 open ProjectionGramBits ProjectionLayerBits ProjectionSearchBits ProjectionQueryBits
-open Karzanov.AlgorithmArithmeticCG
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticCG
+open Multiflow.AlgorithmArithmeticSparse
 open Barrier.RoundedSchedule (phaseStepBound callPositionBits geometryBits seedBits)
 open private RecursivePriceScope.widen_trace from Multiflow.Complexity.Registers.DoubleCliqueRecursiveRegisterScope
 open private Frame Frame.nil Frame.cons Decomp applyFrame frame from Multiflow.Complexity.Pricing.DoubleCliqueRawPriceProjection
@@ -266,7 +266,7 @@ private theorem num_length {W : ℕ} {x : ℚ} (h : Fits W x) : x.num.natAbs.siz
 
 /-- Registers used by a single Newton direction in either pricing phase,
 the change of objective or the final multiplier readout. -/
-structure NewtonRegisters (G : Network n m) (x q : Karzanov.AlgorithmArithmeticSparse.Vec (dim G))
+structure NewtonRegisters (G : Network n m) (x q : Multiflow.AlgorithmArithmeticSparse.Vec (dim G))
     (W : ℕ) : Prop where
   position : ∀ i : Fin (dim G), Fits W x[i.val]
   objective : ∀ i : Fin (dim G), Fits W q[i.val]
@@ -298,7 +298,7 @@ structure NewtonRegisters (G : Network n m) (x q : Karzanov.AlgorithmArithmeticS
     Fits W (gather v (r.terms.take t) 0).value ∧ Fits W sq ∧ Fits W w ∧
       Fits W y[j.val] ∧ Fits W (scatter w (r.terms.take t) y).value[j.val]
 
-private theorem newton_registers {x q : Karzanov.AlgorithmArithmeticSparse.Vec (dim G)} {W : ℕ}
+private theorem newton_registers {x q : Multiflow.AlgorithmArithmeticSparse.Vec (dim G)} {W : ℕ}
     (h : NewtonInput G x q) (bound : oracleWidth G≤W) : NewtonRegisters G x q W := by
   dsimp only [oracleWidth] at bound
   refine ⟨fun i => (h.position i).widen (by omega),fun i => (h.objective i).widen (by omega),
@@ -399,10 +399,10 @@ private theorem read_multiplier (hn : 0<n) (hm : 0<m) (b : Fin G.nE → ℕ)
     obtain ⟨u,v⟩ := direction_bit_size_of_input G x q inside H hdim hx hq i
     exact Barrier.RoundedSchedule.fits_of_bits u v
   have mem : r ∈ rows G := List.getElem_mem j.isLt
-  have term {A} (z : Karzanov.AlgorithmArithmeticSparse.Vec (dim G)) (hz : ∀ i : Fin (dim G), Fits A z[i.val])
+  have term {A} (z : Multiflow.AlgorithmArithmeticSparse.Vec (dim G)) (hz : ∀ i : Fin (dim G), Fits A z[i.val])
       (e : Fin (dim G) × Bool) : Fits A (scalar e.2*z[e.1.val]) := by
     simpa using Fits.product (SparseNewton.signedUnitFits e.2) (hz e.1)
-  have dot {A} (z : Karzanov.AlgorithmArithmeticSparse.Vec (dim G)) (hz : ∀ i : Fin (dim G), Fits A z[i.val])
+  have dot {A} (z : Multiflow.AlgorithmArithmeticSparse.Vec (dim G)) (hz : ∀ i : Fin (dim G), Fits A z[i.val])
       (ys : Terms (dim G)) (within : ys.Sublist r.terms) : Fits (3*(A+1)) (rowDot ys z) := by
     have len := within.length_le.trans (row_width G r mem)
     have sum := Fits.listSum ys (fun e => scalar e.2*z[e.1.val]) A (fun e _ => term z hz e)
@@ -518,4 +518,4 @@ theorem outer_search_polynomial :
       (bound ⟨n,m,G,c,a.rays.length,a.dimension⟩)
   exact ⟨run c (fun e => (first e).trans (Nat.pow_le_pow_right (by decide) (Nat.le_succ _))),run _ second⟩
 
-end Karzanov.DoubleClique.ProjectionInputBits
+end Multiflow.DoubleClique.ProjectionInputBits

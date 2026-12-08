@@ -3,7 +3,7 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorFiniteTable
 
 /-! Two successive meet/join inequalities for the three sharp rows of one
 star. All coordinates of the trial rows stay in the site's original space. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice.JointCheck
+namespace Multiflow.DoubleClique.Island.ExteriorPrice.JointCheck
 open SingleArm SitePrice
 open private chord_cyclic star_cyclic from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorFourChord
 variable {n m : ℕ}
@@ -111,4 +111,4 @@ theorem valid_of_table {s : Terminal n m} {W F} (T : Table s W F) (i : Fin 3)
     ← T.seed i, ← T.seed (i+1), ← T.seed (i+2)]
   exact ⟨validOrder_sound T i b c _ _ _,validOrder_sound T i b c _ _ _,validOrder_sound T i b c _ _ _⟩
 
-end Karzanov.DoubleClique.Island.ExteriorPrice.JointCheck
+end Multiflow.DoubleClique.Island.ExteriorPrice.JointCheck

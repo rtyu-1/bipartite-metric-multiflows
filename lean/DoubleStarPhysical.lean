@@ -5,7 +5,7 @@ import Multiflow.Model.Duality.DoubleCliquePinnedMinMax
 /-! The repeated label of a user-supplied minimizing split pin has the
 opposite color. Replace the chosen pin at that port in the natural three-row
 system, then apply the physical one-arm / two-arm enumeration to its edge. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 open CutParity ExteriorPrice ExteriorPrice.SingleArm
 open private barrier_chord from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorBarrier
 open private extension_chords from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorPrice
@@ -113,16 +113,16 @@ theorem PositiveCenterResidual.double_star_barrier (B : PositiveCenterResidual n
   have opposite : s.isLeft ≠ (a i).isLeft := A.opposite_at_internal_edge hn hm i
   exact opposite (by simpa [a] using sameColor.symm)
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island
 
 open Lean Elab Command in
 run_cmd do
-  let (_, audit) := ((CollectAxioms.collect ``Karzanov.DoubleClique.Island.PositiveCenterResidual.double_star_barrier).run (← getEnv)).run {}
+  let (_, audit) := ((CollectAxioms.collect ``Multiflow.DoubleClique.Island.PositiveCenterResidual.double_star_barrier).run (← getEnv)).run {}
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   unless audit.axioms.all allowed.contains do
     throwError "Unexpected axioms in the positive double-star proof: {audit.axioms}"
 
-namespace Karzanov.DoubleClique.Island.DoubleStar
+namespace Multiflow.DoubleClique.Island.DoubleStar
 
 open CutParity ExteriorPrice ExteriorPrice.SingleArm
 
@@ -149,11 +149,11 @@ theorem adjacent_star_comparison (hn : 3 ≤ n) (hm : 3 ≤ m) (B : CenterProgre
   exact PositiveCenterResidual.double_star_barrier
     residual hn hm D s arm single i t f minG atArm twice
 
-end Karzanov.DoubleClique.Island.DoubleStar
+end Multiflow.DoubleClique.Island.DoubleStar
 
 open Lean Elab Command in
 run_cmd do
-  let (_, audit) := ((CollectAxioms.collect ``Karzanov.DoubleClique.Island.DoubleStar.adjacent_star_comparison).run (← getEnv)).run {}
+  let (_, audit) := ((CollectAxioms.collect ``Multiflow.DoubleClique.Island.DoubleStar.adjacent_star_comparison).run (← getEnv)).run {}
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   unless audit.axioms.all allowed.contains do
     throwError "Unexpected axioms in the physical adjacent-star proof: {audit.axioms}"

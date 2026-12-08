@@ -3,9 +3,9 @@ import Multiflow.Center.AdjacentVertices.DoubleStarPhysicalPairs
 
 /-! The three split inequalities for a one-arm star beside a two-arm star.
 The two terminal arms of the surviving right star may be ordered either way. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.DoubleStarExterior
+namespace Multiflow.DoubleClique.DoubleStarExterior
 open Island Island.ExteriorPrice Island.ExteriorPrice.SingleArm DoubleStarWitness DoubleStar
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v w : Fin G.nV}
   {D : FourFork G c v} {E : FourFork G c w} {i : Fin 3}
@@ -80,4 +80,4 @@ theorem one_two_split_left {B : CenterCase n m centerOrigin} {v w : Fin B.G.nV}
   rw [rightFee x y C u rev,split_chords] at h
   exact h
 
-end Karzanov.DoubleClique.DoubleStarExterior
+end Multiflow.DoubleClique.DoubleStarExterior

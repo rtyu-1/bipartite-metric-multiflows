@@ -5,7 +5,7 @@ import Multiflow.Optimization.FlowRecovery.DoubleCliqueSaturation
 /-! Transfer on instances whose maximum unrestricted terminal-path mass can
 be attained by same-clique paths. The certificate is a real multiflow.
 It carries no denominator hypothesis, and paths may visit interior terminals. -/
-namespace Karzanov.DoubleClique.HiraiPaths
+namespace Multiflow.DoubleClique.HiraiPaths
 
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ}
 
@@ -125,4 +125,4 @@ theorem half_of_terminalCeiling (hn : 3 ≤ n) (hm : 3 ≤ m) (eu : InnerEuler G
     rw [row] at half
     exact half G c eu
 
-end Karzanov.DoubleClique.HiraiPaths
+end Multiflow.DoubleClique.HiraiPaths

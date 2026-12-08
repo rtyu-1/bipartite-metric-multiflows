@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueLaneClass
 /-! All starting-frame arithmetic after parsing the physical route records:
 positive-support thinning, spanning-axis completion, chart construction,
 column encoding, and initialization of the scaled inverse and residues. -/
-namespace Karzanov.DoubleClique.CapacityRays
+namespace Multiflow.DoubleClique.CapacityRays
 open GeneratorAssembly AlgorithmArithmeticCG
 variable {n m : ℕ} {G : Network n m}
 
@@ -50,4 +50,4 @@ theorem initialize_sparse (c : Fin G.nE → ℕ) (euler : InnerEuler G c) (den :
   have large : s^4 ≤ s^4*L := Nat.le_mul_of_pos_right _ pos
   nlinarith only [large,Nat.zero_le (s^4*L)]
 
-end Karzanov.DoubleClique.CapacityRays
+end Multiflow.DoubleClique.CapacityRays

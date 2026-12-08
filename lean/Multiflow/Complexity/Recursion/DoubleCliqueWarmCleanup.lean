@@ -7,7 +7,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenBatchGrid
 /-! Perform one stable-ID cleanup at a stopped mixed phase. The inherited
 archive keeps its cardinality. Loop stripping introduces no pending
 vertices, and a suppressed pair introduces exactly its two tips. -/
-namespace Karzanov.DoubleClique.Island.WarmCleanup
+namespace Multiflow.DoubleClique.Island.WarmCleanup
 open OptimizedPricing GeneratorAssembly EdgePriceQuery FrozenEdgeArchive UnitCleanup PairRowsRead PersistentForkLoop
 open private strip_eq from Multiflow.Center.TerminalArms.DoubleCliqueTwoArmSmooth
 open private scan_work read_work from Multiflow.Algorithm.UnitReduction.DoubleCliqueUnitCleanup
@@ -130,4 +130,4 @@ def inspect (hn : 0<n) (hm : 0<m) (hk : 0<k) (S : ℕ)
         have bound := (PairRowsRead.read_work P hk s.paths s.positive unit s.optimal.1).trans (read_work basic)
         exact ⟨⟨read.1,lifted.property,read_positive P _ s.positive⟩,read.2,bound.trans_eq (by ring)⟩
 
-end Karzanov.DoubleClique.Island.WarmCleanup
+end Multiflow.DoubleClique.Island.WarmCleanup

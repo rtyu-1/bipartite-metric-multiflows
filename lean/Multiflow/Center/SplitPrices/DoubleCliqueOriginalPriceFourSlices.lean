@@ -3,7 +3,7 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourTightBill
 /-! Read the actual true endpoints, in order, on both sides of an
 oriented physical turn. The prefix and suffix of each positive route
 realize their exact metric lengths under the minimizing child pin. -/
-namespace Karzanov.DoubleClique.Island.PriceFour.Mixed
+namespace Multiflow.DoubleClique.Island.PriceFour.Mixed
 noncomputable section
 open scoped Classical
 open CenterSplit SplitMetric Rooted
@@ -140,4 +140,4 @@ theorem tight_slices (D : FourFork G c v) (f g : Pinned G) (s r t : Terminal n m
     (ends_at_four (ports D) f p T geo _ _ center far four)
 
 end
-end Karzanov.DoubleClique.Island.PriceFour.Mixed
+end Multiflow.DoubleClique.Island.PriceFour.Mixed

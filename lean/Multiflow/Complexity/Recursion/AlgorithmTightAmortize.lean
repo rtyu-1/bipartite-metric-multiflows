@@ -2,7 +2,7 @@ import Multiflow.Complexity.Recursion.AlgorithmRecursionVisitBound
 
 /-! Sum of (one plus the local score) over the numerically charged classifiers.
 The credit for a repeated smaller shore is debited twice. -/
-namespace Karzanov.Algorithm.Recursion
+namespace Multiflow.Algorithm.Recursion
 
 theorem weighted_leaf (b : Nat) : b+1≤visitBudget 0 b := by
   by_cases h : b=0
@@ -30,4 +30,4 @@ theorem weighted_bridge {a d b : Nat} (small : a≤d) (lost : a+d<b) :
   simp only [visitBudget,zero_add,one_mul]
   nlinarith [Nat.zero_le (a*a)]
 
-end Karzanov.Algorithm.Recursion
+end Multiflow.Algorithm.Recursion

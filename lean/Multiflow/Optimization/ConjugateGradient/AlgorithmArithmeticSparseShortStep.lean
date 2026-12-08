@@ -2,7 +2,7 @@ import Multiflow.Optimization.ConjugateGradient.AlgorithmArithmeticSparseStep
 
 /-! Multiplicative path-parameter updates and recentering for the physical
 constraint system, using the squared decrement from the exact Newton solve. -/
-namespace Karzanov.AlgorithmArithmeticSparse.Newton
+namespace Multiflow.AlgorithmArithmeticSparse.Newton
 
 def scale (r : ℚ) (q : Vec d) : Vec d := Vector.ofFn fun i=>r*q[i.val]
 
@@ -78,4 +78,4 @@ theorem short_step (G : Instance) {x : Vec (dimension G)} (inter : interior G x)
   have nn : 0≤energy G x y := Finset.sum_nonneg fun _ _=>sq_nonneg _
   nlinarith [mul_nonneg (show 0≤1/8-energy G x y by linarith) (show 0≤1/8+energy G x y by linarith)]
 
-end Karzanov.AlgorithmArithmeticSparse.Newton
+end Multiflow.AlgorithmArithmeticSparse.Newton

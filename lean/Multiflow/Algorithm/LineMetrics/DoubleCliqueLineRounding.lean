@@ -5,8 +5,8 @@ import Mathlib.Tactic.NormNum
 
 /-! Integral scalar transshipment with no parity restriction, and rounding
 the imbalances of a line with three terminals while preserving every cut. -/
-namespace Karzanov.DoubleClique.LineFlow
-open Karzanov.ThreeTerminal Finset
+namespace Multiflow.DoubleClique.LineFlow
+open Multiflow.ThreeTerminal Finset
 
 /-- Doubling supplies and demands in the parity-correct transshipment
 theorem yields an even flow; dividing it by two gives every prescribed
@@ -74,4 +74,4 @@ theorem three_shore_round (a b : ℝ) (u v w : Bool) :
   cases u <;> cases v <;> cases w <;> dsimp only <;> push_cast <;> rw [abs_lt] <;>
     constructor <;> (try simp only [if_pos rfl,if_true]) <;> linarith
 
-end Karzanov.DoubleClique.LineFlow
+end Multiflow.DoubleClique.LineFlow

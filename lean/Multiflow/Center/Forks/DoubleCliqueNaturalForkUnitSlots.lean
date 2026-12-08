@@ -2,7 +2,7 @@ import Multiflow.Center.Forks.DoubleCliqueNaturalForkUnitCertificate
 
 /-! Canonical names for the at most six opposite coordinates of a triple of
 ordered link pairs, using the position of their first occurrence. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 variable {n m : ℕ}
 
 def rightName : Site n m → Option (Fin m)
@@ -47,4 +47,4 @@ theorem SlotNormalized.bounded {q : Fin 3 → Fin 2 → Site 3 8} (norm : SlotNo
   have le := index_le (oppositeSlots q) _ hi
   rwa [pos,norm b mem] at le
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

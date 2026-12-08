@@ -3,7 +3,7 @@ import Multiflow.Center.AdjacentVertices.DoubleStarExteriorKeep
 
 /-! Match each one-third capacity modification in the finite certificate to
 its physical edge. The two outer incidences at the left center come first. -/
-namespace Karzanov.DoubleClique.DoubleStarExterior.Layout
+namespace Multiflow.DoubleClique.DoubleStarExterior.Layout
 open Island DoubleStar
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v w : Fin G.nV}
 
@@ -45,4 +45,4 @@ theorem kept_one_two (L : Layout G c v w 3 3) (r t t' : Terminal n m)
   rcases k with _ | ⟨_|⟨_|⟨_|k⟩⟩⟩
   all_goals simp (config := {decide := true}) [oneTwoModification,keepBill,fee,Fin.isValue,port0,port1,port2]; omega
 
-end Karzanov.DoubleClique.DoubleStarExterior.Layout
+end Multiflow.DoubleClique.DoubleStarExterior.Layout

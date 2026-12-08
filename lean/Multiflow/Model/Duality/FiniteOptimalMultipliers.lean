@@ -6,7 +6,7 @@ import Mathlib.Algebra.BigOperators.Field
 /-! Active multipliers for a finite real linear program with a strictly
 feasible point. The proof uses an improving direction on inactive rows
 only for a sufficiently small positive step. -/
-namespace Karzanov.LinearProgramming
+namespace Multiflow.LinearProgramming
 open Finset
 variable {I J : Type*} [Fintype I] [Fintype J]
 
@@ -86,4 +86,4 @@ theorem optimal_multipliers (A : I → J → ℝ) (b : I → ℝ) (c x : J → �
     rw [decomp]
     exact (div_eq_iff positive.ne').mpr (by linarith only [col])
 
-end Karzanov.LinearProgramming
+end Multiflow.LinearProgramming

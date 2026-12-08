@@ -2,7 +2,7 @@ import Multiflow.Existence.Bridges.DoubleCliqueBridgeTagGrid
 
 /-! Exact half-path copy counts at all four physical tags and all old
 terminal arms of a saturated bridge completion. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open Sewing
@@ -54,4 +54,4 @@ theorem UniqueCenterFailure.bridge_tag_copies (dual : ∀ H : Network n m, Pinne
   exact ⟨P,far,cap,full,len.trans (corner_terminalCeiling _ _ oe _ _ _)⟩
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

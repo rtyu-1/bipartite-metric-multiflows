@@ -14,10 +14,10 @@ test reads the compact metric paths directly and never expands a path's
 multiplicity. A short routing on the original edges is certified to exist
 when the test succeeds. The optional routing entry consumes the same
 answer and returns a concrete short stock on the original edges. -/
-namespace Karzanov.DoubleClique.FixedTriangleDecision
+namespace Multiflow.DoubleClique.FixedTriangleDecision
 
 open AlgorithmFinal ClassifiedOriginal Island GeneratorAssembly
-open Karzanov.AlgorithmArithmeticSparse (Work)
+open Multiflow.AlgorithmArithmeticSparse (Work)
 
 private abbrev stemGraph (G : Instance) := Triangle.network (Stems.attach G)
 private abbrev compact (G : Instance) := ActiveTerminals.prepare (stemGraph G) 3 3
@@ -282,4 +282,4 @@ theorem solve_cost (G : Instance) (mode : Mode G) :
     (solveWithWork G mode).ops≤(4256+7*totalCoefficient strongUnitCoefficient 4)*edgeRate G.nE :=
   (solveWithWork G mode).paid.trans (fullBudget_rate G.nE)
 
-end Karzanov.DoubleClique.FixedTriangleDecision
+end Multiflow.DoubleClique.FixedTriangleDecision

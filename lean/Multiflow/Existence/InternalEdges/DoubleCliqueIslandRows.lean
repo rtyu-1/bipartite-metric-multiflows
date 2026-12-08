@@ -6,7 +6,7 @@ import Mathlib.Tactic.FinCases
 /-! Constant potential rows at an ordinary island in the free metric proof.
 The root labels may have arbitrary part sizes. Distances in this file are
 in doubled metric units. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 inductive Site (n m : ℕ)
   | center
@@ -107,4 +107,4 @@ theorem pure_constant_feasible (x y : Fin 2 → ℝ) :
       fin_cases i <;> fin_cases j <;>
         norm_num [cost, leftPrice, rightPrice, Fin.sum_univ_two] <;> linarith
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

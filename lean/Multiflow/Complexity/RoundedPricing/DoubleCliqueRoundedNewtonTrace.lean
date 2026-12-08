@@ -5,9 +5,9 @@ import Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
 The bound below may be used at any prefix of a rounded phase. It includes
 the starting numerator/denominator lengths and does not use heights from any
 intervening unrounded Newton point as hypotheses. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier.RoundedSchedule
-open Karzanov.AlgorithmArithmeticSparse
-open Karzanov.AlgorithmArithmeticCG (Fits)
+namespace Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier.RoundedSchedule
+open Multiflow.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open Newton.Schedule (State Phase factor block)
 variable {n m : ℕ}
 
@@ -73,10 +73,10 @@ theorem phase_cg_trace (G : Network n m) (phase : Phase) (s : State (dim G))
     let q := Newton.scale r z.2
     let rs := cgRows G z.1
     let h := Newton.realize rs
-    let cg := Karzanov.AlgorithmArithmeticCG.TraceBits.run h (Newton.rhs rs q).value k
+    let cg := Multiflow.AlgorithmArithmeticCG.TraceBits.run h (Newton.rhs rs q).value k
     let L' := systemBits (rows G).length (stepInputBits G L i)
-    cg.rho ≠ 0 → Karzanov.AlgorithmArithmeticCG.TraceBits.StepTrace h cg
-      (Karzanov.AlgorithmArithmeticCG.TraceBits.traceBits (dim G) (dim G) L') := by
+    cg.rho ≠ 0 → Multiflow.AlgorithmArithmeticCG.TraceBits.StepTrace h cg
+      (Multiflow.AlgorithmArithmeticCG.TraceBits.traceBits (dim G) (dim G) L') := by
   obtain ⟨inter, dimBound, xBound, qBound⟩ := phase_step_inputs G phase s center L x0 q0 i
   exact pricing_cg_step_bits G _ _ _ k inter dimBound xBound qBound hk
 
@@ -104,7 +104,7 @@ theorem phase_before_floor (G : Network n m) (phase : Phase) (s : State (dim G))
   obtain ⟨inter, dimBound, xBound, qBound⟩ := phase_step_inputs G phase s center L x0 q0 i
   obtain ⟨dn,dd⟩ := direction_bit_size_of_input G z.1 q inter H dimBound xBound qBound j
   have sum : Fits P y := by
-    simpa [y, Newton.shift, Karzanov.AlgorithmArithmeticCG.coordinates] using
+    simpa [y, Newton.shift, Multiflow.AlgorithmArithmeticCG.coordinates] using
       Fits.addends (xBound j) (fits_of_bits dn dd)
   have bits {a : ℚ} {h : ℕ} (ha : Fits h a) : a.num.natAbs ≤ 2^h := by
     have hh := ha.1
@@ -122,11 +122,11 @@ def CGTraceAt (G : Network n m) (x q : Vec (dim G)) (H : ℕ) : Prop :=
   let rs := cgRows G x
   let op := Newton.realize rs
   let rhs := (Newton.rhs rs q).value
-  let bits := Karzanov.AlgorithmArithmeticCG.TraceBits.traceBits (dim G) (dim G)
+  let bits := Multiflow.AlgorithmArithmeticCG.TraceBits.traceBits (dim G) (dim G)
     (systemBits (rows G).length H)
   ∀ k, k+1 ≤ dim G →
-    let cg := Karzanov.AlgorithmArithmeticCG.TraceBits.run op rhs k
-    cg.rho ≠ 0 → Karzanov.AlgorithmArithmeticCG.TraceBits.StepTrace op cg bits
+    let cg := Multiflow.AlgorithmArithmeticCG.TraceBits.run op rhs k
+    cg.rho ≠ 0 → Multiflow.AlgorithmArithmeticCG.TraceBits.StepTrace op cg bits
 
 /-- Every Newton call in the two loops and at the change of objective has a
 CG trace bounded from the input of the entire pricing call. This includes
@@ -168,4 +168,4 @@ theorem pricePoint_all_cg_traces (G : Network n m) (p : Vec (dim G)) (B L : ℕ)
     fun i hi => proof _ _ (run_centered G .grow u us i).1 (cw.2 i (by omega)) (qw.2 (i+1) hi)⟩
   exact proof _ _ (cold_spec G).1.1 (cw.1 _ le_rfl) (qw.2 0 (Nat.zero_le _))
 
-end Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier.RoundedSchedule
+end Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier.RoundedSchedule

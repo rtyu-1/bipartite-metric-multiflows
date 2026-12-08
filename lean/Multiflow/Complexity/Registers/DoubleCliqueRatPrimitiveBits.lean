@@ -2,7 +2,7 @@ import Multiflow.Complexity.Registers.DoubleCliqueInputPolynomial
 
 /-! Integer magnitudes in the reduced rational primitives of the pinned
 Batteries implementation. Rational numerators use a separate sign. -/
-namespace Karzanov.DoubleClique.RatPrimitiveBits
+namespace Multiflow.DoubleClique.RatPrimitiveBits
 open InputPolynomial (numdenWidth)
 
 /-- The last two registers are the rational result. Temporary signed
@@ -242,4 +242,4 @@ theorem gcd_reached {a b x y W : ℕ} (h : GcdCall a b x y) (ha : a.size≤W) (h
     have step := gcd_step x y W ih.1 ih.2.1
     exact ⟨step.1,step.2,(Nat.gcd_rec x y).symm.trans ih.2.2⟩
 
-end Karzanov.DoubleClique.RatPrimitiveBits
+end Multiflow.DoubleClique.RatPrimitiveBits

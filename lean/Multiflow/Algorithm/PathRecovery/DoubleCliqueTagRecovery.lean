@@ -5,7 +5,7 @@ import Multiflow.Existence.Reassembly.DoubleCliqueSewing
 
 /-! Strip the auxiliary gate arms from terminal routes and restore one
 traversal of the cut physical sleeve. All original edge IDs are retained. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 open Sewing
 variable {n m : ℕ} {G : Network n m} {e : Fin G.nE}
@@ -197,4 +197,4 @@ theorem restored_center_distance (p : Route (tagNetwork e red blue)) (g isBlue :
   rw [ends.unique orient.symm]
   exact score
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

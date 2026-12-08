@@ -7,7 +7,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueRawPriceLoop
 denominators preserve the edge sequence, load and reward of every row.
 Trimming repairs all edge capacities and loses at most twice total overload
 in ordinary reward (four times in the doubled objective). -/
-namespace Karzanov.DoubleClique.BoundedReply
+namespace Multiflow.DoubleClique.BoundedReply
 open GeneratorAssembly RawPaths Island Island.EdgePriceQuery
 variable {n m : ℕ} {G : Network n m}
 
@@ -161,4 +161,4 @@ def fromAxes {k : ℕ} (b : Fin G.nE → ℕ) (xs : Fin k → List (Strand G)) (
     exact rows_nonneg (xs i) z hz
   · exact Nat.add_le_add_right (grouped_length xs small) _
 
-end Karzanov.DoubleClique.BoundedReply
+end Multiflow.DoubleClique.BoundedReply

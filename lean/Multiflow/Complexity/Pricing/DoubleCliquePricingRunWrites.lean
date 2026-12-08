@@ -4,9 +4,9 @@ import Multiflow.Complexity.Pricing.DoubleCliqueDirectionWrites
 including the auxiliary seed and the change of objective. The two reciprocal
 and scaling operations at the phase boundary are recorded separately, just
 as in the measured program. Integer precision selection has its own account. -/
-namespace Karzanov.DoubleClique.PricingRunWrites
+namespace Multiflow.DoubleClique.PricingRunWrites
 
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 open OptimizedPricing SparseNewton Barrier RecursiveRoundedPriceBits
 open RoundedSchedule (coolingSteps pricingSteps)
 open GeneratorRootBits RecursiveInputRegisters
@@ -202,4 +202,4 @@ theorem original :
     exact ⟨events_length _ _, fun z hz =>
       (recursive st root initial history probe z hz).trans ((Nat.le_succ _).trans room)⟩
 
-end Karzanov.DoubleClique.PricingRunWrites
+end Multiflow.DoubleClique.PricingRunWrites

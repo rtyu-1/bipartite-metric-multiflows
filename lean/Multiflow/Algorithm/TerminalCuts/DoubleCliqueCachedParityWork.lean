@@ -2,7 +2,7 @@ import Multiflow.Algorithm.TerminalCuts.DoubleCliqueCachedParity
 
 /-! Cost of the graph's cached parity chart, including signed remainders in
 chart construction and signed division by two while encoding each column. -/
-namespace Karzanov.DoubleClique.CapacityRays.CachedParity
+namespace Multiflow.DoubleClique.CapacityRays.CachedParity
 
 open Matrix Finset Algorithm.ArithmeticDivision Algorithm.ArithmeticCone
 open private divisions hit next advance offset rows_length from Multiflow.Algorithm.TerminalCuts.DoubleCliqueCachedParity
@@ -178,4 +178,4 @@ theorem encode_numbers_work (x : Coordinate G.nE) (small : ∀ j, |x j|≤2) :
   have s1 : s ≤ s*s := Nat.le_mul_of_pos_right _ sp
   nlinarith only [s1,Nat.zero_le (s^2*Nat.clog 2 s)]
 
-end Karzanov.DoubleClique.CapacityRays.CachedParity
+end Multiflow.DoubleClique.CapacityRays.CachedParity

@@ -3,7 +3,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenRounding
 
 /-! Decide connectedness of the ordinary physical support before invoking the
 connected frozen solver. The uncut component labels are materialized once. -/
-namespace Karzanov.DoubleClique.Island.FrozenConnectivity
+namespace Multiflow.DoubleClique.Island.FrozenConnectivity
 open CutParity
 open private pass label links preserves ordinaryVertices from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenComponentIndex
 variable {n m : ℕ} {G : Network n m}
@@ -67,4 +67,4 @@ theorem check_iff (c : Fin G.nE → ℕ) (live : ∀ e,0<c e) :
         rcases join with j|j <;> simp only [j,Prod.fst,Prod.snd] at eq <;> first | exact eq | exact eq.symm
     exact stable (h u v ((mem u).mp hu) ((mem v).mp hv))
 
-end Karzanov.DoubleClique.Island.FrozenConnectivity
+end Multiflow.DoubleClique.Island.FrozenConnectivity

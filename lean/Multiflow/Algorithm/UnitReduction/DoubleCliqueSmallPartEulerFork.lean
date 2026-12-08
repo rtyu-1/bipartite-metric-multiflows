@@ -3,7 +3,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueSmallPartScan
 /-! Lossless four-port scans remain available after earlier vertices have
 been eliminated and retained as isolated IDs. The only degree needed away
 from the selected fork is parity. -/
-namespace Karzanov.DoubleClique.Island.TwoSide.SmallPartScan
+namespace Multiflow.DoubleClique.Island.TwoSide.SmallPartScan
 
 open CenterSplit EdgePriceQuery ForkValueScan
 open private optimal_price split_upper from Multiflow.Existence.Reassembly.DoubleCliqueTwoSideIntegral
@@ -68,4 +68,4 @@ theorem euler_scan (hr : 0 < r) (W : (H : Network 2 r) → (Fin H.nE → Nat) �
     have dx : d < z := by exact_mod_cast w
     omega
 
-end Karzanov.DoubleClique.Island.TwoSide.SmallPartScan
+end Multiflow.DoubleClique.Island.TwoSide.SmallPartScan

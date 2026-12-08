@@ -4,7 +4,7 @@ import Mathlib.GroupTheory.Perm.List
 /-! Rotate the terminal arms at each ordinary vertex. When no vertex has
 exactly one arm, the successor is always different and every arm occurs
 once in each orientation in the resulting half-unit path stock. -/
-namespace Karzanov.DoubleClique.Island.ArmCycles
+namespace Multiflow.DoubleClique.Island.ArmCycles
 noncomputable section
 open scoped Classical
 open CutParity
@@ -94,4 +94,4 @@ theorem stock (inject : ∀ a, σ a ≠ a) :
     split <;> norm_num
 
 end
-end Karzanov.DoubleClique.Island.ArmCycles
+end Multiflow.DoubleClique.Island.ArmCycles

@@ -4,7 +4,7 @@ import Multiflow.Center.AdjacentVertices.DoubleStarPatternsNames
 /-! Check the finite enumeration of adjacent-star patterns in Lemma C.6. A word is numbered by
 first occurrence independently in each color. The four orientations swap only
 the two exterior ports at one-arm ends, or the two arms at a two-arm end. -/
-namespace Karzanov.DoubleClique.DoubleStarPatterns
+namespace Multiflow.DoubleClique.DoubleStarPatterns
 
 def orderOne {α : Type} (r x y z : α) (swap : Bool) : List α :=
   if swap then [r,x,z,y] else [r,x,y,z]
@@ -139,4 +139,4 @@ theorem headers_checked : checkGrow 0 0 4 (fun l => !leftOK l || headers.contain
 
 def good (l h : List Int) := !farOK h || hit l h
 
-end Karzanov.DoubleClique.DoubleStarPatterns
+end Multiflow.DoubleClique.DoubleStarPatterns

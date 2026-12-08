@@ -4,7 +4,7 @@ import Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueFrameSolver
 /-! The common denominator used when reserving integral units on a generator
 divides the initial lattice index. This applies to the computed lcm of its
 path weights, including when completion added unused slack axes. -/
-namespace Karzanov.DoubleClique.CapacityRays
+namespace Multiflow.DoubleClique.CapacityRays
 open Algorithm.ArithmeticCone Matrix Finset GeneratorAssembly GeneratorCore
 open private Start.inverse from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueCapacityFrame
 variable {p n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {l : Fin G.nE → ℝ}
@@ -53,4 +53,4 @@ theorem generator_den_bound (c : Fin G.nE → ℕ) (euler : InnerEuler G c) (den
     (buildStart_height c euler den ps l valid adm opt)).1
   exact (Nat.le_of_dvd S.f.positive (S.generator_den_dvd i pos)).trans initial
 
-end Karzanov.DoubleClique.CapacityRays
+end Multiflow.DoubleClique.CapacityRays

@@ -4,10 +4,10 @@ import Multiflow.Optimization.Rounding.DoubleCliqueRepairComparisonGrid
 /-! The exact last correction of the rounded sign trial first forms C v
 and reads an independent-column solution. It then subtracts the expanded
 solution from the original trial. All of these use the same stored trial. -/
-namespace Karzanov.DoubleClique.KernelCorrectionBits
+namespace Multiflow.DoubleClique.KernelCorrectionBits
 
 open Matrix KernelSnap
-open Karzanov.AlgorithmArithmeticCG (Fits coordinates)
+open Multiflow.AlgorithmArithmeticCG (Fits coordinates)
 open private int_fits from Multiflow.Complexity.Rounding.DoubleCliqueCompactRecoveryBits
 open private sumFits from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
 open private applyReader from Multiflow.Complexity.Rounding.DoubleCliqueProtectedReaderBits
@@ -61,4 +61,4 @@ theorem physical {n m : ℕ} {G : Network n m} (hn : 0<n) (f : Island.Pinned G)
   exact trace _ (fun i j => CompactTightSystem.entry_bound hn f _ _) _ _
     (fun j => RepairNewtonBits.physical_trial_fits hn f q pos hr feasible qden j)
 
-end Karzanov.DoubleClique.KernelCorrectionBits
+end Multiflow.DoubleClique.KernelCorrectionBits

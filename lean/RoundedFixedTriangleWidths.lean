@@ -5,11 +5,11 @@ import Multiflow.Results.FixedDemands.DoubleTriangleStemWidths
 
 /-! Register widths for the weighted call and integer decision on the
 compressed private-leaf network, in the original six-demand input. -/
-namespace Karzanov.DoubleClique.RoundedFixedTriangleWidths
+namespace Multiflow.DoubleClique.RoundedFixedTriangleWidths
 open Island GeneratorAssembly RatPrimitiveBits FixedTriangleDecision RoundedFixedTriangle
-open private Karzanov.DoubleClique.FixedTriangleDecision.score Karzanov.DoubleClique.FixedTriangleDecision.grid_pos
+open private Multiflow.DoubleClique.FixedTriangleDecision.score Multiflow.DoubleClique.FixedTriangleDecision.grid_pos
   from FixedTriangleDecision
-open private Karzanov.DoubleClique.RoundedFixedTriangle.execute Karzanov.DoubleClique.RoundedFixedTriangle.pack from RoundedFixedTriangle
+open private Multiflow.DoubleClique.RoundedFixedTriangle.execute Multiflow.DoubleClique.RoundedFixedTriangle.pack from RoundedFixedTriangle
 
 private theorem widen {n m : ℕ} {G : Network n m} {c : Fin G.nE→ℕ} {hn : 0<n} {hm : 0<m}
     {v W : ℕ} (old : RoundedPaperAlgorithm.Verified hn hm G c v) (le : v≤W) :
@@ -24,14 +24,14 @@ private theorem widen {n m : ℕ} {G : Network n m} {c : Fin G.nE→ℕ} {hn : 0
 
 private theorem pack_fields {G : Instance} {T : ActiveTerminals.View (stemGraph G)}
     {c : Fin (G.nE+6)→ℕ} {d k : ℕ} (den : d=k)
-    (r : Karzanov.AlgorithmArithmeticSparse.Work (RoundedCertifiedOutput.Solution T.graph c d))
+    (r : Multiflow.AlgorithmArithmeticSparse.Work (RoundedCertifiedOutput.Solution T.graph c d))
     (checked : RoundedSharpWork.Certified (G:=T.graph) (k:=d) c r) :
-    let out := Karzanov.DoubleClique.RoundedFixedTriangle.pack (G:=G) (T:=T) (c:=c) den r checked
+    let out := Multiflow.DoubleClique.RoundedFixedTriangle.pack (G:=G) (T:=T) (c:=c) den r checked
     (out.rows,out.ops)=(r.value.rows,r.ops) := by
   subst k
   rfl
 
-attribute [local irreducible] Karzanov.DoubleClique.RoundedFixedTriangle.pack RoundedSharpWork.general RoundedSharpWork.euler
+attribute [local irreducible] Multiflow.DoubleClique.RoundedFixedTriangle.pack RoundedSharpWork.general RoundedSharpWork.euler
 
 /-- Both modes take the rows and operation counter from the same sharp solver result. -/
 theorem metric_fields (G : Instance) (mode : Mode G) :
@@ -49,7 +49,7 @@ theorem metric_fields (G : Instance) (mode : Mode G) :
 private def base (G : Instance) (mode : Mode G) :=
   let prep := ActiveTerminals.prepare (stemGraph G) 3 3
   let r := metric G mode
-  8*(G.nE+6)+512+prep.ops+r.ops+(Karzanov.DoubleClique.FixedTriangleDecision.score r.rows).ops+16
+  8*(G.nE+6)+512+prep.ops+r.ops+(Multiflow.DoubleClique.FixedTriangleDecision.score r.rows).ops+16
 
 /-- The decision counter uses the charged compact run on both paths. The
 accepted path additionally charges the restoration and directed decomposition. -/
@@ -57,10 +57,10 @@ theorem counters (G : Instance) (mode : Mode G) :
     let r := metric G mode
     (RoundedFixedTriangle.solveWithWork G mode).ops =
       if hit : accepted G mode r.rows = true then
-        base G mode + (recover (view G) (capacities_eq G) r (Karzanov.DoubleClique.FixedTriangleDecision.grid_pos mode) hit).ops + 4
+        base G mode + (recover (view G) (capacities_eq G) r (Multiflow.DoubleClique.FixedTriangleDecision.grid_pos mode) hit).ops + 4
       else base G mode + 1 := by
   rw [RoundedFixedTriangle.solveWithWork_eq]
-  unfold solveFrom Karzanov.DoubleClique.RoundedFixedTriangle.execute
+  unfold solveFrom Multiflow.DoubleClique.RoundedFixedTriangle.execute
   dsimp only
   split <;> rename_i h
   · rw [dif_pos (show accepted G mode (metric G mode).rows=true from h)]
@@ -71,7 +71,7 @@ theorem counters (G : Instance) (mode : Mode G) :
 def chargeReads (G : Instance) (mode : Mode G) : List ℕ :=
   let prep := ActiveTerminals.prepare (stemGraph G) 3 3
   let r := metric G mode
-  let scan := Karzanov.DoubleClique.FixedTriangleDecision.score r.rows
+  let scan := Multiflow.DoubleClique.FixedTriangleDecision.score r.rows
   let edges := G.nE+6
   let construction := 8*edges
   let stems := construction+512
@@ -81,7 +81,7 @@ def chargeReads (G : Instance) (mode : Mode G) : List ℕ :=
   let fixed := scored+16
   [G.nE,6,edges,8,construction,512,stems,prep.ops,compact,r.ops,solved,scan.ops,scored,16,fixed] ++
     if hit : accepted G mode r.rows=true then
-      let recovered := (recover (view G) (capacities_eq G) r (Karzanov.DoubleClique.FixedTriangleDecision.grid_pos mode) hit).ops
+      let recovered := (recover (view G) (capacities_eq G) r (Multiflow.DoubleClique.FixedTriangleDecision.grid_pos mode) hit).ops
       [recovered,fixed+recovered,4,fixed+recovered+4]
     else [1,fixed+1]
 
@@ -183,7 +183,7 @@ theorem original : ∃ A k : ℕ, ∀ G : Instance, Bounds G (A*(TriangleWidths.
   refine ⟨⟨_,square,TriangleWidths.registers G⟩,widen (metricWidths (red G) (blue G) H c) price,?_⟩
   intro mode
   let r := metric G mode
-  have hk : 0<mode.grid := Karzanov.DoubleClique.FixedTriangleDecision.grid_pos mode
+  have hk : 0<mode.grid := Multiflow.DoubleClique.FixedTriangleDecision.grid_pos mode
   have grid : mode.grid≤4 := by cases mode <;> simp [Mode.grid]
   have ss : X^2≤81*S^2 :=
     (Nat.pow_le_pow_left compact 2).trans_eq (by ring)
@@ -211,4 +211,4 @@ theorem original : ∃ A k : ℕ, ∀ G : Instance, Bounds G (A*(TriangleWidths.
     exact ((Nat.size_le.mpr Nat.lt_two_pow_self).trans hz).trans <|
       (counter_bound G mode).trans (room (by unfold A;omega) (by unfold k;omega))
 
-end Karzanov.DoubleClique.RoundedFixedTriangleWidths
+end Multiflow.DoubleClique.RoundedFixedTriangleWidths

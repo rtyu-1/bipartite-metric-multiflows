@@ -4,7 +4,7 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedRecursiveVisits
 /-! Whole-tree substitution for the rounded driver. A frame receives a live
 recursive continuation; the root opens its scalar query once before entering
 that continuation. -/
-namespace Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+namespace Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits
 
 open AlgorithmArithmeticSparse OptimizedPricing GeneratorRootBits BridgeMassOrder ScopedFrozenBins
 open ScopedFrozenBins.Rounded
@@ -247,4 +247,4 @@ theorem dispatch_bad_zero (centers : MixedSharp.Classification) (r : RootCall) {
   obtain ⟨q,_,rfl⟩ := List.mem_map.mp mem
   exact if_pos (safe p.history q.valid)
 
-end Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+end Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits

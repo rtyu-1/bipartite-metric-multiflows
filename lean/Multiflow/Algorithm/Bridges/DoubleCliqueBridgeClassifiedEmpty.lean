@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TerminalCuts.DoubleCliqueMidpointLeafWork
 /-! A connected component with empty cut returns half-grid routes from
 a midpoint solve or from recursive calls on the shores of an ordinary
 bridge. The child calls descend in ordinary mass. -/
-namespace Karzanov.DoubleClique.Island.BridgeArchiveLeaf
+namespace Multiflow.DoubleClique.Island.BridgeArchiveLeaf
 
 open AlgorithmArithmeticSparse GeneratorAssembly OptimizedPricing LiveCore CutParity NoSleeves
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ}
@@ -34,4 +34,4 @@ def classifiedEmpty (hn : 2≤n) (hm : 2≤m) (classify : AlgorithmCorrect.Class
       ⟨out.value,scan.ops+out.ops⟩
   exact ⟨result.value,selection.ops+result.ops⟩
 
-end Karzanov.DoubleClique.Island.BridgeArchiveLeaf
+end Multiflow.DoubleClique.Island.BridgeArchiveLeaf

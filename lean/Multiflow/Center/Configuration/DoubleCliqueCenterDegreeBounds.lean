@@ -2,7 +2,7 @@ import Multiflow.Center.Matchings.DoubleCliqueCenterLeafPartition
 
 /-! The ordinary core of a minimal unique-center obstruction has physical
 degree two or three at every vertex. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 variable {n m : ℕ}
@@ -59,4 +59,4 @@ theorem CenterCase.ordinary_degree_bounds
   exact ⟨lower,(B.subcubic_at dual t v ord).2.1⟩
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

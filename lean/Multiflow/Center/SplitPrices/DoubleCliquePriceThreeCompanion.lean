@@ -3,9 +3,9 @@ import Multiflow.Model.Duality.DoubleCliqueRealPriceSegment
 
 /-! A price-three edge with its own true arm can have a companion of
 price at least two only if some slack-two pin prices both edges three. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 noncomputable section
 open scoped Classical
 open Finset ShavingRegion
@@ -54,4 +54,4 @@ theorem owner_forces_pair (dual : ∀ H : Network n m, PinnedDuality H)
   exact (B.no_own_arm_at_heavy_long dual ends.1 ends.2 e atE f s naturalEnd long F valid sat geo heavy) arm
 
 end
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

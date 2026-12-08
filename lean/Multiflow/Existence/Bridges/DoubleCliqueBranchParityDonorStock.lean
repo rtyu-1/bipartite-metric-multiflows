@@ -3,7 +3,7 @@ import Multiflow.Existence.Bridges.DoubleCliqueBranchParityThreeArms
 /-! Two opposite-color singleton sites can both use their respective
 donors whenever each can reach its donor along two disjoint ordinary
 paths. The paths of different colors may overlap. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open CutParity TerminalArmEdge
@@ -156,4 +156,4 @@ theorem UniqueCenterFailure.two_donations_grid (B : UniqueCenterFailure n m)
     exact_mod_cast count
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

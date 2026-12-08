@@ -4,7 +4,7 @@ import Multiflow.Complexity.Registers.DoubleCliqueRecursiveRegisterScope
 /-! The explicit bit budgets for repair and recursive pricing use the
 binary length of a Hoffman scale and the size of a reduced graph. Here
 both budgets are bounded by fixed polynomials in the original parameters. -/
-namespace Karzanov.DoubleClique.PolynomialWidths
+namespace Multiflow.DoubleClique.PolynomialWidths
 
 set_option maxRecDepth 4096
 set_option maxHeartbeats 1200000
@@ -68,7 +68,7 @@ local macro "bound_terms" : tactic => `(tactic|
     | with_reducible apply clog
     | with_reducible apply maximum (by assumption))
 
-open Karzanov.AlgorithmArithmeticCG
+open Multiflow.AlgorithmArithmeticCG
 open OptimizedPricing.RecursivePriceScope
 
 private theorem cg_solution {ι : Type} {s d k a : ι → ℕ} (positive : ∀i,0<s i)
@@ -121,8 +121,8 @@ theorem recursive_cg_polynomial :
     bound_terms
   exact cg_trace positive dim dim matrix
 
-open Karzanov.AlgorithmArithmetic.InitialCentral
-open Karzanov.AlgorithmArithmeticSparse.Newton.Schedule (block)
+open Multiflow.AlgorithmArithmetic.InitialCentral
+open Multiflow.AlgorithmArithmeticSparse.Newton.Schedule (block)
 open OriginalRecoveryBits ProtectedReaderBits RepairNewtonBits
 open private scale_size from Multiflow.Complexity.Registers.DoubleCliqueOriginalRecoveryBits
 
@@ -268,4 +268,4 @@ theorem original_graph_polynomial :
   rw [Nat.add_mul]
   exact max_le (cg'.trans (Nat.le_add_left ..)) (re.trans (Nat.le_add_right ..))
 
-end Karzanov.DoubleClique.PolynomialWidths
+end Multiflow.DoubleClique.PolynomialWidths

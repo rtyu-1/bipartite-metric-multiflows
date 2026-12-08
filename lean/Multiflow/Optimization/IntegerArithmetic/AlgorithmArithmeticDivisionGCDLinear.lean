@@ -4,7 +4,7 @@ import Batteries.Tactic.OpenPrivate
 /-! Charge the actual quotient digits visited by Euclid to the decrease
 of the operand logarithms. Consecutive remainder steps halve the older
 operand even when the two input logarithms agree. -/
-namespace Karzanov.Algorithm.ArithmeticDivision
+namespace Multiflow.Algorithm.ArithmeticDivision
 open private entry_cost from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionOrder
 
 private theorem quotient_bits {a b : ℕ} (hb : 0<b) (order : b≤a) :
@@ -96,4 +96,4 @@ theorem reduceOrder_linear {d K : ℕ} (hd : 0<d) (bits : d<2^K) (as : List ℕ)
   dsimp only [reduceOrder]
   nlinarith only [cg,div,rest,Nat.zero_le K,Nat.zero_le as.length,Nat.zero_le (as.length*K)]
 
-end Karzanov.Algorithm.ArithmeticDivision
+end Multiflow.Algorithm.ArithmeticDivision

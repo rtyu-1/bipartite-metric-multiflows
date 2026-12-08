@@ -5,7 +5,7 @@ import Multiflow.Algorithm.TerminalCuts.DoubleCliqueMidpointSquare
 ordinary sites with different minimizing labels can be solved independently.
 The proof partitions physical capacities and pastes pinned potentials on each
 part, so disconnected ordinary graphs require no extra connectivity premise. -/
-namespace Karzanov.DoubleClique.NoSleeves
+namespace Multiflow.DoubleClique.NoSleeves
 
 open Island CutParity
 variable {n m : ℕ} {G : Network n m} (c : Fin G.nE → ℕ)
@@ -293,4 +293,4 @@ theorem gridOpt (two : EulerBound 2 m 1) (even : InnerEuler G c) (dual : PinnedD
   intro _
   exact round _ (centerPart_innerEuler c even no f hf)
 
-end Karzanov.DoubleClique.NoSleeves
+end Multiflow.DoubleClique.NoSleeves

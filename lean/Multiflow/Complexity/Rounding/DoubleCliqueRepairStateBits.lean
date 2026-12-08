@@ -10,10 +10,10 @@ Consequently the old point and the error have the same common denominator.
 Updating a coordinate with the bounded trial direction costs one additional
 denominator factor per round. -/
 
-namespace Karzanov.DoubleClique.RepairStateBits
+namespace Multiflow.DoubleClique.RepairStateBits
 
 open Finset SignProtection
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open private clipped from Multiflow.Optimization.Rounding.DoubleCliqueRepairMesh
 variable {E d : ℕ}
 
@@ -201,14 +201,14 @@ theorem runWith_update (C : KernelSnap.ZMatrix E d) (charge : ℕ → ℕ) (test
 
 open Matrix
 open KernelSnap
-open Karzanov.AlgorithmArithmetic.InitialBox.Projection (coefficients)
-open Karzanov.AlgorithmArithmetic.InitialBox.Physical.ProjectedBasis
-open Karzanov.AlgorithmArithmeticCG (coordinates)
+open Multiflow.AlgorithmArithmetic.InitialBox.Projection (coefficients)
+open Multiflow.AlgorithmArithmetic.InitialBox.Physical.ProjectedBasis
+open Multiflow.AlgorithmArithmeticCG (coordinates)
 open private expand expand_at expand_off
   from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialProjectedBasis
-open private Karzanov.DoubleClique.RepairAffineRounding.coeff_fits
+open private Multiflow.DoubleClique.RepairAffineRounding.coeff_fits
   from Multiflow.Optimization.Rounding.DoubleCliqueRepairAffineRounding
-open private Karzanov.AlgorithmArithmeticCG.TraceBits.sumFits from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
+open private Multiflow.AlgorithmArithmeticCG.TraceBits.sumFits from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
 
 /-- Coordinate budget for the direction returned by the actual kernel
 correction. The trial height L and the integer matrix width M enter once. -/
@@ -243,16 +243,16 @@ theorem snap_fits (C : ZMatrix E d) (M : ℕ) (mat : ∀ e i, |C e i| ≤ (2:ℤ
     rw [Vector.getElem_ofFn,ve]
   have yf (e) : Fits ((M+L+1)*d) (y e) := by
     rw [yy]
-    exact Karzanov.AlgorithmArithmeticCG.TraceBits.sumFits _ _ (fun j => Fits.product (af e j) (trial j))
+    exact Multiflow.AlgorithmArithmeticCG.TraceBits.sumFits _ _ (fun j => Fits.product (af e j) (trial j))
   have rank : data.rank ≤ d := (data.rank_le A keep).trans (min_le_right ..)
   have coef : RepairAffineRounding.coefficientBits E data.rank M ((M+L+1)*d) ≤
       RepairAffineRounding.coefficientBits E d M ((M+L+1)*d) := by
     unfold RepairAffineRounding.coefficientBits RepairAffineRounding.gramBits
-      Karzanov.AlgorithmArithmeticCG.TraceBits.solutionBits
+      Multiflow.AlgorithmArithmeticCG.TraceBits.solutionBits
     gcongr
     exact Nat.size_le_size rank
   have xf (j) : Fits (RepairAffineRounding.coefficientBits E d M ((M+L+1)*d)) (x j) :=
-    (Karzanov.DoubleClique.RepairAffineRounding.coeff_fits B data.independent y M _ bf yf j).widen coef
+    (Multiflow.DoubleClique.RepairAffineRounding.coeff_fits B data.independent y M _ bf yf j).widen coef
   have selected : Fits (RepairAffineRounding.coefficientBits E d M ((M+L+1)*d))
       (expand data.selected x i) := by
     by_cases mem : ∃ j, data.selected j = i
@@ -292,19 +292,19 @@ theorem runWith_growth (C : KernelSnap.ZMatrix E d) (charge : ℕ → ℕ) (test
 
 
 
-open Karzanov.AlgorithmArithmetic.InitialCentral.SparseNewton (matrix)
-open private Karzanov.DoubleClique.RepairWithAuxiliary.sparseTrial from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairWithAuxiliary
+open Multiflow.AlgorithmArithmetic.InitialCentral.SparseNewton (matrix)
+open private Multiflow.DoubleClique.RepairWithAuxiliary.sparseTrial from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairWithAuxiliary
 
-private def packTester (C : ZMatrix E d) (cells : Karzanov.AlgorithmArithmetic.InitialCentral.SparseNewton.Entries E d)
+private def packTester (C : ZMatrix E d) (cells : Multiflow.AlgorithmArithmetic.InitialCentral.SparseNewton.Entries E d)
     (same : rational C = matrix cells) (oracle : RepairWithAuxiliary.Oracle cells) : Tester C (fun _ => 0) :=
   fun q Q hQ qb hf =>
-    let a := Karzanov.DoubleClique.RepairWithAuxiliary.sparseTrial C cells same oracle q Q hQ qb hf
+    let a := Multiflow.DoubleClique.RepairWithAuxiliary.sparseTrial C cells same oracle q Q hQ qb hf
     ⟨⟨a.point,a.box,a.sign,a.residual,0⟩,le_refl _⟩
 
 set_option maxRecDepth 4096 in
 /-- The semantic repair implementation uses the same integer-grid query,
 returned trial and exact kernel correction as the counted round. -/
-theorem auxiliary_growth (C : ZMatrix E d) (cells : Karzanov.AlgorithmArithmetic.InitialCentral.SparseNewton.Entries E d)
+theorem auxiliary_growth (C : ZMatrix E d) (cells : Multiflow.AlgorithmArithmetic.InitialCentral.SparseNewton.Entries E d)
     (same : rational C = matrix cells) (oracle : RepairWithAuxiliary.Oracle cells) (M K : ℕ)
     (one : 1≤M) (small : ∀ e i, |C e i| ≤ M) (positive : 0<K)
     (hoff : d*((E+1).factorial*((E+1)*M^2+1)^(E+1)) ≤ K)
@@ -312,7 +312,7 @@ theorem auxiliary_growth (C : ZMatrix E d) (cells : Karzanov.AlgorithmArithmetic
     (feasible : ∃ y : Vec d, (rational C).mulVec a = (rational C).mulVec y ∧
       ∀ i ∈ I, 0 ≤ y i) (D A L : ℕ) (ha : Bound D A a)
     (testBits : ∀ q hQ qb hf, (∀ i, (q i).den ∣ RepairRound.grid d K) →
-      ∀ j : Fin d, Fits L (Karzanov.DoubleClique.RepairWithAuxiliary.sparseTrial
+      ∀ j : Fin d, Fits L (Multiflow.DoubleClique.RepairWithAuxiliary.sparseTrial
         C cells same oracle q (RepairRound.grid d K) hQ qb hf).point[j]) :
     let Z := snapBits E d M.size L
     ∃ T : ℕ, 0<T ∧ T ≤ 2^(d*Z) ∧ Bound (D*T) (A+K.size+Z+1)
@@ -321,8 +321,8 @@ theorem auxiliary_growth (C : ZMatrix E d) (cells : Karzanov.AlgorithmArithmetic
     I a hp feasible D A L ha testBits
 
 
-open Karzanov.AlgorithmArithmetic.InitialBox (AuxiliaryAnswer)
-open private Karzanov.DoubleClique.RepairTrial.A Karzanov.DoubleClique.RepairTrial.ord
+open Multiflow.AlgorithmArithmetic.InitialBox (AuxiliaryAnswer)
+open private Multiflow.DoubleClique.RepairTrial.A Multiflow.DoubleClique.RepairTrial.ord
   from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairTrial
 
 /-- Normalizing a returned Phase I point uses an identity-block readout,
@@ -331,7 +331,7 @@ only on the Phase I output and the grid width. -/
 theorem trialFrom_fits (C : Matrix (Fin E) (Fin d) ℚ) (q : Vec d) (Q : ℕ) (pos : 0<Q)
     (hr : ∀ i, |q i|≤1)
     (feasible : ∃ v, C.mulVec v=0 ∧ (∀ i, |v i|≤1) ∧ ∀ i, -v i≤q i)
-    (answer : AuxiliaryAnswer (Karzanov.DoubleClique.RepairTrial.A C)
+    (answer : AuxiliaryAnswer (Multiflow.DoubleClique.RepairTrial.A C)
       (RepairWithAuxiliary.base E q) (RepairWithAuxiliary.tolerance E d Q))
     (A : ℕ) (h : ∀ y aff err, answer = .point y aff err → ∀ i, Fits A (y i)) (j : Fin d) :
     Fits (A+Q.size+4) (RepairWithAuxiliary.trialFrom C q Q pos hr feasible answer).point[j] := by
@@ -347,7 +347,7 @@ theorem trialFrom_fits (C : Matrix (Fin E) (Fin d) ℚ) (q : Vec d) (Q : ℕ) (p
     obtain ⟨v,hv⟩ := RepairWithAuxiliary.bounded_base C q hr feasible
     exact (no ⟨v,fun i => (hv i).1⟩).elim
   | point y aff err =>
-    let i := Karzanov.DoubleClique.RepairTrial.ord E d (.inr (.inl j))
+    let i := Multiflow.DoubleClique.RepairTrial.ord E d (.inr (.inl j))
     have numerator : Fits (A+0+1) (y i-1) := by
       simpa only [sub_eq_add_neg] using Fits.addends (h y aff err rfl i) one.opposite
     have ht := Fits.quotient numerator denominator
@@ -373,18 +373,18 @@ private theorem trial_cast_point {C X : Matrix (Fin E) (Fin d) ℚ} {q : Vec d} 
   cases same
   rfl
 
-theorem sparseTrial_fits (C : ZMatrix E d) (cells : Karzanov.AlgorithmArithmetic.InitialCentral.SparseNewton.Entries E d)
+theorem sparseTrial_fits (C : ZMatrix E d) (cells : Multiflow.AlgorithmArithmetic.InitialCentral.SparseNewton.Entries E d)
     (same : rational C = matrix cells) (oracle : RepairWithAuxiliary.Oracle cells)
     (q : Vec d) (Q : ℕ) (pos : 0<Q) (hr : ∀ i, |q i|≤1)
     (feasible : ∃ v, (rational C).mulVec v=0 ∧ (∀ i, |v i|≤1) ∧ ∀ i, -v i≤q i)
     (A : ℕ) (h : ∀ hf y aff err, oracle q Q pos hr hf = .point y aff err → ∀ i, Fits A (y i))
     (j : Fin d) : Fits (A+Q.size+4)
-      (Karzanov.DoubleClique.RepairWithAuxiliary.sparseTrial C cells same oracle q Q pos hr feasible).point[j] := by
+      (Multiflow.DoubleClique.RepairWithAuxiliary.sparseTrial C cells same oracle q Q pos hr feasible).point[j] := by
   have raw (hf) : OutputFits A (oracle q Q pos hr hf) := by
     cases eq : oracle q Q pos hr hf with
     | infeasible _ => trivial
     | point y aff err => exact h hf y aff err eq
-  unfold Karzanov.DoubleClique.RepairWithAuxiliary.sparseTrial
+  unfold Multiflow.DoubleClique.RepairWithAuxiliary.sparseTrial
   rw [trial_cast_point same]
   let hf : ∃ v, (matrix cells).mulVec v=0 ∧ (∀ i, |v i|≤1) ∧ ∀ i, -v i≤q i := same ▸ feasible
   apply trialFrom_fits _ _ _ _ _ _ _ A
@@ -395,12 +395,12 @@ theorem sparseTrial_fits (C : ZMatrix E d) (cells : Karzanov.AlgorithmArithmetic
   exact out
 
 
-open private Karzanov.DoubleClique.RepairMesh.clip Karzanov.DoubleClique.RepairMesh.cell from Multiflow.Optimization.Rounding.DoubleCliqueRepairMesh
+open private Multiflow.DoubleClique.RepairMesh.clip Multiflow.DoubleClique.RepairMesh.cell from Multiflow.Optimization.Rounding.DoubleCliqueRepairMesh
 open private logCost logCost_value from Multiflow.Optimization.Pricing.DoubleCliqueSparseSetup
 
-private theorem clip_fit {A : ℕ} {x : ℚ} (hx : Fits A x) : Fits A (Karzanov.DoubleClique.RepairMesh.clip x) := by
+private theorem clip_fit {A : ℕ} {x : ℚ} (hx : Fits A x) : Fits A (Multiflow.DoubleClique.RepairMesh.clip x) := by
   have o := (show Fits 0 (1:ℚ) by norm_num [Fits]).widen (Nat.zero_le A)
-  unfold Karzanov.DoubleClique.RepairMesh.clip
+  unfold Multiflow.DoubleClique.RepairMesh.clip
   rcases le_total 1 x with hi|mid
   · rw [min_eq_left hi,max_eq_right (by norm_num : (-1:ℚ)≤1)]
     exact o
@@ -420,7 +420,7 @@ theorem prepare_trace (Q K : ℕ) (I : Finset (Fin d)) (a : Vec d) (A B D : ℕ)
     (h : Bound D A a) (d0 : 0<D) (den : D ≤ 2^B) (i : Fin d) :
     let s := (K:ℚ)*error I a
     let x := a i/s
-    let y := Karzanov.DoubleClique.RepairMesh.clip x
+    let y := Multiflow.DoubleClique.RepairMesh.clip x
     let t := (Q:ℚ)*(1-y)
     let k := Nat.clog 2 (2*Q+1)
     let w := meshArgumentBits A B K Q
@@ -435,7 +435,7 @@ theorem prepare_trace (Q K : ℕ) (I : Finset (Fin d)) (a : Vec d) (A B D : ℕ)
     · simpa using (Nat.one_le_two_pow (n:=k.size))
   let s := (K:ℚ)*error I a
   let x := a i/s
-  let y := Karzanov.DoubleClique.RepairMesh.clip x
+  let y := Multiflow.DoubleClique.RepairMesh.clip x
   let t := (Q:ℚ)*(1-y)
   let k := Nat.clog 2 (2*Q+1)
   let w := meshArgumentBits A B K Q
@@ -452,7 +452,7 @@ theorem prepare_trace (Q K : ℕ) (I : Finset (Fin d)) (a : Vec d) (A B D : ℕ)
   refine ⟨sf,xf,yf,arg,trace.2,?_⟩
   change (RepairMesh.prepare Q s a).bound Q i = ((Q:ℚ)-((RawProjectionBits.descentTrace k t).1.1:ℚ))/Q
   rw [trace.1]
-  simp only [RepairMesh.Table.bound,RepairMesh.prepare,Karzanov.DoubleClique.RepairMesh.cell,
+  simp only [RepairMesh.Table.bound,RepairMesh.prepare,Multiflow.DoubleClique.RepairMesh.cell,
     Fin.getElem_fin,Vector.getElem_ofFn,Int.cast_sub,Int.cast_natCast,logCost_value]
   rfl
 
@@ -500,4 +500,4 @@ theorem selection_fits (I : Finset (Fin d)) (a : Vec d) (K D A B : ℕ) (h : Bou
   exact ⟨ea,fits_of_height ((Nat.le_of_dvd d0 m.1).trans den) m.2,
     Fits.product (Fits.product (show Fits 2 (4:ℚ) by norm_num [Fits]) kf) ea⟩
 
-end Karzanov.DoubleClique.RepairStateBits
+end Multiflow.DoubleClique.RepairStateBits

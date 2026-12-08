@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeFastStep
 /-! Price both tagged arms using the live shore capacity. A submitted
 zero-weight row costs one input scan; path traversal and output copies are
 charged only to the physical units they use. -/
-namespace Karzanov.DoubleClique.Island.BridgeFastStep
+namespace Multiflow.DoubleClique.Island.BridgeFastStep
 
 open AlgorithmArithmeticSparse GeneratorAssembly BridgeRepair BridgePacketRead BridgeRouting CornerReadWork
 open private copy_spec from Multiflow.Complexity.Arithmetic.DoubleCliqueCornerCopyRead
@@ -47,4 +47,4 @@ theorem childRead_work {e : Fin G.nE} {g : Bool} {t : Terminal n m}
   dsimp only [P,b] at *
   omega
 
-end Karzanov.DoubleClique.Island.BridgeFastStep
+end Multiflow.DoubleClique.Island.BridgeFastStep

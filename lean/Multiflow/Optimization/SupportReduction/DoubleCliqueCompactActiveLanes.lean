@@ -3,7 +3,7 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Dimension.Finite
 
 /-! The capacity rows control the number of lanes in an independent compact support. -/
-namespace Karzanov.DoubleClique.CompactBasisRead
+namespace Multiflow.DoubleClique.CompactBasisRead
 open Finset CompactTightSystem Island Island.EdgePriceQuery
 variable {n m : ℕ} {G : Network n m}
 
@@ -115,4 +115,4 @@ theorem net_zero_of_not_active {hn : 0<n} {f : Pinned G} {c : E G → ℕ}
     · simp [eq]
   simp [CompactTightRead.net,arcUnits,units,hz]
 
-end Karzanov.DoubleClique.CompactBasisRead
+end Multiflow.DoubleClique.CompactBasisRead

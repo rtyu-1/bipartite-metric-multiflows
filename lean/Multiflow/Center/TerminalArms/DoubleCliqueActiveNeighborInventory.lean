@@ -4,9 +4,9 @@ import Multiflow.Results.Fractionality.DoubleCliqueStructuralSpectrum
 
 /-! Reindex the physical star at the other end of an ordinary port.
 The shared edge has the same identifier in both stars. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SingleArm CutParity
 open private two_sides_from_duality from Multiflow.Results.Fractionality.DoubleCliqueStructuralSpectrum
 open private incident neighbor_unique from Multiflow.Existence.Reductions.DoubleCliqueNaturalReductionParallel
@@ -26,7 +26,7 @@ private theorem placed : ∀ a b : FourPorts, a≠b →
 /-- An ordinary endpoint of any physical fork arm has a receiving star
 with the same edge in slot (1,false). Its one or two terminal arms are
 placed first. -/
-theorem _root_.Karzanov.DoubleClique.Island.FourFork.receiver_cases_at (D : FourFork B.G B.c v)
+theorem _root_.Multiflow.DoubleClique.Island.FourFork.receiver_cases_at (D : FourFork B.G B.c v)
     (s : Terminal n m) (hn : 2≤n) (hm : 2≤m) (dual : ∀ H : Network n m, PinnedDuality H)
     (i : FourPorts) (ow : Ordinary B.G (D.neighbor i)) :
     ∃ E : FourFork B.G B.c (D.neighbor i),
@@ -100,4 +100,4 @@ theorem SingleArm.receiver_cases (S : SingleArm D s) (hn : 2≤n) (hm : 2≤m)
         E.neighbor (0,true)=B.G.terminal u ∧ dist t u=2 ∧ Ordinary B.G (E.neighbor (1,true))) := by
   exact D.receiver_cases_at s hn hm dual (port i) (S.ordinary (port i) (other i))
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

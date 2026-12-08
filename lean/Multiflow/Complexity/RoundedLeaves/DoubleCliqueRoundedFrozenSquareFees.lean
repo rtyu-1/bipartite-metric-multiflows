@@ -3,7 +3,7 @@ import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedLeafSites
 
 /-! The finite physical catalog visits the same projected square inputs that
 are charged by its local midpoint and center reports. -/
-namespace Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+namespace Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits
 open GeneratorRootBits RecursiveInputRegisters Frozen LocalReports
 open RoundedMidpointLeaf (AnySquareFee)
 open private frozenInstance frozenVertices from Multiflow.Complexity.Registers.DoubleCliqueRecursiveInputRegisters
@@ -64,4 +64,4 @@ theorem frozenSquares_fee (live : x.data.cut≠[]) (φ : AnySquareFee) :
   rw [flat_sum,sum_finRange]
   exact Finset.sum_congr rfl (fun i _ => frozenSite_fee x _ _ (@φ))
 
-end Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+end Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits

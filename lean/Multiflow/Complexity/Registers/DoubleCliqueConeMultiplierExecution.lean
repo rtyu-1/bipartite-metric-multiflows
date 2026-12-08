@@ -5,9 +5,9 @@ import Multiflow.Complexity.Registers.DoubleCliqueInputPolynomial
 
 /-! Join the two Euclidean block estimates at each actually chosen search
 origin. The final origin supplies the multiplier used by the same pivot. -/
-namespace Karzanov.DoubleClique.ConeMultiplierExecution
+namespace Multiflow.DoubleClique.ConeMultiplierExecution
 
-open Karzanov.Algorithm.ArithmeticDivision Karzanov.Algorithm.ArithmeticCone
+open Multiflow.Algorithm.ArithmeticDivision Multiflow.Algorithm.ArithmeticCone
 open CapacityRays CapacityDecompositionBits
 open private slopeTable slope_get from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticFastRawDirection
 open private entries entries_ofFn from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticFastMultiplier
@@ -131,4 +131,4 @@ theorem original :
   exact bounded G hn hm c d even x mode
     ⟨f,b,P,reached,large,.multiplier (pivot_observed f P large x mem)⟩
 
-end Karzanov.DoubleClique.ConeMultiplierExecution
+end Multiflow.DoubleClique.ConeMultiplierExecution

@@ -5,7 +5,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueSparseGap
 pricing loop.  The bound takes the bit size of the current rational Hessian
 and right-hand side as input and applies throughout this call to CG. -/
 
-namespace Karzanov.AlgorithmArithmeticCG.Fits
+namespace Multiflow.AlgorithmArithmeticCG.Fits
 
 theorem widen {a b : ℕ} {z : ℚ} (h : Fits a z) (ab : a ≤ b) : Fits b z :=
   ⟨h.1.trans (pow_le_pow_right₀ (by decide : (1:ℤ) ≤ 2) ab),
@@ -77,12 +77,12 @@ theorem listSum {α : Type*} (l : List α) (f : α → ℚ) (k : ℕ) (h : ∀ a
     simpa only [List.length_cons,List.map_cons,List.sum_cons,
       show (k + 1) * (rest.length + 1) = k + (k+1)*rest.length + 1 by ring] using h'
 
-end Karzanov.AlgorithmArithmeticCG.Fits
+end Multiflow.AlgorithmArithmeticCG.Fits
 
-namespace Karzanov.DoubleClique.OptimizedPricing.SparseNewton
+namespace Multiflow.DoubleClique.OptimizedPricing.SparseNewton
 
-open Karzanov.AlgorithmArithmeticSparse
-open Karzanov.AlgorithmArithmeticCG (Fits coordinates)
+open Multiflow.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticCG (Fits coordinates)
 
 abbrev cgRows (G : Network n m) (x : Vec (dim G)) :=
   (rows G).map (weighted x)
@@ -377,4 +377,4 @@ theorem hessian_product_intermediate_fits (G : Network n m) (x v : Vec (dim G)) 
   refine ⟨(dotBound _ width).widen ?_, squareBound.widen ?_, wb.widen ?_, part.widen ?_,
     scatterBound⟩ <;> change _ ≤ B <;> dsimp [B,W] <;> nlinarith
 
-end Karzanov.DoubleClique.OptimizedPricing.SparseNewton
+end Multiflow.DoubleClique.OptimizedPricing.SparseNewton

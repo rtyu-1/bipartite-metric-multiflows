@@ -3,7 +3,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueLaneCount
 
 /-! Extract the directed class numerators, full bundles, and residual shared
 slots directly from a generator's supplied rational path stock. -/
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 
 open GeneratorAssembly RawPaths SparseTurns
 open private addCells index cell get_addCells from Multiflow.Algorithm.TightEdgePaths.DoubleCliqueSparseStockNormalization
@@ -214,4 +214,4 @@ theorem piece_edgeInputs {l : Fin G.nE → ℝ} (g : GeneratorCore.Piece G l) :
       x.lanes.length ≤ 2 * LaneClass.count n m + 1 :=
   edgeInputs_spec G _ _ _ _
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

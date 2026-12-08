@@ -3,7 +3,7 @@ import Multiflow.Optimization.SupportReduction.DoubleCliqueReverseSupport
 /-! Decompose a signed physical flow by one reverse support search per
 extracted route and one final search. The legacy public line-flow solver
 continues to use its ordered terminal-pair selection. -/
-namespace Karzanov.DoubleClique.ReverseSupport
+namespace Multiflow.DoubleClique.ReverseSupport
 open LineFlow
 variable {n m : ℕ}
 
@@ -35,4 +35,4 @@ theorem decompose_search_cost (G : Network n m) (j : E G → ℤ) (h : Conserved
   let d := decompose G j h
   exact d.search_cost.trans (Nat.mul_le_mul_right _ (Nat.add_le_add_right d.property.2.2.1 1))
 
-end Karzanov.DoubleClique.ReverseSupport
+end Multiflow.DoubleClique.ReverseSupport

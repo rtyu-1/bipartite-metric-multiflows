@@ -3,9 +3,9 @@ import Multiflow.Model.TerminalMetrics.DoubleCliqueStarPrices
 /-! For an unarmed four-valent site the four capacities may all be
 reduced by a quarter. Unless a specific tight natural-label star occurs
 the uniform reduction can be increased to two sevenths. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open private zero_price_of_slack from Multiflow.Existence.InternalEdges.DoubleCliqueTightIsland
@@ -150,4 +150,4 @@ theorem unarmed_star_alternative (unarmed : ∀ i, CutParity.Ordinary B.G (D.nei
 
 end CenterCase
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

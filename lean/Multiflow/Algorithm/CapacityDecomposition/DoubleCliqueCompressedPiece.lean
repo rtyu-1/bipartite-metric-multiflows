@@ -3,7 +3,7 @@ import Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorForward
 
 /-! A positive lattice generator reduces directly to one sparse physical
 four-valent unit graph. An integral tail needs no recursive call. -/
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 open GeneratorAssembly
 variable {n m : ℕ} {G : Network n m} {l : Fin G.nE → ℝ} (g : GeneratorCore.Piece G l)
 
@@ -38,4 +38,4 @@ def solvePiece (adm : Admissible G l) (K : ℕ) (positive : 0<K) (solver : Bound
     have spec := forwardCounts_spec G g.den g.paths g.parity pos
     exact solveWithRows G g adm (unitRows g) spec.1 spec.2.2 K positive solver
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

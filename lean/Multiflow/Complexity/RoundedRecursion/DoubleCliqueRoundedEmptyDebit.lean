@@ -4,7 +4,7 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedBridgeDebit
 
 /-! Select a single pair of numeric constants for the complete empty-cut
 reader, valid at every recursive physical score below the root. -/
-namespace Karzanov.DoubleClique.Island.RoundedMixed
+namespace Multiflow.DoubleClique.Island.RoundedMixed
 open GeneratorAssembly OptimizedPricing BridgeRepair BridgeRouting BridgeMassOrder BridgeTreeCredit MixedTreeCredit
 open private RoundedBridge.smallRun RoundedBridge.largeRun from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedBridgeContinuation
 open private MixedTreeCredit.grid_table from Multiflow.Algorithm.Recursion.DoubleCliqueGateBridgeDebit
@@ -80,4 +80,4 @@ theorem empty_at (centers : MixedSharp.Classification) (frozen B : ℕ) {n m} {G
     unfold queueCoefficient
     nlinarith only [positive,Nat.zero_le (frozen*L),Nat.zero_le (RoundedRankedWarm.priceCoefficient*L)]
 
-end Karzanov.DoubleClique.Island.RoundedMixed
+end Multiflow.DoubleClique.Island.RoundedMixed

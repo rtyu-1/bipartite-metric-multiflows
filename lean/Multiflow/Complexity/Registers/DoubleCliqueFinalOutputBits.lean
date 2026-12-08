@@ -6,12 +6,12 @@ import Multiflow.Algorithm.Recursion.DoubleCliquePositiveArity
 All retained cone columns, including those carrying only slack, have a
 positive physical capacity entry. The column's integer multiplicity is
 therefore itself bounded by an actual input capacity. -/
-namespace Karzanov.DoubleClique.FinalOutputBits
+namespace Multiflow.DoubleClique.FinalOutputBits
 
 open GeneratorAssembly CapacityRays ClassifiedOriginal SparseCapacityReduction
 open private initial check_initial from Multiflow.Optimization.Pricing.DoubleCliqueSparseGeneral
 open private admissible from Multiflow.Algorithm.UnitReduction.DoubleCliqueSparseCapacityReduction
-open Karzanov.Algorithm.ArithmeticCone
+open Multiflow.Algorithm.ArithmeticCone
 open private pieceWith assembleWith from Multiflow.Algorithm.Recursion.DoubleCliqueClassifiedOriginal
 open private uses_some_edge loadUnits_le row_le_loadUnits size_of_grid_count from Multiflow.Complexity.Registers.DoubleCliquePathBitSize
 
@@ -218,4 +218,4 @@ theorem general_writer_bits (hn : 0 < n) (hm : 0 < m) (backend : PositiveArity.L
   rw [StrongSparseSpectrum.doubledTable_eq]
   rfl
 
-end Karzanov.DoubleClique.FinalOutputBits
+end Multiflow.DoubleClique.FinalOutputBits

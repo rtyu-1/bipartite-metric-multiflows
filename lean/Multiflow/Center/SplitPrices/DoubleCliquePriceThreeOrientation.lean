@@ -4,7 +4,7 @@ import Multiflow.Model.TerminalMetrics.DoubleCliqueSiteUncrossing
 /-! A geodesic physical route orients its price-three edge for every
 tight pin. At that edge only one of the two true root labels can be
 displaced, and its replacement is one of its incident midpoints. -/
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 open SitePrice (meet)
 open private twice_prices from Multiflow.Existence.InternalEdges.DoubleCliqueCutRoutes
 variable {n m : ℕ} {G : Network n m}
@@ -113,4 +113,4 @@ theorem meet_price_of_different_labels (f g : Pinned G) (p : Route G) (e : Fin G
     rw [siteDist_symm] at threeF threeG ⊢
     exact forward threeF threeG (fun he => ne (congrArg Prod.swap he))
 
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

@@ -3,7 +3,7 @@ import Mathlib.Data.Matrix.Rank
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-! Uniform denominators for a basic solution in physical columns. -/
-namespace Karzanov.DoubleClique.SupportExactness
+namespace Multiflow.DoubleClique.SupportExactness
 open Matrix Finset
 
 private def product (base : ℕ) : ℕ → ℕ
@@ -58,8 +58,8 @@ theorem basic_denominator_of_bound {E r : ℕ} (M : ℕ) (A : Matrix (Fin E) (Fi
     have per (e : Fin E) : |A e i * A e j| ≤ (M:ℤ)^2 := by
       rw [abs_mul]
       exact (mul_le_mul (small e i) (small e j) (abs_nonneg _) (Nat.cast_nonneg _)).trans_eq (pow_two _).symm
-    exact (Karzanov.AlgorithmArithmeticCG.boundSum _ _ per).trans (by linarith)
-  have bound := Karzanov.AlgorithmArithmeticCG.det_height H ((E:ℤ)*M^2+1) height
+    exact (Multiflow.AlgorithmArithmeticCG.boundSum _ _ per).trans (by linarith)
+  have bound := Multiflow.AlgorithmArithmeticCG.det_height H ((E:ℤ)*M^2+1) height
   have hn : H.det.natAbs ≤ r.factorial*(E*M^2+1)^r := by
     exact_mod_cast (show (H.det.natAbs:ℤ) ≤ _ from (Int.natCast_natAbs _).symm ▸ bound)
   refine ⟨H.det.natAbs,Int.natAbs_pos.mpr nz,hn.trans (Nat.mul_le_mul
@@ -105,4 +105,4 @@ theorem basic_denominator {E r : ℕ} (A : Matrix (Fin E) (Fin r) ℤ)
   simpa only [show (2:ℕ)^2=4 by decide,Nat.mul_comm E 4] using
     basic_denominator_of_bound 2 A c x (by exact_mod_cast small) ind rep
 
-end Karzanov.DoubleClique.SupportExactness
+end Multiflow.DoubleClique.SupportExactness

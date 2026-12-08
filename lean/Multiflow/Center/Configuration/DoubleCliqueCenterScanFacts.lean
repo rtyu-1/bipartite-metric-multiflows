@@ -3,7 +3,7 @@ import Multiflow.Existence.Reductions.DoubleCliqueNoSleeveComponents
 
 /-! Input conditions for using the central geometry on a physical component
 after three rejected pairings. They follow from the tests and real duality. -/
-namespace Karzanov.DoubleClique.Island.CenterProgress.Input
+namespace Multiflow.DoubleClique.Island.CenterProgress.Input
 
 open CutParity NoSleeves
 open private constantOrdinary from Multiflow.Existence.Reductions.DoubleCliqueNoSleeveComponents
@@ -83,4 +83,4 @@ theorem root_balance {v} (ord : Ordinary B.G v) :
     exact_mod_cast (show 2 * (degree B.G B.c (B.G.terminal (.inr i)) : ℝ) <
       ∑ j, (degree B.G B.c (B.G.terminal (.inr j)) : ℝ) by linarith)
 
-end Karzanov.DoubleClique.Island.CenterProgress.Input
+end Multiflow.DoubleClique.Island.CenterProgress.Input

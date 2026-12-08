@@ -4,7 +4,7 @@ import Multiflow.Complexity.Pricing.DoubleCliquePricingRunWrites
 
 /-! Bridge selection on an actual connected component and the pricing
 work performed whenever the selected bridge tests one of its gates. -/
-namespace Karzanov.DoubleClique.Island.RoundedMixed
+namespace Multiflow.DoubleClique.Island.RoundedMixed
 open AlgorithmArithmeticSparse (Work)
 open GeneratorAssembly LiveCore BridgeMassOrder
 open private localRows from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedMixedDriver
@@ -100,9 +100,9 @@ theorem bridge_callback (centers : MixedSharp.Classification) (hn : 3≤n) (hm :
   · rename_i eq
     simp [found] at eq
 
-end Karzanov.DoubleClique.Island.RoundedMixed
+end Multiflow.DoubleClique.Island.RoundedMixed
 
-namespace Karzanov.DoubleClique.RecursiveInputRegisters
+namespace Multiflow.DoubleClique.RecursiveInputRegisters
 open Island GeneratorRootBits BridgeMassOrder ScopedFrozenBins OptimizedPricing
 open ScopedFrozenBins.Rounded (LeafVisit frameVisits frameVisit_input)
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ}
@@ -159,4 +159,4 @@ theorem component_gate_registers :
   rw [endpoint.1]
   rfl
 
-end Karzanov.DoubleClique.RecursiveInputRegisters
+end Multiflow.DoubleClique.RecursiveInputRegisters

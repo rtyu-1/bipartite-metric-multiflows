@@ -6,7 +6,7 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueCornerReadWork
 /-! Classify both shores by constant-pin bills. A pair of tight constants
 gives the rich two-pole reduction immediately. When both shores are sparse,
 use the two returned arm endpoints to test tight roots on demand. -/
-namespace Karzanov.DoubleClique.Island.BridgeFastStep
+namespace Multiflow.DoubleClique.Island.BridgeFastStep
 
 open AlgorithmArithmeticSparse OptimizedPricing BridgeRouting BridgeSew BridgeRepair GateQuery EdgePriceQuery BridgePacketRead
 open BridgeSparseProbe (Tight Read Probe Sparse)
@@ -265,4 +265,4 @@ theorem run_work (hn : 2≤n) (hm : 2≤m) (stock : Fin G.nE → ℕ) (normal : 
   split <;> split <;> first | exact Nat.add_le_add (le _) (le _) | exact Nat.add_le_add (le _) le_rfl |
     exact Nat.add_le_add le_rfl (le _) | exact le_rfl
 
-end Karzanov.DoubleClique.Island.BridgeFastStep
+end Multiflow.DoubleClique.Island.BridgeFastStep

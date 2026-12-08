@@ -5,7 +5,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueOriginalPrimalPricing
 /-! Thin the positive physical path/slack rows using measured pivots, then
 test the doubled coordinate axes and adjoin each missing direction at zero
 weight. All reductions use the original physical edge rows. -/
-namespace Karzanov.DoubleClique.CapacityRays
+namespace Multiflow.DoubleClique.CapacityRays
 open GeneratorAssembly Matrix Finset Submodule
 open AlgorithmArithmeticCG (Work)
 open private Position locate locate_work from Multiflow.Optimization.SupportReduction.DoubleCliqueSupportPivot
@@ -127,4 +127,4 @@ theorem measuredBasis_work (c : Fin G.nE → ℕ) (den : ℕ) (ps : Counts G) (l
   nlinarith only [piv,Nat.zero_le ps.length,Nat.zero_le G.nE,Nat.zero_le (G.nE^2),Nat.zero_le (G.nE^3),
     Nat.zero_le (G.nE^4),Nat.zero_le (ps.length*G.nE),Nat.zero_le (ps.length*G.nE^2),Nat.zero_le (ps.length*G.nE^3)]
 
-end Karzanov.DoubleClique.CapacityRays
+end Multiflow.DoubleClique.CapacityRays

@@ -3,9 +3,9 @@ import Multiflow.Center.NeighborLabels.DoubleCliqueABBCorner
 
 /-! The feasible masks among the eight choices of half or zero capacity on
 the three ordinary ports of a star, with the original terminal arm intact. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 open Island Island.ExteriorPrice Island.ExteriorPrice.SingleArm
 variable {n m : ℕ} {B : CenterCase n m centerOrigin} {v : Fin B.G.nV}
   {D : FourFork B.G B.c v} {s : Terminal n m} {S : SingleArm D s}
@@ -57,4 +57,4 @@ theorem NaturalArmWitnesses.half_corner_iff (W : NaturalArmWitnesses S)
     push_cast at row
     linarith only [row]
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

@@ -2,7 +2,7 @@ import Multiflow.Optimization.Pricing.AlgorithmArithmeticSparsePrice
 
 /-! Strict initialization and a coercivity certificate for the physical
 length-potential barrier used by the Newton solve. -/
-namespace Karzanov.AlgorithmArithmeticSparse
+namespace Multiflow.AlgorithmArithmeticSparse
 open AlgorithmPrice
 
 def interior (G : Instance) (x : Vec (dimension G)) : Prop := ∀ c∈constraints G,0<slack c x
@@ -153,4 +153,4 @@ theorem positive_direction (G : Instance) {x : Vec (dimension G)} (h : interior 
   have pp : 0<pairing p p := lt_of_lt_of_le (mul_self_pos.mpr hi) le
   exact lt_of_lt_of_le (div_pos pp (by norm_num)) (coercive G h p)
 
-end Karzanov.AlgorithmArithmeticSparse
+end Multiflow.AlgorithmArithmeticSparse

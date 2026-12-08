@@ -4,10 +4,10 @@ import Multiflow.Complexity.Pricing.DoubleCliquePricingRunWrites
 more Newton direction and uses it to recover every stationary row mass.
 The two dot products in each row first form signed terms and then sum the
 list from the right. The final division is the mass stored in the answer. -/
-namespace Karzanov.DoubleClique.MultiplierExecutionWrites
+namespace Multiflow.DoubleClique.MultiplierExecutionWrites
 
-open Karzanov.AlgorithmArithmeticSparse
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open OptimizedPricing SparseNewton Barrier
 open private BoundedMultipliers.finalScale BoundedMultipliers.weightsWork_value
   BoundedMultipliers.weights_get BoundedMultipliers.scaleWork_value from Multiflow.Optimization.Pricing.DoubleCliqueBoundedMultipliers
@@ -191,4 +191,4 @@ theorem outer {hn : 0<n} {hm : 0<m} {c : Fin G.nE → ℕ} {W : ℕ}
       rw [←same] at hit
       exact (row_all j (regs.multipliers j)).2 z hit
 
-end Karzanov.DoubleClique.MultiplierExecutionWrites
+end Multiflow.DoubleClique.MultiplierExecutionWrites

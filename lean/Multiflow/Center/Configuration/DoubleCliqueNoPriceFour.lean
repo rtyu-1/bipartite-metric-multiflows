@@ -4,9 +4,9 @@ import Multiflow.Center.SplitPrices.DoubleCliquePriceThreeLabels
 
 /-! No original slack-two pin can give an ordinary edge doubled price
 four. Both endpoint arguments use the same original saturated stock. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 open PriceFour (price)
 variable {n m : ℕ} (B : CenterCase n m centerOrigin)
 
@@ -31,4 +31,4 @@ theorem CenterCase.price_three_labels (dual : ∀ H : Network n m, PinnedDuality
     (f.val (B.G.edge e).1,f.val (B.G.edge e).2) = (g.val (B.G.edge e).1,g.val (B.G.edge e).2) :=
   PriceThree.ordered_labels B (dual _) e oe (fun h hs => B.no_price_four dual h hs e oe) f g hf hg pf pg
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

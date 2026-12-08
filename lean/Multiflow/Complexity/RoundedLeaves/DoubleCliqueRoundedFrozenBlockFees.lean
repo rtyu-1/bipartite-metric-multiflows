@@ -4,7 +4,7 @@ import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedFrozenCollectFees
 
 /-! The physical index constructs the same local reports when scalar queries
 carry fees. The midpoint's fee includes its first scalar lookup. -/
-namespace Karzanov.DoubleClique.Island.RoundedFrozenPhysical
+namespace Multiflow.DoubleClique.Island.RoundedFrozenPhysical
 open AlgorithmArithmeticSparse GeneratorAssembly Frozen LocalReports CutParity
 open Frozen.PhysicalBlock hiding indexedReport
 open RoundedMidpointLeaf (SquareFee AnySquareFee)
@@ -95,4 +95,4 @@ theorem sew_fee (B : Frozen.Instance n m) (normal : UnitFour B.G B.c) (connected
     rw [value,ops,setup]
     ac_rfl
 
-end Karzanov.DoubleClique.Island.RoundedFrozenPhysical
+end Multiflow.DoubleClique.Island.RoundedFrozenPhysical

@@ -3,7 +3,7 @@ import Mathlib.Algebra.BigOperators.Field
 
 /-! Assemble the physical balance matrix. Each local sleeve has two signs
 before the two-color row operation and at most one after it. -/
-namespace Karzanov.DoubleClique.Island.SignedRows
+namespace Multiflow.DoubleClique.Island.SignedRows
 
 open Finset
 
@@ -183,4 +183,4 @@ theorem degree_from_tests {T : Type*} [Fintype T] (A : Matrix T E ℝ) (rhs : T 
     rw [Finset.sum_comm] at bound
     simpa [Finset.sum_add_distrib,eq_comm] using bound
 
-end Karzanov.DoubleClique.Island.SignedRows
+end Multiflow.DoubleClique.Island.SignedRows

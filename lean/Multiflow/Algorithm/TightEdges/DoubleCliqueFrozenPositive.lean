@@ -4,7 +4,7 @@ import Multiflow.Results.Fractionality.DoubleCliqueScaling
 /-! A unit whose two colors each carry half on every rational optimal
 grid is strictly priced. Scaling a rational optimum of the single-edge
 perturbation recovers a rational-grid slack witness on every zero price. -/
-namespace Karzanov.DoubleClique.Island.FrozenColorCache
+namespace Multiflow.DoubleClique.Island.FrozenColorCache
 open EdgePriceQuery OptimizedPricing CornerColorLedger
 open private grid_max from Multiflow.Algorithm.PathRecovery.DoubleCliquePureTagValue
 open private scale_nonneg from Multiflow.Results.Fractionality.DoubleCliqueScaling
@@ -106,4 +106,4 @@ theorem clean_read (hn : 2≤n) (hm : 2≤m) (o : Output n m)
   have once : out.batches≤1 := by omega
   exact ⟨same,once,out.paid.trans (Nat.add_le_add_right ((Nat.mul_le_mul_right _ once).trans_eq (Nat.one_mul _)) _)⟩
 
-end Karzanov.DoubleClique.Island.FrozenColorCache
+end Multiflow.DoubleClique.Island.FrozenColorCache

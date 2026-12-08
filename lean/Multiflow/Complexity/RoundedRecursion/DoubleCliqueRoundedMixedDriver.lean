@@ -11,7 +11,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueMixedEmptyConnected
 frozen physical graph into ordinary connected pieces. A physical bridge
 is the only place that calls the solver again. Its two tagged children
 have strictly smaller scores. -/
-namespace Karzanov.DoubleClique.Island.RoundedMixed
+namespace Multiflow.DoubleClique.Island.RoundedMixed
 open AlgorithmArithmeticSparse OptimizedPricing GeneratorAssembly LiveCore BridgeMassOrder
 open CutParity PersistentForkLoop FrozenEdgeArchive
 open BridgeGateQueue (Seed)
@@ -221,4 +221,4 @@ theorem solve_positive (centers : MixedSharp.Classification) (hn : 3≤n) (hm : 
     ∀z∈(solve (@centers) hn hm G c normal).value.val,0<z.2 :=
   (rows (@centers) hn hm G c normal).value.positive
 
-end Karzanov.DoubleClique.Island.RoundedMixed
+end Multiflow.DoubleClique.Island.RoundedMixed

@@ -5,7 +5,7 @@ import Multiflow.Existence.Bridges.DoubleCliqueBridgeVertexDeletion
 /-! What two failed physical scans imply locally. An ordinary loss-strict
 fork has one or two terminal arms unless the bridge scan succeeds. Its
 ordinary neighbors remain connected when the fork is removed. -/
-namespace Karzanov.DoubleClique.Island.CenterProgress.Input
+namespace Multiflow.DoubleClique.Island.CenterProgress.Input
 noncomputable section
 open scoped Classical
 open CutParity
@@ -107,4 +107,4 @@ theorem connected_after_deletion (dual : ∀ H : Network n m, PinnedDuality H)
   exact (BridgeSearch.miss_iff B.G).mp miss ⟨e,oe,side,cuts,stable⟩
 
 end
-end Karzanov.DoubleClique.Island.CenterProgress.Input
+end Multiflow.DoubleClique.Island.CenterProgress.Input

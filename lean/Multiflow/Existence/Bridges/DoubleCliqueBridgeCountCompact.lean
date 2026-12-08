@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueLiveCore
 /-! The actual recursive callback receives positive, four-valent tagged
 shore graphs. Compacting discards precisely zero-capacity edge slots,
 preserves ordinary mass, and restores original path identifiers on return. -/
-namespace Karzanov.DoubleClique.Island.BridgeCountCompact
+namespace Multiflow.DoubleClique.Island.BridgeCountCompact
 
 open AlgorithmArithmeticSparse GeneratorAssembly BridgeRepair BridgeSew BridgeRouting BridgePacketRead
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ}
@@ -91,4 +91,4 @@ theorem run_work (hn : 2≤n) (hm : 2≤m) (stock : Fin G.nE → ℕ) (normal : 
       BridgeFastStep.assemblyPrice G+6*BridgeFastStep.scalarPrice G+3*limit first+limit (!first) :=
   BridgeFastStep.run_work hn hm stock normal nd single one conn e ord side sep closed _ first limit cost rich
 
-end Karzanov.DoubleClique.Island.BridgeCountCompact
+end Multiflow.DoubleClique.Island.BridgeCountCompact

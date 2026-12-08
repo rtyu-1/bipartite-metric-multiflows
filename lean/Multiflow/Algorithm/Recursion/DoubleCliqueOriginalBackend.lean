@@ -5,7 +5,7 @@ import Multiflow.Model.TerminalMetrics.DoubleCliquePadding
 /-! An executable original-capacity primal/dual backend for every pair of
 terminal part sizes. An empty part can be padded with an isolated terminal.
 Removing the padding restores the actual original vertex IDs in each raw row. -/
-namespace Karzanov.DoubleClique.OriginalBackend
+namespace Multiflow.DoubleClique.OriginalBackend
 open GeneratorAssembly Island Island.EdgePriceQuery OutputCheck
 open private uses from Multiflow.Model.TerminalMetrics.DoubleCliquePadding
 variable {n m p q : ℕ} {G : Network n m}
@@ -105,7 +105,7 @@ private theorem pull_ok (D : Padding G p q) (vertex : ℕ → ℕ)
 
 /-- One original pricing execution supplies both the dual label and the
 physical rows. The integer serializer adds its independent work report. -/
-def positive (hn : 0 < n) (hm : 0 < m) (c : Fin G.nE → ℕ) : Karzanov.AlgorithmArithmeticCG.Work (Answer G) :=
+def positive (hn : 0 < n) (hm : 0 < m) (c : Fin G.nE → ℕ) : Multiflow.AlgorithmArithmeticCG.Work (Answer G) :=
   let solved := OriginalPrimalPricing.solveReport hn hm c
   let encoded := GramAnswer.certifiedWithWork solved.output.solution solved.label
   ⟨encoded.value,solved.ops+encoded.ops⟩
@@ -154,4 +154,4 @@ theorem solve_checked (G : Network n m) (c : Fin G.nE → ℕ) : (solve G c).che
   · exact two_ok .. 
   · exact padded_ok G c
 
-end Karzanov.DoubleClique.OriginalBackend
+end Multiflow.DoubleClique.OriginalBackend

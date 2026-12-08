@@ -4,7 +4,7 @@ import Mathlib.Algebra.BigOperators.Fin
 
 /-! A simple route has no internal terminal. Consequently each new
 terminal-to-terminal edge can only carry its own one-edge route. -/
-namespace Karzanov.DoubleClique.Vanetik
+namespace Multiflow.DoubleClique.Vanetik
 
 variable {n m k : ℕ} (G : Network n m) (ends : Fin k → Terminal n m × Terminal n m)
 
@@ -260,4 +260,4 @@ theorem augmented_optimal (c : Fin G.nE → ℕ) (F : Stock G) (opt : Optimal G 
   rw [val,augmented_value]
   exact add_le_add bound (by simpa using extra)
 
-end Karzanov.DoubleClique.Vanetik
+end Multiflow.DoubleClique.Vanetik

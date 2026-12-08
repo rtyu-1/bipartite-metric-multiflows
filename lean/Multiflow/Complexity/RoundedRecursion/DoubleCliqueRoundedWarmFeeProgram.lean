@@ -4,7 +4,7 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedWarmPhaseFees
 import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedBoundaryVisits
 
 /-! Fees on the actual warm frame, including cleanup restarts and the final compact boundary. -/
-namespace Karzanov.DoubleClique.Island.RoundedRankedWarm
+namespace Multiflow.DoubleClique.Island.RoundedRankedWarm
 open AlgorithmArithmeticSparse GeneratorAssembly EdgePriceQuery OptimizedPricing PersistentForkLoop
 open FrozenEdgeArchive ForkGridPhase ForkValueScan LiveCore
 open private base_eq attained from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkGridPhase
@@ -14,19 +14,19 @@ variable {n m k : ℕ}
 open ScopedFrozenBins.Rounded (LabelFee)
 open BridgeMassOrder (score)
 open private phasePackage from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedRankedWarm
-open private Karzanov.DoubleClique.Island.RoundedRankedWarm.Continuation
-  Karzanov.DoubleClique.Island.RoundedRankedWarm.drive
-  Karzanov.DoubleClique.Island.RoundedRankedWarm.leafAt
-  Karzanov.DoubleClique.Island.RoundedRankedWarm.Charges.phase
-  Karzanov.DoubleClique.Island.RoundedRankedWarm.Charges.terminal
-  Karzanov.DoubleClique.Island.RoundedRankedWarm.Charges.restore from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedRankedWarm
-open private Karzanov.DoubleClique.Island.RoundedRankedWarm.Charges.same from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedWarmTransport
-open private Karzanov.DoubleClique.Island.RoundedWarmBatchGrid.Run.setMeter from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedWarmPhaseFees
+open private Multiflow.DoubleClique.Island.RoundedRankedWarm.Continuation
+  Multiflow.DoubleClique.Island.RoundedRankedWarm.drive
+  Multiflow.DoubleClique.Island.RoundedRankedWarm.leafAt
+  Multiflow.DoubleClique.Island.RoundedRankedWarm.Charges.phase
+  Multiflow.DoubleClique.Island.RoundedRankedWarm.Charges.terminal
+  Multiflow.DoubleClique.Island.RoundedRankedWarm.Charges.restore from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedRankedWarm
+open private Multiflow.DoubleClique.Island.RoundedRankedWarm.Charges.same from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedWarmTransport
+open private Multiflow.DoubleClique.Island.RoundedWarmBatchGrid.Run.setMeter from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedWarmPhaseFees
 
 private def pricedLeaf (fee : LabelFee n m) (hn : 2≤n) (hm : 2≤m) (hk : 0<k) (S bound : ℕ) (root : Network n m)
     (caps : Fin root.nE→ℕ) (rootBound : bound≤ForkTagPotential.mass root caps)
     (finish : RankedWarm.Finish n m k bound (BridgeMassOrder.score root caps) ℕ)
-    (f : ℕ) (recur : Karzanov.DoubleClique.Island.RoundedRankedWarm.Continuation hn hm k S bound root caps f) (G : Network n m) (c : Fin G.nE→ℕ)
+    (f : ℕ) (recur : Multiflow.DoubleClique.Island.RoundedRankedWarm.Continuation hn hm k S bound root caps f) (G : Network n m) (c : Fin G.nE→ℕ)
     (four : WarmBatchGrid.FourBound G c) (room : ForkTagPotential.size G c≤S)
     (limit : ForkTagPotential.mass G c≤bound) (scoreRoom : BridgeMassOrder.score G c≤BridgeMassOrder.score root caps)
     (fuel : ForkTagPotential.size G c<f+1) :
@@ -56,7 +56,7 @@ private def pricedLeaf (fee : LabelFee n m) (hn : 2≤n) (hm : 2≤m) (hk : 0<k)
           let endSite : FrozenSite n m S root caps :=
             ⟨T.graph,T.capacity,value,x,small,cheap T,(cap T).trans rootBound⟩
           (⟨y.1.paths,y.1.optimal⟩,(y.2,Erased.mk endSite))) fee
-      exact (final.1.answer,Karzanov.DoubleClique.Island.RoundedRankedWarm.Charges.terminal (scan.ops+final.1.setupOps+final.1.boundaryOps+final.1.readOps+final.2.1) final.2.2)
+      exact (final.1.answer,Multiflow.DoubleClique.Island.RoundedRankedWarm.Charges.terminal (scan.ops+final.1.setupOps+final.1.boundaryOps+final.1.readOps+final.2.1) final.2.2)
     | .next s =>
       have fall := s.drop
       have lowerSize := ceiling.trans_lt fuel
@@ -64,7 +64,7 @@ private def pricedLeaf (fee : LabelFee n m) (hn : 2≤n) (hm : 2≤m) (hk : 0<k)
         (attained pn pm (s.same.trans parent)) s.cache (fall.le.trans space) (s.mass.trans (mass.trans limit))
         ((Nat.le_add_right _ _).trans (s.smaller.trans (scoreCeil.trans scoreRoom))) (by omega)
       let read := s.restore child.1
-      exact (⟨read.paths,read.optimal⟩,Karzanov.DoubleClique.Island.RoundedRankedWarm.Charges.restore scan.ops child.2 read.ops)
+      exact (⟨read.paths,read.optimal⟩,Multiflow.DoubleClique.Island.RoundedRankedWarm.Charges.restore scan.ops child.2 read.ops)
 
 private def siteDebit {S : ℕ} (fee : LabelFee n m) (x : RoundedWarmBatchGrid.Site n m S) :=
   pricedSite x fee - (x.scan.ops+x.selection)
@@ -84,7 +84,7 @@ private noncomputable def Charges.addScans {S : ℕ} {root : Network n m} {caps 
 
 private def pricedAdvance (fee : LabelFee n m) (hn : 2≤n) (hm : 2≤m) (hk : 0<k) (S bound : ℕ) (root : Network n m)
     (caps : Fin root.nE→ℕ) (rootBound : bound≤ForkTagPotential.mass root caps) (finish : RankedWarm.Finish n m k bound (BridgeMassOrder.score root caps) ℕ) (f : ℕ)
-    (recur : Karzanov.DoubleClique.Island.RoundedRankedWarm.Continuation hn hm k S bound root caps f) : Karzanov.DoubleClique.Island.RoundedRankedWarm.Continuation hn hm k S bound root caps (f+1) := by
+    (recur : Multiflow.DoubleClique.Island.RoundedRankedWarm.Continuation hn hm k S bound root caps f) : Multiflow.DoubleClique.Island.RoundedRankedWarm.Continuation hn hm k S bound root caps (f+1) := by
     intro G c vs a unit eu four base cost cache room limit scoreRoom fuel
     let leaf := pricedLeaf fee hn hm hk S bound root caps rootBound finish f recur G c four room limit scoreRoom fuel
     let r := RoundedWarmBatchGrid.observedWithinScore hn hm hk S (siteDebit fee) G c vs a leaf unit eu base cost cache room
@@ -92,7 +92,7 @@ private def pricedAdvance (fee : LabelFee n m) (hn : 2≤n) (hm : 2≤m) (hk : 0
 
 private def pricedDrive (fee : LabelFee n m) (hn : 2≤n) (hm : 2≤m) (hk : 0<k) (S bound : ℕ) (root : Network n m)
     (caps : Fin root.nE→ℕ) (rootBound : bound≤ForkTagPotential.mass root caps) (finish : RankedWarm.Finish n m k bound (BridgeMassOrder.score root caps) ℕ) :
-    (fuel : ℕ) → Karzanov.DoubleClique.Island.RoundedRankedWarm.Continuation hn hm k S bound root caps fuel := by
+    (fuel : ℕ) → Multiflow.DoubleClique.Island.RoundedRankedWarm.Continuation hn hm k S bound root caps fuel := by
   intro fuel
   induction fuel with
   | zero =>
@@ -119,10 +119,10 @@ def pricedSurveyed (hn : 2≤n) (hm : 2≤m) (S : ℕ) (G : Network n m) (c : Fi
 
 private theorem restore_add {S : ℕ} {root : Network n m} {caps : Fin root.nE→ℕ} (hn : 0<n) (hm : 0<m) (fee : LabelFee n m)
     (before : ℕ) (child : Charges n m S root caps) (after : ℕ) :
-    Karzanov.DoubleClique.Island.RoundedRankedWarm.Charges.restore before (child.addScans hn hm fee) after =
-      (Karzanov.DoubleClique.Island.RoundedRankedWarm.Charges.restore before child after).addScans hn hm fee := by
-  refine Karzanov.DoubleClique.Island.RoundedRankedWarm.Charges.same ?_ ?_ ?_
-  · dsimp only [Karzanov.DoubleClique.Island.RoundedRankedWarm.Charges.restore, Charges.addScans]
+    Multiflow.DoubleClique.Island.RoundedRankedWarm.Charges.restore before (child.addScans hn hm fee) after =
+      (Multiflow.DoubleClique.Island.RoundedRankedWarm.Charges.restore before child after).addScans hn hm fee := by
+  refine Multiflow.DoubleClique.Island.RoundedRankedWarm.Charges.same ?_ ?_ ?_
+  · dsimp only [Multiflow.DoubleClique.Island.RoundedRankedWarm.Charges.restore, Charges.addScans]
     omega
   · rfl
   · rfl
@@ -131,12 +131,12 @@ private theorem terminal_fee {S : ℕ} {root : Network n m} {caps : Fin root.nE�
     (hn : 0<n) (hm : 0<m) (fee : LabelFee n m) (endSite : Erased (FrozenSite n m S root caps))
     (scan setup boundary read finish extra : ℕ)
     (cost : extra=boundaryDebit hn hm fee endSite.out.graph endSite.out.cap) :
-    Karzanov.DoubleClique.Island.RoundedRankedWarm.Charges.terminal
+    Multiflow.DoubleClique.Island.RoundedRankedWarm.Charges.terminal
       (scan+setup+(boundary+extra)+read+finish) endSite =
-    (Karzanov.DoubleClique.Island.RoundedRankedWarm.Charges.terminal
+    (Multiflow.DoubleClique.Island.RoundedRankedWarm.Charges.terminal
       (scan+setup+boundary+read+finish) endSite).addScans hn hm fee := by
-  refine Karzanov.DoubleClique.Island.RoundedRankedWarm.Charges.same ?_ rfl rfl
-  dsimp only [Karzanov.DoubleClique.Island.RoundedRankedWarm.Charges.terminal,Charges.addScans]
+  refine Multiflow.DoubleClique.Island.RoundedRankedWarm.Charges.same ?_ rfl rfl
+  dsimp only [Multiflow.DoubleClique.Island.RoundedRankedWarm.Charges.terminal,Charges.addScans]
   simp only [Erased.out_mk,List.map_nil,List.sum_nil,Nat.add_zero]
   omega
 
@@ -145,7 +145,7 @@ private theorem leaf_fee
     (caps : Fin root.nE→ℕ) (rootBound : bound≤ForkTagPotential.mass root caps)
     (finish : RankedWarm.Finish n m k bound (score root caps) ℕ)
     (fee : LabelFee n m)
-    (f : ℕ) (recur tagged : Karzanov.DoubleClique.Island.RoundedRankedWarm.Continuation hn hm k S bound root caps f)
+    (f : ℕ) (recur tagged : Multiflow.DoubleClique.Island.RoundedRankedWarm.Continuation hn hm k S bound root caps f)
     (ind : ∀ G c vs a u e four b p z s l h t, tagged G c vs a u e four b p z s l h t =
       Prod.map id (Charges.addScans (by omega : 0<n) (by omega : 0<m) fee) (recur G c vs a u e four b p z s l h t))
     (G : Network n m) (c : Fin G.nE→ℕ) (four : WarmBatchGrid.FourBound G c)
@@ -154,14 +154,14 @@ private theorem leaf_fee
     ∀ o a l h i s u e b p z r,
       pricedLeaf fee hn hm hk S bound root caps rootBound finish f tagged G c four room limit scoreRoom fuel o a l h i s u e b p z r =
       Prod.map id (Charges.addScans (by omega : 0<n) (by omega : 0<m) fee)
-        (Karzanov.DoubleClique.Island.RoundedRankedWarm.leafAt hn hm hk S bound root caps rootBound finish f recur G c four room limit scoreRoom fuel o a l h i s u e b p z r) := by
+        (Multiflow.DoubleClique.Island.RoundedRankedWarm.leafAt hn hm hk S bound root caps rootBound finish f recur G c four room limit scoreRoom fuel o a l h i s u e b p z r) := by
   have eqR : tagged = fun G c vs a u e four b p z s l h t =>
       Prod.map id (Charges.addScans (by omega : 0<n) (by omega : 0<m) fee) (recur G c vs a u e four b p z s l h t) := by
     funext G c vs a u e four b p z s l h t
     exact ind G c vs a u e four b p z s l h t
   subst tagged
   intro o a l h i s u e b p z r
-  dsimp only [pricedLeaf,Karzanov.DoubleClique.Island.RoundedRankedWarm.leafAt]
+  dsimp only [pricedLeaf,Multiflow.DoubleClique.Island.RoundedRankedWarm.leafAt]
   split
   · rename_i normalized free hit
     simp only [hit]
@@ -183,4 +183,4 @@ private theorem leaf_fee
     apply restore_add (by omega : 0<n) (by omega : 0<m) fee
 
 
-end Karzanov.DoubleClique.Island.RoundedRankedWarm
+end Multiflow.DoubleClique.Island.RoundedRankedWarm

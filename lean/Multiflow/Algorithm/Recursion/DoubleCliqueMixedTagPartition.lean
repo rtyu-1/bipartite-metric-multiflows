@@ -2,7 +2,7 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueWeightedPackets
 import Multiflow.Algorithm.PathRecovery.DoubleCliqueCornerPackets
 
 /-! Distribute a stock on four tags by route incidence, retaining all original charges. -/
-namespace Karzanov.DoubleClique.Island.MixedTagPartition
+namespace Multiflow.DoubleClique.Island.MixedTagPartition
 open CornerPackets WeightedPackets
 noncomputable section
 
@@ -75,4 +75,4 @@ theorem partition (S : Stock H) (k : ℕ) (nn : ∀ z∈S, 0≤z.2) (grid : OnGr
     intro i _
     exact (by simpa only [add_mul] using congrArg (· * f (p i)) (sum_row i))
 end
-end Karzanov.DoubleClique.Island.MixedTagPartition
+end Multiflow.DoubleClique.Island.MixedTagPartition

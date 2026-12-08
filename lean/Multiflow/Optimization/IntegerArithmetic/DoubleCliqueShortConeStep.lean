@@ -6,7 +6,7 @@ import Multiflow.Optimization.SupportReduction.AlgorithmArithmeticCone
 The next basis is stored densely, while its scaled inverse and its full
 residue matrix are available as unevaluated accessors. Later pivots read
 only the pool. -/
-namespace Karzanov.Algorithm.ArithmeticCone.ShortCone
+namespace Multiflow.Algorithm.ArithmeticCone.ShortCone
 open Matrix ShortResidues ShortLattice ArithmeticDivision ShortPool
 variable {m : ℕ}
 
@@ -173,4 +173,4 @@ def step (f : Frame m) (large : 1<f.d) (P : Pool f) (b : Coords m) : Step f b :=
   unfold fixedCost dropCost
   nlinarith only [p2]
 
-end Karzanov.Algorithm.ArithmeticCone.ShortCone
+end Multiflow.Algorithm.ArithmeticCone.ShortCone

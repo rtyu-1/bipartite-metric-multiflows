@@ -4,15 +4,15 @@ import Multiflow.Complexity.Rounding.DoubleCliqueSignReader
 /-! The signed starting point of compact feasibility has one common
 denominator, independent of the capacities. The selected columns determine
 this denominator even when the signed coefficients are negative. -/
-namespace Karzanov.DoubleClique.SignedAnchorBits
+namespace Multiflow.DoubleClique.SignedAnchorBits
 
-open Matrix Karzanov.AlgorithmArithmeticCG
-open Karzanov.AlgorithmArithmetic.InitialBox KernelSnap Physical.ProjectedBasis
-open private Karzanov.AlgorithmArithmetic.InitialBox.Physical.ProjectedBasis.expand
-  Karzanov.AlgorithmArithmetic.InitialBox.Physical.ProjectedBasis.expand_at
-  Karzanov.AlgorithmArithmetic.InitialBox.Physical.ProjectedBasis.expand_off
+open Matrix Multiflow.AlgorithmArithmeticCG
+open Multiflow.AlgorithmArithmetic.InitialBox KernelSnap Physical.ProjectedBasis
+open private Multiflow.AlgorithmArithmetic.InitialBox.Physical.ProjectedBasis.expand
+  Multiflow.AlgorithmArithmetic.InitialBox.Physical.ProjectedBasis.expand_at
+  Multiflow.AlgorithmArithmetic.InitialBox.Physical.ProjectedBasis.expand_off
   from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialProjectedBasis
-open private Karzanov.DoubleClique.SignReader.extract from Multiflow.Complexity.Rounding.DoubleCliqueSignReader
+open private Multiflow.DoubleClique.SignReader.extract from Multiflow.Complexity.Rounding.DoubleCliqueSignReader
 
 variable {E d r : ℕ}
 
@@ -81,14 +81,14 @@ theorem signed_anchor_common (C : ZMatrix E d) (unit : ∀ i j, |C i j|≤1)
   refine ⟨T.det,nz,size.trans (pow_le_pow_right₀ (by norm_num) (up 0)),?_⟩
   intro j
   have coord : (SignReader.signedAnchor C (fun e => (b e:ℚ))).value[j] =
-      Karzanov.AlgorithmArithmetic.InitialBox.Physical.ProjectedBasis.expand s.selected x j :=
+      Multiflow.AlgorithmArithmetic.InitialBox.Physical.ProjectedBasis.expand s.selected x j :=
     Vector.getElem_ofFn j.isLt
   rw [coord]
   by_cases selected : ∃ i, s.selected i = j
   · obtain ⟨i,rfl⟩ := selected
-    rw [Karzanov.AlgorithmArithmetic.InitialBox.Physical.ProjectedBasis.expand_at]
+    rw [Multiflow.AlgorithmArithmetic.InitialBox.Physical.ProjectedBasis.expand_at]
     exact ⟨_,h i,(num i Finset.univ).trans (pow_le_pow_right₀ (by norm_num) (up L))⟩
-  · rw [Karzanov.AlgorithmArithmetic.InitialBox.Physical.ProjectedBasis.expand_off _ _ j (by simpa only [not_exists] using selected)]
+  · rw [Multiflow.AlgorithmArithmetic.InitialBox.Physical.ProjectedBasis.expand_off _ _ j (by simpa only [not_exists] using selected)]
     exact ⟨0,by simp,by simp⟩
 
-end Karzanov.DoubleClique.SignedAnchorBits
+end Multiflow.DoubleClique.SignedAnchorBits

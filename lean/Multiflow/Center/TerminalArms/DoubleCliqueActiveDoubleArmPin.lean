@@ -4,9 +4,9 @@ import Multiflow.Center.Configuration.DoubleCliqueCenterSplitLoss
 /-! The split pairing the two true arms of an ordinary degree-two site.
 Its other chord has zero cost. Both ordinary neighbors carry one natural
 label, different from both true roots on their bank. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open private port_value port_root center_dist from Multiflow.Center.Matchings.DoubleCliqueCenterTopologyLeaf
 open private rad_bound rad_two from Multiflow.Center.Configuration.DoubleCliqueCenterSplitLoss
@@ -102,4 +102,4 @@ theorem CenterCase.double_arm_pin (B : CenterCase n m centerOrigin) {v : Fin B.G
   exact ⟨a,D.asRows.replacement g .center,D.asRows.replacement_at ..,fun q => (port_value B D g _).trans (labels q),ax,ay,cost⟩
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

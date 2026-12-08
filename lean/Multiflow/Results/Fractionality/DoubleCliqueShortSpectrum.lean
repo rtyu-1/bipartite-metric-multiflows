@@ -1,7 +1,7 @@
 import Multiflow.Algorithm.LineMetrics.DoubleCliqueLineBound
 import Multiflow.Results.Fractionality.DoubleCliqueSpectrum
 
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 
 /-- The complete bipartite metrics on two or three terminals have an
 integral maximum multiflow for every integer capacity vector. -/
@@ -14,4 +14,4 @@ theorem short_exact {n m : ℕ} (hn : 0 < n) (hm : 0 < m) (size : n + m ≤ 3) :
   exact ⟨⟨⟨by decide, fun G c _ => top G c⟩, fun _ hk => hk.1⟩,
     ⟨⟨by decide,top⟩, fun _ hk => hk.1⟩⟩
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

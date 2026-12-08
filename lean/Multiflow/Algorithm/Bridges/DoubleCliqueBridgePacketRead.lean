@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeSchedule
 
 /-! Close or link two open shore packets on the original physical graph, with
 path-count output retained in both cases of the bridge schedule. -/
-namespace Karzanov.DoubleClique.Island.BridgePacketRead
+namespace Multiflow.DoubleClique.Island.BridgePacketRead
 
 open CornerPackets Sewing BridgeSew BridgeRouting GeneratorAssembly
 open private toll from Multiflow.Center.Matchings.DoubleCliqueCenterRepairSwitch
@@ -148,4 +148,4 @@ def both (stock : Fin G.nE → ℕ) (nd : NoSleeves.NoDirect stock) (e : Fin G.n
     _ _ L.property (grid_interpret 2 (by decide) _) R.property (grid_interpret 2 (by decide) _)
   simpa only [interpret,List.map_append] using h.1
 
-end Karzanov.DoubleClique.Island.BridgePacketRead
+end Multiflow.DoubleClique.Island.BridgePacketRead

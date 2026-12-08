@@ -6,7 +6,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeChildData
 uses less ordinary capacity and keeps the inner degrees even. Rich shores
 (including any with three or more tight roots) use two tight pins to reduce
 to the two-pole routine. Only the first sparse shore can be retried. -/
-namespace Karzanov.DoubleClique.Island.BridgeRouting
+namespace Multiflow.DoubleClique.Island.BridgeRouting
 open BridgeRepair GateQuery EdgePriceQuery BridgeSew
 variable {n m : ℕ} {G : Network n m}
 
@@ -163,4 +163,4 @@ theorem recursive_step (hn : 2≤n) (hm : 2≤m) (stock : Fin G.nE → ℕ) (nd 
   exact recur _ _ (child_euler stock even e v w t join (one e) side across closed)
     (child_smaller stock e w t (one e) ord side)
 
-end Karzanov.DoubleClique.Island.BridgeRouting
+end Multiflow.DoubleClique.Island.BridgeRouting

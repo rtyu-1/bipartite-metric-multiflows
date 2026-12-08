@@ -1,7 +1,7 @@
 import Multiflow.Complexity.Recursion.DoubleCliqueForkTagPotential
 
 /-! The physical edits witnessed by the persistent fork worklist. -/
-namespace Karzanov.DoubleClique.Island.ForkTagPotential
+namespace Multiflow.DoubleClique.Island.ForkTagPotential
 open PersistentForkLoop ForkValueScan
 
 variable {n m : ℕ} (W : (H : Network n m) → (Fin H.nE → ℕ) → ℕ)
@@ -38,4 +38,4 @@ theorem run_drop_sub (base fuel : ℕ) (G : Network n m) (c : Fin G.nE → ℕ)
   dsimp only at drop ⊢
   omega
 
-end Karzanov.DoubleClique.Island.ForkTagPotential
+end Multiflow.DoubleClique.Island.ForkTagPotential

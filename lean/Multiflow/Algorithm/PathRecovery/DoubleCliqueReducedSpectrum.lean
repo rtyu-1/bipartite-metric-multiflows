@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TerminalCuts.DoubleCliqueSquareBound
 /-! Paper-facing entry points with the integral line and square cases
 supplied by the physical arc decompositions. The fixed-demand conclusion
 continues to use the original six private-stem quotas. -/
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 open Island
 
 /-- For a specified pair of side sizes only its two relevant smaller
@@ -68,4 +68,4 @@ theorem triangle_of_three_three_classification (small : EulerBound 2 3 1)
     exact UniqueCenterFailure.no_layout B (dual B.G) small small (classify B)
   exact ⟨Triangle.problem51_of_spectrum half,Triangle.fixed_exact_of_spectrum lower (quarter_of_euler_half half)⟩
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

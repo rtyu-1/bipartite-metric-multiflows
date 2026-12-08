@@ -9,7 +9,7 @@ triangle into the single commodity s→t and the fan r→{s,t}. Integral signed
 transshipments for the sum and difference of these demands can be converted
 into two compatible integral flows if their edge parities agree. -/
 
-namespace Karzanov.ThreeTerminal
+namespace Multiflow.ThreeTerminal
 
 /-- Indicator that one of the three terminals lies on the shore. -/
 private def ind (x : Bool) : ℤ := if x then 1 else 0
@@ -116,4 +116,4 @@ theorem integralSingleAndFan {V E : Type*} [Fintype E] [DecidableEq V]
     rw [divergence_neg, dp, dm] at h
     omega
 
-end Karzanov.ThreeTerminal
+end Multiflow.ThreeTerminal

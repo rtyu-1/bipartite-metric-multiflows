@@ -5,11 +5,11 @@ import Multiflow.Existence.Splitting.SplitLossPhysical
 /-! An invoice for a physical route through a four-port vertex, applicable
 to every child potential. Transit and bypass routes can have different
 terminal rewards. -/
-namespace Karzanov.DoubleClique.Island.CenterSplit
+namespace Multiflow.DoubleClique.Island.CenterSplit
 noncomputable section
 open scoped Classical
 open SplitMetric
-open Karzanov.SplitLoss.Physical (left right)
+open Multiflow.SplitLoss.Physical (left right)
 variable {n m : ℕ} {G : Network n m}
 
 abbrev Ticket (n m : ℕ) := Fin 6 × (Site n m × Site n m)
@@ -114,4 +114,4 @@ theorem invoice_exists (P : Ports G)
         linarith only [pay f pin]
 
 end
-end Karzanov.DoubleClique.Island.CenterSplit
+end Multiflow.DoubleClique.Island.CenterSplit

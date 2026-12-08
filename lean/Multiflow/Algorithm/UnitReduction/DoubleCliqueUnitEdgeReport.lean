@@ -5,7 +5,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueOriginalBackend
 /-! Transfer an accepted local primal-dual report through unit edge
 compaction. Live prices and ordered physical paths are copied verbatim.
 Each zero-capacity slot gets price twice the existing denominator. -/
-namespace Karzanov.DoubleClique.Island.Frozen.UnitEdgeReport
+namespace Multiflow.DoubleClique.Island.Frozen.UnitEdgeReport
 open UnitCopyRead GeneratorAssembly RawPaths OutputCheck
 open private ids parent_eq table readParent from Multiflow.Complexity.Arithmetic.DoubleCliqueUnitCopyRead
 open private parsed_positive from Multiflow.Algorithm.Recursion.DoubleCliqueOriginalBackend
@@ -194,4 +194,4 @@ theorem recover_counts (unit : ∀ e,c e≤1) (r : LocalReports.Checked (graph G
   rw [parse_of_render _ (merged_positive G c r)]
   rfl
 
-end Karzanov.DoubleClique.Island.Frozen.UnitEdgeReport
+end Multiflow.DoubleClique.Island.Frozen.UnitEdgeReport

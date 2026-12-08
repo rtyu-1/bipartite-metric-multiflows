@@ -3,7 +3,7 @@ import Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorChannels
 
 /-! The aggregated rational channel flow of the original generator tails
 satisfies both marginals in the full-lane cancellation bound. -/
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 open StockLanes StockLaneOrigins GeneratorAssembly SparseTurns SparseTurns.SwitchGraph
 open private owner_port from Multiflow.Optimization.Pricing.DoubleCliqueOptimizedSize
 variable {n m : ℕ} (G : Network n m)
@@ -94,4 +94,4 @@ theorem piece_reduced_count {l : Fin G.nE → ℝ} (g : GeneratorCore.Piece G l)
     (OptimizedPricing.SparseNewton.fixed G) (by intro v; simp [OptimizedPricing.SparseNewton.fixed]) keep
   exact h.trans ((Nat.add_le_add_left size _).trans_eq (by ring))
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

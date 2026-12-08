@@ -3,7 +3,7 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueCompressedEmptyRates
 
 /-! Uniform root coefficients for both the terminal leaf and the two
 rich bridge shores. Only the logarithmic factor uses the root size. -/
-namespace Karzanov.DoubleClique.Island.RoundedLeafWork
+namespace Multiflow.DoubleClique.Island.RoundedLeafWork
 open BridgeTreeCredit MixedTreeCredit CompressedEmpty
 
 def queryCoefficient := (100000000128*2048)*1200^2*35*(1+Nat.clog 2 1200)^6
@@ -64,9 +64,9 @@ theorem total_leaf {b B ops : ℕ} (fits : b+1≤B)
   have k : 1+640*leafScope b≤768001*(b+1) := by unfold leafScope;omega
   exact h.trans ((Nat.mul_le_mul k (query_rate fits)).trans_eq (by unfold leafCoefficient;ring))
 
-end Karzanov.DoubleClique.Island.RoundedLeafWork
+end Multiflow.DoubleClique.Island.RoundedLeafWork
 
-namespace Karzanov.DoubleClique.Island.MixedTreeCredit
+namespace Multiflow.DoubleClique.Island.MixedTreeCredit
 
 def roundedRichCoefficient := RoundedRichBridge.rateConstant*(1+Nat.clog 2 564)^6
 
@@ -78,4 +78,4 @@ theorem roundedRichFactor_at {b B : ℕ} (size : b+1≤B) :
   apply (Nat.mul_le_mul_left RoundedRichBridge.rateConstant (Nat.pow_le_pow_left h 6)).trans_eq
   rw [mul_pow, Nat.mul_assoc RoundedRichBridge.rateConstant]
 
-end Karzanov.DoubleClique.Island.MixedTreeCredit
+end Multiflow.DoubleClique.Island.MixedTreeCredit

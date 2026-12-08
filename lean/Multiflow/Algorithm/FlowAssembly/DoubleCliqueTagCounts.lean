@@ -3,7 +3,7 @@ import Mathlib.Data.List.Count
 import Mathlib.Data.List.Nodup
 
 /-! Edge multiplicities under cutting and tagging a simple supply path. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 private theorem disjoint_ids {k : ℕ} (j : Fin k) (i : Fin 4) :
     j.castAdd 4 ≠ i.natAdd k := by
@@ -81,4 +81,4 @@ theorem tagUncut_counts {k : ℕ} (old : List (Fin k)) (e : Fin k) (us : List (F
     have bound := sub.count_le (i.natAdd k)
     simpa only [count_tag_on_old, Nat.le_zero] using bound
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

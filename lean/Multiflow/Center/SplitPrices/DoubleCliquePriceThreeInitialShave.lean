@@ -4,9 +4,9 @@ import Multiflow.Center.SplitPrices.DoubleCliquePriceThreeUnownedSides
 five sixths. A critical row with a three-price side cannot have both
 other ordinary ports priced at least two: the heavy side needs two
 distinct positive turns. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 noncomputable section
 open scoped Classical
 open CenterSplit Finset ShavingRegion PriceFour
@@ -171,4 +171,4 @@ theorem unowned_initial (dual : ∀ H : Network n m, PinnedDuality H) (D : FourF
     ((price_arm D f i).trans pair.price_three) zero⟩
 
 end
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

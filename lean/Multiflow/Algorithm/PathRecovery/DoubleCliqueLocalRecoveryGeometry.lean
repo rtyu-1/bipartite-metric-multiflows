@@ -4,7 +4,7 @@ import Multiflow.Existence.Reassembly.DoubleCliquePortGeometryRecovery
 
 /-! Realize a matched inward sleeve directly from the root roles of its
 two indexed arms. Its height drop follows from the aggregate cut geometry. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery
+namespace Multiflow.DoubleClique.CutParity.Recovery
 open Island Island.PortGeometry Sewing
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {I : Type}
   (base : I → Fin G.nV) (seg : (i : I) → Segment G (zeroComponent G c (base i)))
@@ -142,4 +142,4 @@ def centerWalk {S : MatchedBanks G I} {i j : I} {L : ℕ} (M : Middle S L i j) :
   | neutral v p q half hl hr whole =>
     exact ⟨p.append q.reverse,by rw [Walk.price_append,Walk.price_reverse]; omega⟩
 
-end Karzanov.DoubleClique.CutParity.Recovery
+end Multiflow.DoubleClique.CutParity.Recovery

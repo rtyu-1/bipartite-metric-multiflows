@@ -4,10 +4,10 @@ import Multiflow.Optimization.ConjugateGradient.AlgorithmArithmeticSparseNewton
 /-! The actual sparse rows and a metered exact rational Newton solve for the
 binary-coordinate pricing LP. Terminal potentials are constants in the edge
 rows. Unused terminal slots are retained in the box to keep indexing simple. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.SparseNewton
+namespace Multiflow.DoubleClique.OptimizedPricing.SparseNewton
 
-open Karzanov.AlgorithmArithmeticSparse
-open Karzanov.AlgorithmArithmeticCG (SPD coordinates)
+open Multiflow.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticCG (SPD coordinates)
 variable {n m : ℕ}
 
 def k (n m : ℕ) := 1 + ((n.log2+1)+(m.log2+1))
@@ -316,4 +316,4 @@ theorem solve_quadratic (G : Network n m) (x rhs : Vec (dim G)) :
   change _ ≤ 64*b^2
   nlinarith only [bd,br,cross,b2,op]
 
-end Karzanov.DoubleClique.OptimizedPricing.SparseNewton
+end Multiflow.DoubleClique.OptimizedPricing.SparseNewton

@@ -7,8 +7,8 @@ import Mathlib.Data.Matrix.Rank
 /-! Serialize an independent physical basis using integer cofactors computed
 from the support alone. Original capacities are used only in integer
 matrix-vector products and the pinned objective. -/
-namespace Karzanov.DoubleClique.GramAnswer
-open Matrix Karzanov.AlgorithmArithmeticCG Karzanov.AlgorithmArithmetic
+namespace Multiflow.DoubleClique.GramAnswer
+open Matrix Multiflow.AlgorithmArithmeticCG Multiflow.AlgorithmArithmetic
 open CapacityRays TightBasisSolve Island Island.EdgePriceQuery GeneratorAssembly
 variable {E r n m : ℕ} {G : Network n m}
 
@@ -49,7 +49,7 @@ private theorem gram_spd (A : IMat E r) (ind : LinearIndependent ℚ (A.map f).c
       (Ne.symm (mt (norm_zero _).mp ne))
 
 private def unitSolve (H : IMat r r) (j : Fin r) :=
-  Karzanov.AlgorithmArithmeticCG.solve (multiply H) (Vector.ofFn (Pi.single j 1))
+  Multiflow.AlgorithmArithmeticCG.solve (multiply H) (Vector.ofFn (Pi.single j 1))
 
 private theorem unit_exact (H : IMat r r) (pd : SPD ((H.map f).mulVecLin)) (j : Fin r) :
     (H.map f).mulVec (coordinates (unitSolve H j).value) = Pi.single j 1 := by
@@ -345,4 +345,4 @@ theorem certified_work {rs : List (Ray G)} {c : Fin G.nE → ℕ} (s : Solution 
   change reduced.ops+(answerWithWork _ _ _).ops ≤ _
   nlinarith only [pivot,output,Nat.zero_le G.nE,Nat.zero_le (G.nE^2),Nat.zero_le (G.nE^3)]
 
-end Karzanov.DoubleClique.GramAnswer
+end Multiflow.DoubleClique.GramAnswer

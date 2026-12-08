@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Certificates.AlgorithmBase
 /-! Realization of the terminal-spoke path coordinates as simple paths in
 the actual five-terminal multigraph. The projection retains every old
 edge identity, including parallel copies. -/
-namespace Karzanov.AlgorithmBase
+namespace Multiflow.AlgorithmBase
 open Gamma
 variable {G : Instance}
 
@@ -79,4 +79,4 @@ theorem physical_uses_spoke (Q : Query G) (r : FreeRoute G) (b : Bool) (i : Fin 
   simp [physicalSteps,oldStep,List.map_map,Function.comp_def,hits]
   tauto
 
-end Karzanov.AlgorithmBase
+end Multiflow.AlgorithmBase

@@ -4,7 +4,7 @@ import Mathlib.Data.Finset.Sort
 /-! Sparse matrix of the single cover query, in the same signed-row format
 as the pricing solver. The new variable is yₑ = zₑ/(2k), so its coupling
 row has coefficients +1 and -1 even when the candidate set is large. -/
-namespace Karzanov.DoubleClique.ConstantCover
+namespace Multiflow.DoubleClique.ConstantCover
 open Island Island.EdgePriceQuery Island.BatchPriceQuery OptimizedPricing
 open AlgorithmArithmeticSparse OptimizedPricing.SparseNewton OptimizedPricing.SparseValue
 variable {n m : ℕ} {G : Network n m}
@@ -210,4 +210,4 @@ theorem matrixStart_slack (U : Finset (Fin G.nE)) (r : Constraint (Width G U)) (
     · linarith
     · linarith
 
-end Karzanov.DoubleClique.ConstantCover
+end Multiflow.DoubleClique.ConstantCover

@@ -5,7 +5,7 @@ import Multiflow.Center.Configuration.DoubleCliqueCenterEntrancesTotal
 /-! Sum the corrected physical slot and branch charges once per native
 stock record. The resulting edge measures give the original capacity and
 the red sleeve share. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island RealSewing
 open scoped Classical
 set_option maxHeartbeats 700000
@@ -161,4 +161,4 @@ theorem records_copy (k : Key (G := G) sleeve)
   by_cases h : P.first.key = k.val <;> by_cases j : P.last.key = k.val <;>
     simp [h,j,beq_iff_eq] <;> ring
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

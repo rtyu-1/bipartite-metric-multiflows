@@ -3,12 +3,12 @@ import Multiflow.Optimization.Rounding.DoubleCliqueCachedRepairProjection
 /-! A signed dyadic grid for the compact phase. The same descending powers
 of two serve every coordinate at every iteration. The implementation uses
 rational field operations and comparisons to round within the affine box. -/
-namespace Karzanov.DoubleClique.RepairComparisonGrid
+namespace Multiflow.DoubleClique.RepairComparisonGrid
 
-open Matrix Finset Karzanov.AlgorithmArithmeticCG
-open Karzanov.AlgorithmArithmetic InitialCentral
+open Matrix Finset Multiflow.AlgorithmArithmeticCG
+open Multiflow.AlgorithmArithmetic InitialCentral
 open InitialBox.Projection (Table independent tableProduct)
-open Karzanov.AlgorithmArithmeticSparse.Newton.Schedule (rate steps)
+open Multiflow.AlgorithmArithmeticSparse.Newton.Schedule (rate steps)
 open private powers powers_val descend descend_spec from Multiflow.Optimization.Pricing.DoubleCliqueRawStepWork
 open private advanceSparse advance_value advance_cost from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialSparsePhaseOne
 open private swapped swapped_near extended_independent from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialPhaseOne
@@ -316,4 +316,4 @@ theorem repairAuxiliary_eq {E d : ℕ} (cells : SparseNewton.Entries E d) :
   unfold repairAuxiliary RoundedRepairPhase.repairAuxiliary
   apply feasibleAnswer_eq
 
-end Karzanov.DoubleClique.RepairComparisonGrid
+end Multiflow.DoubleClique.RepairComparisonGrid

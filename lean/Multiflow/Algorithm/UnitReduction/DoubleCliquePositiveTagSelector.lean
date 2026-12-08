@@ -4,7 +4,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueForkTagPhases
 /-! Feed successful physical positive-edge tests directly to the persistent
 fork loop. The selected label and color are saved in the tag, so producing
 its certificate does not repeat either bounded solve. -/
-namespace Karzanov.DoubleClique.Island.PositiveTagSelector
+namespace Multiflow.DoubleClique.Island.PositiveTagSelector
 open EdgePriceQuery PositiveEdgeStep PositiveSweepWork OptimizedPricing
 open ForkTagPhases PersistentForkLoop PureTagResume AlgorithmArithmeticSparse
 open private labelsReport labels_cost allowance_mono attempt attempt_value attempt_work
@@ -372,4 +372,4 @@ theorem frozen_leaf (hn : 2≤n) (hm : 2≤m) (G : Network n m) (c : Fin G.nE→
   intro normal core
   exact frozen_of_miss hn hm _ normal core (run_spec hn hm G c unit).1
 
-end Karzanov.DoubleClique.Island.PositiveTagSelector
+end Multiflow.DoubleClique.Island.PositiveTagSelector

@@ -4,9 +4,9 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorGate
 /-! Apply the four-trial certificate to actual minimum exterior extensions.
 The two physical assertions about price three at doubled slack two are the
 only additional hypotheses in the elimination of exterior price minus five. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open CutParity SingleArm
 open private price_arm from Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourMatching
 open private other port_inj filled from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorGate
@@ -83,4 +83,4 @@ theorem SingleArm.seed_floor_four (S : SingleArm D s) (dual : ∀ H : Network n 
   rw [chord_cyclic] at three
   exact ThreeScan.four_trials s _ _ _ three (trial _) (trial _) (trial _) (trial _) (trial _)
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

@@ -20,7 +20,7 @@ Routing an entire specified class optimum forward, constructing the full-chain
 shortcuts from a raw input, and the recursive arithmetic bound are separate
 obligations. -/
 
-namespace Karzanov.DoubleClique.SparseTurns
+namespace Multiflow.DoubleClique.SparseTurns
 
 structure Lot (α : Type u) where
   port : α
@@ -662,7 +662,7 @@ private theorem segment_id (p : Port G) (z)
     change (internalEdges G rows)[i.val] = z at mem
     simp [network,old,sub,mem]
 
-open Karzanov.DegreeFour (Reach)
+open Multiflow.DegreeFour (Reach)
 
 private theorem visit_reach (p : Port G) (v : Vertex G rows) (hit : v ∈ wire G rows p) :
     Reach (network G rows).edge (fun e => segmentOwner G rows e = some p)
@@ -837,4 +837,4 @@ theorem padded_size :
 
 end SwitchGraph
 
-end Karzanov.DoubleClique.SparseTurns
+end Multiflow.DoubleClique.SparseTurns

@@ -3,8 +3,8 @@ import Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionDyadi
 /-! Store products of every slope with the dyadic block length, and the
 current left endpoint modulo the quotient order. Moving to the right
 half and doubling a block require at most one carry per slope. -/
-namespace Karzanov.Algorithm.ArithmeticDivision.DyadicCache
-open Karzanov.AlgorithmArithmeticCG (Work)
+namespace Multiflow.Algorithm.ArithmeticDivision.DyadicCache
+open Multiflow.AlgorithmArithmeticCG (Work)
 variable {p q : ℕ}
 
 private def add (q x y : ℕ) : ℕ × ℕ :=
@@ -63,4 +63,4 @@ def shift {a : Fin p → ℕ} {lo n : ℕ} (o : Origin a q lo) (c : Products a q
   · intro i
     simpa [v] using (add_spec (o.small i) (c.small i)).2
 
-end Karzanov.Algorithm.ArithmeticDivision.DyadicCache
+end Multiflow.Algorithm.ArithmeticDivision.DyadicCache

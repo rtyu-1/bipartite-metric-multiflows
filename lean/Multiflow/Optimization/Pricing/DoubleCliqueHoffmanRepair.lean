@@ -4,7 +4,7 @@ import Mathlib.Algebra.Order.Field.Basic
 /-! A bounded correction to a signed feasible point. In a fixed orthant,
 peel normalized basic nullvectors, clipping each coefficient at a threshold
 set by an integer minor bound. No assumption of full row rank is required. -/
-namespace Karzanov.DoubleClique.HoffmanRepair
+namespace Multiflow.DoubleClique.HoffmanRepair
 open Finset
 variable {E d : ℕ}
 
@@ -292,4 +292,4 @@ theorem unit_box (A : Matrix (Fin E) (Fin d) ℤ) (M : ℕ) (one : 1 ≤ M)
     rw [zero,zero_mul]
   · exact div_le_div_of_nonneg_right (by linarith only [valid i hi]) scale.le
 
-end Karzanov.DoubleClique.HoffmanRepair
+end Multiflow.DoubleClique.HoffmanRepair

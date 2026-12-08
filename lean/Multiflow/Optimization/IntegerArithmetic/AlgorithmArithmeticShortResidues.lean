@@ -3,7 +3,7 @@ import Multiflow.Optimization.SupportReduction.AlgorithmArithmeticConePivot
 /-! Short quotient representatives under a containing-cone ray exchange.
 The nonpivot division is exact in the field. Only the final canonical
 reduction uses Euclidean division, on inputs bounded by the old index. -/
-namespace Karzanov.Algorithm.ArithmeticCone.ShortResidues
+namespace Multiflow.Algorithm.ArithmeticCone.ShortResidues
 open Matrix Finset ArithmeticDivision
 open private restore restore_work from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionSigned
 variable {m : ℕ}
@@ -359,4 +359,4 @@ theorem adjoin_eq (B : Mat m) (H : AddSubgroup (IV m)) (contains : ∀ k, B *ᵥ
     rw [show x-B *ᵥ k=y by rw [←eq,add_sub_cancel_right]] at h
     exact h
 
-end Karzanov.Algorithm.ArithmeticCone.ShortResidues
+end Multiflow.Algorithm.ArithmeticCone.ShortResidues

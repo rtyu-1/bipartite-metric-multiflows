@@ -5,7 +5,7 @@ import Multiflow.Complexity.Recursion.DoubleCliquePersistentCost
 The query representation keeps the parent vertex IDs, so a cache can keep
 the same keys. Only the four neighbors of the edited vertex may need to
 be tested again. -/
-namespace Karzanov.DoubleClique.Island.PersistentScan
+namespace Multiflow.DoubleClique.Island.PersistentScan
 open EdgePriceQuery ForkValueScan
 
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v w : Fin G.nV}
@@ -382,4 +382,4 @@ theorem compact_schedule_edit (P : FourFork G c v) (pending : Finset (Fin G.nV))
   rw [Nat.add_sub_of_le bound] at relaxed
   exact Schedule.edit (compact_liveSize_split P) charge relaxed
 
-end Karzanov.DoubleClique.Island.PersistentScan
+end Multiflow.DoubleClique.Island.PersistentScan

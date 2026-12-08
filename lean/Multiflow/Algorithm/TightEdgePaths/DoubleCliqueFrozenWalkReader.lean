@@ -4,12 +4,12 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenRawPorts
 /-! Decode actual local path copy IDs once. Internal paid stubs are
 removed from each local fragment and inserted exactly once by its seam.
 A checked diagram can then be traversed from any private terminal arm. -/
-namespace Karzanov.DoubleClique.RawPaths
+namespace Multiflow.DoubleClique.RawPaths
 open private trace from Multiflow.Optimization.SupportReduction.DoubleCliqueRawPaths
 private abbrev traceIds {n m : ℕ} (G : Network n m) (u : Fin G.nV) (ids : List ℕ) := trace G u ids
-end Karzanov.DoubleClique.RawPaths
+end Multiflow.DoubleClique.RawPaths
 
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
 
 open Sewing
 open private trace trace_walk terminalAt terminalAt_root Trace.finish Trace.steps Trace.walks Trace.numbers from Multiflow.Optimization.SupportReduction.DoubleCliqueRawPaths
@@ -245,4 +245,4 @@ theorem run_spec {p : End a} {row : RawPaths.Record} (read : A.run p = some row)
       exact ⟨ok,free,r,hs,ht,sub,j.distinct,j.atMost,eq ▸ RawPaths.parse_singleton_render r 1 (by decide)⟩
 
 end Input
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

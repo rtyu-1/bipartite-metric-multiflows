@@ -3,7 +3,7 @@ import Multiflow.Model.Duality.RationalFourierMotzkin
 /-! Exact rational optimization with Fourier–Motzkin elimination. Retain
 the objective coordinate until the last projection, choose the tightest
 upper bound, and back-substitute to recover an optimal point. -/
-namespace Karzanov.RationalFourierMotzkin
+namespace Multiflow.RationalFourierMotzkin
 open private project restore upper tail cut valid_project valid_restore
   from Multiflow.Model.Duality.RationalFourierMotzkin
 
@@ -108,4 +108,4 @@ def maximizeLast {d : ℕ} (rs : List (Row (d+1)))
   let answer := maximizeStored rs point bounded
   ⟨readVec answer.val,answer.property⟩
 
-end Karzanov.RationalFourierMotzkin
+end Multiflow.RationalFourierMotzkin

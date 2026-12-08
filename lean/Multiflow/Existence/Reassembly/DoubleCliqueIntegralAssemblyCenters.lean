@@ -4,7 +4,7 @@ import Multiflow.Center.Configuration.DoubleCliqueCenterEntrances
 /-! Center pieces have mass zero or one half when the local records are
 unit packets and matched by a bijection on every physical sleeve. This
 includes the two independently matched ends of a neutral record. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 
 open Island
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} (D : LocalStocks G c)
@@ -49,4 +49,4 @@ theorem atomic_centerGrid (z : D.CenterSlot classify) : HalfGridWeight (D.center
   · exact ⟨0,by rw [h]; norm_num⟩
   · exact ⟨1,by rw [h]; norm_num⟩
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

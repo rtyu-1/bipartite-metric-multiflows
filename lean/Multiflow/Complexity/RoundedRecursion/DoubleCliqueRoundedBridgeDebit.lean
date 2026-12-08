@@ -5,7 +5,7 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedRichDebit
 /-! Charge the four outcomes of the measured rounded bridge to the physical
 shore scores. Repeated small callbacks and a single large callback retain
 their own path-read costs. The rich solve and gate prices use rounded work. -/
-namespace Karzanov.DoubleClique.Island.MixedTreeCredit
+namespace Multiflow.DoubleClique.Island.MixedTreeCredit
 open AlgorithmArithmeticSparse BridgeTreeCredit BridgeMassOrder BridgeRepair BridgeRouting BridgePacketRead
 open private bank_four other_side smallLimit largeLimit small_limit limits from Multiflow.Complexity.Recursion.DoubleCliqueWarmBridgeDebit
 variable {n m : ℕ} {G : Network n m}
@@ -80,4 +80,4 @@ theorem rounded_measured_price (hn : 2≤n) (hm : 2≤m) (c : Fin G.nE→ℕ) (n
     measured.trans_eq (by unfold roundedBridgeOverhead; ac_rfl)
   exact actual.trans numeric.2.2
 
-end Karzanov.DoubleClique.Island.MixedTreeCredit
+end Multiflow.DoubleClique.Island.MixedTreeCredit

@@ -4,7 +4,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueWarmBatchGrid
 and the archived batch selector. The leaf receives a concrete noncore pin
 or a certificate for every positive ordinary slot. Both kinds of reversible
 edit are unwound on the same recursion that counts their queries. -/
-namespace Karzanov.DoubleClique.Island.FrozenBatchGrid
+namespace Multiflow.DoubleClique.Island.FrozenBatchGrid
 open GeneratorAssembly FrozenEdgeArchive FrozenBatchSelector FrozenBatchPhase ForkGridPhase
 open PersistentForkLoop ForkValueScan ForkPhaseWork ForkTagPhases OptimizedPricing EdgePriceQuery
 variable {n m k : ℕ}
@@ -92,4 +92,4 @@ theorem solveAtValue_work (hn : 2≤n) (hm : 2≤m) (hk : 0<k) (leaf : Leaf hn h
     (t.selector.trans (Nat.add_le_add (Nat.mul_le_mul_right _ scans) (Nat.mul_le_mul_right _ phases))),
     Nat.add_le_add t.reads t.tagReads⟩
 
-end Karzanov.DoubleClique.Island.FrozenBatchGrid
+end Multiflow.DoubleClique.Island.FrozenBatchGrid

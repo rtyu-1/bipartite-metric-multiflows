@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Certificates.AlgorithmCertificateDual
 
 /-! Certificate interface shared by the initial physical LP decoder and
 the original-graph Model I construction. -/
-namespace Karzanov.AlgorithmArithmetic.ModelI
+namespace Multiflow.AlgorithmArithmetic.ModelI
 open AlgorithmArithmetic.Residue AlgorithmFlow
 
 inductive BasicAnswer (G : Instance) where
@@ -11,4 +11,4 @@ inductive BasicAnswer (G : Instance) where
       (den : point.denominator=basis.matrix.det.natAbs) (inverse : StoredAdjugate basis)
   | infeasible (dual : AlgorithmCertificate.Dual G) (valid : AlgorithmCertificate.checkDual G dual=true)
 
-end Karzanov.AlgorithmArithmetic.ModelI
+end Multiflow.AlgorithmArithmetic.ModelI

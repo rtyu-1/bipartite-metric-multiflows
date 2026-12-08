@@ -3,7 +3,7 @@ import Multiflow.Optimization.Pricing.AlgorithmArithmeticAuxiliary
 /-! Switch from the cooled auxiliary objective to the true objective in
 one physical Newton step. The coordinate-box constraints supply a uniform
 bound on the dual Hessian norm of the perturbation. -/
-namespace Karzanov.AlgorithmArithmeticSparse.Newton.Schedule
+namespace Multiflow.AlgorithmArithmeticSparse.Newton.Schedule
 
 def squared (x : Vec d) := pairing x x
 
@@ -179,4 +179,4 @@ theorem exact_price_ops (G : Instance) (c : Fin G.nE→ℚ) :
   rw [auxiliary_ops,Nat.add_mul]
   omega
 
-end Karzanov.AlgorithmArithmeticSparse.Newton.Schedule
+end Multiflow.AlgorithmArithmeticSparse.Newton.Schedule

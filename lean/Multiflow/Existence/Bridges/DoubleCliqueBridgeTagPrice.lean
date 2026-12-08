@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeGateColor
 /-! A unit terminal arm pointing to a non-tight natural label adds one
 unit to the minimum on that bank. The integer all-center gap pays for
 midpoint labels, and Euler parity handles equality with the chosen root. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open private skipEdge price_skip from Multiflow.Center.Matchings.DoubleCliqueCenterTopologyLeafPins
@@ -113,4 +113,4 @@ theorem UniqueCenterFailure.bridge_two_fees (dual : PinnedDuality B.G) (e : Fin 
   linarith
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

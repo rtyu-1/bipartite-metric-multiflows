@@ -4,7 +4,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueForkCountRead
 
 /-! (pull b far Q localCap) fork off a shore gate uses four original edge slots. Its two new
 chords commute with the single gate tag, including their pinned prices. -/
-namespace Karzanov.DoubleClique.Island.BridgeTagForkPrice
+namespace Multiflow.DoubleClique.Island.BridgeTagForkPrice
 open ForkValueScan EdgePriceQuery OptimizedPricing
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE→ℕ} {v w : Fin G.nV} {t : Terminal n m}
 variable (b : Fin G.nE→ℕ)
@@ -99,4 +99,4 @@ theorem value_eq (hn : 0<n) (hm : 0<m) :
   exact le_antisymm (lo.trans_eq (bill_eq b far Q localCap g))
     (hi.trans_eq (bill_eq b far Q localCap f).symm)
 
-end Karzanov.DoubleClique.Island.BridgeTagForkPrice
+end Multiflow.DoubleClique.Island.BridgeTagForkPrice

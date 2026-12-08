@@ -2,7 +2,7 @@ import Multiflow.Existence.Reassembly.DoubleCliqueSewnStock
 import Multiflow.Existence.Reassembly.DoubleCliqueSewingCounts
 
 /-! Optimality from the edge budgets of individual matched pieces. -/
-namespace Karzanov.DoubleClique.Sewing
+namespace Multiflow.DoubleClique.Sewing
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -76,4 +76,4 @@ theorem gridOpt_of_matchedBanks {I : Type} [Fintype I] [DecidableEq I] {d k N : 
     have hzero : S.length e = 0 := by omega
     simp [hzero] at he
 
-end Karzanov.DoubleClique.Sewing
+end Multiflow.DoubleClique.Sewing

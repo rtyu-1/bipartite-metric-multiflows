@@ -3,8 +3,8 @@ import Mathlib.Data.Rat.Lemmas
 import Mathlib.Data.Nat.Size
 
 /-! Bit growth of the objective parameter during the two exact sparse Newton phases. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier.Schedule
-open Karzanov.AlgorithmArithmeticSparse
+namespace Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier.Schedule
+open Multiflow.AlgorithmArithmeticSparse
 open Newton.Schedule (Phase State block block_pos rate change factor)
 
 /-- Reducing an integral fraction never increases either stored magnitude. -/
@@ -136,4 +136,4 @@ theorem pricePhase_prefix_objective_bits {p q : ℕ} (G : Network p q)
   exact h.trans (Nat.add_le_add_right (Nat.add_le_add
     (Nat.mul_le_mul_right _ hi) (coordinateBits_mul t₀ c[j.val])) _)
 
-end Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier.Schedule
+end Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier.Schedule

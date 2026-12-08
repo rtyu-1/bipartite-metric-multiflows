@@ -4,9 +4,9 @@ import Multiflow.Optimization.Pricing.DoubleCliqueSparseInitialization
 The rounding error is measured by the sum of the squared relative changes in
 the slacks at the unrounded point. -/
 
-namespace Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier
+namespace Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier
 
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 
 variable {n m : ℕ}
 
@@ -179,4 +179,4 @@ theorem rounded_recenter_scaled (G : Network n m) {x q p : Vec (dim G)}
     linarith only [old, close, change_bound G inter q p]
   exact rounded_newton_step G inter p temp e
 
-end Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier
+end Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier

@@ -5,7 +5,7 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueTagTransport
 /-! Round the two colors separately when a real saturated stock fits an
 integer partition of the physical edges. Doubling makes each restricted
 network inner Eulerian, including shores with an odd boundary vertex. -/
-namespace Karzanov.DoubleClique.Pooling
+namespace Multiflow.DoubleClique.Pooling
 open Island
 noncomputable section
 open scoped Classical
@@ -86,4 +86,4 @@ theorem half_of_color_partition (red : EulerBound 2 m 1) (blue : EulerBound 2 n 
     exact (List.mem_append.mp ha).elim (rg _) (tg _)
 
 end
-end Karzanov.DoubleClique.Pooling
+end Multiflow.DoubleClique.Pooling

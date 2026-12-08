@@ -5,9 +5,9 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueTagCut
 and reset to center on the other. Two distinct same-color tight gate
 pins then confine all actual terminal arms of that shore to their metric
 interval, even when the bridge is far from every true terminal. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open private shorePin glue_labels from Multiflow.Center.Matchings.DoubleCliqueCenterTopologyBridge
@@ -148,4 +148,4 @@ theorem CenterCase.bridge_root_interval (dual : PinnedDuality B.G)
     x xs walk clean ox j r ne jr
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

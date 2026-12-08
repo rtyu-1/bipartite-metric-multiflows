@@ -4,12 +4,12 @@ import Multiflow.Complexity.Rounding.DoubleCliqueRepairInputRegisters
 primal displacement before adding the base point. On the dual side it adds
 the projected displacement directly. Follow both calculations through the
 coordinates stored for the next iteration. -/
-namespace Karzanov.DoubleClique.RepairResetWrites
+namespace Multiflow.DoubleClique.RepairResetWrites
 
-open Karzanov.AlgorithmArithmetic.InitialCentral
-open Karzanov.AlgorithmArithmetic.InitialBox.Projection (Table tableProduct)
-open Karzanov.AlgorithmArithmeticCG (Fits coordinates)
-open Karzanov.AlgorithmArithmeticSparse.Newton.Schedule (rate steps)
+open Multiflow.AlgorithmArithmetic.InitialCentral
+open Multiflow.AlgorithmArithmetic.InitialBox.Projection (Table tableProduct)
+open Multiflow.AlgorithmArithmeticCG (Fits coordinates)
+open Multiflow.AlgorithmArithmeticSparse.Newton.Schedule (rate steps)
 open RepairComparisonGrid (Grid setup runWith)
 open RepairComparisonGridBits (gridVector cellBits ResetTrace)
 open RepairNewtonBits RepairInputRegisters RepairExecutionWork CompactTightSystem
@@ -133,4 +133,4 @@ theorem both :
   rw [Nat.mul_assoc]
   exact ⟨of_registers (h hn hm c).1,of_registers (h hn hm c).2⟩
 
-end Karzanov.DoubleClique.RepairResetWrites
+end Multiflow.DoubleClique.RepairResetWrites

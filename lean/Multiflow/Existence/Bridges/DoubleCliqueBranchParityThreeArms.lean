@@ -3,7 +3,7 @@ import Multiflow.Existence.Bridges.DoubleCliqueBranchParitySameRoot
 /-! Send a half along each of two disjoint ordinary paths from a single
 arm to two distinct donor arms. The two donor arms also turn locally by
 one half. These three paths saturate all three terminal arms. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open CutParity TerminalArmEdge
@@ -100,4 +100,4 @@ theorem stock (xs ys : PhysicalSteps G)
 
 end ArmDonation
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

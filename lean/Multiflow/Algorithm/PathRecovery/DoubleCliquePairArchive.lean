@@ -5,7 +5,7 @@ import Multiflow.Center.TerminalArms.DoubleCliqueTwoArmSmooth
 /-! Pair suppression and loop stripping retain all old archive IDs. New
 chords remain unclassified and a removed old edge no longer needs a traffic
 certificate. -/
-namespace Karzanov.DoubleClique.Island.FrozenEdgeArchive.Archive
+namespace Multiflow.DoubleClique.Island.FrozenEdgeArchive.Archive
 open FrozenColorCache PairRowsRead EdgePriceQuery
 variable {n m r : ℕ} {G : Network n m} {c : Fin G.nE→ℕ}
 
@@ -37,4 +37,4 @@ def strip (a : Archive G c) (hn : 0<n) (hm : 0<m) : Archive G (TwoArmSmooth.stri
 
 @[simp] theorem strip_ids (a : Archive G c) (hn : 0<n) (hm : 0<m) : (a.strip hn hm).ids=a.ids := rfl
 
-end Karzanov.DoubleClique.Island.FrozenEdgeArchive.Archive
+end Multiflow.DoubleClique.Island.FrozenEdgeArchive.Archive

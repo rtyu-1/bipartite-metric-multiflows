@@ -5,7 +5,7 @@ import Mathlib.Tactic.NormNum
 to have even denominator. The isolated left terminal is vertex 3; the
 center is vertex 4. Every positive path joins two of the three right leaves. -/
 
-namespace Karzanov.DoubleClique.SmallStar
+namespace Multiflow.DoubleClique.SmallStar
 
 abbrev T := Terminal 1 3
 abbrev E := Fin 3
@@ -151,4 +151,4 @@ theorem general_lower {k : ℕ} (h : GeneralBound 1 3 k) : 2 ∣ k := by
   have hi : k * 3 = 2 * z := by exact_mod_cast hz
   omega
 
-end Karzanov.DoubleClique.SmallStar
+end Multiflow.DoubleClique.SmallStar

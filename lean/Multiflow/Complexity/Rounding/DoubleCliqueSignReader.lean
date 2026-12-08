@@ -3,7 +3,7 @@ import Multiflow.Optimization.FlowRecovery.DoubleCliqueSignProtection
 
 /-! A protected-first right inverse from two independent-column readers.
 The dense matrix in the certificate is never computed by the algorithm. -/
-namespace Karzanov.DoubleClique.SignReader
+namespace Multiflow.DoubleClique.SignReader
 open Matrix Finset KernelSnap AlgorithmArithmeticCG AlgorithmArithmetic.InitialBox
 open Physical.ProjectedBasis
 open private expand expand_at expand_off expand_apply from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialProjectedBasis
@@ -229,4 +229,4 @@ def build (C : ZMatrix E d) (I : Finset (Fin d)) (M : ℕ) (small : ∀ e j, |C 
     (small : ∀ e j, |C e j| ≤ M) (y : Fin E → ℚ) :
     (build C I M small).apply y = (readWork C I y).value := rfl
 
-end Karzanov.DoubleClique.SignReader
+end Multiflow.DoubleClique.SignReader

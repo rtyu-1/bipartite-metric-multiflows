@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueStrongOutputSize
 import Multiflow.Optimization.Rounding.DoubleCliqueGridReweight
 
 /-! Count the paths actually returned by the original-network grid fast path. -/
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 open Finset CompactTightSystem Island Island.EdgePriceQuery GeneratorAssembly
 open private positive from Multiflow.Optimization.SupportReduction.DoubleCliqueBasisAnswer
 open private get_table from Multiflow.Optimization.SupportReduction.DoubleCliqueCompactBasisRead
@@ -112,4 +112,4 @@ theorem GridReweight.attempt_length_of_hit {k : â„•} (hk : 0<k) (c : Fin G.nE â†
     apply Eq.trans _ readLen
     simpa [interpret] using congrArg List.length ((rows_spec hd hk r.value.val).1 qs h)
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

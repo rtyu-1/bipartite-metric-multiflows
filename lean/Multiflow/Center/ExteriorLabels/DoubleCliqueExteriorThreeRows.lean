@@ -4,7 +4,7 @@ import Multiflow.Model.Duality.DoubleCliquePinnedPadding
 /-! The four remaining choices at either port next to a price minus-four
 row have incompatible exterior bounds. Only the true root, its companion,
 and at most three opposite-side names are needed in either orientation. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice.JointCheck
+namespace Multiflow.DoubleClique.Island.ExteriorPrice.JointCheck
 open SingleArm SitePrice
 variable {n m : ℕ}
 
@@ -173,4 +173,4 @@ theorem incompatible_side_rows (hn : 3≤n) (hm : 3≤m) (s b c : Terminal n m)
       (.left b) (.right c) (.left b,.right c,.right c) Y Z
     exact mt map.mpr (reject_left_rows hn s c ne b Y' Z' side)
 
-end Karzanov.DoubleClique.Island.ExteriorPrice.JointCheck
+end Multiflow.DoubleClique.Island.ExteriorPrice.JointCheck

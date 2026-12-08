@@ -3,9 +3,9 @@ import Multiflow.Center.Configuration.DoubleCliqueArmedSplitConnection
 /-! If the four ports belong to separate ordinary exterior components,
 each component can be substituted on its own. The integral gap pays
 for its only arm at the recentered vertex. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.CenterSplit
+namespace Multiflow.DoubleClique.Island.CenterSplit
 noncomputable section
 open scoped Classical
 open Finset
@@ -133,5 +133,5 @@ theorem outside_ge_of_separate (B : CenterCase n m centerOrigin) {v : Fin B.G.nV
   exact (sub_nonneg.mp sum_nonneg').trans_eq (D.exterior_unchanged f .center)
 
 end
-end Karzanov.DoubleClique.Island.CenterSplit
+end Multiflow.DoubleClique.Island.CenterSplit
 

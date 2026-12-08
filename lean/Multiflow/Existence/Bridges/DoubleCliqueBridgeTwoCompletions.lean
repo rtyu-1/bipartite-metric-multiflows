@@ -3,7 +3,7 @@ import Multiflow.Existence.Bridges.DoubleCliqueBridgeShoreData
 
 /-! Choose the second tag root after observing the actual two tails of
 the first completion. This permits every cross-bank pairing of halves. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open BridgeSew
@@ -41,4 +41,4 @@ theorem UniqueCenterFailure.bridge_two_completions (red : EulerBound 2 m 1) (blu
   exact ⟨b,s,t,first,second,fun i j => (same i).symm ▸ second.far j⟩
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

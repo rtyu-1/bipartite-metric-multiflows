@@ -3,9 +3,9 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourRemote
 /-! Count the actual turns from price-four to zero-price legs on one
 common saturated stock. The half-loaded shaved edge can occur in the
 star; integrality of the port counts absorbs this half of a unit. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceFour
+namespace Multiflow.DoubleClique.Island.PriceFour
 noncomputable section
 open scoped Classical
 open Finset CenterSplit
@@ -126,4 +126,4 @@ theorem port_count (B : CenterCase n m centerOrigin) (f : Pinned B.G) {e : Fin B
     exact_mod_cast upper
 
 end
-end Karzanov.DoubleClique.Island.PriceFour
+end Multiflow.DoubleClique.Island.PriceFour

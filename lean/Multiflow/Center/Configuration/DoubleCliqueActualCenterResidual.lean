@@ -3,7 +3,7 @@ import Multiflow.Center.Configuration.DoubleCliquePositiveCenterFromScan
 
 /-! The physical center residual used by the bridgeless geometry, obtained
 from two concrete scan results and the certified LP values. -/
-namespace Karzanov.DoubleClique.Island.WeightedComponent
+namespace Multiflow.DoubleClique.Island.WeightedComponent
 open EdgePriceQuery PositiveEdgeStep NoSleeves CutParity
 variable {n m : ℕ} {G : Network n m}
 
@@ -73,4 +73,4 @@ theorem centerMissLoss (hit : run hn hm c normal loopless W = .center)
     (fun w hw => ⟨_, (PhysicalForks.scan_none W G c normal loopless).mp failed w hw⟩)
   exact P.every_split_unit_loss D dual conn miss
 
-end Karzanov.DoubleClique.Island.WeightedComponent
+end Multiflow.DoubleClique.Island.WeightedComponent

@@ -3,7 +3,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueForkQueries
 /-! Enumerate four incident edge records in their physical order at each
 ordinary vertex and test its three pairings. Zero records can remain in the
 input; the loopless hypothesis is needed only on live edges. -/
-namespace Karzanov.DoubleClique.Island.PhysicalForks
+namespace Multiflow.DoubleClique.Island.PhysicalForks
 open EdgePriceQuery ForkValueScan
 
 variable {n m : ℕ}
@@ -125,4 +125,4 @@ theorem scan_some {v i} (hit : scan W G c normal loopless = some (v,i)) :
     exact ⟨ord,found⟩
   · contradiction
 
-end Karzanov.DoubleClique.Island.PhysicalForks
+end Multiflow.DoubleClique.Island.PhysicalForks

@@ -22,7 +22,7 @@ import Multiflow.Optimization.SupportReduction.DoubleCliqueConeInputRegisters
 /-! Choose a polynomial before reading the capacities. The individual
 routines can use different precisions; the theorem bounds them all on
 the original input, including calls made after the capacities are doubled. -/
-namespace Karzanov.DoubleClique.RoundedRunBounds
+namespace Multiflow.DoubleClique.RoundedRunBounds
 open GeneratorRootBits RecursiveInputRegisters
 open InputPolynomial (input numdenWidth)
 variable {n m : ℕ} {G : Network n m}
@@ -260,4 +260,4 @@ theorem original :
     · exact vals.1
     · exact vals.2
 
-end Karzanov.DoubleClique.RoundedRunBounds
+end Multiflow.DoubleClique.RoundedRunBounds

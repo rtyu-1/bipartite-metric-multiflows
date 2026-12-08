@@ -2,7 +2,7 @@ import Multiflow.Center.Forks.DoubleCliqueNaturalForkUnitEnvelope
 import Multiflow.Center.Forks.DoubleCliqueNaturalForkUnitSlots
 
 /-! Finite verification of two port tolls on every normalized triple of ordered links. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 
 /-- At the two slots of pairing k, a normalized midpoint name is bounded by
 the corresponding slot index. -/
@@ -72,4 +72,4 @@ theorem unitPattern_cover (w : Fin 3 → UnitPattern) (valid : ∀ k, (w k).vali
   subst w
   exact inspect x y z valid norm
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

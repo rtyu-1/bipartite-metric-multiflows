@@ -3,7 +3,7 @@ import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedBinDifferential
 
 /-! Exact transport of the actual frozen-bin label and connected-component
 fees all the way through a warm frame. -/
-namespace Karzanov.DoubleClique.Island.RoundedRankedWarm
+namespace Multiflow.DoubleClique.Island.RoundedRankedWarm
 
 open AlgorithmArithmeticSparse GeneratorAssembly EdgePriceQuery OptimizedPricing PersistentForkLoop
 open FrozenEdgeArchive ForkGridPhase ForkValueScan LiveCore BridgeMassOrder ScopedFrozenBins
@@ -72,4 +72,4 @@ theorem surveyed_dispatch_exact (hn : 2≤n) (hm : 2≤m) (S : ℕ) (G : Network
     _ _ (markedFinish_transport (by omega) (by omega) G c leaves fee mark)
   exact ⟨rows,sites,stop,by simpa only [dispatchFee, Nat.add_assoc] using ops⟩
 
-end Karzanov.DoubleClique.Island.RoundedRankedWarm
+end Multiflow.DoubleClique.Island.RoundedRankedWarm

@@ -2,11 +2,11 @@ import Multiflow.Center.Configuration.DoubleCliqueCenterSplitInvoice
 
 /-! Aggregate all physical route invoices, with arbitrary endpoint labels
 and masses, into one simultaneous bound on the three child prices. -/
-namespace Karzanov.DoubleClique.Island.CenterSplit
+namespace Multiflow.DoubleClique.Island.CenterSplit
 noncomputable section
 open scoped Classical
 open SplitMetric
-open Karzanov.SplitLoss.Physical (left right)
+open Multiflow.SplitLoss.Physical (left right)
 open private weightedLength interchange from Multiflow.Model.Duality.DoubleCliquePrice
 variable {n m : ℕ} {G : Network n m}
 
@@ -67,7 +67,7 @@ private theorem flags (t : Option (Ticket n m)) (i : Fin 4) :
       decide +kernel
     exact h s i
 
-private def measured (F : Stock G) (pick : Route G → Option (Ticket n m)) : Karzanov.SplitLoss.Amount :=
+private def measured (F : Stock G) (pick : Route G → Option (Ticket n m)) : Multiflow.SplitLoss.Amount :=
   let w := fun k => bill F (fun p => flag k (pick p))
   ⟨w 0,w 1,w 2,w 3,w 4,w 5⟩
 
@@ -83,7 +83,7 @@ theorem load_flag (F : Stock G) (e : Fin G.nE) :
 private theorem measured_fits (port : Fin 4 → Fin G.nE) (F : Stock G) (pos : ∀ x ∈ F, 0 ≤ x.2)
     (u : ℝ) (ports : ∀ i, load F (port i) ≤ u)
     (pick : Route G → Option (Ticket n m)) (pick_ok : ∀ p i, Uses (pick p) i = true → p.uses (port i) = true) :
-    Karzanov.SplitLoss.Nonnegative (measured F pick) ∧ Karzanov.SplitLoss.Fits (measured F pick) u := by
+    Multiflow.SplitLoss.Nonnegative (measured F pick) ∧ Multiflow.SplitLoss.Fits (measured F pick) u := by
   let w := fun k => bill F (fun p => flag k (pick p))
   have nn (k) : 0 ≤ w k := by
     have bound := bill_mono pos (a := fun _ => 0) (b := fun p => flag k (pick p)) (fun p => by change 0 ≤ (if _ then 1 else 0 : ℝ); split <;> norm_num)
@@ -100,7 +100,7 @@ private theorem measured_fits (port : Fin 4 → Fin G.nE) (F : Stock G) (pos : �
   exact ⟨⟨nn 0,nn 1,nn 2,nn 3,nn 4,nn 5⟩,by_port 0,by_port 1,by_port 2,by_port 3⟩
 
 private theorem split_term (f g h : Labels n m) (F : Stock G) (pick : Route G → Option (Ticket n m))
-    (pos : ∀ x ∈ F, 0 ≤ x.2) (u : ℝ) (hn : Karzanov.SplitLoss.Nonnegative (measured F pick)) (fit : Karzanov.SplitLoss.Fits (measured F pick) u) :
+    (pos : ∀ x ∈ F, 0 ≤ x.2) (u : ℝ) (hn : Multiflow.SplitLoss.Nonnegative (measured F pick)) (fit : Multiflow.SplitLoss.Fits (measured F pick) u) :
     bill F (fun p => credit f (pick p) + credit g (pick p) + credit h (pick p)) ≤ u * limit f g h := by
   have maxPair (i j : Fin 4) : ∃ t, ∀ s, deficit f g h i j s ≤ deficit f g h i j t := by
     obtain ⟨t,_,hh⟩ := Finset.exists_max_image Finset.univ (deficit f g h i j) Finset.univ_nonempty
@@ -194,4 +194,4 @@ theorem raw_three_split_loss (P : Ports G) (c : Fin G.nE → ℕ)
   raw_three_split_real P (fun e => (c e : ℝ)) all inner F pos cap u ports f g h pf pg ph
 
 end
-end Karzanov.DoubleClique.Island.CenterSplit
+end Multiflow.DoubleClique.Island.CenterSplit

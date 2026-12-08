@@ -5,16 +5,16 @@ import Multiflow.Complexity.Rounding.DoubleCliqueRepairStateBits
 queries. A rebase may finish a round without a query, and a query may accept
 its anchor without a Newton phase. We record just the phases entered along
 the actual selected-coordinate recursion. -/
-namespace Karzanov.DoubleClique.RepairExecutionWork
+namespace Multiflow.DoubleClique.RepairExecutionWork
 
 open Matrix Finset SignProtection KernelSnap
-open Karzanov.AlgorithmArithmetic
+open Multiflow.AlgorithmArithmetic
 open InitialBox (l1 mass AuxiliaryAnswer)
-open Karzanov.AlgorithmArithmeticCG (coordinates)
-open private Karzanov.DoubleClique.SignProtection.Progress Karzanov.DoubleClique.SignProtection.Progress.done
-  Karzanov.DoubleClique.SignProtection.Progress.more advance advanceWork drive feasible_of_zero
+open Multiflow.AlgorithmArithmeticCG (coordinates)
+open private Multiflow.DoubleClique.SignProtection.Progress Multiflow.DoubleClique.SignProtection.Progress.done
+  Multiflow.DoubleClique.SignProtection.Progress.more advance advanceWork drive feasible_of_zero
   from Multiflow.Optimization.FlowRecovery.DoubleCliqueSignProtection
-open private Karzanov.DoubleClique.RepairWithAuxiliary.sparseTrial from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairWithAuxiliary
+open private Multiflow.DoubleClique.RepairWithAuxiliary.sparseTrial from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairWithAuxiliary
 open private clipped from Multiflow.Optimization.Rounding.DoubleCliqueRepairMesh
 variable {E d : ℕ}
 
@@ -38,7 +38,7 @@ theorem runWith_query (C : ZMatrix E d) (cells : InitialCentral.SparseNewton.Ent
     let q := query K I a
     ∃ (hQ : 0<Q) (qb : ∀ i, |q i|≤1) (hf : ∃ v : Vec d, (rational C).mulVec v=0 ∧
         (∀ i, |v i|≤1) ∧ ∀ i, -v i≤q i),
-      let t := Karzanov.DoubleClique.RepairWithAuxiliary.sparseTrial C cells same oracle q Q hQ qb hf
+      let t := Multiflow.DoubleClique.RepairWithAuxiliary.sparseTrial C cells same oracle q Q hQ qb hf
       (RepairWithAuxiliary.runWith C cells same oracle M K one small positive hoff kernel I a hp feasible).point =
         RepairStateBits.update K I a (fun i => (KernelSnap.solve C (fun j : Fin d => t.point[j])).point[i]) := by
   let Q := RepairRound.grid d K
@@ -69,7 +69,7 @@ theorem runWith_query (C : ZMatrix E d) (cells : InitialCentral.SparseNewton.Ent
 
 /-- Which anchor is actually checked for a residual after the width test. -/
 def selected {C : Matrix (Fin E) (Fin d) ℚ} {I H} (R : Reader C I H) (K : ℚ) (x : Vec d) : Vec d :=
-  let data : Karzanov.AlgorithmArithmeticCG.BoundedWork (Vector ℚ d) 0 :=
+  let data : Multiflow.AlgorithmArithmeticCG.BoundedWork (Vector ℚ d) 0 :=
     if 4*K*error I x < magnitude I x then ⟨Vector.ofFn x,0,le_rfl⟩ else ⟨rebaseTable R x,0,le_rfl⟩
   fun i => data.value[i]
 
@@ -230,13 +230,13 @@ theorem phases_length (E Q : ℕ) (qs : List (Vec d)) : (phases E Q qs).length�
 
 open private RepairTrial.tol RepairTrial.independent RepairTrial.base_l1 from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairTrial
 open private recovered from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialPhaseOne
-open private Karzanov.DoubleClique.RepairComparisonGrid.decoded from Multiflow.Optimization.Rounding.DoubleCliqueRepairComparisonGrid
+open private Multiflow.DoubleClique.RepairComparisonGrid.decoded from Multiflow.Optimization.Rounding.DoubleCliqueRepairComparisonGrid
 
 /-- Share the very same `Work` object between the recovered answer and its
 phase charge. Immediate acceptance contributes no Newton operations. -/
 def auxiliaryWork (cells : InitialCentral.SparseNewton.Entries E d) (q : Vec d) (Q : ℕ)
     (_pos : 0<Q) (hr : ∀ i, |q i|≤1) (hf : ∃ v, (InitialCentral.SparseNewton.matrix cells).mulVec v=0 ∧
-      (∀ i, |v i|≤1) ∧ ∀ i, -v i≤q i) : Karzanov.AlgorithmArithmeticSparse.Work
+      (∀ i, |v i|≤1) ∧ ∀ i, -v i≤q i) : Multiflow.AlgorithmArithmeticSparse.Work
       (AuxiliaryAnswer (InitialCentral.SparseNewton.matrix (RepairTrial.inequalities cells))
         (RepairWithAuxiliary.base E q) (RepairWithAuxiliary.tolerance E d Q)) := by
   let A := RepairTrial.inequalities cells
@@ -252,7 +252,7 @@ def auxiliaryWork (cells : InitialCentral.SparseNewton.Entries E d) (q : Vec d) 
     have bound : ∃ v, ∀ i, 0≤(p+(InitialCentral.SparseNewton.matrix A) *ᵥ v) i ∧
         (p+(InitialCentral.SparseNewton.matrix A) *ᵥ v) i ≤ 2*16*l1 p := by
       rw [eqn]; exact RepairWithAuxiliary.bounded_base _ q hr hf
-    have good := Karzanov.DoubleClique.RepairComparisonGrid.decoded A full p 16 δ (by norm_num) tp nz bound
+    have good := Multiflow.DoubleClique.RepairComparisonGrid.decoded A full p 16 δ (by norm_num) tp nz bound
     exact ⟨.point (recovered p 16 w.value) good.1 good.2, w.ops⟩
 
 theorem auxiliaryWork_value (cells : InitialCentral.SparseNewton.Entries E d) (q : Vec d) (Q : ℕ) (pos hr hf) :
@@ -285,4 +285,4 @@ theorem solveRhs_phases (C : ZMatrix E d) (cells : InitialCentral.SparseNewton.E
     (RepairWithAuxiliary.solveRhs C cells same M small b feasible (RepairComparisonGrid.repairAuxiliary cells)).rounds_le,
     CachedRepairBudget.sign_phase_sum cells _ (M+1) ((length.trans out.val.queries_le).trans out.val.answer.rounds_le)⟩
 
-end Karzanov.DoubleClique.RepairExecutionWork
+end Multiflow.DoubleClique.RepairExecutionWork

@@ -4,7 +4,7 @@ import Multiflow.Existence.InternalEdges.DoubleCliqueTightIsland
 /-! The connected ordinary region of the doubled supply graph, with its
 actual two copies of every physical edge, satisfies the local island
 incidence hypotheses. Edges discarded outside the region are terminal loops. -/
-namespace Karzanov.DoubleClique.CutParity
+namespace Multiflow.DoubleClique.CutParity
 
 variable {n m p q : ℕ} (G : Network n m)
 
@@ -89,4 +89,4 @@ theorem physical_rootMass (c : Fin G.nE → ℕ) (U : Finset (Fin G.nV))
       by_cases hu : (G.edge e).1 ∈ U <;> by_cases hv : (G.edge e).2 ∈ U <;>
         simp [mass, localCap, physicalStub, Fintype.sum_bool, stub, hu, hv]
 
-end Karzanov.DoubleClique.CutParity
+end Multiflow.DoubleClique.CutParity

@@ -7,7 +7,7 @@ import Mathlib.Tactic.Ring
 graph. Capacities are separate from the topology, so rescaling a stock never
 changes any of its physical paths. -/
 
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 
 abbrev Terminal (n m : ℕ) := Sum (Fin n) (Fin m)
 
@@ -84,4 +84,4 @@ def EulerBound (n m k : ℕ) : Prop :=
 def GeneralBound (n m k : ℕ) : Prop :=
   ∀ (G : Network n m) (c : Fin G.nE → ℕ), GridOpt G c k
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

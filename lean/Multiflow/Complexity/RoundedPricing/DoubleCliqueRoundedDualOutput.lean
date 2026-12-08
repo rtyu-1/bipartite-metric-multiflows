@@ -4,8 +4,8 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueSharpArityWork
 /-! The last original-capacity pricing round returns the indexed site vector
 built by `SparseWitness.Prices.witness`. Construct the physical doubled edge
 lengths from that winning label, recording the terminal-name comparisons. -/
-namespace Karzanov.DoubleClique.RoundedDualOutput
-open Karzanov.AlgorithmArithmeticSparse (Work)
+namespace Multiflow.DoubleClique.RoundedDualOutput
+open Multiflow.AlgorithmArithmeticSparse (Work)
 open Island Island.EdgePriceQuery GeneratorChannels
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ}
 
@@ -220,4 +220,4 @@ theorem witness_table (p : SparseWitness.Prices G) (hn : 0<n) (hm : 0<m) (c : Fi
     let labels := Vector.ofFn fun v : Fin G.nV => tab[v].round t
     (p.witness hn hm c).val=fun v => labels[v] := rfl
 
-end Karzanov.DoubleClique.RoundedDualOutput
+end Multiflow.DoubleClique.RoundedDualOutput

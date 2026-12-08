@@ -4,7 +4,7 @@ import Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialProjectio
 /-! Actual Newton directions for the initial LP's linearly constrained
 primal and dual. Each call forms Cᵀdiag(x/s)C and uses exact CG; C holds
 the columns spanning the dual row space. -/
-namespace Karzanov.AlgorithmArithmetic.InitialCentral
+namespace Multiflow.AlgorithmArithmetic.InitialCentral
 open Matrix Finset AlgorithmArithmeticCG
 open AlgorithmArithmetic.InitialBox.Projection (Columns independent Table tableProduct)
 variable {m r : Nat}
@@ -140,4 +140,4 @@ theorem newton_centered (C : Columns (Fin m) r) (full : independent C) (x s : Fi
   obtain ⟨_,_,eq,orth⟩ := newton_equations C full x s μ h xp sp
   exact newton_step _ _ _ _ _ _ mp short size xp sp center eq orth
 
-end Karzanov.AlgorithmArithmetic.InitialCentral
+end Multiflow.AlgorithmArithmetic.InitialCentral

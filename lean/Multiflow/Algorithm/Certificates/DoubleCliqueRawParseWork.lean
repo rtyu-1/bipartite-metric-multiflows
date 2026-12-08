@@ -5,9 +5,9 @@ import Multiflow.Optimization.ConjugateGradient.AlgorithmArithmeticCG
 with `RawPaths.parse` even on malformed inputs. Charges count endpoint and
 edge-ID lookups, numeric comparisons and scans of identifier lists. Endpoint
 accesses use indexed graph tables. Counters do not include their own updates. -/
-namespace Karzanov.DoubleClique.RawParseWork
+namespace Multiflow.DoubleClique.RawParseWork
 
-open GeneratorAssembly RawPaths Karzanov.AlgorithmArithmeticCG
+open GeneratorAssembly RawPaths Multiflow.AlgorithmArithmeticCG
 open private Trace Trace.steps Trace.walks Trace.numbers Trace.finish trace nextVertex terminalAt terminalAt_root from Multiflow.Optimization.SupportReduction.DoubleCliqueRawPaths
 variable {n m : ℕ} (G : Network n m)
 
@@ -335,4 +335,4 @@ theorem parse_on_grid {K : ℕ} {rs : List Record} {ps : Counts G} (accepted : p
       (Nat.mul_le_mul (count.trans (Nat.mul_le_mul_left _ e)) (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left v 2)))
     _ = _ := by ring
 
-end Karzanov.DoubleClique.RawParseWork
+end Multiflow.DoubleClique.RawParseWork

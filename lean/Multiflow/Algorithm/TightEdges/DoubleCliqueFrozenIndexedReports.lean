@@ -3,7 +3,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenCompactSolve
 
 /-! Run the compact local solvers on the indexed physical copies, then
 interpret their original numerical rows in the canonical local graph. -/
-namespace Karzanov.DoubleClique.Island.Frozen.LocalNetworkIndex
+namespace Multiflow.DoubleClique.Island.Frozen.LocalNetworkIndex
 open AlgorithmArithmeticSparse LocalReports
 variable {p q : Nat} {G H : Network p q}
 
@@ -40,4 +40,4 @@ theorem midpointOn_eq {G : Network 2 2} (H : Network 2 2) (d : Fin H.nE→Nat)
     midpointOn H d h cap unit eu=CompactEdges.midpoint G c unit eu := by
   cases h;cases cap;rfl
 
-end Karzanov.DoubleClique.Island.Frozen.LocalNetworkIndex
+end Multiflow.DoubleClique.Island.Frozen.LocalNetworkIndex

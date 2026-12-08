@@ -5,7 +5,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueRecursiveEntry
 /-! Reuse the failed physical tests after deleting isolated vertices and
 zero slots. The three scalar queries at each compact fork have exactly
 their old physical values. -/
-namespace Karzanov.DoubleClique.Island.LiveCore.View
+namespace Multiflow.DoubleClique.Island.LiveCore.View
 open ForkValueScan PositiveEdgeStep EdgePriceQuery OptimizedPricing
 open private ordinaryList ordinaryList_spec from Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveSweepWork
 open private star chords bill_split from Multiflow.Complexity.Recursion.DoubleCliquePersistentScan
@@ -211,4 +211,4 @@ theorem frozen {o : PersistentForkLoop.Output n m} (T : View o.graph o.capacity)
   obtain ⟨_,_,F,best,_,slack⟩ := all_minimizers_price T.capacity (pinned_minmax _ pn pm)
   exact ⟨T.boundary_mem pn pm,half,F,best,half F best,slack⟩
 
-end Karzanov.DoubleClique.Island.LiveCore.View
+end Multiflow.DoubleClique.Island.LiveCore.View

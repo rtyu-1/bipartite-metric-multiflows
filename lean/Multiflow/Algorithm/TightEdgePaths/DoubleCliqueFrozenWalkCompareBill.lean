@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkLoad
 /-! The finite reader's total charge uses the same local record accounts
 as the physical capacity budget. In quarter-units its total on an edge
 equals four times the ordinary physical bill. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
 
 open CutParity CutParity.Recovery LocalStocks PortGeometry Sewing
 open private good complete from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenSewing
@@ -95,4 +95,4 @@ theorem physical_charge_le (nd : NoSleeves.NoDirect B.c) (e : Fin B.G.nE) :
   have bound := eq.le.trans (mul_le_mul_of_nonneg_left cap (by norm_num : 0 ≤ (4:ℝ)))
   exact_mod_cast bound
 
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

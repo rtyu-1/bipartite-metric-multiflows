@@ -2,7 +2,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueMeasuredCapacityBasis
 
 /-! The capacity fallback completes its reduced basis by testing every physical
 axis, including slack directions that already lie in the current span. -/
-namespace Karzanov.DoubleClique.BasisCompletionExecution
+namespace Multiflow.DoubleClique.BasisCompletionExecution
 
 open GeneratorAssembly CapacityRays
 open private positiveRows positive_rep from Multiflow.Optimization.Pricing.DoubleCliqueOriginalPrimalPricing
@@ -121,4 +121,4 @@ theorem measured (c : Fin G.nE → ℕ) (d : ℕ) (ps : Counts G) (l : Fin G.nE 
       (full_of_axes P (fun e => Filled.spans actual.value e (List.mem_finRange e))).symm
     exact ⟨idx,fun _ => rfl,fun _ => rfl⟩
 
-end Karzanov.DoubleClique.BasisCompletionExecution
+end Multiflow.DoubleClique.BasisCompletionExecution

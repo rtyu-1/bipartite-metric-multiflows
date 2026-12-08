@@ -3,9 +3,9 @@ import Multiflow.Center.Matchings.DoubleCliqueCenterTopologyArms
 /-! Simultaneously shave the ordinary arms at a site with two or three
 true terminal arms. Recentering never increases the protected terminal
 charge; the integer price gap then pays one unit of total loss. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open Finset
 open scoped Classical
@@ -173,5 +173,5 @@ theorem three_terminal_delete (dual : ∀ H : Network n m, PinnedDuality H) {s t
 
 end CenterCase
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island
 

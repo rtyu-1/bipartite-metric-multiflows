@@ -4,8 +4,8 @@ import Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionEstim
 
 /-! A multiplier computed by dyadic bisection with cached slope products.
 Exact division and remainders in the reference evaluator are proof-only. -/
-namespace Karzanov.Algorithm.ArithmeticDivision.FastMultiplier
-open Karzanov.AlgorithmArithmeticCG (Work)
+namespace Multiflow.Algorithm.ArithmeticDivision.FastMultiplier
+open Multiflow.AlgorithmArithmeticCG (Work)
 open DyadicCache
 open private room from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionEstimatedMultiplier
 variable {p q : ℕ} {a : Fin p→ℕ}
@@ -200,4 +200,4 @@ theorem run_work_of_lt_pow (q : ℕ) (hq : 2≤q) (a : Fin p→ℕ) (small : ∀
   exact Nat.mul_le_mul (Nat.mul_le_mul_right (p+1) (Nat.mul_le_mul_left 20100 (Nat.add_le_add_right kk 1)))
     (Nat.pow_le_pow_left (Nat.add_le_add_left (Nat.clog_mono_right 2 (Nat.mul_le_mul_left 3 mono)) 1) 2)
 
-end Karzanov.Algorithm.ArithmeticDivision.FastMultiplier
+end Multiflow.Algorithm.ArithmeticDivision.FastMultiplier

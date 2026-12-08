@@ -3,7 +3,7 @@ import Multiflow.Optimization.Pricing.AlgorithmArithmeticSparseOptimum
 
 /-! The centrality certificate bounds the true price gap and the slacks
 of the compact length LP, using arbitrary points in its closed box. -/
-namespace Karzanov.AlgorithmArithmeticSparse.Newton
+namespace Multiflow.AlgorithmArithmeticSparse.Newton
 open AlgorithmPrice
 
 def costVector (G : Instance) (c : Fin G.nE→ℚ) : Vec (dimension G) :=
@@ -100,4 +100,4 @@ theorem price_gap (L : FreeLP) (gamma : Gamma.CriterionSufficient) (G : Instance
   have strict := mul_le_mul_of_nonneg_left high (show 0≤32*((constraints G).length:ℚ) by positivity)
   nlinarith
 
-end Karzanov.AlgorithmArithmeticSparse.Newton
+end Multiflow.AlgorithmArithmeticSparse.Newton

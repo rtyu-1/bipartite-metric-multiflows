@@ -4,7 +4,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgePacketUnits
 /-! A shore with two tight terminals of the same color pools its other
 terminals and solves an integral two-pole instance. Its unit rows must
 remain unit when their edge copies and terminal names are restored. -/
-namespace Karzanov.DoubleClique.Island.RoundedRichBridge
+namespace Multiflow.DoubleClique.Island.RoundedRichBridge
 
 open AlgorithmArithmeticSparse GeneratorAssembly OptimizedPricing BridgePacketRead EdgePriceQuery
 open private scalar small run run_value from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedMidpointLeaf
@@ -146,4 +146,4 @@ theorem rich_units (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) (s t : Terminal n 
     | inl b => simp [dist] at apart
     | inr b => simpa only [ofIntervals,pooled] using pooled_units hn (fun z => Pooling.ownerTag a z.swap) c
 
-end Karzanov.DoubleClique.Island.RoundedRichBridge
+end Multiflow.DoubleClique.Island.RoundedRichBridge

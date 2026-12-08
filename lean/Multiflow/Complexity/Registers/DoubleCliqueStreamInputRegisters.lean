@@ -5,10 +5,10 @@ import Multiflow.Complexity.Registers.DoubleCliqueConeSupportStreamBits
 when necessary, inserts the paths and unused capacities into an independent
 family. The following bounds apply to the actual input row list and every
 tail of that list, over the capacities used by either solver. -/
-namespace Karzanov.DoubleClique.StreamInputRegisters
+namespace Multiflow.DoubleClique.StreamInputRegisters
 open CapacityRays SupportPivot CompactTightSystem GeneratorAssembly RawPaths
 open ConeSupportStreamBits ProjectionGramBits ProjectionLayerBits InputPolynomial
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open private parsed from Multiflow.Optimization.Rounding.DoubleCliqueGridReweight
 open private positiveRows from Multiflow.Optimization.Pricing.DoubleCliqueOriginalPrimalPricing
 open private Position Position.inside Position.outside locate from Multiflow.Optimization.SupportReduction.DoubleCliqueSupportPivot
@@ -185,4 +185,4 @@ theorem both :
     registers hn hm _ _ _ _ rfl (GridReadBits.general_registers hn hm c) (InitialPoolBits.general_pool hn hm c)
       (general_stream hn hm c) (h G c _ le_rfl)⟩
 
-end Karzanov.DoubleClique.StreamInputRegisters
+end Multiflow.DoubleClique.StreamInputRegisters

@@ -2,7 +2,7 @@ import Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorTailTests
 
 /-! Lower bounds from uncrossing an exterior row with two sharp natural
 barriers. The kept ports are the first two entries of the triple. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice.JointCheck
+namespace Multiflow.DoubleClique.Island.ExteriorPrice.JointCheck
 open SingleArm SitePrice
 variable {n m : ℕ}
 
@@ -27,4 +27,4 @@ once the two same-side barriers have been used for three rounds. -/
 def TwoCornerCheck (s c : Terminal n m) (U : Triple n m) : Prop :=
   0 ≤ 2 * cornerBound s c 3 U + (siteDist (natural s) U.1 : ℤ) + (siteDist (natural s) U.2.1 : ℤ)
 
-end Karzanov.DoubleClique.Island.ExteriorPrice.JointCheck
+end Multiflow.DoubleClique.Island.ExteriorPrice.JointCheck

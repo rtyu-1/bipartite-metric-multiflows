@@ -4,7 +4,7 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourDestinations
 /-! The six individual turn loads at a natural four-fork with a restoring
 capacity of two. Each pair in the exceptional matching has zero mass and
 each of the four transverse pairs has mass one half. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 open CenterSplit ExteriorPrice PriceFour.Mixed
 open private real_shape measure_port from Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourMarginals
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
@@ -71,4 +71,4 @@ theorem LinkObstruction.turn_load_at_two (B : LinkObstruction n m) (k : Fin 3)
     norm_num at count ⊢
     linarith
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

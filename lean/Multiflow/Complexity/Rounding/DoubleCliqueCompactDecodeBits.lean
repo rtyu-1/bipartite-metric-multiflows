@@ -4,7 +4,7 @@ import Multiflow.Complexity.Registers.DoubleCliquePathBitSize
 /-! The compact certificate reader expands one integer numerator per basis
 column. The two orientations of an edge are subtracted before route peeling,
 so a route weight can be bounded in its own lane before the lanes are joined. -/
-namespace Karzanov.DoubleClique.CompactDecodeBits
+namespace Multiflow.DoubleClique.CompactDecodeBits
 open CompactTightSystem CompactTightRead CompactBasisRead Island Island.EdgePriceQuery
 open GeneratorAssembly RawPaths
 open private amount signedTable get_table scaled from Multiflow.Optimization.SupportReduction.DoubleCliqueCompactBasisRead
@@ -293,4 +293,4 @@ theorem general_weights (hn : 0<n) (hm : 0<m) (c : E G → ℕ) :
   obtain ⟨units,num,den⟩ := weights r mem
   exact ⟨units.trans grow,num.trans grow,den.trans grow⟩
 
-end Karzanov.DoubleClique.CompactDecodeBits
+end Multiflow.DoubleClique.CompactDecodeBits

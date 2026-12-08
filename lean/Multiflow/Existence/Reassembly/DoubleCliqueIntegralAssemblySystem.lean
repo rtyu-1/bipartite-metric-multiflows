@@ -4,7 +4,7 @@ import Multiflow.Model.Networks.DoubleCliqueTerminalBankSystem
 
 /-! A matching of half-mass atoms makes the native physical bank system
 deterministic, including its auxiliary true-terminal arms. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} (D : LocalStocks G c)
   {sleeve : Fin G.nE → Bool} {x : Fin G.nE → ℝ}
@@ -73,4 +73,4 @@ theorem atomic_prob (i : D.TerminalBankState (D.chosenKind classify)) (a : D.Ext
     norm_num
   | inr i => exact D.extended_private_probability M classify crossings terminal i a
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

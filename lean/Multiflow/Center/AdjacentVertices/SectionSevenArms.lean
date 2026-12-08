@@ -1,6 +1,6 @@
 import Multiflow.Center.AdjacentVertices.DoubleStarPhysicalExclusion
 
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 open Island Island.ExteriorPrice Island.ExteriorPrice.SingleArm
 
 variable {n m : ℕ} {origin : CenterOrigin}
@@ -60,4 +60,4 @@ theorem Island.CenterCase.two_terminal_arms (B : CenterCase n m origin)
   have hit := atNeighbor E (1,false) (by rw [back]; exact ov)
   exact Eq.mp (congrArg paired back) hit
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

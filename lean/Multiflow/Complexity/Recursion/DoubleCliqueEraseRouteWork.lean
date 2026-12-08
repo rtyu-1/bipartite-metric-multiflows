@@ -3,8 +3,8 @@ import Multiflow.Optimization.ConjugateGradient.AlgorithmArithmeticCG
 
 /-! Erase a physical walk from the end. A single suffix search both
 decides whether a vertex was revisited and returns the retained suffix. -/
-namespace Karzanov.DoubleClique.Sewing
-open Karzanov.AlgorithmArithmeticCG
+namespace Multiflow.DoubleClique.Sewing
+open Multiflow.AlgorithmArithmeticCG
 open private eraseSteps cutSuffix from Multiflow.Algorithm.PathRecovery.DoubleCliqueEraseRoute
 open private dropLast_sublist from Multiflow.Existence.Reassembly.DoubleCliqueSewnRoutes
 variable {n m : ℕ} {G : Network n m}
@@ -115,4 +115,4 @@ theorem eraseRouteWithWork_spec {s t : Terminal n m} (ne : s≠t) (xs : List (Fi
     exact erase_eq xs hw
   · exact erase_cost xs hw
 
-end Karzanov.DoubleClique.Sewing
+end Multiflow.DoubleClique.Sewing

@@ -8,7 +8,7 @@ import Batteries.Tactic.OpenPrivate
 stock. Gaussian thinning and extension act on the physical edge coordinates.
 The chart encoder acts computationally only on columns with entries 0,1,2.
 Its use on raw capacities is confined to a proof of lattice membership. -/
-namespace Karzanov.DoubleClique.CapacityRays
+namespace Multiflow.DoubleClique.CapacityRays
 open Algorithm.ArithmeticCone Matrix Finset GeneratorAssembly
 open private route_even from Multiflow.Algorithm.Certificates.DoubleCliqueReserveCore
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {l : Fin G.nE → ℝ}
@@ -105,4 +105,4 @@ def buildStart (Q : ParityChart G) (c : Fin G.nE → ℕ) (euler : InnerEuler G 
   let B := complete (compress c den ps l valid adm opt)
   startFromBasis Q B (basisFrame Q B).value rfl euler
 
-end Karzanov.DoubleClique.CapacityRays
+end Multiflow.DoubleClique.CapacityRays

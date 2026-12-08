@@ -4,7 +4,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueLiveCoreArchiveCredit
 /-! Supply the actual compact frozen callback with the ordinary-edge mass
 of its originating unit graph. This makes recursive bridge calls possible
 without an exhaustion branch returning a separate solver. -/
-namespace Karzanov.DoubleClique.Island.ScopedWarm
+namespace Multiflow.DoubleClique.Island.ScopedWarm
 open GeneratorAssembly EdgePriceQuery OptimizedPricing PersistentForkLoop
 open FrozenEdgeArchive ForkGridPhase ForkValueScan WarmArchiveGrid
 open private base_eq attained F from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkGridPhase
@@ -142,4 +142,4 @@ theorem run_credit (hn : 2≤n) (hm : 2≤m) (hk : 0<k) (G : Network n m) (c : F
   simpa only [run, Nat.add_zero, Bool.false_eq_true, if_false, Archive.live, Archive.empty, Finset.empty_sdiff, Finset.card_empty]
     using credit
 
-end Karzanov.DoubleClique.Island.ScopedWarm
+end Multiflow.DoubleClique.Island.ScopedWarm

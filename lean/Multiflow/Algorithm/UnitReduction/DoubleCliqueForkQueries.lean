@@ -4,7 +4,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueForkValueScan
 stay in place: the four old arms receive capacity zero and two indexed unit
 chords are appended. Removing the resulting isolated vertex gives exactly
 the compact graph that the recursive proof uses. -/
-namespace Karzanov.DoubleClique.Island.ForkValueScan
+namespace Multiflow.DoubleClique.Island.ForkValueScan
 open EdgePriceQuery
 
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
@@ -70,4 +70,4 @@ theorem queryScan_eq (W : (H : Network n m) → (Fin H.nE → ℕ) → ℕ)
   funext i
   exact queryGraph_value _ W exactW
 
-end Karzanov.DoubleClique.Island.ForkValueScan
+end Multiflow.DoubleClique.Island.ForkValueScan

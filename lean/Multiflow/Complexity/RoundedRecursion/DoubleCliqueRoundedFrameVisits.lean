@@ -3,7 +3,7 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedGateVisits
 /-! Actual recursive frames of the rounded mixed driver. A child is observed by
 charging the continuation at its full input, including the inherited queue
 and base, in one of the components selected by the parent's warm run. -/
-namespace Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+namespace Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits
 open AlgorithmArithmeticSparse OptimizedPricing GeneratorRootBits BridgeMassOrder ScopedFrozenBins
 open ScopedFrozenBins.Rounded (LeafVisit frameVisits frameVisit_input)
 open BridgeGateQueue (Seed)
@@ -163,4 +163,4 @@ theorem fuel_le (centers : MixedSharp.Classification) {fuel q : ℕ} {start : In
   | root => exact le_rfl
   | bridge _ _ ih => omega
 
-end Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+end Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits

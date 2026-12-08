@@ -4,7 +4,7 @@ import Multiflow.Model.TerminalMetrics.DoubleCliquePadding
 /-! Reindex the physical support and both terminal parts. Ordered colors and
 all edge IDs survive unchanged. Retain every endpoint and an optional seedRoots
 of original roots on each side to support local small-arity solver calls. -/
-namespace Karzanov.DoubleClique.Island.ActiveTerminals
+namespace Multiflow.DoubleClique.Island.ActiveTerminals
 open AlgorithmArithmeticSparse
 variable {n m : ℕ} {G : Network n m}
 
@@ -131,4 +131,4 @@ theorem part_bounds (G : Network n m) (a b : ℕ) :
   have right := List.Subperm.length_le ((seedRoots_nodup b m).subperm (fun _ h => s _ h))
   exact ⟨(seedRoots_len a n).symm ▸ left,(seedRoots_len b m).symm ▸ right⟩
 
-end Karzanov.DoubleClique.Island.ActiveTerminals
+end Multiflow.DoubleClique.Island.ActiveTerminals

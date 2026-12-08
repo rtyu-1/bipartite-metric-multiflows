@@ -2,7 +2,7 @@ import Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionFloor
 
 /-! A threshold event is counted by two Euclidean floor sums. The interval
 can have exponentially many integers in the bound on operand lengths. -/
-namespace Karzanov.Algorithm.ArithmeticDivision
+namespace Multiflow.Algorithm.ArithmeticDivision
 open Finset
 
 structure IntervalCount where
@@ -62,4 +62,4 @@ theorem countBad_work {lo n q a h K : Nat} (hq : 0<q)
   have upper := (floorSum_bounds hq (hn.trans_le lift) (hm.trans_le lift) (ha.trans_le lift) offset).2
   dsimp only [countBad];omega
 
-end Karzanov.Algorithm.ArithmeticDivision
+end Multiflow.Algorithm.ArithmeticDivision

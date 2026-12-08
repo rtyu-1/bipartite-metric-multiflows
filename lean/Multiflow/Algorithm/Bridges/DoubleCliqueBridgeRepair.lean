@@ -4,7 +4,7 @@ import Multiflow.Existence.Splitting.DoubleCliqueSleeveRigidity
 /-! One tagged recursive child of the single-bridge algorithm. Its gate
 receives one physical arm in place of the deleted bridge. All old vertices
 and edge IDs persist; edges on the other shore have capacity zero. -/
-namespace Karzanov.DoubleClique.Island.BridgeRepair
+namespace Multiflow.DoubleClique.Island.BridgeRepair
 variable {n m : ℕ} {G : Network n m}
 
 def child (G : Network n m) (w : Fin G.nV) (t : Terminal n m) : Network n m where
@@ -142,4 +142,4 @@ theorem child_smaller (c : Fin G.nE → ℕ) (e : Fin G.nE) (w : Fin G.nV) (t : 
   · refine ⟨e,Finset.mem_univ _,?_⟩
     simp [eq,ord,capacity,keep,unit]
 
-end Karzanov.DoubleClique.Island.BridgeRepair
+end Multiflow.DoubleClique.Island.BridgeRepair

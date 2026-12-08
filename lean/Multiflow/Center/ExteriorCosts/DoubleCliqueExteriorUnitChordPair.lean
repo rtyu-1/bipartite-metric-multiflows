@@ -2,9 +2,9 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorUnitChord
 import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorThreeFloor
 
 /-! Excluding the remote unit chord using the split witness at its midpoint. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SitePrice SingleArm JointCheck
 variable {n m : ℕ}
 
@@ -107,4 +107,4 @@ theorem SingleArm.sharp_rows_repeated {B : CenterCase n m centerOrigin} {v : Fin
   · obtain ⟨sel,tie,far⟩ := S.minus_three_repeated dual (PriceThree.exterior_three_owner B dual) T i price
     exact ⟨tie,Or.inr ⟨price,sel,far⟩⟩
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

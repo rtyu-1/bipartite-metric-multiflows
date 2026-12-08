@@ -6,7 +6,7 @@ import Multiflow.Complexity.Registers.DoubleCliqueRatPrimitiveBits
 pass casts each numerator and divides by its supplied grid denominator.
 The operation count includes this pass and the bounds track its rational
 numerators, denominators and primitive temporaries. -/
-namespace Karzanov.DoubleClique.RoundedFixedTriangle
+namespace Multiflow.DoubleClique.RoundedFixedTriangle
 
 open AlgorithmArithmeticSparse (Work)
 open FixedTriangleDecision (Mode Routing)
@@ -14,7 +14,7 @@ open InputPolynomial
 open ClassifiedOriginal
 open private FixedTriangleDecision.grid_pos from FixedTriangleDecision
 
-def decode (k : ℕ) {G : Instance} : NatStock G → Work (Karzanov.Stock G ℚ)
+def decode (k : ℕ) {G : Instance} : NatStock G → Work (Multiflow.Stock G ℚ)
   | [] => ⟨[],0⟩
   | (p,w)::rest =>
     let tail := decode k rest
@@ -29,7 +29,7 @@ theorem decode_data (k : ℕ) {G : Instance} (xs : NatStock G) :
     exact ⟨congrArg (List.cons (p,(w:ℚ)/k)) ih.1,by simp only [decode,ih.2,List.length_cons,Nat.mul_succ]⟩
 
 structure RationalRouting (G : Instance) (k : ℕ) where
-  paths : Karzanov.Stock G ℚ
+  paths : Multiflow.Stock G ℚ
   feasible : AlgorithmCompression.Feasible paths
   grid : ∀ row∈paths, ∃ w : ℕ, row.2=(w:ℚ)/k
   short : paths.length≤12*G.nE
@@ -41,10 +41,10 @@ def decoded {G : Instance} {k : ℕ} (hk : 0<k) (r : Routing G k) : Work (Ration
   have len := r.property.2.2
   have same : out.value=r.val.map (fun row => (row.1,(row.2:ℚ)/k)) := (decode_data k r.val).1
   have kpos : (0:ℚ)<k := by exact_mod_cast hk
-  have weight (keep : Karzanov.Route G → Bool) :
-      Karzanov.Stock.weightWhere out.value keep=((Karzanov.Stock.weightWhere r.val keep:ℕ):ℚ)/k := by
+  have weight (keep : Multiflow.Route G → Bool) :
+      Multiflow.Stock.weightWhere out.value keep=((Multiflow.Stock.weightWhere r.val keep:ℕ):ℚ)/k := by
     rw [same]
-    exact Karzanov.Stock.weightWhere_map r.val id (fun w : ℕ => (w:ℚ)/k) (by simp)
+    exact Multiflow.Stock.weightWhere_map r.val id (fun w : ℕ => (w:ℚ)/k) (by simp)
       (by intro a b; simp [add_div]) keep
   refine ⟨⟨out.value,⟨?_,?_,?_⟩,?_,?_⟩,out.ops⟩
   · intro row mem
@@ -52,12 +52,12 @@ def decoded {G : Instance} {k : ℕ} (hk : 0<k) (r : Routing G k) : Work (Ration
     obtain ⟨⟨p,w⟩,_,rfl⟩ := List.mem_map.mp mem
     exact div_nonneg (Nat.cast_nonneg w) kpos.le
   · intro j
-    rw [Karzanov.Stock.amount,weight]
+    rw [Multiflow.Stock.amount,weight]
     change (r.val.amount j:ℚ)/k=_
     rw [count,Nat.cast_mul]
     field_simp
   · intro e
-    rw [Karzanov.Stock.load,weight]
+    rw [Multiflow.Stock.load,weight]
     apply (div_le_iff₀ kpos).mpr
     change (r.val.load e:ℚ) ≤ (G.capacity e:ℚ) * k
     exact_mod_cast ((cap e).trans_eq (Nat.mul_comm k (G.capacity e)))
@@ -124,13 +124,13 @@ theorem rational_cost (G : Instance) (mode : Mode G) :
     (solveRationalWithWork G mode).ops≤rationalCoefficient*SharpArityWork.rate (3*G.nE+27) :=
   (solveRationalWithWork G mode).paid
 
-private theorem member_amount {G : Instance} (xs : NatStock G) (x : Karzanov.Route G × ℕ)
+private theorem member_amount {G : Instance} (xs : NatStock G) (x : Multiflow.Route G × ℕ)
     (mem : x∈xs) : x.2≤xs.amount x.1.commodity := by
   induction xs with
   | nil => cases mem
   | cons a rest ih =>
     rcases List.mem_cons.mp mem with rfl|tail
-    · simp [NatStock.amount,Karzanov.Stock.amount,Karzanov.Stock.weightWhere]
+    · simp [NatStock.amount,Multiflow.Stock.amount,Multiflow.Stock.weightWhere]
     · have le := ih tail
       change _≤(if decide (a.1.commodity=x.1.commodity) then a.2 else 0)+NatStock.amount (G:=G) rest x.1.commodity
       omega
@@ -138,7 +138,7 @@ private theorem member_amount {G : Instance} (xs : NatStock G) (x : Karzanov.Rou
 /-- The width of each original row's two rational inputs and the actual
 primitive division, including reduction and the canonical rational output. -/
 theorem decode_width {G : Instance} (mode : Mode G) (r : Routing G mode.grid)
-    (row : Karzanov.Route G × ℕ) (mem : row∈r.val) :
+    (row : Multiflow.Route G × ℕ) (mem : row∈r.val) :
     let W := TriangleWidths.input G+3
     let a : ℚ := row.2
     let b : ℚ := mode.grid
@@ -219,4 +219,4 @@ theorem rational_isBigO {ι : Type*} (filter : Filter ι) (G : ι → Instance)
       (mul_nonneg (Nat.cast_nonneg C) (Nat.cast_nonneg K)))
     _ = _ := by push_cast; ring
 
-end Karzanov.DoubleClique.RoundedFixedTriangle
+end Multiflow.DoubleClique.RoundedFixedTriangle

@@ -4,7 +4,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliquePositiveArity
 /-! The original half-grid run charges its opening solve on both branches
 of the grid test. The quarter-grid run doubles capacities once and then
 uses the same opening. Doubling preserves the zero-capacity witness. -/
-namespace Karzanov.DoubleClique.ZeroPricingQuery
+namespace Multiflow.DoubleClique.ZeroPricingQuery
 
 open ClassifiedOriginal OptimizedPricing.SparseNewton
 
@@ -85,4 +85,4 @@ theorem positive_arity_no_polynomial_denominator (C d : ℕ) :
   obtain ⟨j,bits,charged⟩ := general_pricing_no_polynomial_denominator C d
   exact ⟨j,bits,fun backend => charged (PositiveArity.unit (by decide) (by decide) backend)⟩
 
-end Karzanov.DoubleClique.ZeroPricingQuery
+end Multiflow.DoubleClique.ZeroPricingQuery

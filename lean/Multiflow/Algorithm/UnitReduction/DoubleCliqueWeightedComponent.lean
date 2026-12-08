@@ -6,7 +6,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeSearch
 /-! Decisions made by the free weighted constructor on one cleaned, connected,
 four-valent component. The final two cases supply the conditions for cutting
 and for routing the unique-center instance, respectively. -/
-namespace Karzanov.DoubleClique.Island.WeightedComponent
+namespace Multiflow.DoubleClique.Island.WeightedComponent
 
 open EdgePriceQuery PositiveEdgeStep NoSleeves
 variable {n m : ℕ} {G : Network n m}
@@ -108,4 +108,4 @@ theorem center_bridge (hn : 2 ≤ n) (hm : 2 ≤ m) (c : Fin G.nE → ℕ)
   exact BridgeSearch.scan_hit_empty c even nd valid.1 (pinned_minmax G (by omega) (by omega))
     e (one e) hit
 
-end Karzanov.DoubleClique.Island.WeightedComponent
+end Multiflow.DoubleClique.Island.WeightedComponent

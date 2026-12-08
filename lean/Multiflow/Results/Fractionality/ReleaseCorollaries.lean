@@ -7,7 +7,7 @@ metric optimum on the six private stems determines the answer. For a
 feasible instance, directed bottleneck decomposition preserves the grid
 of the routing and bounds the number of original paths. -/
 
-namespace Karzanov.AlgorithmArithmetic.Repack
+namespace Multiflow.AlgorithmArithmetic.Repack
 open AlgorithmFlow
 open private count_div count_load from Multiflow.Optimization.Pricing.AlgorithmArithmeticRepack
 
@@ -27,9 +27,9 @@ theorem bounded_grid_stock {G : Instance} {k : ℕ} (hk : 0 < k)
   exact ⟨scaled G point, all_amount G point, all_load G point,
     by simpa only [stock, List.length_map] using stock_length G point⟩
 
-end Karzanov.AlgorithmArithmetic.Repack
+end Multiflow.AlgorithmArithmetic.Repack
 
-namespace Karzanov.DoubleClique.Triangle
+namespace Multiflow.DoubleClique.Triangle
 open private metric_candidate from Multiflow.Results.FixedDemands.DoubleCliqueTriangle
 
 /-- The paper's single comparison for any optimal solution of the augmented
@@ -80,4 +80,4 @@ theorem fixed_short_of_metric {G : Instance} {k : ℕ} (hk : 0 < k)
   obtain ⟨R, amounts, caps⟩ := fixedGrid_of_metric (k := k) feasible ⟨F, opt, grid⟩
   exact AlgorithmArithmetic.Repack.bounded_grid_stock hk R amounts caps
 
-end Karzanov.DoubleClique.Triangle
+end Multiflow.DoubleClique.Triangle

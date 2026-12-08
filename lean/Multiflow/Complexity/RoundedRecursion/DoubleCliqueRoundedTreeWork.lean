@@ -6,7 +6,7 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedWarmPayment
 /-! Pay the actual mixed driver by induction on the bridge fuel. The only
 recursive payments requested by a connected component are for smaller
 rank and for the inherited queue length. -/
-namespace Karzanov.DoubleClique.Island.RoundedMixed
+namespace Multiflow.DoubleClique.Island.RoundedMixed
 
 open AlgorithmArithmeticSparse OptimizedPricing GeneratorAssembly LiveCore BridgeMassOrder
 open PersistentForkLoop FrozenEdgeArchive ScopedFrozenBins MixedMeasuredFrame
@@ -199,4 +199,4 @@ theorem positive_unit_work (centers : MixedSharp.Classification) (K A : ℕ)
     (fun ha hb => solve_work (@centers) K A localCosts four scale ha hb)
     (fun ha hb G c norm => solve_positive (@centers) ha hb G c norm)
 
-end Karzanov.DoubleClique.Island.RoundedMixed
+end Multiflow.DoubleClique.Island.RoundedMixed

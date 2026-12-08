@@ -3,7 +3,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkReady
 /-! A signed amount at each actual endpoint expresses the cut price of
 a paid edge as the sum of its two endpoint amounts. A private terminal
 contributes one additional copy of the scale. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
 open CutParity CutParity.Recovery LocalStocks PortGeometry
 open private good crossings from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenSewing
 open private exits from Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkReady
@@ -147,4 +147,4 @@ theorem free_roles (dual : PinnedDuality B.G) {p : End a} {t : Terminal n m}
   simpa only [show (fun r => rootHeight B.c r u.gate.val) = (fun r => rootHeight B.c r (baseVertex v.1)) from
     funext (fun r => height_on_island B.c hg r)] using h
 
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

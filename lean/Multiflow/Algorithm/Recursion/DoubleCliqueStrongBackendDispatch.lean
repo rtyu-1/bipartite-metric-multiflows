@@ -3,7 +3,7 @@ import Mathlib.Logic.Equiv.Fin.Rotate
 
 /-! Supply capacity-independent original-edge certificates to recursive
 callers which quantify over all terminal part sizes. -/
-namespace Karzanov.DoubleClique.StrongBackendDispatch
+namespace Multiflow.DoubleClique.StrongBackendDispatch
 open Island Island.EdgePriceQuery
 open private pull pull_ok projectRecord from Multiflow.Algorithm.Recursion.DoubleCliqueOriginalBackend
 variable {n m p q : ℕ} {G : Network n m}
@@ -94,4 +94,4 @@ theorem solve_work (G : Network n m) (c : Fin G.nE → ℕ) :
     (certified G c).ops ≤ 161000000000000000000*s^4*(s.sqrt+1)*(1+Nat.clog 2 s)^6+16 :=
   (certified G c).ops_le
 
-end Karzanov.DoubleClique.StrongBackendDispatch
+end Multiflow.DoubleClique.StrongBackendDispatch

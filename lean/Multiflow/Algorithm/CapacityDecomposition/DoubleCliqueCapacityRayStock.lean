@@ -3,7 +3,7 @@ import Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueCapacityRays
 /-! A positive combination of tight path and slack rays carries a physical
 optimal stock with the same dual prices. Keep rational weights in the
 algorithm and cast to reals only for the optimality specification. -/
-namespace Karzanov.DoubleClique.CapacityRays
+namespace Multiflow.DoubleClique.CapacityRays
 variable {n m : ℕ} {G : Network n m}
 
 def Ray.reward : Ray G → ℕ
@@ -95,4 +95,4 @@ theorem stock_optimal (c : Fin G.nE → ℕ) (rs : Pool G) (l : Fin G.nE → ℝ
   refine ⟨optimal_of_dual adm ⟨stock_nonnegative rs nn, fun e => ?_⟩ eq,eq⟩
   simpa [equals] using stock_load_le rs nn e
 
-end Karzanov.DoubleClique.CapacityRays
+end Multiflow.DoubleClique.CapacityRays

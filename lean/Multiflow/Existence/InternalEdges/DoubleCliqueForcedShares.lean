@@ -3,7 +3,7 @@ import Multiflow.Center.NeighborLabels.DoubleCliqueMajorityCorner
 
 /-! Rigidity of each individual unit sleeve in a minimum counterexample,
 for arbitrary part sizes and the original free multiflow objective. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -83,4 +83,4 @@ theorem optimal_profiles_eq_singleton (hn : 2 ≤ n) (hm : 2 ≤ m)
     obtain ⟨_,_,F,opt,_,_⟩ := all_minimizers_price c (dual G)
     exact ⟨F,opt,forced F opt⟩
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

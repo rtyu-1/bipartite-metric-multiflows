@@ -5,8 +5,8 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueCornerReadWork
 /-! The physical restoration can be summed over blocks. Its quadratic
 term is multiplied by the number of live compact edges, while a dead
 ambient slot is visited only during array construction. -/
-namespace Karzanov.DoubleClique.Island.Frozen.UnitEdgeReport
-open GeneratorAssembly RawPaths UnitCopyRead CornerReadWork Karzanov.AlgorithmArithmeticCG
+namespace Multiflow.DoubleClique.Island.Frozen.UnitEdgeReport
+open GeneratorAssembly RawPaths UnitCopyRead CornerReadWork Multiflow.AlgorithmArithmeticCG
 open private rows_le edge_cap from Multiflow.Complexity.Arithmetic.DoubleCliqueCornerReadWork
 open private parsed_positive from Multiflow.Algorithm.Recursion.DoubleCliqueOriginalBackend
 variable {n m : ℕ} (G : Network n m) (c : Fin G.nE→ℕ)
@@ -68,4 +68,4 @@ theorem measured_bound (unit : ∀e,c e≤1) (r : LocalReports.Checked (graph G 
   change _ ≤ G.nV+10*G.nE+4+H.nE*(18*(G.nV+1)^2+6*G.nV+14)
   nlinarith only [p,q,small]
 
-end Karzanov.DoubleClique.Island.Frozen.UnitEdgeReport
+end Multiflow.DoubleClique.Island.Frozen.UnitEdgeReport

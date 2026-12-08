@@ -2,9 +2,9 @@ import Multiflow.Center.Configuration.DoubleCliqueArmedSplitRootedRoute
 
 /-! Summing the signed prices on a genuine threshold stock strictly
 beats the exact one-unit loss of the corresponding complete split. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.CenterSplit.Rooted
+namespace Multiflow.DoubleClique.Island.CenterSplit.Rooted
 noncomputable section
 open scoped Classical
 open Finset SplitMetric
@@ -110,9 +110,9 @@ theorem long_port_half (B : CenterCase n m centerOrigin) {x : Fin B.G.nV} (D : F
   linarith only [eq,loss,exact,lower,upper]
 
 end
-end Karzanov.DoubleClique.Island.CenterSplit.Rooted
+end Multiflow.DoubleClique.Island.CenterSplit.Rooted
 
-namespace Karzanov.DoubleClique.Island.CenterCase
+namespace Multiflow.DoubleClique.Island.CenterCase
 noncomputable section
 open scoped Classical
 open Finset
@@ -151,4 +151,4 @@ theorem one_arm_third_stock (B : CenterCase n m centerOrigin) {v : Fin B.G.nV} (
   rcases wall.exact_rate with h|h <;> rw [h] at high <;> norm_num at high
 
 end
-end Karzanov.DoubleClique.Island.CenterCase
+end Multiflow.DoubleClique.Island.CenterCase

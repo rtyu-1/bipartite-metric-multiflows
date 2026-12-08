@@ -4,7 +4,7 @@ import Multiflow.Complexity.Recursion.DoubleCliquePhysicalFrameBudget
 /-! Compute the physical chart once and use it to encode the completed ray
 basis once per column. This ledger combines chart setup, the column reads,
 each signed coordinate division, and the determinant/adjugate frame work. -/
-namespace Karzanov.DoubleClique.CapacityRays
+namespace Multiflow.DoubleClique.CapacityRays
 open Matrix Algorithm.ArithmeticCone AlgorithmArithmeticCG GeneratorAssembly
 open private basisMatrix basis_nonsingular from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueCapacityStart
 open private rayHeight from Multiflow.Complexity.Recursion.DoubleCliquePhysicalFrameBudget
@@ -84,4 +84,4 @@ theorem measuredStart_work (B : FullBasis G c l) (euler : InnerEuler G c) :
   change 64*s^3+s*(s*s+40*s^2*L)+72*s^4*L ≤ 180*s^4*L
   nlinarith only [grow,lg,both]
 
-end Karzanov.DoubleClique.CapacityRays
+end Multiflow.DoubleClique.CapacityRays

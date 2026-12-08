@@ -5,8 +5,8 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueCornerReadWork
 /-! Meter both possible orientations of a pooled path and the actual
 checked parse on the underlying graph. A successful first orientation
 short-circuits the second one. Parallel physical slots are preserved. -/
-namespace Karzanov.DoubleClique.Pooling
-open RawPaths GeneratorAssembly Karzanov.AlgorithmArithmeticCG
+namespace Multiflow.DoubleClique.Pooling
+open RawPaths GeneratorAssembly Multiflow.AlgorithmArithmeticCG
 open private Fits starts trial trialIds trialRow from Multiflow.Algorithm.TerminalCuts.DoubleCliquePooledCountRead
 open private Trace Trace.finish trace from Multiflow.Optimization.SupportReduction.DoubleCliqueRawPaths
 open private walk route_bound terminals_bound cost_at_vertices from Multiflow.Algorithm.Certificates.DoubleCliqueRawParseWork
@@ -145,4 +145,4 @@ theorem readCountsWithWork_unit {k : ℕ} (hk : 0<k) (scale : ℕ) (qs : Counts 
   have len := (rows_le qs pos).trans ((copies_length _).trans mass)
   exact (readCountsWithWork_ops G tag scale qs).trans (Nat.mul_le_mul_right _ len)
 
-end Karzanov.DoubleClique.Pooling
+end Multiflow.DoubleClique.Pooling

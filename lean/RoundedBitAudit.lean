@@ -7,7 +7,7 @@ import Lean.Util.CollectAxioms
 /-! Follow the compiler's direct and partially applied calls from each public
 solver. The release solver serves as a positive control for the old pricing
 and repair routines. -/
-namespace Karzanov.DoubleClique.RoundedBitAudit
+namespace Multiflow.DoubleClique.RoundedBitAudit
 
 open Lean Elab Command OptimizedPricing
 set_option maxRecDepth 1000000
@@ -36,7 +36,7 @@ private def arithmeticSites (env : Environment) (calls : NameSet) : List (Name �
   for n in calls.toList do
     let some idx := env.getModuleIdxFor? n | continue
     let md := env.header.moduleNames[idx.toNat]!
-    unless (`Multiflow).isPrefixOf md || (`Karzanov).isPrefixOf (privateToUserName n) ||
+    unless (`Multiflow).isPrefixOf md || (`Multiflow).isPrefixOf (privateToUserName n) ||
         md.toString.startsWith "Rounded" ||
         [`AlgorithmFinal, `AlgorithmMixedSharp, `FixedTriangleDecision,
          `DoubleTriangleScoreWidths].contains md do
@@ -71,9 +71,9 @@ run_cmd do
     throwError "Opening price certificate still reaches the unmetered Newton run"
   let control := ``AlgorithmFinal.generalStrongReport
   let seen ← reachable env control
-  let retiredCenterCalls := #[`Karzanov.DoubleClique.Island.RoundedCanonicalLeaf.closedCanonical,
-    `Karzanov.DoubleClique.Island.BridgeArchiveLeaf.closedCanonical,
-    `Karzanov.DoubleClique.Island.CanonicalGridLeaf.attempt]
+  let retiredCenterCalls := #[`Multiflow.DoubleClique.Island.RoundedCanonicalLeaf.closedCanonical,
+    `Multiflow.DoubleClique.Island.BridgeArchiveLeaf.closedCanonical,
+    `Multiflow.DoubleClique.Island.CanonicalGridLeaf.attempt]
   -- The archived and costed component dispatchers all rule out a simultaneous
   -- midpoint and bridge miss. Check their executable paths and public callers.
   for component in #[``Island.RoundedMixed.localRowsWithCalls, ``Island.CompressedEmpty.solveDeferred,
@@ -101,7 +101,7 @@ run_cmd do
     let sites := arithmeticSites env seen
     let mods := sites.foldl (fun (acc : NameSet) site => acc.insert site.1) {}
     logInfo m!"Checked {seen.size} compiled declarations reachable from {root}. Direct project callers of rational field operations: {sites.length} in {mods.size} modules."
-    if (← IO.getEnv "KARZANOV_LIST_RATIONAL_SITES") == some "1" then
+    if (← IO.getEnv "MULTIFLOW_LIST_RATIONAL_SITES") == some "1" then
       for (md,n) in sites do logInfo m!"{md}  {n}"
 
 run_cmd do
@@ -115,4 +115,4 @@ run_cmd do
     unless dependencies.all allowed.contains do
       throwError "Unexpected axioms in {root}: {dependencies}"
 
-end Karzanov.DoubleClique.RoundedBitAudit
+end Multiflow.DoubleClique.RoundedBitAudit

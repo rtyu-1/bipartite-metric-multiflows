@@ -4,7 +4,7 @@ import Multiflow.Algorithm.LineMetrics.DoubleCliqueLineDecomposeRead
 
 /-! On a line metric, the two opposite integer roundings of an optimal half-flow
 have the same optimal objective. Consequently either rounding can be returned. -/
-namespace Karzanov.DoubleClique.LineFlow
+namespace Multiflow.DoubleClique.LineFlow
 
 open GeneratorAssembly
 open private dot place_terminal arcs_value toArcs from Multiflow.Algorithm.LineMetrics.DoubleCliqueLineFlow
@@ -56,7 +56,7 @@ theorem rounded_optimal (score : Terminal n m → ℕ)
     by_cases he : x e % 2 = 0 <;> simp only [he,if_true,if_false,z'] at h ⊢ <;> omega
   have bz' (v) (hv : ∀ t, v ≠ G.terminal t) : arcDivergence G z' v = 0 := by
     have neg : arcDivergence G z' v = -arcDivergence G z v := by
-      simp only [arcDivergence,Karzanov.ThreeTerminal.divergence,← Finset.sum_neg_distrib]
+      simp only [arcDivergence,Multiflow.ThreeTerminal.divergence,← Finset.sum_neg_distrib]
       apply Finset.sum_congr rfl
       intro e _
       by_cases hl : (G.edge e).1 = v <;> by_cases hr : (G.edge e).2 = v <;> simp [hl,hr,z']
@@ -114,4 +114,4 @@ theorem roundCounts_length (score : Terminal n m → ℕ)
   let O := oddOrientation G (numerator score ps) hv.1
   exact (roundArc_valid O.property.1 hv.2 hv.1 O.property.2).1
 
-end Karzanov.DoubleClique.LineFlow
+end Multiflow.DoubleClique.LineFlow

@@ -7,7 +7,7 @@ import Multiflow.Center.Matchings.DoubleCliqueCenterTopologySubcubic
 /-! Eliminate a positive-price ordinary edge in a minimal obstruction.
 Real sewing identifies the feasible share test, integral component rounding
 and the physical half-unit matching then contradict the original obstruction. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 open scoped Classical
 open CutParity CutParity.Recovery SignedRows
 variable {n m : ℕ}
@@ -66,4 +66,4 @@ theorem half_failure_iff_armed_center (hn : 3 ≤ n) (hm : 3 ≤ m)
   · rintro ⟨B,_⟩
     exact dichotomy.mpr (Or.inl ⟨B⟩)
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

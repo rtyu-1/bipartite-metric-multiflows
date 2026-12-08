@@ -6,7 +6,7 @@ import Mathlib.Tactic.NormNum
 network. The complete bipartite terminal metric is twice Vanetik's reward.
 A zero length on the two parallel edges and a unit length on each remaining
 edge certify the optimum by weak duality. -/
-namespace Karzanov.DoubleClique.Vanetik
+namespace Multiflow.DoubleClique.Vanetik
 
 noncomputable def reward {n m : ℕ} {G : Network n m} (F : Stock G) : ℝ :=
   value F / 2
@@ -118,4 +118,4 @@ theorem reward_le {F : Stock graph} (feasible : Feasible graph capacity F) : rew
   unfold reward
   exact div_le_div_of_nonneg_right ((flow_optimal.2 F feasible).trans_eq flow_value) (by norm_num)
 
-end Karzanov.DoubleClique.Vanetik
+end Multiflow.DoubleClique.Vanetik

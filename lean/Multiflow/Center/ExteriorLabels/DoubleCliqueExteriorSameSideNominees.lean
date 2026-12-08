@@ -3,9 +3,9 @@ import Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorMidpointRoutes
 /-! Two sharp barriers at different ports cannot nominate distinct roots
 on the true arm's side. At every port their labels would be four units
 apart. The constant center row supplies two more units from every root. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SingleArm
 variable {n m : ℕ}
 
@@ -56,4 +56,4 @@ theorem SingleArm.same_side_nominees_eq (S : SingleArm D s) (hn : 2 ≤ n) (hm :
     omega
   exact (not_lt_of_ge (midpointBill_lower D f (midpointBill_route D B.one f columns) R opt.1.1)) under
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

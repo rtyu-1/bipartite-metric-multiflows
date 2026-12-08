@@ -4,13 +4,13 @@ import Multiflow.Complexity.Registers.DoubleCliqueDenseColumnExecution
 /-! Audit the named rational field calls inside the physical initializer, the
 compact cofactor writer, and the descending and returning cone frames. The
 CG matrix callback is checked separately since its call site is higher order. -/
-namespace Karzanov.DoubleClique.RoundedFallbackCoverage
+namespace Multiflow.DoubleClique.RoundedFallbackCoverage
 
 open Lean Elab Command
-open Karzanov.Algorithm.ArithmeticCone hiding descend
+open Multiflow.Algorithm.ArithmeticCone hiding descend
 open private weightedPiece from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorConeRun
 open private descend from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueShortConeRun
-open Karzanov.Algorithm.ArithmeticDivision
+open Multiflow.Algorithm.ArithmeticDivision
 open private eliminateRows trailing firstPivot from Multiflow.Optimization.SupportReduction.AlgorithmArithmeticMinorDet
 open private smooth from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionFloorApprox
 open private estimate from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticFastMultiplier
@@ -55,25 +55,25 @@ run_cmd do
   for (root,stages,allowed) in [
       (``CapacityRays.measuredStart,[``Frame.fastWork,``CapacityRays.CachedParity.prepare],[]),
       (``CapacityRays.CachedParity.prepare,[``divisions,``next],[]),
-      (``divisions,[``Karzanov.Algorithm.ArithmeticDivision.signed],[]),
+      (``divisions,[``Multiflow.Algorithm.ArithmeticDivision.signed],[]),
       (``next,[``advance],[]),
-      (``advance,[``Karzanov.Algorithm.ArithmeticDivision.signed],[]),
-      (``Karzanov.Algorithm.ArithmeticDivision.signed,[``Karzanov.Algorithm.ArithmeticDivision.natural],[]),
-      (``Karzanov.Algorithm.ArithmeticDivision.natural,[``Karzanov.Algorithm.ArithmeticDivision.positive],[]),
-      (``Karzanov.Algorithm.ArithmeticDivision.positive,[``digit],[]),
-      (``Frame.fastWork,[``Karzanov.AlgorithmArithmetic.MinorDet.integer,``fastAdj],[]),
+      (``advance,[``Multiflow.Algorithm.ArithmeticDivision.signed],[]),
+      (``Multiflow.Algorithm.ArithmeticDivision.signed,[``Multiflow.Algorithm.ArithmeticDivision.natural],[]),
+      (``Multiflow.Algorithm.ArithmeticDivision.natural,[``Multiflow.Algorithm.ArithmeticDivision.positive],[]),
+      (``Multiflow.Algorithm.ArithmeticDivision.positive,[``digit],[]),
+      (``Frame.fastWork,[``Multiflow.AlgorithmArithmetic.MinorDet.integer,``fastAdj],[]),
       (``fastAdj,[``solveColumn],[``Rat.mul]),
       (``GramAnswer.weights,[``GramAnswer.cofactors],[]),
-      (``GramAnswer.cofactors,[``Karzanov.AlgorithmArithmetic.MinorDet.integer,``unitSolve],[``Rat.mul]),
-      (``solveColumn,[``Karzanov.AlgorithmArithmeticCG.solve,``multiply],[]),
+      (``GramAnswer.cofactors,[``Multiflow.AlgorithmArithmetic.MinorDet.integer,``unitSolve],[``Rat.mul]),
+      (``solveColumn,[``Multiflow.AlgorithmArithmeticCG.solve,``multiply],[]),
       -- Pi.single instantiates a ring dictionary, but only reads zero and one.
       -- DenseColumnExecution.unit_rhs bounds both selector outcomes at one bit.
-      (``unitSolve,[``Karzanov.AlgorithmArithmeticCG.solve,``multiply,``Pi.single],[]),
+      (``unitSolve,[``Multiflow.AlgorithmArithmeticCG.solve,``multiply,``Pi.single],[]),
       (``multiply,[],[``Rat.mul,``Rat.add]),
       (``weightedPiece,[],[``Rat.blt]),
       (``descend,[``ShortCone.step,``nextCoords,``liftCoords],[]),
       (``ShortCone.step,[``ShortCone.weights,``scanPivot],[]),
-      (``ShortCone.weights,[``Karzanov.Algorithm.ArithmeticDivision.FastMultiplier.rawDirection],[]),
+      (``ShortCone.weights,[``Multiflow.Algorithm.ArithmeticDivision.FastMultiplier.rawDirection],[]),
       (``scanPivot,[],[``Rat.div,``Rat.blt]),
       (``FastMultiplier.rawDirection,[``FastMultiplier.run],[]),
       (``FastMultiplier.run,[``estimate,``DyadicCache.search],[]),
@@ -83,11 +83,11 @@ run_cmd do
       (``FastFloor.run,[``smooth,``FastFloor.State.advance],[``Rat.add]),
       (``smooth,[],[``Rat.mul,``Rat.div,``Rat.add]),
       (``FastFloor.State.advance,[],[``Rat.mul,``Rat.div,``Rat.add]),
-      (``Karzanov.AlgorithmArithmetic.MinorDet.integer,[``eliminateRows],[]),
+      (``Multiflow.AlgorithmArithmetic.MinorDet.integer,[``eliminateRows],[]),
       (``eliminateRows,[``trailing,``firstPivot],[``Rat.mul,``Rat.neg]),
       (``trailing,[],[``Rat.div,``Rat.mul,``Rat.sub]),
       (``nextCoords,[],[``Rat.div,``Rat.mul,``Rat.sub]),
       (``liftCoords,[],[``Rat.div,``Rat.mul,``Rat.add])] do
     check env root stages allowed
 
-end Karzanov.DoubleClique.RoundedFallbackCoverage
+end Multiflow.DoubleClique.RoundedFallbackCoverage

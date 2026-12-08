@@ -6,7 +6,7 @@ import Mathlib.Tactic.Ring
 
 /-! Matching the four incident edges at a split vertex. Opposite pairs of
 turns are (01,23), (02,13), (03,12). Edge coefficients may be negative. -/
-namespace Karzanov.SplitLoss
+namespace Multiflow.SplitLoss
 
 private theorem three_singles (x y z a b c cap R : ℝ)
     (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z) (hR : 0 ≤ R)
@@ -360,4 +360,4 @@ theorem three_split_loss (f g h : Labels) (z : ColoredStock) (u θ θ₁ θ₂ �
   have hl :=  colored_bound f g h z u pos fit
   linarith only [outside,hl]
 
-end Karzanov.SplitLoss
+end Multiflow.SplitLoss

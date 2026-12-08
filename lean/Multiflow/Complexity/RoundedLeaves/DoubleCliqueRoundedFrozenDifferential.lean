@@ -4,7 +4,7 @@ import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedCatalogDifferential
 /-! Both sources of scalar cost in the nonempty frozen branch are determined
 by the supplied physical component. The tagged execution returns the same
 rows and pays exactly for its catalog lookups and its local square calls. -/
-namespace Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+namespace Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits
 open GeneratorRootBits RecursiveInputRegisters Frozen LocalReports
 open RoundedMidpointLeaf (AnySquareFee)
 open private frozenInstance from Multiflow.Complexity.Registers.DoubleCliqueRecursiveInputRegisters
@@ -53,4 +53,4 @@ theorem frozen_fee (live : x.data.cut≠[]) (θ : RoundedSiteQuery.Fee p.frame.r
   rw [←square,cat] at work
   omega
 
-end Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+end Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits

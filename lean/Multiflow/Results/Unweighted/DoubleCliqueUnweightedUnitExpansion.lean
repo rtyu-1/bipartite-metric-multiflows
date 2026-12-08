@@ -4,7 +4,7 @@ import Multiflow.Existence.Reductions.DoubleCliqueSaturatedUnitExpansion
 /-! Reduction to unit supply for same-colour packing, with terminals allowed
 inside a path. Arbitrary competing real packings split evenly among parallel
 copies. Projection keeps every path weight, and hence its grid. -/
-namespace Karzanov.DoubleClique.SameColourPacking
+namespace Multiflow.DoubleClique.SameColourPacking
 variable {n m : ℕ} (G : Network n m) (c : Fin G.nE → ℕ)
 
 namespace Parallel
@@ -331,4 +331,4 @@ theorem normalize (even : InnerEuler G c) :
     (SaturatedUnitExpansion.innerEuler G c even)
   exact ⟨H,d,unit,fun k opt => unitExpansion_project G c (back k opt)⟩
 
-end Karzanov.DoubleClique.SameColourPacking
+end Multiflow.DoubleClique.SameColourPacking

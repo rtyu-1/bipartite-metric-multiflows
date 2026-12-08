@@ -5,7 +5,7 @@ import Multiflow.Existence.Splitting.DoubleCliqueSaturatedForks
 /-! The first split test in the unit double-clique recursion. Three ordinary
 optimal-value comparisons classify all pairings of the four physical edge
 IDs. At equal values, expand the recursive grid stock into the parent. -/
-namespace Karzanov.DoubleClique.Island.ForkValueScan
+namespace Multiflow.DoubleClique.Island.ForkValueScan
 open EdgePriceQuery
 
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
@@ -204,4 +204,4 @@ theorem scan_none_iff : scan W D = none ↔
   · intro strict i
     exact (strict (permutation i)).ne
 
-end Karzanov.DoubleClique.Island.ForkValueScan
+end Multiflow.DoubleClique.Island.ForkValueScan

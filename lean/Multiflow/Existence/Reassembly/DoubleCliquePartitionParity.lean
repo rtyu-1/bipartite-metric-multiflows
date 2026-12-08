@@ -3,7 +3,7 @@ import Multiflow.Model.Networks.DoubleCliqueModel
 /-! A terminal partition on an inner Eulerian supply graph has a fixed
 cost modulo two. Only the degrees of the true terminals in one bank
 contribute. -/
-namespace Karzanov.DoubleClique.Island.TwoSide
+namespace Multiflow.DoubleClique.Island.TwoSide
 open Finset
 variable {n m : ℕ}
 
@@ -64,4 +64,4 @@ theorem partition_cost_mod_two (G : Network n m) (c : Fin G.nE → ℕ) (eu : In
       have eq : {v ∈ U | v ∈ B} = B := by ext v; simp [and_iff_right_of_imp (included (a := v))]
       rw [eq]
       simp [B,blue]
-end Karzanov.DoubleClique.Island.TwoSide
+end Multiflow.DoubleClique.Island.TwoSide

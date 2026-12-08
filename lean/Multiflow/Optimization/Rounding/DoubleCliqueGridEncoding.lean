@@ -4,7 +4,7 @@ import Mathlib.Algebra.Order.Floor.Ring
 
 /-! Encode each weight of a particular grid stock. Reuse the existing
 checked optimum's dual certificate when serializing these physical rows. -/
-namespace Karzanov.DoubleClique.RawPaths
+namespace Multiflow.DoubleClique.RawPaths
 
 open GeneratorAssembly OutputCheck Island.EdgePriceQuery
 variable {n m : ℕ} {G : Network n m}
@@ -62,4 +62,4 @@ theorem check_counts {c : Fin G.nE → ℕ} {k : ℕ} (hk : 0 < k)
         _ = (answer.doubled * answer.dualDen) * k := by ac_rfl
         _ = 2 * (numerator G c answer.lengths * k) := by rw [hi,Nat.mul_assoc]
 
-end Karzanov.DoubleClique.RawPaths
+end Multiflow.DoubleClique.RawPaths

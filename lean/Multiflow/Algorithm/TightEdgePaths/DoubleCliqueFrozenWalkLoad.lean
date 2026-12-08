@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkFamily
 common. Count an internal fragment twice and charge one copy of each seam
 to each of its two ends. This pays exactly twice the traversed edge cost
 on an open chain, for any nonnegative integral price on the physical edges. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
 
 open Sewing
 open private same_atom from Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalk
@@ -118,4 +118,4 @@ theorem Start.total_walk_cost (S : Finset (Start D)) (price : Fin G.nE → ℕ) 
   simp only [Start.walk_cost]
   exact Start.charges_le S _
 
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

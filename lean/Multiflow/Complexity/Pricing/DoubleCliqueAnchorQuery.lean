@@ -4,7 +4,7 @@ import Multiflow.Center.ExteriorLabels.DoubleCliqueLabelSignatures
 /-! Recover an optimal pinned labeling's root distances using one scalar
 query on a physical network. Anchors are listed from highest to lowest place;
 each new edge joins its vertex to its specified original terminal. -/
-namespace Karzanov.DoubleClique.Island.AnchorQuery
+namespace Multiflow.DoubleClique.Island.AnchorQuery
 open EdgePriceQuery LabelQuery
 
 variable {n m : ℕ} {G : Network n m}
@@ -134,4 +134,4 @@ theorem witness_correct (c : Fin G.nE → ℕ)
   funext v
   exact recoverSite_exact (allAnchors G) f.val v (mem_allAnchors G v)
 
-end Karzanov.DoubleClique.Island.AnchorQuery
+end Multiflow.DoubleClique.Island.AnchorQuery

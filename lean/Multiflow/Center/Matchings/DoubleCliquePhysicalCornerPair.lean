@@ -3,9 +3,9 @@ import Multiflow.Center.Matchings.DoubleCliquePhysicalCorners
 /-! Both biased capacities on exactly the same shortcut records. Reversing
 the choice of preferred port changes the unit-split network, but does not
 rename vertices of the four-shortcut graph or alter its exterior edges. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PhysicalCorner
+namespace Multiflow.DoubleClique.Island.PhysicalCorner
 noncomputable section
 open scoped Classical
 open Finset CenterSplit
@@ -145,4 +145,4 @@ theorem two_biases (B : CenterCase n m centerOrigin) {x : Fin B.G.nV} (D : FourF
     simpa [otherBias,capacity,e] using eq
 
 end
-end Karzanov.DoubleClique.Island.PhysicalCorner
+end Multiflow.DoubleClique.Island.PhysicalCorner

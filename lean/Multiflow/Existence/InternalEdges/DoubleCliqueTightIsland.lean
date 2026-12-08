@@ -3,7 +3,7 @@ import Multiflow.Model.Duality.DoubleCliqueFreeDuality
 /-! Active local price rows on a connected island with physical terminal
 stubs. A common real witness strictly slack on the interior edges forces
 each active row to equal a constant-site row on *every* capacity vector. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -165,4 +165,4 @@ theorem doubled_row_eq_cost (I : LocalIsland G) (C : Fin G.nE → ℝ) (q : Site
     ring
 
 end LocalIsland
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

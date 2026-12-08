@@ -5,7 +5,7 @@ import Multiflow.Existence.Reductions.DoubleCliqueNormalizationSize
 of each original unit edge give ordinary degree at most eight. Only ordinary
 vertices enter the quadratic switch construction, so the normalized leaf
 still occupies linearly many physical slots. -/
-namespace Karzanov.DoubleClique.Island.Frozen.LocalReports
+namespace Multiflow.DoubleClique.Island.Frozen.LocalReports
 
 open OptimizedPricing TwoSide.SmallPartDriver
 open private squareSmall from Multiflow.Algorithm.TerminalCuts.DoubleCliqueMidpointGridLeaf
@@ -118,4 +118,4 @@ theorem unitSmall_scalarOps (Q : Network 2 2) (c : Fin Q.nE → Nat) (unit : ∀
     _ ≤ fee s+(1+3*s)*fee s := Nat.add_le_add first rest
     _ = _ := by ring
 
-end Karzanov.DoubleClique.Island.Frozen.LocalReports
+end Multiflow.DoubleClique.Island.Frozen.LocalReports

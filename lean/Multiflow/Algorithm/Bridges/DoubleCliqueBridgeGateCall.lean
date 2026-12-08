@@ -8,7 +8,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueUnitCleanup
 terminal preparation. The recursive call receives its physical score and
 certified queue. Return both changes of path names and pay for the physical
 tag reader that the bilateral schedule calls afterwards. -/
-namespace Karzanov.DoubleClique.Island.BridgeGateQueue
+namespace Multiflow.DoubleClique.Island.BridgeGateQueue
 open AlgorithmArithmeticSparse OptimizedPricing BridgeRepair BridgeRouting BridgeSew BridgePacketRead
 open BridgeMassOrder GeneratorAssembly PersistentForkLoop
 open private sizes row_volume from Multiflow.Complexity.Recursion.DoubleCliqueLiveCoreRates
@@ -215,4 +215,4 @@ theorem frozen_cached (hn : 0<n) (hm : 0<m) {base : ℕ} (data : LiveCore.Frozen
   rw [p]
   exact data.closed hn hm x F
 
-end Karzanov.DoubleClique.Island.BridgeGateQueue
+end Multiflow.DoubleClique.Island.BridgeGateQueue

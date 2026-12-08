@@ -5,7 +5,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueLocalRestrictionStock
 /-! Boundary labels on copies of actual physical edges. Private terminal
 arms take their terminal's color on both copies. Sleeves use the copy's
 color. -/
-namespace Karzanov.DoubleClique.Island.PortGeometry
+namespace Multiflow.DoubleClique.Island.PortGeometry
 
 open CutParity.Restriction
 variable {n m : ℕ} {G : Network n m}
@@ -136,4 +136,4 @@ noncomputable def pooledSite (c : Fin G.nE → ℕ) (base : Fin G.nV) (a : Fin n
   classical
   exact if ∀ f ∈ minimizers G c, f.val base = .midpoint a d then .midpoint 0 0 else .center
 
-end Karzanov.DoubleClique.Island.PortGeometry
+end Multiflow.DoubleClique.Island.PortGeometry

@@ -2,7 +2,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueSparseLaneFlow
 
 /-! Interpret the port IDs in the existing lane packer and attach the value
 certificate to the actual sparse generator's size and degree guarantees. -/
-namespace Karzanov.DoubleClique.SparseTurns.SwitchGraph
+namespace Multiflow.DoubleClique.SparseTurns.SwitchGraph
 
 open private edgeOfPort edgeOfPort_port from Multiflow.Optimization.Pricing.DoubleCliqueSparseSwitchLift
 
@@ -207,4 +207,4 @@ theorem priced_padded_generator {χ ι : Type*} (edges : List (SharedEdge χ ι)
   obtain ⟨degree,stock⟩ := L.padded_optimal euler F opt benchmark
   exact ⟨degree,size,stock⟩
 
-end Karzanov.DoubleClique.SparseTurns.SwitchGraph
+end Multiflow.DoubleClique.SparseTurns.SwitchGraph

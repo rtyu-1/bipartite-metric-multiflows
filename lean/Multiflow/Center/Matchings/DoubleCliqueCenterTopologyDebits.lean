@@ -3,7 +3,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueLocalRecoveryPaid
 
 /-! Price every actual geodesic in a tight shaved stock using a signed
 debit on each port, retaining arbitrary terminal names on both sides. -/
-namespace Karzanov.DoubleClique.Island.FourFork
+namespace Multiflow.DoubleClique.Island.FourFork
 noncomputable section
 open scoped Classical
 open private incident neighbor_unique reorder from Multiflow.Existence.Reductions.DoubleCliqueNaturalReductionParallel
@@ -159,4 +159,4 @@ theorem signed_stock (one : ∀ e, c e = 1) (τ f : Pinned G)
       (fun z hz => geo z (List.mem_cons_of_mem _ hz)))
 
 end
-end Karzanov.DoubleClique.Island.FourFork
+end Multiflow.DoubleClique.Island.FourFork

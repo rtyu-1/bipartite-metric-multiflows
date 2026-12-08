@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueMixedExecutionRate
 
 /-! The connected nonempty-cut leaf returns its sewn unit rows and
 charges every counter of the physical frozen solver to the component. -/
-namespace Karzanov.DoubleClique.Island.MixedFrozenConnected
+namespace Multiflow.DoubleClique.Island.MixedFrozenConnected
 open CutParity
 open GeneratorAssembly LiveCore Frozen ForkGridPhase AlgorithmArithmeticSparse
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE→ℕ}
@@ -36,4 +36,4 @@ theorem read_work (hn : 3≤n) (hm : 3≤m) (base : ℕ) (data : FrozenInput G c
       Nat.mul_le_mul_right _ (Nat.le_succ s)
     _ = _ := by ring
 
-end Karzanov.DoubleClique.Island.MixedFrozenConnected
+end Multiflow.DoubleClique.Island.MixedFrozenConnected

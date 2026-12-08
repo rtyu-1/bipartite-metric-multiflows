@@ -2,7 +2,7 @@ import Multiflow.Existence.Bridges.DoubleCliqueBridgeConstantPair
 
 /-! Retain the center bill together with the tight constants. The shared
 entry supplies all gate probes and the baseline for the larger tagged call. -/
-namespace Karzanov.DoubleClique.Island.BridgeBankLedger
+namespace Multiflow.DoubleClique.Island.BridgeBankLedger
 open AlgorithmArithmeticSparse OptimizedPricing.SparseNewton.Prepared
 open BridgeRouting GateQuery EdgePriceQuery
 open private constant from Multiflow.Existence.Bridges.DoubleCliqueBridgeConstantPair
@@ -22,4 +22,4 @@ theorem center_eq (c : Fin G.nE→ℕ) : (measure G c).value.1=BridgeConstantPai
 theorem measure_ops (c : Fin G.nE→ℕ) : (measure G c).ops≤G.nV*(n+m)+(n+m+1)*(12*G.nE+1) :=
   Nat.add_le_add_right (owner_table_ops G) _
 
-end Karzanov.DoubleClique.Island.BridgeBankLedger
+end Multiflow.DoubleClique.Island.BridgeBankLedger

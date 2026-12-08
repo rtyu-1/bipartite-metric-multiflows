@@ -5,7 +5,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueFrameReturnedRows
 pair of physical edges. Padding or exchanging terminal parts maps each record
 once. On a line metric the final flow decomposition gives the sharper linear
 bound. -/
-namespace Karzanov.DoubleClique.SmallPartCapacity
+namespace Multiflow.DoubleClique.SmallPartCapacity
 
 open AlgorithmCorrect Island
 open private pull row eulerRow half from Multiflow.Algorithm.UnitReduction.DoubleCliqueSmallPartCapacity
@@ -63,4 +63,4 @@ theorem solveGeneral_length (hn : 0 < n) (hm : 0 < m) (small : min n m ≤ 2)
   · simpa only [solveGeneral, dif_neg line, half, dif_neg h, pull_length] using
       generalRow_length hm hn (by omega) lp ok (swapParts G).network c
 
-end Karzanov.DoubleClique.SmallPartCapacity
+end Multiflow.DoubleClique.SmallPartCapacity

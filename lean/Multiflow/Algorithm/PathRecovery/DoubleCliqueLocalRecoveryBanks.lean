@@ -4,7 +4,7 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueZeroComponents
 /-! Convert matches of actual arms into native directed bank steps. The
 opposite endpoint, positivity and internal zero cost follow from the physical
 copies and ordinary zero components. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery
+namespace Multiflow.DoubleClique.CutParity.Recovery
 open Sewing
 variable {n m : ℕ} {G : Network n m} {U V : Finset (Fin G.nV)}
 
@@ -74,4 +74,4 @@ noncomputable def banksOfMatches (link : ∀ i, PortMatch base seg root d i) : M
   distance := d
   step i := (link i).toStep base seg root d
 
-end Karzanov.DoubleClique.CutParity.Recovery
+end Multiflow.DoubleClique.CutParity.Recovery

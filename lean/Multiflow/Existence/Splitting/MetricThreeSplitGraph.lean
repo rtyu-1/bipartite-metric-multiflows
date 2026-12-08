@@ -3,7 +3,7 @@ import Multiflow.Existence.Splitting.MetricThreeSplitInvoice
 
 /-! The three complete splits of a four-arm star in a physical network.
 The deactivated spokes keep their IDs and receive zero capacity. -/
-namespace Karzanov.MetricThreeSplit
+namespace Multiflow.MetricThreeSplit
 open DoubleClique DoubleClique.HiraiPaths DoubleClique.Island
 open CenterSplit (Ports)
 noncomputable section
@@ -112,4 +112,4 @@ theorem child_cost (P : Ports G) (k : Fin 3) (R : Reward (Terminal n m)) (C : Fi
     simp only [capacity,Fin.addCases_right,links,add_mul]
 
 end
-end Karzanov.MetricThreeSplit
+end Multiflow.MetricThreeSplit

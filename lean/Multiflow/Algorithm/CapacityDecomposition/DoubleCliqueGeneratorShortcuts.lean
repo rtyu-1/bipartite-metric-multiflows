@@ -5,7 +5,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFullLaneChains
 /-! The actual compressed unit graph of a generator: shared edge slots and
 open full-lane shortcuts, retaining a physical expansion walk for each
 shortcut. Unstarted full-lane cycles allocate no edge. -/
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 
 open GeneratorAssembly
 open private slot from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorChannels
@@ -128,4 +128,4 @@ theorem piece_compressed_size {l : Fin G.nE → ℝ} (g : GeneratorCore.Piece G 
       (CapacityRays.stock_count g.rays).trans g.sparse
   exact ⟨v,e.trans ((Nat.add_le_add_left small _).trans_eq (by ring))⟩
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

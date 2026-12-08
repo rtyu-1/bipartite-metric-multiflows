@@ -3,7 +3,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueCleanupMass
 
 /-! The physical score decreases at a genuine loop or degree-two
 cleanup, including the case where its two surviving tips are terminals. -/
-namespace Karzanov.DoubleClique.Island.MixedTreeCredit
+namespace Multiflow.DoubleClique.Island.MixedTreeCredit
 open BridgeMassOrder
 open private strip_eq from Multiflow.Center.TerminalArms.DoubleCliqueTwoArmSmooth
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE→ℕ} {v : Fin G.nV}
@@ -27,4 +27,4 @@ theorem strip_score (e : Fin G.nE) (pos : 0<c e) (loop : (G.edge e).1=(G.edge e)
   unfold score
   omega
 
-end Karzanov.DoubleClique.Island.MixedTreeCredit
+end Multiflow.DoubleClique.Island.MixedTreeCredit

@@ -3,7 +3,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueUnitEdgeCut
 
 /-! The grid-preserving cut lift with unrestricted simple paths as both
 input and output, in the doubled reward units of the paper. -/
-namespace Karzanov.DoubleClique.Island.MixedTagLift
+namespace Multiflow.DoubleClique.Island.MixedTagLift
 
 open HiraiPaths
 open private cutStock_weights include_value from Multiflow.Results.Unweighted.DoubleCliqueHiraiPaths
@@ -45,4 +45,4 @@ theorem lift_simple_paths (c : Fin G.nE → ℕ) (e : Fin G.nE) (unit : c e=1)
       (if p.uses e = true ∧ terminalBlue p.src=b then 1 else 0)*w
     split <;> simp
 
-end Karzanov.DoubleClique.Island.MixedTagLift
+end Multiflow.DoubleClique.Island.MixedTagLift

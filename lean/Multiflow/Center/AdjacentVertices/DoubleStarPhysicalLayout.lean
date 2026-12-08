@@ -3,7 +3,7 @@ import Multiflow.Center.AdjacentVertices.DoubleStarWitnessAccounting
 
 /-! Disjoint physical edge identifiers for adjacent four-arm vertices.
 Repeated outer neighbors do not identify their leaf incidences. -/
-namespace Karzanov.DoubleClique.DoubleStarExterior
+namespace Multiflow.DoubleClique.DoubleStarExterior
 open Island Island.ExteriorPrice Island.ExteriorPrice.SingleArm DoubleStarWitness
 variable {n m a d : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v w : Fin G.nV}
 variable {D : FourFork G c v} {E : FourFork G c w} {i j : FourPorts}
@@ -177,4 +177,4 @@ def oneOneLayout {i j : Fin 3} (l h : Bool) (shared : Shared D E (port i) (port 
     · exact ds
     · exact et)
 
-end Karzanov.DoubleClique.DoubleStarExterior
+end Multiflow.DoubleClique.DoubleStarExterior

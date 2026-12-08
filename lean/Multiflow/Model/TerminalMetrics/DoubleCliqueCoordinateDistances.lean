@@ -3,7 +3,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueOptimizedPricing
 /-! Recover rational root distances from the coordinates already present in
 the sparse pricing LP. A single maximum of coordinate gaps suffices per
 root and site, including at isolated vertices and on disconnected inputs. -/
-namespace Karzanov.DoubleClique.CoordinateDistances
+namespace Multiflow.DoubleClique.CoordinateDistances
 
 variable {ι V : Type*} {n m : ℕ}
 
@@ -208,4 +208,4 @@ theorem sparseTable_work (G : Network n m) (φ : Coordinate n m → Fin G.nV →
       exact (distanceWithWork_spec ..).2
     _ = _ := by simp [Terminal, Nat.mul_assoc]
 
-end Karzanov.DoubleClique.CoordinateDistances
+end Multiflow.DoubleClique.CoordinateDistances

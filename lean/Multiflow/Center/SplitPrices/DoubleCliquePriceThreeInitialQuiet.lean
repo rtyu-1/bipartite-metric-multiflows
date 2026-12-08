@@ -4,9 +4,9 @@ import Multiflow.Center.SplitPrices.DoubleCliquePriceThreePrefixes
 import Multiflow.Existence.InternalEdges.DoubleCliqueSaturatedMeet
 import Multiflow.Model.Duality.DoubleCliqueRealPriceSegment
 
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 open CenterSplit ShavingRegion SitePrice
 open PriceFour (price)
 open private price_arm from Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourMatching
@@ -131,4 +131,4 @@ theorem initial_quiet (dual : ∀ H : Network n m, PinnedDuality H) {u : Fin B.G
   exfalso
   linarith only [smallReal,scale h,tight,B.price_gap h non]
 
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

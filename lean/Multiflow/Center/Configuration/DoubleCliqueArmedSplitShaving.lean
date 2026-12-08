@@ -3,9 +3,9 @@ import Multiflow.Center.Configuration.DoubleCliqueArmedShaving
 /-! Simultaneous shaving of the ordinary ports of a one-arm four-port
 star. Failure at one third leaves a tight original price one above
 the ceiling, with selected doubled price seven or eight. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.CenterCase
+namespace Multiflow.DoubleClique.Island.CenterCase
 noncomputable section
 open Finset
 open scoped Classical
@@ -176,4 +176,4 @@ theorem one_arm_third_alternative (i : Fin 2 × Bool) (s : Terminal n m)
   exact ⟨f, one_arm_obstruction B D i s own ordinary f bad⟩
 
 end
-end Karzanov.DoubleClique.Island.CenterCase
+end Multiflow.DoubleClique.Island.CenterCase

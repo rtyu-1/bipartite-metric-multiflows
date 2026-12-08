@@ -4,8 +4,8 @@ import Multiflow.Optimization.ConjugateGradient.AlgorithmArithmeticCG
 /-! A fuel-bounded open walk uses one indexed seam read at each
 fragment. Emit both fragment orientations into a tail list, preserving
 the original physical steps without repeated append or reversal. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
-open Karzanov.DoubleClique.Sewing Karzanov.AlgorithmArithmeticCG
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
+open Multiflow.DoubleClique.Sewing Multiflow.AlgorithmArithmeticCG
 open private append_steps from Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkGeometry
 variable {n m a : ℕ} {G : Network n m}
 
@@ -102,4 +102,4 @@ theorem physicalSteps_eq (D : Diagram G a) {p t : End a} (c : Chain D p t) :
   | @next p q t e h c ih =>
     simp [physicalSteps,fragment_eq,ih,Chain.walk,append_steps,Walk.steps,Nat.add_comm,Nat.add_assoc,Nat.add_left_comm]
 
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

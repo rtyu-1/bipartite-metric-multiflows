@@ -4,8 +4,8 @@ import Multiflow.Optimization.FlowRecovery.DoubleCliquePhysicalOptimumWork
 
 /-! Test the physical optimal path table at a requested denominator before
 recursing. The same strong certificate can be handed to the fallback. -/
-namespace Karzanov.DoubleClique.GridReweight
-open GeneratorAssembly Karzanov.AlgorithmArithmeticCG Island.EdgePriceQuery
+namespace Multiflow.DoubleClique.GridReweight
+open GeneratorAssembly Multiflow.AlgorithmArithmeticCG Island.EdgePriceQuery
 open private append_setup from Multiflow.Optimization.Pricing.DoubleCliqueSparseInitialWork
 variable {n m k : ℕ} {G : Network n m}
 
@@ -67,4 +67,4 @@ theorem original_work_sq (hn : 0<n) (hm : 0<m) (hk : 0<k) (G : Network n m) (c :
       2^23*(161000000000000000000+(150+30*k)+16)^2*N^9*(1+Nat.clog 2 N)^12 := by
   exact square_bound _ _ _ _ (by omega) (by omega) (original_work hn hm hk G c)
 
-end Karzanov.DoubleClique.GridReweight
+end Multiflow.DoubleClique.GridReweight

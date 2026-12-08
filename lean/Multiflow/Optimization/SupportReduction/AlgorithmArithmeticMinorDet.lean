@@ -4,7 +4,7 @@ import Mathlib.LinearAlgebra.Matrix.Adjugate
 /-! Rational elimination for the determinants of physical basis minors. The
 trailing matrix is stored at each step so that looking up an entry at a later
 pivot does not repeat earlier elimination. -/
-namespace Karzanov.AlgorithmArithmetic.MinorDet
+namespace Multiflow.AlgorithmArithmetic.MinorDet
 open Matrix
 open AlgorithmArithmeticCG (Work)
 
@@ -114,4 +114,4 @@ theorem integer_ops {n : Nat} (A : Matrix (Fin n) (Fin n) ℤ) :
   rw [eliminate_value]
   exact (congrArg Rat.num ((Int.castRingHom ℚ).map_det A).symm).trans (Rat.num_intCast _)
 
-end Karzanov.AlgorithmArithmetic.MinorDet
+end Multiflow.AlgorithmArithmetic.MinorDet

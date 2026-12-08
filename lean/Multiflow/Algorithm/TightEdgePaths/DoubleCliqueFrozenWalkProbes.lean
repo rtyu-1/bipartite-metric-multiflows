@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkSize
 comparisons before the first hit. The report counts validation, the outer
 open-end tests, and the seam tests in both orientations of traversed chains.
 It counts endpoint candidates, excluding ID decoding and loop erasure. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
 
 variable {n m a : ℕ} {G : Network n m}
 
@@ -259,4 +259,4 @@ theorem physical_probe_bound (B : Instance n m) (D : LocalStocks B.G B.c)
     (Nat.mul_le_mul_left 20 (Nat.pow_le_pow_left size 2))
   nlinarith only [bounded]
 
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

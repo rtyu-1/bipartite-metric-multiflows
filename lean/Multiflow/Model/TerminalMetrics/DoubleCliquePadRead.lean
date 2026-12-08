@@ -4,7 +4,7 @@ import Multiflow.Optimization.SupportReduction.DoubleCliqueRawPaths
 /-! Every added padding edge is a loop, and a simple route cannot traverse it.
 Read the original edge IDs in order. The projected rows have precisely the
 same terminal labels, vertex sequences, edge numbers and multiplicities. -/
-namespace Karzanov.DoubleClique.FourValent.PadRead
+namespace Multiflow.DoubleClique.FourValent.PadRead
 open GeneratorAssembly
 variable {n m k : ℕ} (H : Network n m)
 
@@ -90,4 +90,4 @@ theorem optimal (ps : Counts (Pad.graph H))
     obtain ⟨J,valid,gain,_⟩ := (Pad.wiring H).lift_stock F ok
     exact (gain.trans (h.2 J valid)).trans_eq same.symm
 
-end Karzanov.DoubleClique.FourValent.PadRead
+end Multiflow.DoubleClique.FourValent.PadRead

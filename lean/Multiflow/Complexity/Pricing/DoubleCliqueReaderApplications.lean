@@ -4,14 +4,14 @@ import Multiflow.Complexity.Rounding.DoubleCliqueSignExecutionSpine
 /-! Scalar executions of the signed preimage, exact kernel correction, and
 the two-stage protected reader. All selected ranks come from their actual
 elimination, including empty or rank-deficient matrices. -/
-namespace Karzanov.DoubleClique.ReaderExecution
+namespace Multiflow.DoubleClique.ReaderExecution
 
 open Matrix KernelSnap DenseReadExecution InputPolynomial
-open Karzanov.AlgorithmArithmeticCG (Fits coordinates)
+open Multiflow.AlgorithmArithmeticCG (Fits coordinates)
 open SignedAnchorInput (basis)
 open private SignReader.extract SignReader.protectedColumns from Multiflow.Complexity.Rounding.DoubleCliqueSignReader
 open private InputPolynomial.fits_length from Multiflow.Complexity.Registers.DoubleCliqueInputPolynomial
-open private Karzanov.AlgorithmArithmeticCG.TraceBits.from_sizes Karzanov.AlgorithmArithmeticCG.TraceBits.sumFits
+open private Multiflow.AlgorithmArithmeticCG.TraceBits.from_sizes Multiflow.AlgorithmArithmeticCG.TraceBits.sumFits
   from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
 open private CompactRecoveryBits.int_fits from Multiflow.Complexity.Rounding.DoubleCliqueCompactRecoveryBits
 open private SignedAnchorInput.solve from Multiflow.Complexity.Rounding.DoubleCliqueSignedAnchorInput
@@ -33,7 +33,7 @@ theorem matrix_value (C : ZMatrix E d) (v : Fin d→ℚ) :
   simp only [matrixRun,vector_value,sum_all]; rfl
 
 private theorem of_width {v : ℚ} {W : ℕ} (h : numdenWidth v≤W) : Fits W v :=
-  Karzanov.AlgorithmArithmeticCG.TraceBits.from_sizes ((le_max_left ..).trans h) ((le_max_right ..).trans h)
+  Multiflow.AlgorithmArithmeticCG.TraceBits.from_sizes ((le_max_left ..).trans h) ((le_max_right ..).trans h)
 
 private theorem coords {f : Fin r→ℚ} : coordinates (Vector.ofFn f)=f := funext fun i => Vector.getElem_ofFn i.isLt
 
@@ -44,7 +44,7 @@ theorem matrix_registers (C : ZMatrix E d) (unit : ∀ e j, |C e j|≤1) (v : Fi
   have term (e j) : Fits L ((rational C) e j*v j) := by
     have mat : Fits 0 ((rational C) e j) := CompactRecoveryBits.int_fits _ 0 (by simpa using unit e j)
     simpa only [Nat.zero_add] using Fits.product mat (input j)
-  refine ⟨?_,fun e => Karzanov.AlgorithmArithmeticCG.TraceBits.sumFits _ _ (term e)⟩
+  refine ⟨?_,fun e => Multiflow.AlgorithmArithmeticCG.TraceBits.sumFits _ _ (term e)⟩
   refine vector_registers _ _ ?_
   intro e
   refine sum_registers _ _ ?_ ?_ (List.finRange d) (List.length_finRange.le)
@@ -223,4 +223,4 @@ theorem rebase_registers (C : ZMatrix E d) (unit : ∀ e j, |C e j|≤1) (I : Fi
     · rw [List.mem_singleton] at last
       exact last ▸ (InputPolynomial.fits_length (Fits.addends sub (rbound i))).trans (by change L+L+1+R+1+1≤_;omega)
 
-end Karzanov.DoubleClique.ReaderExecution
+end Multiflow.DoubleClique.ReaderExecution

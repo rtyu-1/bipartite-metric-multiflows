@@ -6,7 +6,7 @@ import Multiflow.Optimization.Pricing.AlgorithmArithmeticSparse
 /-! Reserve the whole part of every generator path using a single cached
 common denominator. The measured Euclidean algorithm charges reductions
 on actual integers, independent of the generator multiplicity. -/
-namespace Karzanov.DoubleClique.GeneratorCore
+namespace Multiflow.DoubleClique.GeneratorCore
 open GeneratorAssembly CapacityRays AlgorithmArithmeticSparse RawPaths
 variable {n m : ℕ} {G : Network n m}
 
@@ -166,9 +166,9 @@ theorem weighted_reserve_work {p : ℕ} {c : Fin G.nE→ℕ} {S : Start G c l p}
   rw [w.piece_eq]
   exact (Nat.le_of_dvd S.f.positive (S.generator_den_dvd w.index w.positive)).trans height
 
-end Karzanov.DoubleClique.GeneratorCore
+end Multiflow.DoubleClique.GeneratorCore
 
-namespace Karzanov.DoubleClique.CapacityReduction
+namespace Multiflow.DoubleClique.CapacityReduction
 open GeneratorAssembly CapacityRays
 open private finishStart price_eq from Multiflow.Algorithm.UnitReduction.DoubleCliqueCapacityReduction
 variable {n m : ℕ} {G : Network n m}
@@ -198,4 +198,4 @@ theorem frameReport_modulus (c : Fin G.nE→ℕ) (even : InnerEuler G c) (a : Fr
     (frameReport c even a checked).value.f.d≤2^(G.nE*(1+Nat.clog 2 G.nE)) :=
   parsed_modulus c even a checked _ (RawParseWork.parse_spec G a.paths).1
 
-end Karzanov.DoubleClique.CapacityReduction
+end Multiflow.DoubleClique.CapacityReduction

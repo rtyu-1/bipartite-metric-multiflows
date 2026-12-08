@@ -6,7 +6,7 @@ import Multiflow.Existence.InternalEdges.DoubleCliqueForcedShares
 /-! Actual all-center and midpoint-pooled local optimal stocks in a pruned
 minimum obstruction. All components inherit slack from one original real
 optimum; the physical label and the constant site are prescribed. -/
-namespace Karzanov.DoubleClique.CutParity.Restriction
+namespace Multiflow.DoubleClique.CutParity.Restriction
 
 open Island Island.PortGeometry
 
@@ -69,4 +69,4 @@ theorem obstruction_local_optima (B : NormalizedObstruction n m k) (hk : 0 < k)
     intro i z hz pos v hv
     exact pooled_visit_pays B.c (dual B.G) x ordinary core f hf mid opt hz pos v hv i
 
-end Karzanov.DoubleClique.CutParity.Restriction
+end Multiflow.DoubleClique.CutParity.Restriction

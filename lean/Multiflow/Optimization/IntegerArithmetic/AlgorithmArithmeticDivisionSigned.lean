@@ -3,7 +3,7 @@ import Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivision
 /-! Signed Euclidean quotient and remainder for the strict four-operation
 model. Magnitudes are obtained by one sign test and at most one negation.
 No quotient or remainder primitive is used in the executable terms. -/
-namespace Karzanov.Algorithm.ArithmeticDivision
+namespace Multiflow.Algorithm.ArithmeticDivision
 
 /-- One comparison and, for negative input, a subtraction from zero. -/
 def magnitude (a : Int) : Nat := if 0≤a then a.toNat else (-a).toNat
@@ -97,4 +97,4 @@ example : (signed (-17) (-5)).quot=4 ∧ (signed (-17) (-5)).rem=3 := by rw [(si
 example : (signed (-15) 5).quot = -3 ∧ (signed (-15) 5).rem=0 := by rw [(signed_spec ..).1,(signed_spec ..).2]; decide
 example : (signed (-17) 0).quot=0 ∧ (signed (-17) 0).rem = -17 := by decide
 
-end Karzanov.Algorithm.ArithmeticDivision
+end Multiflow.Algorithm.ArithmeticDivision

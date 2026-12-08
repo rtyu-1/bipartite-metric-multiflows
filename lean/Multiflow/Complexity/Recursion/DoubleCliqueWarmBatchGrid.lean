@@ -6,7 +6,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueTagGridBudget
 one. The observer receives the actual stopping archive. Its dependent
 receipt identifies the potential and archive cardinality used at the next
 phase, so both credits telescope across cleanup and re-entry. -/
-namespace Karzanov.DoubleClique.Island.WarmBatchGrid
+namespace Multiflow.DoubleClique.Island.WarmBatchGrid
 open GeneratorAssembly FrozenEdgeArchive FrozenBatchSelector FrozenBatchPhase ForkGridPhase
 open PersistentForkLoop ForkValueScan ForkPhaseWork ForkTagPhases OptimizedPricing EdgePriceQuery
 open private F attained found child_unit base_eq from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkGridPhase
@@ -366,4 +366,4 @@ def solveWithin {α : ℕ → ℕ → Type} (hn : 2≤n) (hm : 2≤m) (hk : 0<k)
     (room : ForkTagPotential.size G c≤S) : Run G c k S vs.length archive.ids.card α :=
   solveWithinMass hn hm hk S G c vs archive (fun o a peak _ => leaf o a peak) unit eu base cost cache room
 
-end Karzanov.DoubleClique.Island.WarmBatchGrid
+end Multiflow.DoubleClique.Island.WarmBatchGrid

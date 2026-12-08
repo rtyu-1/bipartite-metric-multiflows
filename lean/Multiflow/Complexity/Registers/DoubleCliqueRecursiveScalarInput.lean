@@ -4,7 +4,7 @@ import Multiflow.Complexity.Pricing.DoubleCliqueScalarReadRegisters
 /-! A recursive price query returns both a label and its integer bill. The
 same polynomial in the original graph and capacities bounds the fractions
 inside the Newton solve and the arithmetic used to read that pair. -/
-namespace Karzanov.DoubleClique.RecursiveScalarInput
+namespace Multiflow.DoubleClique.RecursiveScalarInput
 
 open GeneratorRootBits RecursiveInputRegisters OptimizedPricing OptimizedPricing.RecursivePriceScope
 open AlgorithmArithmeticSparse AlgorithmArithmeticCG SparseNewton
@@ -340,4 +340,4 @@ theorem original_schedule_parameters :
     obtain ⟨ha,hb,price⟩ := original_price hn hm G c root actual history query
     exact legal_schedule d (RecursiveRoundedPriceBits.admissible d query.capacity) (fit price.space)
 
-end Karzanov.DoubleClique.RecursiveScalarInput
+end Multiflow.DoubleClique.RecursiveScalarInput

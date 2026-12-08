@@ -2,7 +2,7 @@ import Multiflow.Model.Networks.Model
 import Mathlib.Data.List.FinRange
 
 /-! Executable decoding and verification of half-unit paths in original graph coordinates. -/
-namespace Karzanov.AlgorithmCertificate
+namespace Multiflow.AlgorithmCertificate
 
 /-- Every step names its physical edge (including its parallel-edge ID) and next vertex. -/
 structure RawPath where
@@ -144,4 +144,4 @@ theorem exists_paths_iff (G : Instance) : (∃ rows, checkPaths G rows = true) �
   · rintro ⟨F,ok⟩
     exact ⟨_,(checkPaths_iff ..).mpr ⟨F,decodePaths_encode G F,ok⟩⟩
 
-end Karzanov.AlgorithmCertificate
+end Multiflow.AlgorithmCertificate

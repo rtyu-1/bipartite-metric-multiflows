@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Certificates.AlgorithmCertificate
 /-! Sparse directed fractional-feasibility LP for an undirected six-commodity instance.
 Every variable is nonnegative. A column has two signed balance contributions and one
 shared-capacity contribution. A loop's two contributions at its vertex cancel. -/
-namespace Karzanov.AlgorithmCertificate.LP
+namespace Multiflow.AlgorithmCertificate.LP
 
 abbrev Arc (G : Instance) := Commodity × (Fin G.nE × Bool)
 
@@ -67,4 +67,4 @@ theorem verified_arc_price {G : Instance} {d : Dual G} (h : checkDual G d = true
   | false => simpa [head,tail,hdir] using bound.1
   | true => simpa [head,tail,hdir] using bound.2
 
-end Karzanov.AlgorithmCertificate.LP
+end Multiflow.AlgorithmCertificate.LP

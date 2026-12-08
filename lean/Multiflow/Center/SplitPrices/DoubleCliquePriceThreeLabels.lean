@@ -2,9 +2,9 @@ import Multiflow.Center.SplitPrices.DoubleCliquePriceThreeShaving
 import Multiflow.Center.SplitPrices.DoubleCliquePriceThreeOrientation
 import Multiflow.Existence.Reassembly.DoubleCliquePortGeometryArm
 
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 open PriceFour (price)
 open private positive_use from Multiflow.Existence.Reassembly.DoubleCliquePortGeometryArm
 
@@ -26,4 +26,4 @@ theorem ordered_labels {n m : ℕ} (B : CenterCase n m centerOrigin) (dual : Pin
   change price (SitePrice.pinMeet f g) e = 2 at incompatible
   rcases meet_price B e ord bound f g hf hg pf pg with h|h <;> omega
 
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

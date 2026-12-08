@@ -4,7 +4,7 @@ import Multiflow.Existence.Reassembly.DoubleCliqueSewnRoutes
 /-! A positive-slack component of a maximum unweighted packing cannot
 contain two distinct terminals of one clique. Paths in the residual supply
 graph may pass through any terminal and may use parallel physical edges. -/
-namespace Karzanov.DoubleClique.SameColourPacking
+namespace Multiflow.DoubleClique.SameColourPacking
 
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ}
 
@@ -71,4 +71,4 @@ theorem residual_separates_clique (F : Packing G) (valid : Valid c F)
   obtain ⟨H, hv, higher⟩ := augment_residual F valid p free
   exact (not_le_of_gt higher) (best H hv)
 
-end Karzanov.DoubleClique.SameColourPacking
+end Multiflow.DoubleClique.SameColourPacking

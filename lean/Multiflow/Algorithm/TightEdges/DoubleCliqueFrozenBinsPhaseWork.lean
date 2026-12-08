@@ -4,7 +4,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueOrdinaryBinWork
 /-! Run the nonempty frozen-cut constructor on the actual connected children of
 direct peeling and ordinary-component decomposition. Work from the empty-cut
 continuation belongs to its own phase. -/
-namespace Karzanov.DoubleClique.Island.FrozenBinsPhaseWork
+namespace Multiflow.DoubleClique.Island.FrozenBinsPhaseWork
 open GeneratorAssembly CutParity LiveCore ForkGridPhase Frozen AlgorithmArithmeticSparse
 open private one gather totals weighted Fold.childOps from Multiflow.Complexity.Recursion.DoubleCliqueOrdinaryBinWork
 open private labelsReport from Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveSweepWork
@@ -117,4 +117,4 @@ theorem run_work (hn : 2≤n) (hm : 2≤m) (empty : EmptyFinish n m) (base : ℕ
     _ ≤ rate S*(2*G.nE+1) := Nat.mul_le_mul_left _ (by omega)
     _ = _ := by unfold rate; ring
 
-end Karzanov.DoubleClique.Island.FrozenBinsPhaseWork
+end Multiflow.DoubleClique.Island.FrozenBinsPhaseWork

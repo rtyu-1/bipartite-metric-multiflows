@@ -3,7 +3,7 @@ import Multiflow.Optimization.SupportReduction.DoubleCliqueSupportPivot
 
 /-! Recover exact physical multiflows by amplifying the capacity vector, then
 reducing the single grid-pricing answer to independent paths and slacks. -/
-namespace Karzanov.DoubleClique.GridExactFlow
+namespace Multiflow.DoubleClique.GridExactFlow
 open CapacityRays RawPriceProgress SupportExactness Island OptimizedPricing GeneratorAssembly
 variable {n m : ℕ} {G : Network n m}
 
@@ -101,4 +101,4 @@ theorem solve_spec (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) :
   ⟨(stock_count _).trans (solve hn hm c).row_bound,(solve hn hm c).optimal,
     (solve hn hm c).exact_value,(solve hn hm c).pivot_bound⟩
 
-end Karzanov.DoubleClique.GridExactFlow
+end Multiflow.DoubleClique.GridExactFlow

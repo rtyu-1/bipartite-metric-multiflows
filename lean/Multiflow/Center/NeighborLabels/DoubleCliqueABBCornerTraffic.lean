@@ -3,9 +3,9 @@ import Multiflow.Center.TerminalArms.DoubleCliqueArmCornerTraffic
 /-! The two opposite nominations at an ABB corner constrain one saturated stock.
 Their geodesics exclude transit on the active port and identify the two roots
 of a transit path between the inactive ports. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 noncomputable section
 open SingleArm CenterSplit PriceFour.Mixed SplitMetric Rooted Finset
 open private chain framed edge_on from Multiflow.Center.Configuration.DoubleCliqueArmedSplitRootedRoute
@@ -221,4 +221,4 @@ theorem SingleArm.abb_turn_masses (S : SingleArm D s) (F : Stock B.G) (valid : F
   exact ⟨by linarith only [e],by linarith only [a,e,f,g],by linarith only [a,e,f,g],by linarith only [a,e,f,g]⟩
 
 end
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

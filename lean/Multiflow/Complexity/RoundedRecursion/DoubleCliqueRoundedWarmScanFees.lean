@@ -2,7 +2,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueWarmSurveyBounds
 
 /-! Charge a scalar backend separately at each actual fork, batch and
 geometrically allowed corner call, including unsuccessful probes. -/
-namespace Karzanov.DoubleClique.Island.RoundedRankedWarm
+namespace Multiflow.DoubleClique.Island.RoundedRankedWarm
 open AlgorithmArithmeticSparse GeneratorAssembly ForkValueScan ForkPhaseWork PersistentForkLoop
 open ForkGridPhase RoundedWarmBatchGrid RoundedPositiveCalls PositiveEdgeStep EdgePriceQuery
 open FrozenBatchSelector FrozenEdgeArchive OptimizedPricing SelectorPriceVisits
@@ -100,7 +100,7 @@ private theorem corner_eq (hn : 2≤n) (hm : 2≤m) (o : Output n m) (e : Fin o.
   dsimp only
   split <;> simp_all [billed,forkPrice,eventPrice,Event.charge,Event.query,Nat.add_right_comm]
 
-private instance (v : Karzanov.DoubleClique.Island.Site n m) : Decidable (CoreSite v) := by
+private instance (v : Multiflow.DoubleClique.Island.Site n m) : Decidable (CoreSite v) := by
   cases v <;> first | exact isTrue (by constructor) | exact isFalse (by intro h; cases h)
 
 private def mark (hn : 2≤n) (hm : 2≤m) (o : Output n m) (e : Fin o.graph.nE)
@@ -259,4 +259,4 @@ theorem pricedSite_fee (x : RoundedWarmBatchGrid.Site n m S) (fee : LabelFee n m
     rw [read_fee x.ha x.hb (output x.graph x.cap x.scan.value.calls) x.unit x.even x.archive S (fitSize x.room) fee]
     omega
 
-end Karzanov.DoubleClique.Island.RoundedRankedWarm
+end Multiflow.DoubleClique.Island.RoundedRankedWarm

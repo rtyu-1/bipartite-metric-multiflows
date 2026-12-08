@@ -2,7 +2,7 @@ import Multiflow.Existence.Reassembly.DoubleCliqueSewnRoutes
 
 /-! Erasing a loop in a tight terminal walk preserves every occurrence
 of every positively priced edge and the color of each endpoint. -/
-namespace Karzanov.DoubleClique.Sewing
+namespace Multiflow.DoubleClique.Sewing
 
 private theorem sublist_cost_le {α : Type*} (l : α → ℕ) {xs ys : List α}
     (sub : xs.Sublist ys) : (xs.map l).sum ≤ (ys.map l).sum := by
@@ -70,4 +70,4 @@ theorem route_of_tight_walk (l : Fin G.nE → ℕ) {N : ℕ} (posN : 0 < N)
   obtain ⟨p,hs,ht,sub⟩ := route_of_walk ne xs walk proper
   exact ⟨p,hs,ht,sub,counts_of_tight_route_sublist l posN adm xs tight p hs ht sub⟩
 
-end Karzanov.DoubleClique.Sewing
+end Multiflow.DoubleClique.Sewing

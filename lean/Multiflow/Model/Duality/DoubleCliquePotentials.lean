@@ -4,7 +4,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueZeroPrice
 /-! Naturally pinned Γ potentials for every complete bipartite terminal
 metric, and the geodesic restriction on mixed-color paths in the ordinary
 center/midpoint core. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 variable {n m : ℕ}
 
@@ -122,4 +122,4 @@ theorem cross_center_impossible (a : Fin n) (b : Fin m) :
     siteDist (m := m) (.left a) .center + siteDist (n := n) .center (.right b) >
       siteDist (.left a) (.right b) := by change 2 + 2 > 2; decide
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

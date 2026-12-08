@@ -8,7 +8,7 @@ import Multiflow.Algorithm.Certificates.DoubleCliqueRawParseWork
 /-! A checked arbitrary-denominator fractional optimum and a solver for small
 Eulerian capacities suffice on every physical network. The parity chart,
 basis completion, integral generators, tails, and output are computed here. -/
-namespace Karzanov.DoubleClique.CapacityReduction
+namespace Multiflow.DoubleClique.CapacityReduction
 
 open GeneratorAssembly GeneratorCore CapacityRays
 variable {n m k : ℕ} {G : Network n m}
@@ -152,4 +152,4 @@ def solveGeneral (c : Fin G.nE → ℕ) (hk : 0 < k) (a : Fractional G)
   let ans := solveEuler (doubleCapacity (G:=G) c) (innerEuler_doubleCapacity c) hk a ok leaf
   ⟨ans.val, from_doubled k hk c ans.val ans.property.1⟩
 
-end Karzanov.DoubleClique.CapacityReduction
+end Multiflow.DoubleClique.CapacityReduction

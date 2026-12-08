@@ -3,7 +3,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveSweep
 
 /-! Carry physical optimal stocks, the cached doubled value, every ordinary
 degree, and the full frozen boundary across direct-terminal peeling. -/
-namespace Karzanov.DoubleClique.Island.DirectPeel.Data
+namespace Multiflow.DoubleClique.Island.DirectPeel.Data
 open GeneratorAssembly RawPaths OptimizedPricing
 open private mem_direct from Multiflow.Existence.InternalEdges.DoubleCliqueDirectTerminalEdges
 open private total from Multiflow.Algorithm.FlowAssembly.DoubleCliqueTagStock
@@ -106,4 +106,4 @@ theorem frozen (hn : 0<n) (hm : 0<m) (hk : 0<k) {cut : List (Fin G.nE)}
   obtain ⟨_,_,F,best,_,slack⟩ := all_minimizers_price a.capacity (pinned_minmax G hn hm)
   exact ⟨mem,half,F,best,half F best,slack⟩
 
-end Karzanov.DoubleClique.Island.DirectPeel.Data
+end Multiflow.DoubleClique.Island.DirectPeel.Data

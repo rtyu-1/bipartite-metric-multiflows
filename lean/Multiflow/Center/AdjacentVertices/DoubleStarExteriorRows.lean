@@ -3,7 +3,7 @@ import Multiflow.Center.AdjacentVertices.DoubleStarBounds
 
 /-! List-indexed boundary prices for the finite certificate. In a valid row
 there is exactly one entry for each exterior incidence. -/
-namespace Karzanov.DoubleClique.DoubleStarExterior
+namespace Multiflow.DoubleClique.DoubleStarExterior
 open Island Island.SitePrice DoubleStar
 variable {n m a d : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v w : Fin G.nV}
 
@@ -53,4 +53,4 @@ theorem Layout.localLaws (L : Layout G c v w a d) (even : InnerEuler G c)
    fun r hr => costs r (hr.trans arity), witnesses,
    fun x y hx hy => L.list_uncross x y (hx.trans arity) (hy.trans arity)⟩
 
-end Karzanov.DoubleClique.DoubleStarExterior
+end Multiflow.DoubleClique.DoubleStarExterior

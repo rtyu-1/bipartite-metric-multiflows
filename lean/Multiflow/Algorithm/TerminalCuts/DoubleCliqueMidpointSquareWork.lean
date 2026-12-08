@@ -3,7 +3,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueForkPhaseSchedule
 
 /-! Actual bounded scalar-query charges for the two-pole elimination, including four-bank midpoint problems.
 A singleton suppression uses the parent price without a callback. -/
-namespace Karzanov.DoubleClique.Island.MidpointSquareWork
+namespace Multiflow.DoubleClique.Island.MidpointSquareWork
 open AlgorithmArithmeticSparse OptimizedPricing TwoSide.SmallPartDriver
 open private scalar_le from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkPhaseSchedule
 variable {r : Nat} [NeZero r] {G : Network 2 r}
@@ -228,4 +228,4 @@ theorem measured_ops (G : Network 2 r) (c : Fin G.nE→ℕ) (unit : ∀e,c e≤1
   dsimp only
   nlinarith
 
-end Karzanov.DoubleClique.Island.MidpointSquareWork
+end Multiflow.DoubleClique.Island.MidpointSquareWork

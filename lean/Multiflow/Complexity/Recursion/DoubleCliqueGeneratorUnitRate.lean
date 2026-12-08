@@ -3,7 +3,7 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueConeFirstForkWork
 /-! Transfer an arbitrary logarithmic exponent from the physical unit
 solver to the original input. At most one call is made per positive
 generator, regardless of the generator's encoded multiplicity. -/
-namespace Karzanov.DoubleClique.GeneratorUnitRate
+namespace Multiflow.DoubleClique.GeneratorUnitRate
 open GeneratorChannels
 open private dims from Multiflow.Complexity.Arithmetic.DoubleCliqueConeFirstForkWork
 variable {n m : ℕ}
@@ -66,4 +66,4 @@ theorem aggregate (G : Network n m) (C e : ℕ) :
   rw [mul_pow 20 L e, pow_add L 7 e]
   ring
 
-end Karzanov.DoubleClique.GeneratorUnitRate
+end Multiflow.DoubleClique.GeneratorUnitRate

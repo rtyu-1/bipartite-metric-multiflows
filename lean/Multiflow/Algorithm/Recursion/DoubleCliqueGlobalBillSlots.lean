@@ -3,7 +3,7 @@ import Multiflow.Center.Configuration.DoubleCliqueCenterEntrances
 
 /-! Charge each realized central slot and bank to the stock record it uses.
 Copy fees can distinguish red and blue on an individual physical edge. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island RealSewing
 open scoped Classical
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} (D : LocalStocks G c)
@@ -130,4 +130,4 @@ theorem fragment_correct (i : D.CState classify) :
     have f := fold (k (!i.val.2.1))
     linarith
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

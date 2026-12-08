@@ -6,9 +6,9 @@ algorithm. A query for a whole label is counted once, regardless of the
 number of root-distance digits it returns. This is a count of value calls
 for a scheduled reduction trace, not the arithmetic cost of an LP solver.
 -/
-namespace Karzanov.DoubleClique.SimpleQueryCount
+namespace Multiflow.DoubleClique.SimpleQueryCount
 
-open Karzanov.Algorithm.Recursion (visitBudget weighted_leaf weighted_one
+open Multiflow.Algorithm.Recursion (visitBudget weighted_leaf weighted_one
   weighted_two weighted_bridge)
 
 abbrev ForkTests := Bool × Bool × Bool
@@ -278,4 +278,4 @@ theorem normalized_generator_queries {n m C : Nat} (gs : List (SizedGenerator n 
     exact normalization_window g.degrees g.localDegree g.ports g.gadget)
   simpa [rs, List.map_map, Function.comp_def] using h
 
-end Karzanov.DoubleClique.SimpleQueryCount
+end Multiflow.DoubleClique.SimpleQueryCount

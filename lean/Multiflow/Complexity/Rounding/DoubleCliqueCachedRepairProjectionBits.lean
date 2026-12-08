@@ -6,12 +6,12 @@ sign repair. Each partial cache is an orthogonal projection onto a subset
 of the original independent columns. Its size therefore follows from one
 Gram system on those columns, independently of earlier cache encodings. -/
 
-namespace Karzanov.DoubleClique.CachedRepairProjectionBits
+namespace Multiflow.DoubleClique.CachedRepairProjectionBits
 
 open Matrix Finset
-open Karzanov.AlgorithmArithmeticCG
-open Karzanov.AlgorithmArithmetic.InitialCentral
-open Karzanov.AlgorithmArithmetic.InitialBox.Projection (Columns Table independent coefficients foot normal_eq tableProduct)
+open Multiflow.AlgorithmArithmeticCG
+open Multiflow.AlgorithmArithmetic.InitialCentral
+open Multiflow.AlgorithmArithmetic.InitialBox.Projection (Columns Table independent coefficients foot normal_eq tableProduct)
 open RepairNewtonBits (EntryFits VectorFits ScanTrace)
 open private readTable apply_value residual residual_value addColumn columnList unitColumn column_value
   build build_projects from Multiflow.Optimization.Rounding.DoubleCliqueCachedRepairProjection
@@ -262,12 +262,12 @@ Newton solve. No prior iterate's bit size is assumed. -/
 theorem cached_prefix_reset (A : SparseNewton.Entries m r) (full : independent (SparseNewton.matrix A))
     (base : Point m) (near : Near base) (anchor : RepairRounding.AnchorBox base)
     (mu : base.μ=4/9) (a B : ℕ) (entries : EntryFits A a) (hb : RepairNewtonBits.PointFits base B)
-    (ratio : ℚ) (j : ℕ) (live : j < Karzanov.AlgorithmArithmeticSparse.Newton.Schedule.steps m ratio) :
+    (ratio : ℚ) (j : ℕ) (live : j < Multiflow.AlgorithmArithmeticSparse.Newton.Schedule.steps m ratio) :
     let k := RepairRounding.gridBits m ratio
     let T := (CachedRepairProjection.prepare A).value
     let z := (CachedRepairProjection.runWith A T base (BitRounding.scale k) j).value
-    let y := RepairNewtonBits.nextPoint A z (Karzanov.AlgorithmArithmeticSparse.Newton.Schedule.rate m)
-    let N := Karzanov.AlgorithmArithmeticSparse.Newton.Schedule.steps m ratio
+    let y := RepairNewtonBits.nextPoint A z (Multiflow.AlgorithmArithmeticSparse.Newton.Schedule.rate m)
+    let N := Multiflow.AlgorithmArithmeticSparse.Newton.Schedule.steps m ratio
     let W := RepairNewtonBits.phaseInputBits m r A.length a B k N
     ResetTrace T base y k (entryBits m r ((a+1)*A.length)) B (RepairNewtonBits.readoutBits m r A.length W) := by
   dsimp only
@@ -278,4 +278,4 @@ theorem cached_prefix_reset (A : SparseNewton.Entries m r) (full : independent (
   · exact hb
   · exact (RepairNewtonBits.pointAt_advance_trace A full base near anchor mu a B entries hb ratio j live).next
 
-end Karzanov.DoubleClique.CachedRepairProjectionBits
+end Multiflow.DoubleClique.CachedRepairProjectionBits

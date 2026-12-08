@@ -6,7 +6,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeWarmStep
 /-! Each test at a physical bridge compares the contracted optimum with a
 bank's measured center bill. Compute that optimum with rounded pricing,
 then use the ordinary sparse or rich scheduling and path assembly. -/
-namespace Karzanov.DoubleClique.Island.RoundedBridge
+namespace Multiflow.DoubleClique.Island.RoundedBridge
 open AlgorithmArithmeticSparse OptimizedPricing BridgeRouting BridgeSew BridgeRepair GateQuery EdgePriceQuery BridgePacketRead
 open BridgeSparseProbe (Tight Read Probe Sparse)
 open BridgeFastStep (childRead assemblyPrice)
@@ -302,4 +302,4 @@ theorem measured_calls (hn : 2≤n) (hm : 2≤m) (stock : Fin G.nE→ℕ) (nd : 
       (visits.observed fee).ops=original.ops+(visits.calls.map fee).sum :=
   (measuredWithCalls hn hm stock nd even single one conn cut first small large).val.agrees fee
 
-end Karzanov.DoubleClique.Island.RoundedBridge
+end Multiflow.DoubleClique.Island.RoundedBridge

@@ -3,7 +3,7 @@ import Multiflow.Optimization.SupportReduction.DoubleCliqueSupportDenominator
 
 /-! Precision amplification for recovering exact physical flows from one
 grid-pricing table. All capacities and path multiplicities stay compressed. -/
-namespace Karzanov.DoubleClique.SupportExactness
+namespace Multiflow.DoubleClique.SupportExactness
 
 open Finset CapacityRays Island Island.EdgePriceQuery RawPriceProgress
 open private reward_pool from Multiflow.Optimization.Pricing.DoubleCliqueRawPriceProgress
@@ -194,4 +194,4 @@ theorem positive_tight_of_exact (c : Fin G.nE → ℕ) (rs : Pool G) (f : Pinned
     exact sub_nonpos.mpr (by exact_mod_cast (minimum_iff _ _).mp hg f)
   exact fun g hg _ hz pos => heavy_tight c c rs 0 nn rep gap hz pos g hg
 
-end Karzanov.DoubleClique.SupportExactness
+end Multiflow.DoubleClique.SupportExactness

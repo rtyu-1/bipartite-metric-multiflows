@@ -8,13 +8,13 @@ sign repair. CG receives the matrix-free normal product from the executable
 solver. The only height assumptions concern the stored sparse coefficients,
 the incoming point, and the scalar step size. -/
 
-namespace Karzanov.DoubleClique.RepairNewtonBits
+namespace Multiflow.DoubleClique.RepairNewtonBits
 
 open Matrix
-open Karzanov.AlgorithmArithmetic.InitialCentral
-open Karzanov.AlgorithmArithmetic.InitialCentral.SparseNewton
-open Karzanov.AlgorithmArithmetic.InitialBox.Projection (independent)
-open Karzanov.AlgorithmArithmeticCG
+open Multiflow.AlgorithmArithmetic.InitialCentral
+open Multiflow.AlgorithmArithmetic.InitialCentral.SparseNewton
+open Multiflow.AlgorithmArithmetic.InitialBox.Projection (independent)
+open Multiflow.AlgorithmArithmeticCG
 open private normal scaled normal_spd ratio residual from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialNewton
 open private advanceSparse from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialSparsePhaseOne
 open private sumFits dotTrace from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
@@ -258,13 +258,13 @@ theorem advance_trace (A : Entries m r) (z : Point m) (h : ℚ) {H : ℕ}
 
 
 open private leftEntries rightEntries diagEntries from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialSparsePhaseOne
-open private Karzanov.DoubleClique.RepairTrial.diag from Multiflow.Optimization.Rounding.DoubleCliqueRepairSparseTrial
+open private Multiflow.DoubleClique.RepairTrial.diag from Multiflow.Optimization.Rounding.DoubleCliqueRepairSparseTrial
 open private compact_unfold fromColumns sample flatten tag pick from Multiflow.Optimization.SupportReduction.DoubleCliqueSparseCoefficients
 
 theorem inequality_entries {A : Entries m r} {H : ℕ} (ha : EntryFits A H) :
     EntryFits (RepairTrial.inequalities A) H := by
   intro a ha'
-  simp only [RepairTrial.inequalities,Karzanov.DoubleClique.RepairTrial.diag,List.mem_append,List.mem_ofFn,List.mem_map] at ha'
+  simp only [RepairTrial.inequalities,Multiflow.DoubleClique.RepairTrial.diag,List.mem_append,List.mem_ofFn,List.mem_map] at ha'
   rcases ha' with (((⟨i,rfl⟩|⟨i,rfl⟩)|⟨i,rfl⟩)|⟨a,ha',rfl⟩)|⟨a,ha',rfl⟩
   · exact oneFits.widen (Nat.zero_le H)
   · exact oneFits.opposite.widen (Nat.zero_le H)
@@ -301,13 +301,13 @@ theorem compact_phase_entries {n k : ℕ} {G : Network n k} (hn : 0<n) (f : Isla
     EntryFits (extendEntries (RepairTrial.inequalities (SparseCoefficients.compact hn f).cells)) 1 :=
   extended_entries (inequality_entries (compact_entries hn f))
 
-theorem rate_fits (m : ℕ) : Fits (Karzanov.AlgorithmArithmeticSparse.Newton.Schedule.block m).size
-    (Karzanov.AlgorithmArithmeticSparse.Newton.Schedule.rate m) := by
-  let b := Karzanov.AlgorithmArithmeticSparse.Newton.Schedule.block m
+theorem rate_fits (m : ℕ) : Fits (Multiflow.AlgorithmArithmeticSparse.Newton.Schedule.block m).size
+    (Multiflow.AlgorithmArithmeticSparse.Newton.Schedule.rate m) := by
+  let b := Multiflow.AlgorithmArithmeticSparse.Newton.Schedule.block m
   have n : Fits b.size (b:ℚ) := by
     refine ⟨?_,?_⟩
     · simpa using (show (b:ℤ) ≤ 2^b.size by exact_mod_cast (Nat.lt_size_self b).le)
     · simpa using (Nat.one_le_two_pow (n:=b.size))
-  simpa only [Karzanov.AlgorithmArithmeticSparse.Newton.Schedule.rate,one_div] using n.inverse
+  simpa only [Multiflow.AlgorithmArithmeticSparse.Newton.Schedule.rate,one_div] using n.inverse
 
-end Karzanov.DoubleClique.RepairNewtonBits
+end Multiflow.DoubleClique.RepairNewtonBits

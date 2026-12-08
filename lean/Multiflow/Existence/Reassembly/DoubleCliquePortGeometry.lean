@@ -3,7 +3,7 @@ import Multiflow.Existence.Reassembly.DoubleCliqueRecoveredReward
 
 /-! Canonical roots and physical port roles for an arbitrary number of
 terminals. Heights sum over all minimum pinned potentials. -/
-namespace Karzanov.DoubleClique.Island.PortGeometry
+namespace Multiflow.DoubleClique.Island.PortGeometry
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -141,4 +141,4 @@ theorem roles_of_island_visit {c : Fin G.nE → ℕ} {b e j base u v u' v' s t}
   have total := left.total
   split_ifs <;> simp_all <;> first | exact right.different | omega
 
-end Karzanov.DoubleClique.Island.PortGeometry
+end Multiflow.DoubleClique.Island.PortGeometry

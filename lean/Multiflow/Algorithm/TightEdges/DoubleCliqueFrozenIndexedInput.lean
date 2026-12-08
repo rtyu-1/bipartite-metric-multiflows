@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenPinIndex
 /-! Expand the submitted physical reports against the already materialized
 component index and paid mask. The resulting input has the same individual
 row numbering, gates and copy IDs as the canonical transcript. -/
-namespace Karzanov.DoubleClique.Island.Frozen
+namespace Multiflow.DoubleClique.Island.Frozen
 open CutParity WalkTrace FrozenComponentIndex
 open private blockRows entry WalkTrace.decode from Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkOptimal
 variable {n m : Nat}
@@ -45,4 +45,4 @@ theorem inputFee_bound (G : Network n m) (components rows : Nat) (blocks : compo
   have a := Nat.mul_le_mul_right (1+G.nV+G.nE) (by omega : 16*(1+components+rows)≤32*(1+G.nV+G.nE))
   exact a.trans_eq (by ring)
 
-end Karzanov.DoubleClique.Island.Frozen
+end Multiflow.DoubleClique.Island.Frozen

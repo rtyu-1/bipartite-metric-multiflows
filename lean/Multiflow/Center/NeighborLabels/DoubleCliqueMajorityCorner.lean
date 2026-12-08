@@ -3,7 +3,7 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueTagTransport
 
 /-! An off-half color share in an original optimum gives a tight grid
 optimum on a strictly smaller tagged network. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -61,4 +61,4 @@ theorem majority_corner_of_optimum (hn : 2 ≤ n) (hm : 2 ≤ m)
   have eq : value S = value F + 2 := by rw [← target] at attains; linarith
   exact ⟨f,hf,red,blue,b,bank,pos,tight,expensive,less,S,best,grid,eq,by linarith⟩
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

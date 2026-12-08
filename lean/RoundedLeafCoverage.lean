@@ -3,7 +3,7 @@ import Lean.Util.CollectAxioms
 /-! Search the compiled recursive entries down to their actual scalar price callback.
 A new direct rational operation outside the callback reports the full call path.
 This check covers the compiler's named edges. -/
-namespace Karzanov.DoubleClique.RoundedLeafCoverage
+namespace Multiflow.DoubleClique.RoundedLeafCoverage
 open Lean Elab Command Island OptimizedPricing
 open private belongs from RoundedBitCoverage
 set_option maxRecDepth 1000000
@@ -98,4 +98,4 @@ run_cmd do
     for name in ``BridgeArchiveLeaf.no_center_after_miss :: branches do
       unless used.visited.contains name do
         throwError "The component dispatcher {root} lost {name}"
-end Karzanov.DoubleClique.RoundedLeafCoverage
+end Multiflow.DoubleClique.RoundedLeafCoverage

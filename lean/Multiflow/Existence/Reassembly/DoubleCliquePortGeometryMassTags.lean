@@ -3,7 +3,7 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueProfileDominance
 
 /-! The actual boundary labels have the support and color properties
 required by the physical signed-root mass formula. -/
-namespace Karzanov.DoubleClique.Island.PortGeometry
+namespace Multiflow.DoubleClique.Island.PortGeometry
 
 open CutParity SignedRows
 variable {n m p q k : ℕ} {G : Network n m}
@@ -154,4 +154,4 @@ theorem pure_copy_labels (c : Fin G.nE → ℕ) (v : Fin G.nV) (a : Fin n) (d : 
   change pooledLabel c U a d e true = _ ∧ pooledLabel c U a d e false = _
   simp [pooledLabel,actualColor_ordinary outer,away,bankTerminal]
 
-end Karzanov.DoubleClique.Island.PortGeometry
+end Multiflow.DoubleClique.Island.PortGeometry

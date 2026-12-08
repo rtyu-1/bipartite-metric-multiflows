@@ -3,9 +3,9 @@ import Multiflow.Existence.Splitting.DoubleCliqueShavingRegion
 /-! Along a segment in the ordinary-edge shaving region, the first
 obstruction is attained by one original slack-two pin. The same point
 has a real saturated physical stock. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ShavingRegion
+namespace Multiflow.DoubleClique.Island.ShavingRegion
 noncomputable section
 open scoped Classical
 open Finset
@@ -94,4 +94,4 @@ theorem stock_or_first_row (dual : PinnedDuality B.G) (a d : Fin B.G.nE → ℝ)
   exact ⟨t,f,F,tn,lt,hf,pos,(affine B a d t f).trans eq,valid,sat,cap⟩
 
 end
-end Karzanov.DoubleClique.Island.ShavingRegion
+end Multiflow.DoubleClique.Island.ShavingRegion

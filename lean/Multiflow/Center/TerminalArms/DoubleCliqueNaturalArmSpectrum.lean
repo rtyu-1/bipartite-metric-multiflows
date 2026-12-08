@@ -6,9 +6,9 @@ import Multiflow.Results.Fractionality.DoubleCliqueStructuralSpectrum
 /-! The three paper profiles at a one-arm site are realized by actual
 minimizers on the three split networks. The remaining layout construction
 can use one such choice at every one-arm site of the same graph. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 open Island Island.ExteriorPrice Island.ExteriorPrice.SingleArm
 variable {n m : ℕ} {B : CenterCase n m centerOrigin} {v : Fin B.G.nV}
   {D : FourFork B.G B.c v} {s : Terminal n m}
@@ -68,4 +68,4 @@ theorem triangle_of_natural_arm_assembly
   triangle_of_diagonal_classification dual single (fun k hk =>
     centerClassification_of_natural_arm_assembly hk hk (dual k hk) (assemble k hk)) lower
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

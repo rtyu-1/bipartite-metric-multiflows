@@ -4,7 +4,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueRawStepWork
 projection loop, even if several columns or optimal labels could work.
 This preserves the label, call count and Gram work when installing the
 metered loop. -/
-namespace Karzanov.DoubleClique.MeasuredProjection
+namespace Multiflow.DoubleClique.MeasuredProjection
 
 open CapacityRays Island RawPriceProgress RawPriceLoop
 open private RawPriceLoop.ask RawPriceLoop.step RawPriceLoop.Outcome RawPriceLoop.Outcome.done
@@ -107,4 +107,4 @@ theorem solve_eq (c : Fin G.nE → ℕ) (f : RawStepWork.MeteredOracle G H) :
     (r.label, r.calls, r.projectionOps) = RawPriceProjection.solveMeasured c H (forget f) :=
   run_eq ..
 
-end Karzanov.DoubleClique.MeasuredProjection
+end Multiflow.DoubleClique.MeasuredProjection

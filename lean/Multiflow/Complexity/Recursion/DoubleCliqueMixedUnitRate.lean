@@ -4,7 +4,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueGeneratorUnitRate
 /-! Convert the certified mixed execution potential to the physical
 unit dimension used by the original-input bound. Vertices carried in
 the fresh queue are counted even when their incident stock is zero. -/
-namespace Karzanov.DoubleClique.Island.MixedTreeCredit
+namespace Multiflow.DoubleClique.Island.MixedTreeCredit
 open BridgeTreeCredit BridgeMassOrder GeneratorUnitRate
 variable {n m : ℕ} {H : Network n m}
 
@@ -44,4 +44,4 @@ theorem receipt_unit_rate (c : Fin H.nE→ℕ) (unit : ∀j,c j≤1) {K Q C e q 
        _ ≤ (C*(1+Nat.clog 2 B)^e)*(B^3*(B.sqrt+1)) := Nat.mul_le_mul_right _ coeff
        _ = unitRate C e B := by unfold unitRate;ring
 
-end Karzanov.DoubleClique.Island.MixedTreeCredit
+end Multiflow.DoubleClique.Island.MixedTreeCredit

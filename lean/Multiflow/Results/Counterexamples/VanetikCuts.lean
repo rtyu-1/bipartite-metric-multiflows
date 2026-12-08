@@ -4,7 +4,7 @@ import Multiflow.Results.Unweighted.DoubleCliqueHiraiGeometry
 
 /-! The three minimum cuts in the seven-edge example for Vanetik's Claim 3.2.
 All capacities are counted on physical edges, including both parallel edges. -/
-namespace Karzanov.DoubleClique.Vanetik
+namespace Multiflow.DoubleClique.Vanetik
 
 variable {n m : ℕ}
 
@@ -163,4 +163,4 @@ theorem connected_to_center : ∀ v : Fin graph.nV, ∃ steps, graph.WalksTo 6 s
   · exact ⟨[(3,4),(4,1),(5,5)], by simp only [Network.WalksTo, Network.Joins]; decide⟩
   · exact ⟨[], rfl⟩
 
-end Karzanov.DoubleClique.Vanetik
+end Multiflow.DoubleClique.Vanetik

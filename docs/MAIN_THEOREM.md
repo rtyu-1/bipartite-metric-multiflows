@@ -1,6 +1,6 @@
 # Reading the Main Theorem in Lean
 
-[简体中文](MAIN_THEOREM.zh-CN.md) · [Repository home](../README.md) · [Theorem 3.1](../paper/pdf/karzanov-en.pdf#page=6)
+[简体中文](MAIN_THEOREM.zh-CN.md) · [Repository home](../README.md) · [Theorem 3.1](../paper/pdf/multiflow-en.pdf#page=6)
 
 When auditing a formalized proof, the most important step is not reading tens of thousands of proof lines, but verifying that the **statement itself** faithfully expresses the mathematical theorem without hidden loopholes. For two terminal groups of size three, “fractionality $2$” asserts two things at once: **every** inner Eulerian network admits an optimal flow in which **every path** carries an integer multiple of $1/2$, and some inner Eulerian network admits no integral optimal flow. Below we start from the top-level declaration and unfold its definitions layer by layer to see exactly where each requirement lives.
 

@@ -2,9 +2,9 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorMinusFourSurvivors
 import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorSplitPairBounds
 
 /-! Realize both ordered pair tests on the same physical star. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SingleArm SitePrice JointCheck
 open private chord_cyclic from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorFourChord
 variable {n m : ℕ} {B : CenterCase n m centerOrigin} {v : Fin B.G.nV}
@@ -142,4 +142,4 @@ theorem SingleArm.minus_four_companions (S : SingleArm D s)
       rw [h] at fs fb joint
       exact (JointCheck.filter_midpoint s b a d _ _ _ op fs fb shape floorBound fits joint).elim
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

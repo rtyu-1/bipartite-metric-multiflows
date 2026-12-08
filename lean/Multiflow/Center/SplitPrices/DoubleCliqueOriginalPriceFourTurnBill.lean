@@ -4,7 +4,7 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueTaggedPartners
 /-! Price the physical turns in a mixed gate against the child joining
 ports 0–1 and 2–3. Corrections for the two bypass turns have a constant
 sum, independent of the minimizing child labeling. -/
-namespace Karzanov.DoubleClique.Island.PriceFour.Mixed
+namespace Multiflow.DoubleClique.Island.PriceFour.Mixed
 noncomputable section
 open scoped Classical
 open CenterSplit SplitMetric Rooted
@@ -173,4 +173,4 @@ theorem turn_bill (D : FourFork G c v) (one : ∀ e,c e=1) (f g : Pinned G)
     (fun i j T => ends_at_four (ports D) f p T geo (natural s) (natural r) center far four)
 
 end
-end Karzanov.DoubleClique.Island.PriceFour.Mixed
+end Multiflow.DoubleClique.Island.PriceFour.Mixed

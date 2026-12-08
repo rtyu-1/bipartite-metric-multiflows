@@ -3,7 +3,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkGeometry
 /-! The real frozen records supply an accepted diagram, including the
 orientation, private terminal roots and exact opposite mate on each paid
 copy. No reader success condition is assumed. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
 
 open CutParity CutParity.Recovery LocalStocks PortGeometry Sewing
 open private good from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenSewing
@@ -93,4 +93,4 @@ theorem physical_valid : (physicalInput B D index).valid = true := by
       cases Option.some.inj found
       exact rest
 
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

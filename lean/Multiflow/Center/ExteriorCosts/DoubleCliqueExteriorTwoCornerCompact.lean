@@ -3,7 +3,7 @@ import Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorTwoCornerOrbits
 
 /-! Finite verification using the two fixed arm-side roots plus at most
 three additional coordinates of either color. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice.JointCheck
+namespace Multiflow.DoubleClique.Island.ExteriorPrice.JointCheck
 open SingleArm
 
 open Lean Elab Tactic Meta
@@ -39,4 +39,4 @@ theorem twoCorner_compact (p q r : Site 5 3) : TwoCornerCheck (.inl 0) (.inl 1) 
   obtain ⟨⟨x,y,z⟩,ordered,transport⟩ := orderedCorner_cover (p,q,r)
   exact transport.mp (guided_ok_le _ _ _ (inspect x y z ordered))
 
-end Karzanov.DoubleClique.Island.ExteriorPrice.JointCheck
+end Multiflow.DoubleClique.Island.ExteriorPrice.JointCheck

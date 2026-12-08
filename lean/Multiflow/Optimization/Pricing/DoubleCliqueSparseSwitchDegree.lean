@@ -2,7 +2,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueOptimizedSize
 import Mathlib.Algebra.BigOperators.Fin
 
 /-! Incidence accounting for the sparse physical switch. -/
-namespace Karzanov.DoubleClique.SparseTurns.SwitchGraph
+namespace Multiflow.DoubleClique.SparseTurns.SwitchGraph
 open private contacts wire number base entrance segments lastPort closeSite pairs sitePorts internalEdges
   owner_port terminal from Multiflow.Optimization.Pricing.DoubleCliqueOptimizedSize
 
@@ -302,4 +302,4 @@ theorem padded_generator [DecidableEq κ] (edges : List (SharedEdge χ ι))
   change (FourValent.Pad.graph (network G turns)).nV + (FourValent.Pad.graph (network G turns)).nE ≤ _
   omega
 
-end Karzanov.DoubleClique.SparseTurns.SwitchGraph
+end Multiflow.DoubleClique.SparseTurns.SwitchGraph

@@ -7,9 +7,9 @@ the carried height. Returning from a step adds its constant once to the child
 estimate. Thus the bound grows linearly with the depth of the floor sum and
 the number of residue coordinates. -/
 
-namespace Karzanov.DoubleClique.FastFloorBits
-open Karzanov.Algorithm.ArithmeticDivision
-open Karzanov.AlgorithmArithmeticCG (Work Fits)
+namespace Multiflow.DoubleClique.FastFloorBits
+open Multiflow.Algorithm.ArithmeticDivision
+open Multiflow.AlgorithmArithmeticCG (Work Fits)
 open FastFloor Finset
 open private cast_fits modulus_le from Multiflow.Complexity.Registers.DoubleCliqueCapacityDecompositionBits
 open private smooth from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionFloorApprox
@@ -369,7 +369,7 @@ theorem multiplier_bits {p q : ℕ} (a : Fin p → ℕ) (small : ∀i,a i<q) (hq
   · exact ((ladder_size a small k).2 b mem).trans (power.trans ((Nat.sub_le q 1).trans modulus))
   · exact Nat.mul_le_mul_left _ (Nat.add_le_add_right kk 1)
 
-open Karzanov.Algorithm.ArithmeticCone
+open Multiflow.Algorithm.ArithmeticCone
 open CapacityRays CapacityDecompositionBits
 open private slopeTable slope_get from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticFastRawDirection
 open private entries entries_ofFn from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticFastMultiplier
@@ -450,4 +450,4 @@ theorem prepared_comparison_products {n m : ℕ} {G : Network n m} (c : Fin G.nE
   have hy := prepared_multiplier_bits c even a ok v large right
   exact ⟨cross _ _ hx hy,cross _ _ hy hx⟩
 
-end Karzanov.DoubleClique.FastFloorBits
+end Multiflow.DoubleClique.FastFloorBits

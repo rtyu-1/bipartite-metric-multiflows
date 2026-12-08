@@ -5,10 +5,10 @@ import Multiflow.Model.Networks.Paths
 /-! Two edge-disjoint paths with prescribed common endpoints in a
 physical multigraph. Deletion of any one allowed edge certifies the
 two-unit cut condition used by integral signed transshipment. -/
-namespace Karzanov.DoubleClique.Island.TwoPaths
+namespace Multiflow.DoubleClique.Island.TwoPaths
 noncomputable section
 open scoped Classical
-open Finset Karzanov.ThreeTerminal
+open Finset Multiflow.ThreeTerminal
 variable {n m : ℕ} {G : Network n m}
 
 private theorem crosses (C : Finset (Fin G.nV)) {a b : Fin G.nV}
@@ -125,4 +125,4 @@ theorem of_no_bridge (G : Network n m) (allowed : Fin G.nE → Prop) [DecidableP
   · exact edges_nodup _ (physical join wy) ((snd Y).symm ▸ ny)
 
 end
-end Karzanov.DoubleClique.Island.TwoPaths
+end Multiflow.DoubleClique.Island.TwoPaths

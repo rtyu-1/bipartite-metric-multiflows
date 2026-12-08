@@ -3,7 +3,7 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourBlocker
 /-! The three possible labels in each opposite-color interval give
 the centered blockers explicitly. Every one of the four actual local
 path groups has zero excess after centering. -/
-namespace Karzanov.DoubleClique.Island.PriceFour.Blocker
+namespace Multiflow.DoubleClique.Island.PriceFour.Blocker
 noncomputable section
 open SplitMetric SitePrice
 open private d_triangle from Multiflow.Model.TerminalMetrics.DoubleCliqueSplitMetric
@@ -72,4 +72,4 @@ theorem centered_lengths (s t b c a : Terminal n m) (q x y : Site n m)
     norm_num [d,natural,meet,siteDist,leftPrice,rightPrice,st,bc,ba,Ne.symm st,Ne.symm bc,Ne.symm ba]
 
 end
-end Karzanov.DoubleClique.Island.PriceFour.Blocker
+end Multiflow.DoubleClique.Island.PriceFour.Blocker

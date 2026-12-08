@@ -3,7 +3,7 @@ import Multiflow.Existence.Reassembly.DoubleCliqueComponentBoundary
 
 /-! Every ordinary walk along positive old edges lifts to a walk on the
 compact physical slots, including in the presence of parallel edges. -/
-namespace Karzanov.DoubleClique.Island.LiveCore.View
+namespace Multiflow.DoubleClique.Island.LiveCore.View
 open CutParity
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE→ℕ} (T : View G c)
 
@@ -35,4 +35,4 @@ theorem liftReach (u v : Fin T.graph.nV)
   obtain ⟨x,h,p⟩ := lift path
   exact T.vertex.injective h ▸ p
 
-end Karzanov.DoubleClique.Island.LiveCore.View
+end Multiflow.DoubleClique.Island.LiveCore.View

@@ -5,7 +5,7 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedRichDifferential
 bank, including when both banks are rich. Changing its internal square
 read fees has the same effect as adding the charge determined by that
 bank's selected pair. -/
-namespace Karzanov.DoubleClique.Island.RoundedBridge
+namespace Multiflow.DoubleClique.Island.RoundedBridge
 
 open AlgorithmArithmeticSparse OptimizedPricing BridgeRouting BridgeSew EdgePriceQuery
 open BridgeBatchSearch (Cut)
@@ -47,4 +47,4 @@ theorem gatePrice_cached (pn : 0<n) (pm : 0<m) (stock : Fin G.nE→ℕ) (cut : C
         (bankCapacity (G:=G) stock cut.edge cut.side g) := by
   exact congrArg (fun d => RoundedScalar.report (G:=GateQuery.contract G (gateVertex cut.edge g) t) pn pm d) same
 
-end Karzanov.DoubleClique.Island.RoundedBridge
+end Multiflow.DoubleClique.Island.RoundedBridge

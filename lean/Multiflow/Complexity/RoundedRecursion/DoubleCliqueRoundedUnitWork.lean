@@ -4,7 +4,7 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedTreeWork
 
 /-! The operation field of the rounded unit solver has one uniform bound
 over all positive terminal arities and all normal unit inputs. -/
-namespace Karzanov.DoubleClique.Island.RoundedMixed
+namespace Multiflow.DoubleClique.Island.RoundedMixed
 
 private abbrev A := queueCoefficient RoundedFrozenPhysical.coefficient
 private abbrev K := rankCoefficient A
@@ -27,4 +27,4 @@ theorem unit_work (centers : MixedSharp.Classification) {n m : ℕ} (hn : 0<n) (
   positive_unit_work (@centers) K A (leaf_costs (@centers))
     (by unfold K rankCoefficient;omega) (by unfold A queueCoefficient;omega) hn hm
 
-end Karzanov.DoubleClique.Island.RoundedMixed
+end Multiflow.DoubleClique.Island.RoundedMixed

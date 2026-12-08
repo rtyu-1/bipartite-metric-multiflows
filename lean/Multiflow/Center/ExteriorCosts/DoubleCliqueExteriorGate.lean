@@ -4,9 +4,9 @@ import Multiflow.Center.SplitPrices.DoubleCliquePriceFourOriginalGate
 /-! A physical four-price gate strengthens the finite row lower bound.
 At doubled slack two the true arm has price two and both ordinary side
 legs have price zero. This excludes the extremal four-chord seed. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice.SingleArm
+namespace Multiflow.DoubleClique.Island.ExteriorPrice.SingleArm
 open CutParity
 open private price_arm from Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourMatching
 open private star_cyclic from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorFourChord
@@ -93,4 +93,4 @@ theorem seed_floor_five (S : SingleArm D s) (dual : ∀ H : Network n m, PinnedD
   rw [geo] at strong
   omega
 
-end Karzanov.DoubleClique.Island.ExteriorPrice.SingleArm
+end Multiflow.DoubleClique.Island.ExteriorPrice.SingleArm

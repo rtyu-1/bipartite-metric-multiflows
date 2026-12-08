@@ -6,7 +6,7 @@ import Mathlib.Data.List.NodupEquivFin
 /-! Compact all positive physical slots and all incident vertices, retaining
 isolated true terminals. The arrays preserve the individual identities of
 parallel edges and allow original routes to be read back by table lookup. -/
-namespace Karzanov.DoubleClique.Island.LiveCore
+namespace Multiflow.DoubleClique.Island.LiveCore
 open GeneratorAssembly OptimizedPricing.SparseNewton.Prepared AlgorithmArithmeticSparse
 variable {n m k : ℕ} {G : Network n m} {c : Fin G.nE → ℕ}
 
@@ -307,4 +307,4 @@ def recover (hn : 0<n) (hm : 0<m) (ans : {ps : Counts T.graph // Optimal _ T.cap
     simpa only [interpret,stock,List.map_map,Function.comp_def] using T.optimal hn hm ans.property⟩
 
 end View
-end Karzanov.DoubleClique.Island.LiveCore
+end Multiflow.DoubleClique.Island.LiveCore

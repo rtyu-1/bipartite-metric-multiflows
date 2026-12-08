@@ -3,7 +3,7 @@ import Multiflow.Center.Configuration.DoubleCliqueCenterLocalPairing
 
 /-! Count physical internal edges twice and terminal arms once in the
 unit-capacity, all-center obstruction. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open CutParity
@@ -138,4 +138,4 @@ theorem UniqueCenterFailure.two_branching_vertices (dual : ∀ H : Network n m, 
   exact ⟨u,v,ne,ord u hu,ord v hv,(Finset.mem_filter.mp hu).2,(Finset.mem_filter.mp hv).2⟩
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

@@ -3,8 +3,8 @@ import Multiflow.Existence.Splitting.DoubleCliqueFourValentTransport
 
 /-! Pad the degree-zero and degree-two sites by physical loops. A loop contributes two
 incidences and may disappear entirely when a route is projected through the wiring. -/
-namespace Karzanov.DoubleClique.FourValent
-open Karzanov.DegreeFour (Reach)
+namespace Multiflow.DoubleClique.FourValent
+open Multiflow.DegreeFour (Reach)
 variable {n m : ℕ}
 
 namespace Pad
@@ -116,5 +116,5 @@ theorem normalize (G : Network n m) (he : InnerEuler G (fun _ => 1)) :
   intro k h
   exact (wiring G he).gridOpt ((Pad.wiring S).gridOpt h)
 
-end Karzanov.DoubleClique.FourValent
+end Multiflow.DoubleClique.FourValent
 

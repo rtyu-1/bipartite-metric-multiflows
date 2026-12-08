@@ -2,7 +2,7 @@ import Multiflow.Existence.Splitting.DoubleCliqueNaturalReductionFork
 import Multiflow.Existence.Splitting.DoubleCliqueLoopReduction
 
 /-! Independent full reduction for two arms ending at the same neighbor. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
 
 /-- Two different live edge records join the same two sites. -/
@@ -113,4 +113,4 @@ theorem NormalizedObstruction.core_of_distinct_natural_forks {k : ℕ}
   exact naturalForkLossless_of_distinct dual B.normal
     (LoopReduction.no_positive_loop B hk dual t) single
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

@@ -7,9 +7,9 @@ import Multiflow.Existence.InternalEdges.DoubleCliqueSaturatedMeet
 /-! A finite first-tight-pin argument along the physical three-edge
 segment. From the equal one-sixth shoulder reductions we move by
 31/96 on the first shoulder and 1/96 on the second. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 noncomputable section
 open scoped Classical
 open Finset CenterSplit PriceFour ShavingRegion
@@ -134,4 +134,4 @@ theorem owner_segment (dual : ∀ H : Network n m, PinnedDuality H)
   exact ⟨hgeo,by rw [fee] at hf; linarith only [bill k h,hf]⟩
 
 end
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

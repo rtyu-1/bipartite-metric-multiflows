@@ -1,7 +1,7 @@
 import Multiflow.Existence.Bridges.DoubleCliqueBridgeRichPermit
 
 /-! Transfer failed forks at a permitted large-shore tag. The permit handles either a rich or a sparse opposite shore on the edited physical graph. -/
-namespace Karzanov.DoubleClique.Island.BridgeRichPermit
+namespace Multiflow.DoubleClique.Island.BridgeRichPermit
 open ForkValueScan BridgeSew BridgeSparseProbe OptimizedPricing
 open BridgeTagForkPrice (tagged pull splitSupply)
 open private optimal_value from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkValueScan
@@ -50,4 +50,4 @@ theorem rejected (hn : 0<n) (hm : 0<m) (grid : EulerBound n m 2)
       _ = base := parent.symm)
   exact (show W J (queryCapacity A)≠base from (choose_none ..).mp (closed A) 0) same
 
-end Karzanov.DoubleClique.Island.BridgeRichPermit
+end Multiflow.DoubleClique.Island.BridgeRichPermit

@@ -5,7 +5,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueMixedWarmPayment
 projected empty-cut leaves, the frozen leaves, and the recursive bridge
 calls at every score. All numerical coefficients are independent of
 the graph and of its two terminal arities. -/
-namespace Karzanov.DoubleClique.Island.MixedExecutionRate
+namespace Multiflow.DoubleClique.Island.MixedExecutionRate
 open BridgeTreeCredit MixedTreeCredit
 
 private def scalarCoefficient (C : ℕ) := 1280000000*(C+1)^3*(1+Nat.clog 2 (C+1))^4
@@ -83,4 +83,4 @@ theorem potential_rate {b q B : ℕ} (size : b+1≤B) (queue : q≤B) :
        _ = (K B+Q B)*(B^3*(B.sqrt+1)) := by ring
        _ = GeneratorUnitRate.unitRate coefficient 4 B := by rw [total]; unfold GeneratorUnitRate.unitRate;ring
 
-end Karzanov.DoubleClique.Island.MixedExecutionRate
+end Multiflow.DoubleClique.Island.MixedExecutionRate

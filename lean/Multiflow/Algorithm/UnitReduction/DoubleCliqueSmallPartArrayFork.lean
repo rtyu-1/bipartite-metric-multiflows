@@ -1,7 +1,7 @@
 import Multiflow.Algorithm.UnitReduction.DoubleCliqueSmallPartArray
 import Mathlib.Tactic.FinCases
 
-namespace Karzanov.DoubleClique.Island.TwoSide.SmallPartDriver
+namespace Multiflow.DoubleClique.Island.TwoSide.SmallPartDriver
 
 open EdgePriceQuery ForkValueScan
 open private portIndex portIndex_bijective from Multiflow.Algorithm.UnitReduction.DoubleCliquePhysicalForks
@@ -162,4 +162,4 @@ theorem four_choices (hr : 0 < r)
       all_goals rw [connect_fee,connect_fee,siteDist_symm]
     exact ⟨_,by simp [options,ports,out],symmetry.trans (h.symm.trans chosen)⟩
 
-end Karzanov.DoubleClique.Island.TwoSide.SmallPartDriver
+end Multiflow.DoubleClique.Island.TwoSide.SmallPartDriver

@@ -5,11 +5,11 @@ import Multiflow.Complexity.Rounding.DoubleCliqueRepairCacheInput
 first reads the sparse unit column, then applies the old projector, computes
 the squared residual norm once and writes every entry of the updated table.
 Dot products of dense rows use the finite-index summation order of dotRow. -/
-namespace Karzanov.DoubleClique.RepairCacheExecution
+namespace Multiflow.DoubleClique.RepairCacheExecution
 
-open Karzanov.AlgorithmArithmetic.InitialCentral
-open Karzanov.AlgorithmArithmetic.InitialBox.Projection (Table)
-open Karzanov.AlgorithmArithmeticCG
+open Multiflow.AlgorithmArithmetic.InitialCentral
+open Multiflow.AlgorithmArithmetic.InitialBox.Projection (Table)
+open Multiflow.AlgorithmArithmeticCG
 open CachedRepairProjectionBits RepairNewtonBits CompactTightSystem
 open private CachedRepairProjection.build CachedRepairProjection.addColumn
   CachedRepairProjection.residual CachedRepairProjection.unitColumn CachedRepairProjection.readTable
@@ -183,4 +183,4 @@ theorem original :
   rw [Nat.add_mul,Nat.one_mul]
   omega
 
-end Karzanov.DoubleClique.RepairCacheExecution
+end Multiflow.DoubleClique.RepairCacheExecution

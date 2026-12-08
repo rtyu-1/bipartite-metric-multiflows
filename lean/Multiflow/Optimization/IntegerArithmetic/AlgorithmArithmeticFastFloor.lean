@@ -3,7 +3,7 @@ import Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionFloor
 /-! A Euclidean floor-sum state carries the quotient and remainder of
 `a*n+b` from its dyadic input block. Every reciprocal step recovers the
 next height by subtraction of three short Euclidean quotients. -/
-namespace Karzanov.Algorithm.ArithmeticDivision.FastFloor
+namespace Multiflow.Algorithm.ArithmeticDivision.FastFloor
 open Finset
 open private smooth smooth_error triangular from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionFloorApprox
 open private dual_rows normalize from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionFloor
@@ -148,4 +148,4 @@ theorem two_heights (live : 0<s.q) :
   exact (Nat.mul_lt_mul_left (Nat.mul_pos hm ha)).mp prod
 
 end State
-end Karzanov.Algorithm.ArithmeticDivision.FastFloor
+end Multiflow.Algorithm.ArithmeticDivision.FastFloor

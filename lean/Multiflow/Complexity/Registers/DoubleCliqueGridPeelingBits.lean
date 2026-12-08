@@ -4,7 +4,7 @@ import Multiflow.Optimization.FlowRecovery.DoubleCliqueGridPeelWork
 /-! The integral flow on one quantized axis is decomposed by repeated
 reverse searches. Each successful search removes its minimum edge amount
 and the final search certifies zero imbalance. -/
-namespace Karzanov.DoubleClique.GridPeelingBits
+namespace Multiflow.DoubleClique.GridPeelingBits
 open GeneratorAssembly RawPaths LineFlow LeakDecomposition
 open ThreeTerminal ThreeTerminal.Paths AlgorithmFlow OptimizedPricing SparseNewton
 open private directed DirectedResult DirectedResult.rows Imbalance firstRoute Proper Proper.route minimum
@@ -351,4 +351,4 @@ theorem outer_grid_polynomial :
     exact registers_of_bound G _ _ (augmented G _ edge) roomFits
   exact ⟨run c,run _⟩
 
-end Karzanov.DoubleClique.GridPeelingBits
+end Multiflow.DoubleClique.GridPeelingBits

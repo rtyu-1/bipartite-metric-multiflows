@@ -3,7 +3,7 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueGridCopies
 
 /-! Grid packets in the original capacity units of a component. Each atom
 carries mass `1/k` through a particular physical port. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island Sewing
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ}
   {sleeve : Fin G.nE → Bool} {x : Fin G.nE → ℝ}
@@ -127,4 +127,4 @@ theorem gridMatching_traffic (a b : D.MarkedEnd sleeve) :
   obtain ⟨t,v⟩ := (D.allSleeveEndsEquiv sleeve good).symm b
   cases s <;> cases t <;> first | exact Or.inl rfl | exact gridTransfer_cases _ _ _
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

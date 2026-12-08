@@ -2,7 +2,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueCornerColorLedger
 import Multiflow.Algorithm.FlowAssembly.DoubleCliqueWeightedPackets
 
 /-! Linear charges for restoring path packets, with both colors read on the original edge. -/
-namespace Karzanov.DoubleClique.Island.MixedTagLedger
+namespace Multiflow.DoubleClique.Island.MixedTagLedger
 open CornerPackets WeightedPackets
 open private total from Multiflow.Algorithm.FlowAssembly.DoubleCliqueTagStock
 variable {n m : ℕ} {G : Network n m}
@@ -71,4 +71,4 @@ theorem packet_color (e : Fin G.nE) (R : List (Route G)) (b a : Bool)
     obtain ⟨q,hq,rfl⟩ := List.mem_map.mp ht
     simp [cost,uniform q hq,h]
 
-end Karzanov.DoubleClique.Island.MixedTagLedger
+end Multiflow.DoubleClique.Island.MixedTagLedger

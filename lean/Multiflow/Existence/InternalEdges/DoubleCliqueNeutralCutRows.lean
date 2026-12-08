@@ -2,7 +2,7 @@ import Multiflow.Existence.InternalEdges.DoubleCliqueCutDirections
 
 /-! Select the physical owners of a neutral island once, for every
 subsequent share direction, and construct their signed cutoff rows. -/
-namespace Karzanov.DoubleClique.Island.SignedRows
+namespace Multiflow.DoubleClique.Island.SignedRows
 
 open Finset CutParity
 
@@ -94,4 +94,4 @@ theorem neutral_cut_rows (unit : ∀ e : {j // P j}, c e.val ≤ 1)
     rw [← selected, r, s, balance_double]
     rfl
 
-end Karzanov.DoubleClique.Island.SignedRows
+end Multiflow.DoubleClique.Island.SignedRows

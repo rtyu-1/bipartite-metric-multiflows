@@ -2,7 +2,7 @@ import Multiflow.Model.Duality.DoubleCliqueOptimalPrice
 
 /-! Cutting the actual ordered physical edge occurrences of a real optimal
 route. All metric statements are in the doubled units of the site graph. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -388,4 +388,4 @@ theorem exists_optimal_cut_stock (c : Fin G.nE → ℕ) (dual : PinnedDuality G)
   obtain ⟨z,hz,rfl⟩ := List.mem_map.mp he
   simpa only [Route.uses, List.contains_iff_mem] using List.mem_map_of_mem (f := Prod.fst) (steps z hz)
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

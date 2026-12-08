@@ -2,7 +2,7 @@ import Multiflow.Model.TerminalMetrics.DoubleCliqueThresholdPoint
 import Multiflow.Complexity.Pricing.DoubleCliqueThresholdStep
 
 /-! Diagonal coordinates for the four sites that can be selected on one pair of branches. -/
-namespace Karzanov.DoubleClique.Threshold
+namespace Multiflow.DoubleClique.Threshold
 
 open Island
 
@@ -118,4 +118,4 @@ theorem Law.edge {grid : Finset ℝ} (L : Law grid) (p q : Point n m)
   simp_rw [p.round_distance q _ (L.positive _), mul_add, Finset.sum_add_distrib]
   rw [L.abs_step _ _ pu qu', L.abs_step _ _ pv qv', diagonal_gap]
 
-end Karzanov.DoubleClique.Threshold
+end Multiflow.DoubleClique.Threshold

@@ -5,7 +5,7 @@ import Multiflow.Optimization.Pricing.AlgorithmArithmeticSchedule
 /-! Repeated exact rational primal-dual steps from a supplied strictly
 feasible central pair. The field-operation estimate does not presuppose
 a bound on the bit length of these unrounded iterates. -/
-namespace Karzanov.AlgorithmArithmetic.InitialCentral
+namespace Multiflow.AlgorithmArithmetic.InitialCentral
 open Matrix Finset AlgorithmArithmeticCG
 open AlgorithmArithmetic.InitialBox.Projection (Columns independent rank_le)
 open AlgorithmArithmeticSparse.Newton.Schedule (rate rate_spec steps target_decay factor)
@@ -180,4 +180,4 @@ theorem gap_le (C : Columns (Fin m) r) (full : independent C) (z : Point m) (nea
   have sum := sum_le_sum (s:=univ) fun i _=>one i
   simpa [q,dotProduct,mul_comm,mul_assoc,mul_left_comm] using sum
 
-end Karzanov.AlgorithmArithmetic.InitialCentral
+end Multiflow.AlgorithmArithmetic.InitialCentral

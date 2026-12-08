@@ -4,7 +4,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueGeneratorUnitRate
 /-! Bound the entire original-input execution by a uniform rate of its
 actual unit solver. The same unit call returns the half-grid counts used
 by the physical inverse map and the operation count summed here. -/
-namespace Karzanov.DoubleClique.ClassifiedOriginal
+namespace Multiflow.DoubleClique.ClassifiedOriginal
 open CapacityRays Island GeneratorChannels CapacityReduction SparseCapacityReduction RawPaths
 open private pieceWith assembleWith unitSolver from Multiflow.Algorithm.Recursion.DoubleCliqueClassifiedOriginal
 open private initial check_initial from Multiflow.Optimization.Pricing.DoubleCliqueSparseGeneral
@@ -116,4 +116,4 @@ theorem classified_general_total (hn : 2≤n) (hm : 2≤m) (classify : Algorithm
     (general hn hm classify G c).toCharges.ops≤totalBudget C e G :=
   generalWith_total (by omega) (by omega) _ bound G c
 
-end Karzanov.DoubleClique.ClassifiedOriginal
+end Multiflow.DoubleClique.ClassifiedOriginal

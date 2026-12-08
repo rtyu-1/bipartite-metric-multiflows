@@ -5,7 +5,7 @@ import Multiflow.Results.FixedDemands.DoubleCliqueTriangle
 /-! Precision at the interface between prescribed integer demands and the
 compact metric solver. Both capacity maxima and the six quotas refer to
 the original instance, before the construction of its private stems. -/
-namespace Karzanov.DoubleClique.TriangleWidths
+namespace Multiflow.DoubleClique.TriangleWidths
 
 open Island.ActiveTerminals
 
@@ -168,4 +168,4 @@ theorem registers (G : Instance) : Registers G (10000*(input G)^2) := by
       _ ≤ 24*(10*L)^2+48*(10*L) := Nat.add_le_add (Nat.mul_le_mul_left _ sq) (Nat.mul_le_mul_left _ edge)
       _ ≤ 10000*(input G)^2 := by change _≤10000*L^2; nlinarith only [linear]
 
-end Karzanov.DoubleClique.TriangleWidths
+end Multiflow.DoubleClique.TriangleWidths

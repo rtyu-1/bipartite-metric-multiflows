@@ -1,7 +1,7 @@
 import Multiflow.Algorithm.PathRecovery.DoubleCliqueCornerPackets
 
 /-! Restore a multiflow after lossless splitting at an ordinary vertex. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 open Sewing CornerPackets
 
 variable {n m : ℕ} {G H : Network n m}
@@ -108,4 +108,4 @@ theorem gridOpt {k : ℕ} (hk : 0 < k) (c : Fin G.nE → ℕ) (d : Fin H.nE → 
       (by exact_mod_cast gain)
 
 end WalkExpansion
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

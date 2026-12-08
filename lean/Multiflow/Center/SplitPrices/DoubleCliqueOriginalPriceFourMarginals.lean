@@ -3,7 +3,7 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourOpposite
 /-! The four possible turns at a full mixed gate, measured in one
 actual stock. Both zero-price ports are full and the two unmatched
 turn masses agree. -/
-namespace Karzanov.DoubleClique.Island.PriceFour.Mixed
+namespace Multiflow.DoubleClique.Island.PriceFour.Mixed
 noncomputable section
 open scoped Classical
 open Finset CenterSplit
@@ -185,4 +185,4 @@ theorem actual_marginals (D : FourFork G c v) (one : ∀ e,c e=1) (F : Stock G)
   exact ⟨t.routing,hi,hj,t.row0.trans first,t.row2.trans second,t.col1.trans hi,t.col3.trans hj⟩
 
 end
-end Karzanov.DoubleClique.Island.PriceFour.Mixed
+end Multiflow.DoubleClique.Island.PriceFour.Mixed

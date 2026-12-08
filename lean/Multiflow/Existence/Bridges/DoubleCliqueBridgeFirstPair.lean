@@ -2,7 +2,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeBankLedger
 
 /-! Every tight root on a bank has the same color. The classifier lists
 each terminal once, so its first two entries determine the rich case. -/
-namespace Karzanov.DoubleClique.Island.BridgeBankLedger
+namespace Multiflow.DoubleClique.Island.BridgeBankLedger
 open BridgeRouting EdgePriceQuery
 open private roots from Multiflow.Algorithm.Bridges.DoubleCliqueGateQuery
 variable {n m : ℕ} {G : Network n m}
@@ -35,4 +35,4 @@ theorem firstPair_eq (l : List (Terminal n m)) (unique : l.Nodup)
     have zero : dist a a=0 := by cases a <;> simp [dist]
     simp [firstPair,pair?,zero,apart]
 
-end Karzanov.DoubleClique.Island.BridgeBankLedger
+end Multiflow.DoubleClique.Island.BridgeBankLedger

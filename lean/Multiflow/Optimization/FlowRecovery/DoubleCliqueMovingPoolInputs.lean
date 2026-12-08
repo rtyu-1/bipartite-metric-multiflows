@@ -4,7 +4,7 @@ import Multiflow.Complexity.Registers.DoubleCliquePathBitSize
 /-! Bound the raw natural counts before the divisions that create path and
 slack weights. Bounds on reduced quotients alone do not imply bounds on
 their integer inputs. -/
-namespace Karzanov.DoubleClique.MovingPoolInputs
+namespace Multiflow.DoubleClique.MovingPoolInputs
 open OptimizedPricing ProjectionQueryBits ProjectionSearchBits InputPolynomial
 open private ProjectionInputBits.width ProjectionInputBits.height ProjectionInputBits.Site
   ProjectionInputBits.Site.mk ProjectionInputBits.prec ProjectionInputBits.width_polynomial
@@ -59,4 +59,4 @@ theorem original :
   · intro part sub e
     exact cast (by have := (Nat.size_le_size (sublist_loadUnits_le sub e)).trans (onEdge e); omega)
 
-end Karzanov.DoubleClique.MovingPoolInputs
+end Multiflow.DoubleClique.MovingPoolInputs

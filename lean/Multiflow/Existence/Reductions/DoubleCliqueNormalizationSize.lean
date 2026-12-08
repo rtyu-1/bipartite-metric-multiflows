@@ -3,7 +3,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueResidualQuerySize
 
 /-! Size of the concrete padded child, including its zero-capacity edges.
 Every physical edge contributes two incidences, even when it is a loop. -/
-namespace Karzanov.DoubleClique.BoundedReduction
+namespace Multiflow.DoubleClique.BoundedReduction
 
 open FourValent
 open private handshaking from Multiflow.Optimization.Pricing.DoubleCliqueResidualQuerySize
@@ -83,4 +83,4 @@ theorem bounded_child_size (small : ∀ e, c e ≤ G.nE + 1)
   rw [← Nat.mul_assoc 10 4 G.nE] at h
   exact h.trans (Nat.add_le_add_left bound _)
 
-end Karzanov.DoubleClique.BoundedReduction
+end Multiflow.DoubleClique.BoundedReduction

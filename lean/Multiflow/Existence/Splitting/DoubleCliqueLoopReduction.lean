@@ -4,7 +4,7 @@ import Multiflow.Existence.Reductions.DoubleCliqueNormalizedObstruction
 /-! Suppression of an ordinary vertex carrying positive loops. After discarding
 the loops the surviving zero or two arms form at most one chord. Assigning the
 deleted vertex the label at one end of that chord preserves the child dual cost. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 
 variable {n m r k : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
@@ -123,5 +123,5 @@ theorem no_positive_loop (B : NormalizedObstruction n m k) (hk : 0 < k)
 
 end LoopReduction
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island
 

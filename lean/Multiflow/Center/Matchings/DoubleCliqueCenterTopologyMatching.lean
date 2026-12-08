@@ -5,7 +5,7 @@ metrics. At a star minimum of eight, the four actual neighbors are
 natural labels. A perfect matching of the four physical ports pairs
 distinct terminals on the same side, including four distinct labels
 of one color. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 abbrev FourPorts := Fin 2 × Bool
 
@@ -101,4 +101,4 @@ theorem matching (y : FourPorts → Site n m)
     · simpa [σ,Equiv.swap_apply_def,a,b,c,d,symm c b] using h.2
 
 end FourPorts
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

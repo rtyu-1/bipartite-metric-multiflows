@@ -3,7 +3,7 @@ import Multiflow.Optimization.Pricing.DoubleCliquePhysicalPricing
 
 /-! Decode the tight-root decision and large physical partner loads
 from a single sparse reply on the augmented graph. -/
-namespace Karzanov.DoubleClique.Island.BridgeTightAugmentation
+namespace Multiflow.DoubleClique.Island.BridgeTightAugmentation
 open BridgeRepair EdgePriceQuery OptimizedPricing
 variable {n m : ℕ} {G : Network n m}
 
@@ -104,4 +104,4 @@ theorem augmented_reply (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) (nd : NoSle
   have out := decode_augmented hn hm c nd e side w ow t even center p.label F minimum feas near
   exact ⟨out.1,feas,out.2⟩
 
-end Karzanov.DoubleClique.Island.BridgeTightAugmentation
+end Multiflow.DoubleClique.Island.BridgeTightAugmentation

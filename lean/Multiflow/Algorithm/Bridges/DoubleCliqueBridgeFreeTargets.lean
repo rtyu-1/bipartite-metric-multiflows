@@ -3,7 +3,7 @@ import Multiflow.Existence.Bridges.DoubleCliqueBridgeTagGrid
 /-! Pick a free terminal label on a nonrounded shore and a color in
 which every label on the opposite shore is free. The opposite target
 can consequently be changed after inspecting the first completion. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 variable {n m : ℕ} (B : UniqueCenterFailure n m)
@@ -102,4 +102,4 @@ theorem UniqueCenterFailure.bridge_target_family (red : EulerBound 2 m 1) (blue 
         simpa [tagRoot,q,same,natural,← elsewhere] using far j
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

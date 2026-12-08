@@ -4,11 +4,11 @@ import Multiflow.Complexity.Pricing.DoubleCliqueProjectionInputBits
 positive projection. Record the rows inspected, including unsuccessful ones.
 Bound the integer products used to compare fractions and to add the partial
 sums of their projections, before cancellation to lowest terms. -/
-namespace Karzanov.DoubleClique.RoundedActualReads
+namespace Multiflow.DoubleClique.RoundedActualReads
 
 open CapacityRays RawPriceProgress RawPriceLoop OptimizedPricing
 open ProjectionInputBits ProjectionSearchBits ProjectionQueryBits InputPolynomial
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open private findWithWork dotWithWork dot_spec
   from Multiflow.Optimization.Pricing.DoubleCliqueRawStepWork
 open private RawProjectionBits.natFits from Multiflow.Complexity.Pricing.DoubleCliqueProjectionRoundBits
@@ -250,4 +250,4 @@ theorem original :
   exact scan_registers _ hn hm _ regs.direction regs.weights (by dsimp [B]; omega)
     (by dsimp [B]; omega) (by dsimp [B]; omega) room
 
-end Karzanov.DoubleClique.RoundedActualReads
+end Multiflow.DoubleClique.RoundedActualReads

@@ -3,9 +3,9 @@ import Multiflow.Center.TerminalArms.DoubleCliqueNaturalArmSpectrum
 /-! A corner changes only the three ordinary edges of a single-arm star.
 Their capacities are one half at the retained ports and zero elsewhere.
 The exterior minima test these changes on the original graph. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice.SingleArm
+namespace Multiflow.DoubleClique.Island.ExteriorPrice.SingleArm
 open Finset
 open scoped Classical
 open private other port_inj filled from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorGate
@@ -159,4 +159,4 @@ theorem half_corner_necessary_ports (S : SingleArm D s) (W : NaturalArmWitnesses
   · exact force l oppl q (qi ▸ il)
   · exact force i oppi q qi
 
-end Karzanov.DoubleClique.Island.ExteriorPrice.SingleArm
+end Multiflow.DoubleClique.Island.ExteriorPrice.SingleArm

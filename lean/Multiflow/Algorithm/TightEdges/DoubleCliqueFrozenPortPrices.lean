@@ -5,7 +5,7 @@ import Multiflow.Algorithm.TerminalCuts.DoubleCliquePooledRoutes
 /-! Identify the active root of a frozen boundary port from one maximizing
 pinned labeling of its physical edge. The sum over all minimum labels is
 used in proofs only. -/
-namespace Karzanov.DoubleClique.Island.Frozen.PortPrices
+namespace Multiflow.DoubleClique.Island.Frozen.PortPrices
 open PortGeometry CutParity CutParity.Recovery EdgePriceQuery OptimizedPricing
 open private terminalAt terminalAt_root terminalAt_none labels from Multiflow.Algorithm.TerminalCuts.DoubleCliquePooledRoutes
 open private center_label_at center_not_cross center_cost from Multiflow.Existence.Reassembly.DoubleCliquePortGeometryFees
@@ -180,4 +180,4 @@ theorem midpointBank_eq (B : Instance n m) (hn : 0<n) (hm : 0<m) {base}
     apply iff_of_true _ good
     cases arm.blue <;> simp [owner,siteDist,natural,leftPrice,rightPrice]
 
-end Karzanov.DoubleClique.Island.Frozen.PortPrices
+end Multiflow.DoubleClique.Island.Frozen.PortPrices

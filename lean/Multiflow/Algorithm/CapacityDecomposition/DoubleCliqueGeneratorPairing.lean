@@ -2,7 +2,7 @@ import Multiflow.Optimization.SupportReduction.DoubleCliqueFullLanePairing
 import Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorChannels
 
 /-! Physical bundle endpoints and start positions for one cone generator. -/
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 
 open RawPaths GeneratorAssembly
 open private slot residual_interval from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorChannels
@@ -65,4 +65,4 @@ theorem piece_full_tokens {l : Fin G.nE → ℝ} (g : GeneratorCore.Piece G l) (
   have total := Finset.sum_le_sum (s:=Finset.univ) (fun e _ => bound e)
   simpa [GeneratorCore.Piece.residual,Nat.mul_comm] using total
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

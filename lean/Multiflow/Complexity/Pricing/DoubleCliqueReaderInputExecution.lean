@@ -3,12 +3,12 @@ import Multiflow.Complexity.Rounding.DoubleCliqueRepairDecodeExecution
 /-! Original-input width of every emitted scalar in the signed-anchor,
 protected rebase and kernel-correction executions, at the concrete sites
 and queries of the chronological sign traversal. -/
-namespace Karzanov.DoubleClique.ReaderExecution
+namespace Multiflow.DoubleClique.ReaderExecution
 
 open KernelSnap SignProtection
 open SignedAnchorInput (basis)
 open CompactTightSystem InputPolynomial
-open Karzanov.AlgorithmArithmeticCG (Fits coordinates)
+open Multiflow.AlgorithmArithmeticCG (Fits coordinates)
 open private PolynomialWidths.Bounded PolynomialWidths.const PolynomialWidths.add PolynomialWidths.mul
   PolynomialWidths.pow PolynomialWidths.mono from Multiflow.Complexity.Registers.DoubleCliquePolynomialWidths
 open private SignedAnchorInput.polynomial from Multiflow.Complexity.Rounding.DoubleCliqueSignedAnchorInput
@@ -170,4 +170,4 @@ theorem original :
     ⟨_,cap (by omega) ((le_max_right k l).trans (le_max_left ..)),mesh hn hm G c t mode⟩,
     ⟨_,cap (by omega) (le_max_right ..),decode hn hm G c t⟩⟩
 
-end Karzanov.DoubleClique.ReaderExecution
+end Multiflow.DoubleClique.ReaderExecution

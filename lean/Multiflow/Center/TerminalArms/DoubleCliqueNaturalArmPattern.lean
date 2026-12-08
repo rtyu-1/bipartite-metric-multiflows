@@ -2,7 +2,7 @@ import Multiflow.Model.Networks.DoubleCliqueModel
 
 /-! The three natural nomination profiles at an arm rooted at `s`.
 The singleton port specifies the ordering in the two mixed profiles. -/
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 
 variable {n m : ℕ}
 
@@ -56,4 +56,4 @@ theorem naturalArmPattern_of_roots {s : Terminal n m} (t : Fin 3 → Terminal n 
     · exact label _ c₁
     · exact label _ c₂
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

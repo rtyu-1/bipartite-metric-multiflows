@@ -3,7 +3,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenRounding
 /-! An owner on a neutral frozen block can be found by testing its physical
 terminal degrees. The rank proof applies to the particular accepted local
 layouts and hence proves that this finite test succeeds. -/
-namespace Karzanov.DoubleClique.Island.Frozen
+namespace Multiflow.DoubleClique.Island.Frozen
 open CutParity CutParity.Restriction PortGeometry SignedRows GeneratorAssembly
 open private pricedCore componentDuality sewTests from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenRounding
 variable {n m : ℕ} (B : Instance n m) (normal : UnitFour B.G B.c)
@@ -66,4 +66,4 @@ theorem center_owner (nd : NoSleeves.NoDirect B.c)
     simp only [dominance,mass,sub_eq_zero] at hb
     exact_mod_cast hb.symm
 
-end Karzanov.DoubleClique.Island.Frozen
+end Multiflow.DoubleClique.Island.Frozen

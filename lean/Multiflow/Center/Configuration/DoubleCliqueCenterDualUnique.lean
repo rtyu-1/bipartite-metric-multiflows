@@ -2,9 +2,9 @@ import Multiflow.Center.Matchings.DoubleCliqueSaturatedCenterShaving
 
 /-! The unique pinned center certifies uniqueness among all optimal
 edge lengths, including lengths formed by averaging different maps. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open private length_le_two from Multiflow.Algorithm.PathRecovery.DoubleCliqueCornerPackets
@@ -45,4 +45,4 @@ theorem CenterCase.dual_unique (B : CenterCase n m centerOrigin)
   exact funext (fun e => (all e (Finset.mem_univ e)).symm)
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

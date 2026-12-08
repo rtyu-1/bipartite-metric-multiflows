@@ -6,7 +6,7 @@ The Gram–Schmidt frame used for original pricing already retains the
 coefficients of every physical path and slack column. Reuse them, check the
 residual and the coefficient signs, and discard the slack columns on output.
 On independent supports this test succeeds exactly for targets in the cone. -/
-namespace Karzanov.DoubleClique.TightBasisSolve
+namespace Multiflow.DoubleClique.TightBasisSolve
 
 open CapacityRays RawPriceProgress RawPriceProjection
 open private frame Decomp applyFrame frame_work apply_work expand rows rows_expand dot dot_expand
@@ -178,4 +178,4 @@ theorem recover_optimal (rs : List (Ray G)) (c : Fin G.nE → ℕ) (l : Fin G.nE
   obtain ⟨sparse,best,obj⟩ := sol.physical l adm tight
   exact ⟨recover_work rs c size,sol,success,sparse.trans size,best,obj⟩
 
-end Karzanov.DoubleClique.TightBasisSolve
+end Multiflow.DoubleClique.TightBasisSolve

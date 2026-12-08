@@ -3,7 +3,7 @@ import Multiflow.Results.Unweighted.DoubleCliqueHiraiExtended
 /-! A degree-two sparse corner of the extended leg graph can be folded across
 its square. On an unpinned physical component of its fibre this changes the
 potential without increasing cost, even when some incident edges have zero capacity. -/
-namespace Karzanov.DoubleClique.HiraiExtended
+namespace Multiflow.DoubleClique.HiraiExtended
 open HiraiPaths
 open private adjacent reaches_origin from Multiflow.Results.Unweighted.DoubleCliqueHiraiExtended
 open private HiraiRegions.adjacent from Multiflow.Results.Unweighted.DoubleCliqueHiraiRegions
@@ -128,4 +128,4 @@ theorem sweep_certificate (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) (ρ : Fin
   refine ⟨pins,le_antisymm (weak_duality hn hm _ pins valid) ?_,fun _ he => (sweep_anchored s a b h c ρ he).2⟩
   exact (sweep_cost s a b h hn hm c ρ).trans_eq tight.symm
 
-end Karzanov.DoubleClique.HiraiExtended
+end Multiflow.DoubleClique.HiraiExtended

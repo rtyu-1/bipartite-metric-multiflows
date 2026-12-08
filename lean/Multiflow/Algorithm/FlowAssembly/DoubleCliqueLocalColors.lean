@@ -7,7 +7,7 @@ when several stubs have the same pooled role. The transportation statement
 describes endpoint marginals at a star. Interior supply capacities of a
 general island must additionally be respected by the chosen paths. -/
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 variable {A F B H W : Type*} [Fintype A] [Fintype F] [Fintype B] [Fintype H]
 
@@ -284,4 +284,4 @@ theorem mixed_integral_of_two (two : EulerBound 2 2 1) {J : Network 2 2}
   obtain ⟨S,fs,sat,grid⟩ := saturatedGrid_of_gridOpt realizable (two J c euler)
   exact ⟨S,fs,grid,sat,fun t => incident_full_of_terminalLoad fs t (sat.1 t)⟩
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

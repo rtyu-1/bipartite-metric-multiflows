@@ -2,9 +2,9 @@ import Multiflow.Complexity.Rounding.DoubleCliqueSignSelectionReads
 
 /-! Ordered sign scans from the physical protection loop. The returned
 index is retained on ties and the empty active set starts at zero. -/
-namespace Karzanov.DoubleClique.SignPeakExecution
+namespace Multiflow.DoubleClique.SignPeakExecution
 open SignProtection InputPolynomial SignSelectionReads
-open Karzanov.AlgorithmArithmeticCG (Fits coordinates)
+open Multiflow.AlgorithmArithmeticCG (Fits coordinates)
 open private SignProtection.maximum SignProtection.Maximum.value SignProtection.Maximum.index
   SignProtection.Maximum.count SignProtection.activeList SignProtection.selectPeak
   from Multiflow.Optimization.FlowRecovery.DoubleCliqueSignProtection
@@ -143,4 +143,4 @@ theorem original :
     · exact of_selection (both hn hm _).1
     · exact of_selection (both hn hm c).2⟩
 
-end Karzanov.DoubleClique.SignPeakExecution
+end Multiflow.DoubleClique.SignPeakExecution

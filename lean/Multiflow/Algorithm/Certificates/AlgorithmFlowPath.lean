@@ -3,7 +3,7 @@ import Multiflow.Model.Networks.Paths
 /-! Deterministic positive-support path search for the arc-LP decomposition.
 The reached set grows backwards from the sink. Each new vertex stores a
 simple suffix along actual oriented edges; loops never enter the tree. -/
-namespace Karzanov.AlgorithmFlow
+namespace Multiflow.AlgorithmFlow
 
 open ThreeTerminal ThreeTerminal.Paths
 variable {V E : Type} [DecidableEq V] [DecidableEq E]
@@ -124,4 +124,4 @@ def positivePath [Fintype V] (tail head : E → V) (c : E → Nat) (s t : V)
   | .found p => p
   | .blocked no => False.elim (no reachable)
 
-end Karzanov.AlgorithmFlow
+end Multiflow.AlgorithmFlow

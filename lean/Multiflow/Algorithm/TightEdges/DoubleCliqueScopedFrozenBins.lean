@@ -5,7 +5,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenConnectivityWork
 /-! Dispatch a connected frozen solve with an inherited ordinary-edge mass
 bound. The witness passed to the child's recursion is erased. Peeling,
 bin recovery and the selected child's work follow their physical rows. -/
-namespace Karzanov.DoubleClique.Island.ScopedFrozenBins
+namespace Multiflow.DoubleClique.Island.ScopedFrozenBins
 open CutParity EdgePriceQuery OptimizedPricing ForkGridPhase GeneratorAssembly AlgorithmArithmeticSparse LiveCore
 open private labelsReport from Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveSweepWork
 open private gather rows_eq Fold.rows Fold.setupOps Fold.childOps Fold.restoreOps from Multiflow.Complexity.Recursion.DoubleCliqueOrdinaryBinWork
@@ -119,4 +119,4 @@ def runWithinMass (hn : 0<n) (hm : 0<m) (hk : 0<k) (G : Network n m) (c : Fin G.
     Work (Answer G c k) :=
   runUnder hn hm hk G c base old finish (Nat.le_refl _)
 
-end Karzanov.DoubleClique.Island.ScopedFrozenBins
+end Multiflow.DoubleClique.Island.ScopedFrozenBins

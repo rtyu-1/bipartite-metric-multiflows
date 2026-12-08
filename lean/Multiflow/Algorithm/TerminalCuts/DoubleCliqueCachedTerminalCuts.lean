@@ -2,7 +2,7 @@ import Multiflow.Algorithm.LineMetrics.DoubleCliqueLineDecomposeRead
 
 /-! Read the shared terminal-owner table once per retained step. An emitted
 segment includes the first true terminal reached from the preceding cut. -/
-namespace Karzanov.DoubleClique.Sewing
+namespace Multiflow.DoubleClique.Sewing
 open private FirstTerminal finish_mem from Multiflow.Algorithm.FlowAssembly.DoubleCliqueWiringReadCuts
 open private cut_walk triangle from Multiflow.Existence.Reassembly.DoubleCliqueSewnRoutes
 open private cachedFirst from Multiflow.Algorithm.LineMetrics.DoubleCliqueLineDecomposeRead
@@ -50,4 +50,4 @@ def cutWithWork (cache : Roots (G:=G)) (cached : cache = OptimizedPricing.Sparse
         rw [more.property.2.2,split,List.length_append,List.length_cons]; omega
 termination_by xs.length
 
-end Karzanov.DoubleClique.Sewing
+end Multiflow.DoubleClique.Sewing

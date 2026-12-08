@@ -2,13 +2,13 @@ import Multiflow.Complexity.Rounding.DoubleCliqueSignCorrectionTrace
 
 /-! Exact rational fields read and written when a sparse auxiliary answer
 is normalized into the trial fed to the kernel correction. -/
-namespace Karzanov.DoubleClique.TrialNormalization
+namespace Multiflow.DoubleClique.TrialNormalization
 open KernelSnap SignProtection
-open Karzanov.AlgorithmArithmetic.InitialBox (AuxiliaryAnswer)
-open Karzanov.AlgorithmArithmetic.InitialCentral
-open Karzanov.AlgorithmArithmeticSparse.Newton.Schedule (steps)
-open Karzanov.AlgorithmArithmetic.InitialCentral.SparseNewton (Entries matrix)
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmetic.InitialBox (AuxiliaryAnswer)
+open Multiflow.AlgorithmArithmetic.InitialCentral
+open Multiflow.AlgorithmArithmeticSparse.Newton.Schedule (steps)
+open Multiflow.AlgorithmArithmetic.InitialCentral.SparseNewton (Entries matrix)
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open RepairNewtonBits
 open private RepairTrial.ord from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairTrial
 open private RepairWithAuxiliary.sparseTrial from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairWithAuxiliary
@@ -114,4 +114,4 @@ theorem returned (C : ZMatrix E d) (cells : Entries E d) (same : rational C=matr
     exact ⟨row_bounds Q (repairAuxiliary_y_fits cells q Q H P pos box hf mat qb y aff err er _) room,
       sparse_value C cells same _ q Q pos box can hf y aff err eq j⟩
 
-end Karzanov.DoubleClique.TrialNormalization
+end Multiflow.DoubleClique.TrialNormalization

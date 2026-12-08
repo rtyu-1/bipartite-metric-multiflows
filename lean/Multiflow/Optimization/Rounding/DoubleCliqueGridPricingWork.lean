@@ -3,7 +3,7 @@ import Multiflow.Optimization.Rounding.DoubleCliqueGridPricing
 /-! Component costs of the fixed-grid original-price program. The grid
 counter counts comparisons; the support counter is the work of the support
 finder. Integer joins and trims use the assembly report of the returned paths. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.GridPricing
+namespace Multiflow.DoubleClique.OptimizedPricing.GridPricing
 
 open SparseNewton RowDual Barrier
 open private log_monomial from Multiflow.Optimization.Pricing.DoubleCliqueSparseQueryBudget
@@ -293,4 +293,4 @@ theorem original_components (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) :
   change (original hn hm c).2.1*(8960001161*s^3*L)+(original hn hm c).2.2 ≤ 8960001193*s^4*L
   exact (Nat.add_le_add calls proj).trans_eq (by ring)
 
-end Karzanov.DoubleClique.OptimizedPricing.GridPricing
+end Multiflow.DoubleClique.OptimizedPricing.GridPricing

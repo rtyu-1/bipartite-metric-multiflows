@@ -3,7 +3,7 @@ import Mathlib.Data.List.Dedup
 import Mathlib.Algebra.BigOperators.Fin
 
 /-! Bounded traversal of the disjoint open chains of a partial injection. -/
-namespace Karzanov.DoubleClique.FullLaneChains
+namespace Multiflow.DoubleClique.FullLaneChains
 
 variable {α : Type*} (step : α → Option α)
 
@@ -194,4 +194,4 @@ theorem ending_from_start [Fintype α] (back : α → Option α)
   change back a=none at done
   simp [done] at same
 
-end Karzanov.DoubleClique.FullLaneChains
+end Multiflow.DoubleClique.FullLaneChains

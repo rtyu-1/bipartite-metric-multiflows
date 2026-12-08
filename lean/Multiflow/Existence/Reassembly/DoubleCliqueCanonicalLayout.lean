@@ -4,7 +4,7 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueZeroComponents
 
 /-! A physical realization of the final AAA/ABB structure. Arms,
 active edges and cyclic ABB edges enumerate the actual unit edges. -/
-namespace Karzanov.DoubleClique.CanonicalCuts
+namespace Multiflow.DoubleClique.CanonicalCuts
 open Island CutParity
 open scoped Classical
 variable {n m : ℕ} {G : Network n m} {A B E : Type*}
@@ -109,4 +109,4 @@ theorem euler (b : Bool) : InnerEuler G (L.budget b) := by
   exact even_two_mul _
 
 end Layout
-end Karzanov.DoubleClique.CanonicalCuts
+end Multiflow.DoubleClique.CanonicalCuts

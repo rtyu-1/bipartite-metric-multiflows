@@ -3,9 +3,9 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorJointPhysical
 
 /-! Exclude the entire center-ended minus-four witness family by comparing
 with the actual sharp witness on the next port of the same star. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SingleArm SitePrice JointCheck
 open private chord_cyclic from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorFourChord
 variable {n m : ℕ} {B : CenterCase n m centerOrigin} {v : Fin B.G.nV} {D : FourFork B.G B.c v} {s : Terminal n m}
@@ -92,4 +92,4 @@ theorem SingleArm.minus_four_opposite (S : SingleArm D s) (dual : ∀ H : Networ
     exact (incompatible_branches s c Y.1 Y.2.1 Y.2.2 sep good fits budget).elim
   · exact op
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

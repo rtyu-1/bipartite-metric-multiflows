@@ -4,7 +4,7 @@ import Multiflow.Complexity.Registers.DoubleCliqueInputPolynomial
 /-! Integer arithmetic performed before the rational frame solve. The
 chart tests physical rows in reverse order. Each selected pivot updates
 the stored matrix and encodes the same completed basis column. -/
-namespace Karzanov.DoubleClique.CapacityRays.CachedParity
+namespace Multiflow.DoubleClique.CapacityRays.CachedParity
 open Matrix Finset Algorithm.ArithmeticDivision
 open private divisions hit offset rows_length from Multiflow.Algorithm.TerminalCuts.DoubleCliqueCachedParity
 open private dot_bound next_offset matrix_height rem_small from Multiflow.Algorithm.TerminalCuts.DoubleCliqueCachedParityWork
@@ -181,4 +181,4 @@ theorem input (G : Network n m) (c : Fin G.nE → ℕ) : AtInput G (8*(InputPoly
   have one : 1≤S^3 := Nat.pow_pos pos
   exact ⟨_,by change (2+(G.nE+2)*(G.nV+1))+2≤8*S^3; omega,fun B j r rs h => physical B j r rs h⟩
 
-end Karzanov.DoubleClique.CapacityRays.CachedParity
+end Multiflow.DoubleClique.CapacityRays.CachedParity

@@ -4,7 +4,7 @@ import Multiflow.Existence.Bridges.DoubleCliqueBridgePermittedCut
 /-! Baseline and pending queries supplied to each ranked compact shore. A
 nontight tag adds two to the cached doubled center bill. A permitted large
 shore restarts at a single endpoint, including after terminal restriction. -/
-namespace Karzanov.DoubleClique.Island.BridgeGateQueue
+namespace Multiflow.DoubleClique.Island.BridgeGateQueue
 open BridgeRichPermit BridgeRepair BridgeTagForkPrice BridgeRouting BridgeSew BridgeSparseProbe
 open OptimizedPricing PersistentForkLoop ForkValueScan EdgePriceQuery
 open private center_eq from Multiflow.Existence.Bridges.DoubleCliqueBridgeConstantPair
@@ -91,4 +91,4 @@ def large (grid : EulerBound n m 2) (price : ℕ) (billEq : price=BridgeConstant
   exact onCut hn hm stock even nd single one cut g grid t free permit far (closed x (by simp)) F
 
 end
-end Karzanov.DoubleClique.Island.BridgeGateQueue
+end Multiflow.DoubleClique.Island.BridgeGateQueue

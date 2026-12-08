@@ -4,7 +4,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 /-! Original-price search. Every call is made on graph-bounded capacities.
 A positive residual adds a physical column; a zero residual returns the
 bounded oracle's labeling on the sum of the old columns. -/
-namespace Karzanov.DoubleClique.RawPriceLoop
+namespace Multiflow.DoubleClique.RawPriceLoop
 open Island Island.EdgePriceQuery GeneratorAssembly CapacityRays RawPriceProgress
 variable {n m : ℕ} {G : Network n m}
 
@@ -61,7 +61,7 @@ theorem Reply.minimizes {b : Fin G.nE → ℕ} {H : ℕ} (a : Reply G b H) :
   have gap : (bill b a.label : ℝ) < 2*value (interpret a.den a.paths)+1 := by
     rw [RawPaths.value_interpret,mul_div_assoc']
     exact (Rat.cast_lt (K:=ℝ)).mpr a.gap |> (by simpa only [Rat.cast_add, Rat.cast_div, Rat.cast_mul, Rat.cast_natCast, Rat.cast_ofNat, Rat.cast_one] using ·)
-  have dual := Karzanov.DoubleClique.weakDuality (pinned_admissible k.val k.property) a.valid
+  have dual := Multiflow.DoubleClique.weakDuality (pinned_admissible k.val k.property) a.valid
   have cost := bill_cast b k
   unfold pinnedCost at cost
   have rel : (bill b a.label : ℝ) < ((bill b k + 1 : ℕ) : ℝ) := by
@@ -226,4 +226,4 @@ theorem solve_calls (c : Fin G.nE → ℕ) (H : ℕ) (project : ∀ rs, Directio
     (bounded : Oracle G H) : (solve c H project bounded).2 ≤ G.nE+1 :=
   solveMeasured_calls .. 
 
-end Karzanov.DoubleClique.RawPriceLoop
+end Multiflow.DoubleClique.RawPriceLoop

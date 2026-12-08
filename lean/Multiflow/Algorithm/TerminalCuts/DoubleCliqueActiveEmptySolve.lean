@@ -4,7 +4,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueDirectPeelWork
 
 /-! Run a connected empty-cut solver at its own number of active endpoints.
 Three names of each color are kept for the classified double-clique theorem. -/
-namespace Karzanov.DoubleClique.Island.ActiveEmptySolve
+namespace Multiflow.DoubleClique.Island.ActiveEmptySolve
 open GeneratorAssembly AlgorithmArithmeticSparse OptimizedPricing LiveCore CutParity UnitCleanup
 open BridgeMassOrder (score)
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE→ℕ}
@@ -78,4 +78,4 @@ def measured (hn : 3≤n) (hm : 3≤m) (price : ℕ) (data : FrozenInput G c pri
     {out : Work (Rows G c 2) // out.ops≤overhead G+budget} :=
   measuredDeferred hn hm price data nodirect connected empty (fun _ => budget) solve
 
-end Karzanov.DoubleClique.Island.ActiveEmptySolve
+end Multiflow.DoubleClique.Island.ActiveEmptySolve
