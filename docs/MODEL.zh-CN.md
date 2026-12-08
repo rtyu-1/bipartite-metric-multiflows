@@ -24,7 +24,7 @@
 
 如果在同一张供给图上只允许同组的不同终端之间通信，且每单位流量均计权 $1$，就得到需求图为两个不交完全图 $K_p+K_q$ 的**无权最大多商品流**问题。与加权情形不同，此时一条路径若途经另一组的终端，不能在异组终端处拆分，因此仍允许路径中途经过其他终端。
 
-当 $p,q \ge 3$ 时，论文借助 Hirai 定理 7.5(1) 将加权主定理的半整数上界转移到无权情形，再将容量翻倍，得到一般整数容量下的上界 $4$。这两个上界与 Karzanov 的结果给出的下界一致。在 Lean 形式化中，我们独立证明了两个分母下界，并证明对所有非空终端组，最优**总流量**本身在两种条件下分别为 $1/2$ 和 $1/4$ 的整数倍；至于保证单个最优解中**每条路径**的流量都满足该分母界，Lean 定理将 Hirai 的转移定理写为显式前提。[推论 3.3](../paper/pdf/karzanov-en.pdf#page=6) · [最优总流量的分母界](../lean/Multiflow/Results/Unweighted/DoubleCliqueUnweightedValueGrid.lean#L105) · [各条路径流量的分母上界](../lean/Multiflow/Results/Unweighted/DoubleCliqueHiraiSpectrum.lean#L8)
+当 $p,q \ge 3$ 时，论文借助 Hirai 定理 7.5(1) 将加权主定理的半整数上界转移到无权情形，再将容量翻倍，得到一般整数容量下的上界 $4$。这两个上界与 Karzanov 的结果给出的下界一致。在 Lean 形式化中，我们独立证明了两个分母下界，并证明对所有非空终端组，最优**总流量**本身在两种条件下分别为 $1/2$ 和 $1/4$ 的整数倍；至于保证单个最优解中**每条路径**的流量都满足该分母界，Lean 定理将 Hirai 的转移定理写为显式前提。[推论 3.3](../paper/pdf/karzanov-en.pdf#page=7) · [最优总流量的分母界](../lean/Multiflow/Results/Unweighted/DoubleCliqueUnweightedValueGrid.lean#L105) · [各条路径流量的分母上界](../lean/Multiflow/Results/Unweighted/DoubleCliqueHiraiSpectrum.lean#L8)
 
 ## 固定需求问题
 
