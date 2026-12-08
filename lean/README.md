@@ -12,7 +12,7 @@ Use `import Multiflow` to load the main library. [PaperClaims.lean](PaperClaims.
 | --- | --- |
 | [Model](Multiflow/Model) | Networks, paths, multiflows and the dual description of the optimum. |
 | [Existence](Multiflow/Existence) | Vertex splitting, decomposing the network and joining flows from its parts. |
-| [Center](Multiflow/Center) | The bridgeless case when the unique optimal potential maps every inner vertex to the center. For Lemma C.6, see the [enumeration of 366 cases](CheckDoubleStar.lean) and the [comparison at two adjacent inner vertices](DoubleStarPhysical.lean#L132). |
+| [Center](Multiflow/Center) | The bridgeless case when the unique optimal potential maps every inner vertex to the center. For Lemma C.6, see the [enumeration of 366 cases](CheckDoubleStar.lean) and the [comparison at two adjacent inner vertices](DoubleStarPhysical.lean#L132). [Section 7’s value-preserving split](Multiflow/Center/AdjacentVertices/SectionSevenSplit.lean#L157) follows by pairing the terminal edges. |
 | [Results](Multiflow/Results) | The fractionality classification and [prescribed demands on the two triangles](Multiflow/Results/Fractionality/DoubleCliqueExact.lean#L47). In the unweighted problem, the [path-flow denominator bound](Multiflow/Results/Unweighted/DoubleCliqueHiraiSpectrum.lean#L8) assumes Hirai’s Theorem 7.5(1). The [optimal total flow bound](Multiflow/Results/Unweighted/DoubleCliqueUnweightedValueGrid.lean#L105) is unconditional. |
 | [Algorithm](Multiflow/Algorithm) | Decomposing large capacities, solving the resulting subproblems and recovering paths in the original graph. |
 | [Optimization](Multiflow/Optimization) | Computing optimal dual edge lengths, including the linear systems and rounding steps used in the computation. |

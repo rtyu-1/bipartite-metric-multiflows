@@ -12,7 +12,7 @@
 | --- | --- |
 | [Model](Multiflow/Model) | 网络、路径、多商品流及最优值的对偶刻画。 |
 | [Existence](Multiflow/Existence) | 顶点分裂、网络分解，以及如何把各部分的流接回原图。 |
-| [Center](Multiflow/Center) | 唯一最优势把所有内点都映到中心时的无桥情形。引理 C.6 可直接查看 [366 种情形的枚举核验](CheckDoubleStar.lean)和[原图上相邻内点处的比较](DoubleStarPhysical.lean#L132)。 |
+| [Center](Multiflow/Center) | 唯一最优势把所有内点都映到中心时的无桥情形。引理 C.6 可直接查看 [366 种情形的枚举核验](CheckDoubleStar.lean)和[原图上相邻内点处的比较](DoubleStarPhysical.lean#L132)。将终端边配对可得[第 7 节的保值分裂](Multiflow/Center/AdjacentVertices/SectionSevenSplit.lean#L157)。 |
 | [Results](Multiflow/Results) | 分数度分类与[双三角上的固定需求](Multiflow/Results/Fractionality/DoubleCliqueExact.lean#L47)。无权问题中，[各条路径流量的分母界](Multiflow/Results/Unweighted/DoubleCliqueHiraiSpectrum.lean#L8)以 Hirai 的定理 7.5(1) 为前提，[最优总流量的分母界](Multiflow/Results/Unweighted/DoubleCliqueUnweightedValueGrid.lean#L105)已无条件形式化。 |
 | [Algorithm](Multiflow/Algorithm) | 大容量的分解、所得子问题的求解，以及如何恢复原图上的路径。 |
 | [Optimization](Multiflow/Optimization) | 最优对偶边长的计算，包括其中用到的线性方程组与舍入步骤。 |

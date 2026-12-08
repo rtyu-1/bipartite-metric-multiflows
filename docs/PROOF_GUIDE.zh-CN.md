@@ -24,7 +24,9 @@
 
 接下来按内点子图是否存在桥进一步区分。如果内部子图存在桥，则可以沿桥将网络分为两侧递归求解，再将两侧的流拼回原图。如果内部子图无桥，则存在一个在所有内部边上均留有正余量的最优流。论文第 7 节正是结合这一余量性质与“三种分裂都严格降低最优值”的条件，构造出饱和全部终端边的整数最优流，从而排除了最后一种反例。[沿桥归约](../lean/Multiflow/Existence/Bridges/DoubleCliqueBridgeElimination.lean#L12) · [论文第 7 节](../paper/pdf/karzanov-en.pdf#page=25)
 
-具体而言，第 7 节先将无桥情形化归为排除仅有一条终端边的内点。假设存在这样的内点，并考察将其唯一终端边与某条内部边配对后的最优势函数，使得剩余两个邻点取到与该终端同色的重复标号。引理 C.6 证明，此时该内点与其相邻内点会对同一外部子图的最小对偶费用给出彼此矛盾的上下界。按相邻内点拥有一条或两条终端边分类，分别得到 $333$ 类和 $33$ 类局部模式，Lean 内核对全部 $366$ 类逐一完成了矛盾核验。排除仅有一条终端边的内点后，每个内点都至少连接两个不同的同色终端，将这两条终端边直接配成单位路径即得最优整数流。在发布分支中，存在性证明也利用翻倍容量上的红蓝两组的边容量分配给出了完整构造，而算法部分则使用独立的匹配论证，保证若所有顶点分裂都降值，就能找到可用于归约的桥。[引理 C.6](../paper/pdf/karzanov-en.pdf#page=40) · [原图上的 Lean 证明](../lean/Multiflow/Center/AdjacentVertices/DoubleStarPhysicalExclusion.lean) · [相邻内点的相互约束](../lean/Multiflow/Center/Matchings/DoubleCliquePhysicalActiveEdge.lean#L17) · [翻倍容量分配](../lean/Multiflow/Existence/Reassembly/DoubleCliqueCanonicalRounding.lean#L44) · [中心势是唯一最优势时的算法](../lean/AlgorithmFinal.lean#L70)
+假设某个内点只有一条终端边。由引理 C.5，可选一条内部边与这条终端边配对，使某个最优分裂势给其余两个邻点赋予同一个标号，且这个标号与该终端同色。引理 C.6 比较两个相邻内点以外的最小对偶费用，排除了这样的标号。按相邻内点有一条或两条终端边分类，Lean 分别核验了 $333$ 类和 $33$ 类局部模式。结合引理 7.4 和度数上界，可知每个内点都恰有两条终端边，通向不同的同色终端。[引理 C.5 和 C.6](../paper/pdf/karzanov-en.pdf#page=39) · [原图上的相邻内点比较](../lean/Multiflow/Center/AdjacentVertices/DoubleStarPhysicalExclusion.lean) · [每个内点的两条终端边](../lean/Multiflow/Center/AdjacentVertices/SectionSevenArms.lean#L35)
+
+在每个内点，将两条终端边接成一条路径并沿它发送一单位流，就能饱和所有终端边并达到最优值。所得整数最优流与极小反例没有半整数最优流的假设矛盾。在算法中，把同一内点的两条终端边配对分裂即可保持这个最优值。因此，在中心势为唯一最优势的情形下，若扫描没有找到保值分裂，内点子图就必有一座桥。[整数最优流](../lean/Multiflow/Center/AdjacentVertices/SectionSevenSplit.lean#L15) · [存在性证明](../lean/Multiflow/Center/Configuration/DoubleCliqueCenterSpectrum.lean) · [算法中桥的存在性](../lean/AlgorithmFinal.lean#L70)
 
 ## 从存在性到强多项式算法
 

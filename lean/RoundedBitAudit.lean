@@ -37,7 +37,7 @@ private def arithmeticSites (env : Environment) (calls : NameSet) : List (Name Ã
     let md := env.header.moduleNames[idx.toNat]!
     unless (`Multiflow).isPrefixOf md || (`Karzanov).isPrefixOf (privateToUserName n) ||
         md.toString.startsWith "Rounded" ||
-        [`AlgorithmFinal, `AlgorithmMixedSharp, `CenterClassification, `FixedTriangleDecision,
+        [`AlgorithmFinal, `AlgorithmMixedSharp, `FixedTriangleDecision,
          `DoubleTriangleScoreWidths].contains md do
       continue
     let some body := IR.findEnvDecl env n | continue

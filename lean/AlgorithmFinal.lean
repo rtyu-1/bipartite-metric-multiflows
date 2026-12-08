@@ -1,10 +1,10 @@
-import CenterClassification
+import Multiflow.Center.AdjacentVertices.SectionSevenSplit
 import Multiflow.Algorithm.Recursion.DoubleCliqueWeightedSpectrumSolver
 import Multiflow.Algorithm.Recursion.DoubleCliqueOriginalBackend
 
-/-! The center case of the algorithm uses `no_rejected_forks`, checked in
-`CenterClassification`, to prove that an optimal flow leaves a bridge
-unused when the solver cannot find a value-preserving split.
+/-! Section 7 supplies a value-preserving split on every bridgeless center
+component. After the split scan misses, the solver finds an ordinary bridge
+that an optimal flow leaves unused.
 
 The constructors below return flows on the original network. -/
 
@@ -32,7 +32,7 @@ private theorem hasOrdinary (hn : 0<n) (B : PositiveCenterResidual n m) :
 
 theorem noResidual (hn : 3 ≤ n) (hm : 3 ≤ m) (B : PositiveCenterResidual n m) : False := by
   obtain ⟨v,ov⟩ := hasOrdinary (by omega) B
-  exact _root_.Karzanov.DoubleClique.Island.PositiveCenterResidual.no_rejected_forks B hn hm
+  exact _root_.Karzanov.DoubleClique.Island.PositiveCenterResidual.sectionSeven_no_rejected_forks B hn hm
     (fun H => pinned_minmax H (by omega) (by omega)) v ov
 
 /-- A bridgeless center remaining after every physical fork test has failed
