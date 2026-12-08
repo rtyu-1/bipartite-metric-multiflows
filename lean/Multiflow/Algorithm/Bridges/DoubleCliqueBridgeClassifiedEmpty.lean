@@ -1,9 +1,9 @@
 import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeClassifiedLeaf
 import Multiflow.Algorithm.TerminalCuts.DoubleCliqueMidpointLeafWork
 
-/-! The connected empty-cut solver returns half-grid routes through a
-midpoint solve, a classified bridgeless solve, or genuine recursive
-tagged-shore calls. The child calls descend in ordinary mass. -/
+/-! A connected component with empty cut returns half-grid routes from
+a midpoint solve or from recursive calls on the shores of an ordinary
+bridge. The child calls descend in ordinary mass. -/
 namespace Karzanov.DoubleClique.Island.BridgeArchiveLeaf
 
 open AlgorithmArithmeticSparse GeneratorAssembly OptimizedPricing LiveCore CutParity NoSleeves
@@ -26,7 +26,7 @@ def classifiedEmpty (hn : 2≤n) (hm : 2≤m) (classify : AlgorithmCorrect.Class
       let miss := selection.value.same.symm.trans (Bool.eq_false_iff.mpr mid)
       let scan := BridgeBatchSearch.run G
       let out := match bridge : scan.hit with
-        | none => closedCanonical hn hm classify base data nd reach empty miss (scan.miss bridge)
+        | none => (no_center_after_miss hn hm classify base data nd reach empty miss (scan.miss bridge)).elim
         | some cut =>
           let connected := connected_of_reach reach
           BridgeMassOrder.ofCut hn hm c data.normal nd (unique pn pm base data nd connected empty miss)

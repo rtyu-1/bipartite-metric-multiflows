@@ -12,33 +12,13 @@ namespace Karzanov.DoubleClique.AlgorithmFinal
 open Island GeneratorAssembly AlgorithmCorrect
 variable {n m : ℕ}
 
-/-- Every positive residual has an ordinary vertex. If every endpoint were
-a terminal, no-directness would zero all capacities, contradicting the
-strict degree inequality of any red terminal. -/
-private theorem hasOrdinary (hn : 0<n) (B : PositiveCenterResidual n m) :
-    ∃ v, CutParity.Ordinary B.G v := by
-  classical
-  by_contra absent
-  have endpoint (v : Fin B.G.nV) : ∃ t, v=B.G.terminal t := by
-    by_contra! no
-    exact absent ⟨v,no⟩
-  have zero (e : Fin B.G.nE) : B.c e=0 := by
-    obtain ⟨s,hs⟩ := endpoint (B.G.edge e).1
-    obtain ⟨t,ht⟩ := endpoint (B.G.edge e).2
-    exact B.noDirect e s t (.inl (Prod.ext hs ht))
-  have deg (v : Fin B.G.nV) : degree B.G B.c v = 0 := by simp [degree,zero]
-  have strict := B.strictRed ⟨0,hn⟩
-  simp only [deg, Nat.mul_zero, Finset.sum_const_zero, Nat.lt_irrefl] at strict
-
-theorem noResidual (hn : 3 ≤ n) (hm : 3 ≤ m) (B : PositiveCenterResidual n m) : False := by
-  obtain ⟨v,ov⟩ := hasOrdinary (by omega) B
-  exact _root_.Karzanov.DoubleClique.Island.PositiveCenterResidual.sectionSeven_no_rejected_forks B hn hm
-    (fun H => pinned_minmax H (by omega) (by omega)) v ov
+theorem noResidual (hn : 3 ≤ n) (hm : 3 ≤ m) (B : PositiveCenterResidual n m) : False :=
+  B.impossible_of_nonempty_parts (by omega) (by omega)
 
 /-- A bridgeless center remaining after every physical fork test has failed
 is unreachable in the normalized algorithm. -/
 theorem classified (hn : 3 ≤ n) (hm : 3 ≤ m) : Classified n m :=
-  fun B => (noResidual hn hm B).elim
+  noResidual hn hm
 
 /-- Physical routes on the sharp Eulerian grid for the two input arities. -/
 noncomputable def solveEuler (hn : 0 < n) (hm : 0 < m) (lp : LP) (ok : Checked lp)

@@ -1,10 +1,9 @@
 import Multiflow.Algorithm.Recursion.DoubleCliqueResolvedBranches
-import Multiflow.Existence.Reassembly.DoubleCliqueCanonicalSpectrum
 import Multiflow.Algorithm.UnitReduction.DoubleCliqueCleanup
 import Multiflow.Algorithm.UnitReduction.DoubleCliqueCapacityReduction
 
-/-! The complete four-port recursion, with just the geometric classification
-of a reached bridgeless center as its final geometric input. The induction
+/-! The complete four-port recursion, using the exclusion of a bridgeless
+center after all physical splits have failed. The induction
 is on ordinary edge mass, then vertex count. The checked LP answers serve
 both the value queries and the primal/dual capacity-reduction certificate. -/
 namespace Karzanov.DoubleClique.AlgorithmCorrect
@@ -16,7 +15,8 @@ including the pooled networks with one terminal part of size two. -/
 abbrev LP := {a b : ℕ} → (U : Network a b) → (Fin U.nE → ℕ) → Answer U
 abbrev Checked (lp : LP) := ∀ {a b : ℕ} (U : Network a b) (c : Fin U.nE → ℕ), (lp U c).check c = true
 
-abbrev Classified (n m : ℕ) := ∀ B : PositiveCenterResidual n m, HasCanonicalLayout B.G
+/-- A bridge and split cannot both be absent on a positive center residual. -/
+abbrev Classified (n m : ℕ) := PositiveCenterResidual n m → False
 
 private theorem grid_two_of_one {G : Network n m} {c : Fin G.nE → ℕ} (sol : GridOpt G c 1) :
     GridOpt G c 2 := by
@@ -62,11 +62,7 @@ private theorem cleanStep (hn : 2 ≤ n) (hm : 2 ≤ m) (lp : LP) (ok : Checked 
     | some e => exact resolveBridge hn hm c norm one ll nd conn W exactW small pass decision e bridge lessMass false
     | none =>
       let B := centerResidual hn hm c norm one ll nd conn W exactW decision bridge
-      obtain ⟨a,b,f,⟨L⟩⟩ := classify B
-      have sol : GridOpt B.G (fun _ => 1) 2 :=
-        L.gridOpt (pinned_minmax B.G (by omega) (by omega))
-          (smallEuler m (by omega) (small m) (pass m)) (smallEuler n (by omega) (small n) (pass n))
-      exact (funext one).symm ▸ sol
+      exact (classify B).elim
 
 /-- Bound the clean callback by both induction indices. A mass-decreasing
 recursive call can start with any number of vertices. -/
@@ -96,7 +92,7 @@ theorem fromClassifiedCenter (hn : 2 ≤ n) (hm : 2 ≤ m) (lp : LP) (ok : Check
 theorem fromNoResidual (hn : 2 ≤ n) (hm : 2 ≤ m) (lp : LP) (ok : Checked lp)
     (impossible : PositiveCenterResidual n m → False)
     (G : Network n m) (c : Fin G.nE → ℕ) (norm : UnitFour G c) : GridOpt G c 2 :=
-  fromClassifiedCenter hn hm lp ok (fun B => (impossible B).elim) G c norm
+  fromClassifiedCenter hn hm lp ok impossible G c norm
 
 private def fractional {G : Network n m} (ans : Answer G) : CapacityReduction.Fractional G :=
   ⟨ans.pathDen,ans.paths,ans.dualDen,ans.lengths⟩

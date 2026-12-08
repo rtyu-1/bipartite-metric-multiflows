@@ -1,14 +1,14 @@
 import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedSquareVisits
-import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedCanonicalLeaf
+import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedIndexedSquare
 
 /-! The same square subroutine is opened in three ways. A frozen midpoint
-always prices its compact graph. A canonical or rich indexed bank prices
+always prices its compact graph. The indexed bank of a rich bridge prices
 its opening only when its direct-edge peel leaves a positive capacity. A
 local midpoint carries the parent's previously computed opening price. -/
 namespace Karzanov.DoubleClique.Island.RoundedMidpointLeaf.Visits
 open AlgorithmArithmeticSparse OptimizedPricing GeneratorAssembly Frozen
 open SelectorPriceVisits (Query)
-open private baseReport base_exact unitAt onEq indexedSquare from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedCanonicalLeaf
+open private baseReport base_exact unitAt onEq indexedSquare from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedIndexedSquare
 open private scalar atTable from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedMidpointLeaf
 variable {r : ℕ} [NeZero r]
 
@@ -43,7 +43,7 @@ private theorem unit_fee (Q : Network 2 r) (eu : InnerEuler Q (fun _ => 1)) (fee
     simp only [bankReads,List.map_append,List.sum_append]
     split <;> simp_all only [if_pos,if_neg,List.map_nil,List.map_cons,List.sum_nil,List.sum_cons,Nat.zero_add,Nat.add_zero] <;> ac_rfl
 
-/-- The materialized edge order used by canonical and rich readers has
+/-- The materialized edge order used by a rich bridge has
 exactly this fee difference, including or skipping its opening accordingly. -/
 theorem indexed_fee (Q : Network 2 r) (eu : InnerEuler Q (fun _ => 1)) (fee : SquareFee r) :
     (indexedSquare Q eu fee).value=(indexedSquare Q eu).value ∧ (indexedSquare Q eu fee).ops=(indexedSquare Q eu).ops+

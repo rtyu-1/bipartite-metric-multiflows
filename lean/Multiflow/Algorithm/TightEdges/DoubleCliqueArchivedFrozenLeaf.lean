@@ -1,5 +1,5 @@
-import Multiflow.Algorithm.TerminalCuts.DoubleCliqueCanonicalGridLeaf
-import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeArchiveLeaf
+import Multiflow.Center.AdjacentVertices.SectionSevenSplit
+import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeClassifiedLeaf
 import Multiflow.Algorithm.PathRecovery.DoubleCliqueDirectPeelFinish
 import Multiflow.Algorithm.TerminalCuts.DoubleCliqueMidpointGridLeaf
 import Multiflow.Complexity.Recursion.DoubleCliqueEmptyBridgeRead
@@ -68,10 +68,10 @@ def emptyConnectedWith (hn : 2≤n) (hm : 2≤m) (grid : EulerBound n m 2)
         (otherwise H d base data nd conn empty (Bool.eq_false_iff.mpr mid))
 
 def emptyConnected (hn : 2≤n) (hm : 2≤m) (grid : EulerBound n m 2) : FrozenBinsPhaseWork.EmptyFinish n m :=
-  emptyConnectedWith hn hm grid fun H d base data _ _ _ _ _ =>
-    let eu : InnerEuler H d := fun v hv => by rw [data.normal.2 v hv]; decide
-    CanonicalGridLeaf.orElse (by omega) (by omega) d data.one base data.attained fun _ =>
-      BoundedGridSearch.solveAtValue (by decide : 0<2) d base data.attained (grid H d eu)
+  emptyConnectedWith hn hm grid fun _ _ base data nd reach empty mid miss =>
+    (BridgeArchiveLeaf.no_center_after_miss hn hm
+      (fun B => B.impossible_of_nonempty_parts (by omega) (by omega))
+      base data nd reach empty mid miss).elim
 
 def connectedLeaf (hn : 2≤n) (hm : 2≤m) (grid : EulerBound n m 2) : ConnectedFinish n m 2 :=
   fun H d base data nd conn =>

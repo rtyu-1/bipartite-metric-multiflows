@@ -52,22 +52,6 @@ theorem frozen_square_input {N : ℕ} {B : Frozen.Instance n m} {U : CutParity.C
   unfold beforeSquare physical at *
   omega
 
-/-- A canonical bank pools one color and copies either budget. Each budget
-is bounded by twice the unit capacity before the copies are materialized. -/
-theorem canonical_square_input {N : ℕ} (room : physical G≤3*(60*N)+6)
-    (tag : Terminal n m→Terminal p q) (tags : p+q≤G.nV+4)
-    (c : Fin G.nE→ℕ) (d : Bool→Fin G.nE→ℕ) (unit : ∀i,c i≤1)
-    (fit : ∀i,d false i+d true i≤2*c i) (b : Bool) :
-    physical (UnitCopyRead.graph (Pooling.network G tag) (d b))≤beforeSquare N := by
-  have cap (i : Fin G.nE) : d b i≤2 := by
-    have h := fit i
-    have u := unit i
-    cases b <;> omega
-  let Q := Pooling.network G tag
-  have space := pool_room (G:=G) tag
-  have H := copies_room (G:=Q) (d b) cap
-  exact H.trans (by unfold beforeSquare; change 1+Q.nV+2*G.nE≤_; change physical Q=_ at space; unfold physical at space room; omega)
-
 /-- One normalized square followed by an arbitrary sequence of road
 pairings stays in the original root envelope. -/
 theorem normalized_road_space {N r : ℕ} (Q : Network 2 r) (c : Fin Q.nE→ℕ)

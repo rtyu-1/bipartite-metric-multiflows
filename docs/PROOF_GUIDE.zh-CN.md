@@ -26,7 +26,7 @@
 
 假设某个内点只有一条终端边。由引理 C.5，可选一条内部边与这条终端边配对，使某个最优分裂势给其余两个邻点赋予同一个标号，且这个标号与该终端同色。引理 C.6 比较两个相邻内点以外的最小对偶费用，排除了这样的标号。按相邻内点有一条或两条终端边分类，Lean 分别核验了 $333$ 类和 $33$ 类局部模式。结合引理 7.4 和度数上界，可知每个内点都恰有两条终端边，通向不同的同色终端。[引理 C.5 和 C.6](../paper/pdf/karzanov-en.pdf#page=39) · [原图上的相邻内点比较](../lean/Multiflow/Center/AdjacentVertices/DoubleStarPhysicalExclusion.lean) · [每个内点的两条终端边](../lean/Multiflow/Center/AdjacentVertices/SectionSevenArms.lean#L35)
 
-在每个内点，将两条终端边接成一条路径并沿它发送一单位流，就能饱和所有终端边并达到最优值。所得整数最优流与极小反例没有半整数最优流的假设矛盾。在算法中，把同一内点的两条终端边配对分裂即可保持这个最优值。因此，在中心势为唯一最优势的情形下，若扫描没有找到保值分裂，内点子图就必有一座桥。[整数最优流](../lean/Multiflow/Center/AdjacentVertices/SectionSevenSplit.lean#L15) · [存在性证明](../lean/Multiflow/Center/Configuration/DoubleCliqueCenterSpectrum.lean) · [算法中桥的存在性](../lean/AlgorithmFinal.lean#L70)
+在每个内点，将两条终端边接成一条路径并沿它发送一单位流，就能饱和所有终端边并达到最优值。所得整数最优流与极小反例没有半整数最优流的假设矛盾。在算法中，把同一内点的两条终端边配对分裂即可保持这个最优值。因此，在中心势为唯一最优势的情形下，若扫描没有找到保值分裂，内点子图就必有一座桥。[整数最优流](../lean/Multiflow/Center/AdjacentVertices/SectionSevenSplit.lean#L15) · [存在性证明](../lean/Multiflow/Center/Configuration/DoubleCliqueCenterSpectrum.lean) · [算法中桥的存在性](../lean/AlgorithmFinal.lean#L50)
 
 ## 从存在性到强多项式算法
 

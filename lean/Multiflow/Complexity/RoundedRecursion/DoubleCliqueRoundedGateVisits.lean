@@ -17,8 +17,7 @@ def localBridge (hn : 3≤n) (hm : 3≤m) (G : Network n m) (c : Fin G.nE→ℕ)
   if (MidpointLeafWork.probe G c ⟨0,by omega⟩ ⟨0,by omega⟩ base).value.hit=true then none
   else (BridgeBatchSearch.run G).hit
 
-/-- A midpoint or a canonical leaf returns both its rows and its charge
-independently of every recursive continuation. -/
+/-- At a midpoint the returned rows and charge are independent of the recursive continuation. -/
 theorem no_bridge_callbacks (centers : MixedSharp.Classification) (hn : 3≤n) (hm : 3≤m)
     (base : ℕ) (data : FrozenInput G c base) (nd : NoSleeves.NoDirect c)
     (reach : ActiveEmptySolve.Reach G c) (empty : data.cut=[])
@@ -36,11 +35,7 @@ theorem no_bridge_callbacks (centers : MixedSharp.Classification) (hn : 3≤n) (
     dsimp only [a,b] at mid
     have no : (BridgeBatchSearch.run G).hit=none := by
       simpa only [localBridge,mid,Bool.false_eq_true,if_false] using miss
-    simp [localRows,localRowsWithCalls,BridgeCallbackVisits.Receipt.quiet,mid]
-    split
-    · rename_i cut eq
-      simp [no] at eq
-    · rfl
+    exact (no_local_center (@centers) hn hm base data nd reach empty mid no).elim
 
 /-- When neither branch dispatches a bridge, the callback list is empty. -/
 theorem no_bridge_calls (centers : MixedSharp.Classification) (hn : 3≤n) (hm : 3≤m)
@@ -59,8 +54,7 @@ theorem no_bridge_calls (centers : MixedSharp.Classification) (hn : 3≤n) (hm :
     dsimp only [a,b] at mid
     have no : (BridgeBatchSearch.run G).hit=none := by
       simpa only [localBridge,mid,Bool.false_eq_true,if_false] using miss
-    simp [localRowsWithCalls,mid]
-    split <;> simp_all
+    exact (no_local_center (@centers) hn hm base data nd reach empty mid no).elim
 
 /-- On a bridge leaf the measured result is the selected cut's own rows
 and the selected cut's own cost plus the two costs used to find it. -/

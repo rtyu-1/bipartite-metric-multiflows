@@ -2,7 +2,8 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedFrameHistory
 import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedBridgeContinuation
 import Multiflow.Complexity.Registers.DoubleCliqueRecursivePriceScope
 import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedRankedWarm
-import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedCanonicalLeaf
+import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeClassifiedLeaf
+import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedMidpointLeaf
 import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedFrozenPhysical
 import Multiflow.Algorithm.Recursion.DoubleCliqueMixedEmptyConnected
 
@@ -18,6 +19,16 @@ open UnitCleanup (Rows)
 open ActiveEmptySolve (Reach)
 open private attained from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkGridPhase
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE→ℕ}
+
+theorem no_local_center (centers : MixedSharp.Classification) (hn : 3≤n) (hm : 3≤m)
+    (price : ℕ) (data : FrozenInput G c price) (nd : NoSleeves.NoDirect c)
+    (reach : ActiveEmptySolve.Reach G c) (empty : data.cut=[])
+    (mid : (MidpointLeafWork.probe G c ⟨0,by omega⟩ ⟨0,by omega⟩ price).value.hit=false)
+    (miss : (BridgeBatchSearch.run G).hit=none) : False :=
+  BridgeArchiveLeaf.no_center_after_miss (by omega) (by omega) (centers hn hm)
+    price data nd reach empty
+    ((MidpointLeafWork.probe G c ⟨0,by omega⟩ ⟨0,by omega⟩ price).value.same.symm.trans mid)
+    ((BridgeBatchSearch.run G).miss miss)
 
 def localRowsWithCalls (centers : MixedSharp.Classification) (hn : 3≤n) (hm : 3≤m)
     (price : ℕ) (data : FrozenInput G c price) (nd : NoSleeves.NoDirect c)
@@ -46,10 +57,8 @@ def localRowsWithCalls (centers : MixedSharp.Classification) (hn : 3≤n) (hm : 
         (BridgeGateQueue.frozen_cached pn pm data) next
       exact r.restore id (select.ops+scan.ops)
     | none =>
-      let r := RoundedCanonicalLeaf.closedCanonical (by omega) (by omega) (centers hn hm)
-        price data nd reach empty mid (scan.miss found) (@fee)
-      let out := CompressedEmpty.positiveRows r
-      exact .quiet ⟨out.value,select.ops+scan.ops+out.ops⟩
+      exact (no_local_center (@centers) hn hm price data nd reach empty
+        (Bool.eq_false_iff.mpr hit) found).elim
 
 private def localRows (centers : MixedSharp.Classification) (hn : 3≤n) (hm : 3≤m)
     (price : ℕ) (data : FrozenInput G c price) (nd : NoSleeves.NoDirect c)

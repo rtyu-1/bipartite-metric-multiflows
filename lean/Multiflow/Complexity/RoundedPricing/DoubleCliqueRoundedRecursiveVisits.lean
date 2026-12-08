@@ -8,7 +8,7 @@ namespace Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
 open GeneratorRootBits RecursiveInputRegisters OptimizedPricing BridgeMassOrder ScopedFrozenBins
 open LiveCore GeneratorAssembly SelectorPriceVisits
 open private classified from Multiflow.Algorithm.Recursion.DoubleCliqueWarmSurveyBounds
-open private midpoint midpointSite canonicalSites richSites reduced from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedLeafSites
+open private midpoint midpointSite richSites reduced from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedLeafSites
 
 structure PriceSite (frame : RootCall) where
   red : ℕ
@@ -69,9 +69,9 @@ according to the actual bridge receipt. The returned list is local to the
 current frame: a tagged child is covered at its own invocation. -/
 noncomputable def pricesAt (x : Component (@centers) p) : List (PriceSite p.frame) :=
   if empty : x.data.cut=[] then
-    if hit : (midpoint x).value.hit=true then (midpointSite x).prices else
-    match found : (BridgeBatchSearch.run (reduced x).graph).hit with
-    | none => (canonicalSites x empty (Bool.eq_false_iff.mpr hit) found).flatMap SquareSite.prices
+    if (midpoint x).value.hit=true then (midpointSite x).prices else
+    match (BridgeBatchSearch.run (reduced x).graph).hit with
+    | none => []
     | some cut => (componentCalls (@centers) p x empty).flatMap fun
       | .gate s t => [gate x cut s t]
       | .rich s => (richSites x cut s).flatMap SquareSite.prices

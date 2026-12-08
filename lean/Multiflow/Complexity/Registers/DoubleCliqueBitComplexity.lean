@@ -40,7 +40,6 @@ import Multiflow.Complexity.Rounding.DoubleCliqueSupportExecution
 import Multiflow.Complexity.Registers.DoubleCliqueStreamInputRegisters
 import Multiflow.Optimization.SupportReduction.DoubleCliqueConeInputRegisters
 import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedRunBounds
-import Multiflow.Algorithm.TerminalCuts.DoubleCliqueCanonicalPriceInputs
 import Multiflow.Complexity.Recursion.DoubleCliqueRoadPriceVisits
 import Multiflow.Complexity.Arithmetic.DoubleCliqueForkPriceVisits
 import Multiflow.Complexity.Arithmetic.DoubleCliqueSelectorPriceVisits
@@ -101,7 +100,6 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedWarmScanFees
 import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedRecursiveFee
 import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedMidpointDifferential
 import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedRichDifferential
-import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedCanonicalDifferential
 import Multiflow.Complexity.Rounding.DoubleCliqueSignMeshExecution
 import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedWholePrice
 import Multiflow.Algorithm.LineMetrics.DoubleCliqueSharpLineWork
@@ -155,7 +153,7 @@ run_cmd do
     ``Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits.dispatch_bad_zero,
     ``Karzanov.DoubleClique.Island.RoundedMidpointLeaf.hit_fee,
     ``Karzanov.DoubleClique.Island.RoundedRichBridge.intervals_fee,
-    ``Karzanov.DoubleClique.Island.RoundedCanonicalLeaf.closed_fee,
+    ``Karzanov.DoubleClique.Island.BridgeArchiveLeaf.no_center_after_miss,
     ``Karzanov.DoubleClique.SignMeshExecution.integer_search,
     ``Karzanov.DoubleClique.SignMeshExecution.original,
     ``Karzanov.DoubleClique.SignPeakExecution.original,
@@ -365,7 +363,6 @@ run_cmd do
     ``Karzanov.DoubleClique.RecursiveInputRegisters.after_warm_scan,
     ``Karzanov.DoubleClique.RecursiveInputRegisters.warm_fork_trial,
     ``Karzanov.DoubleClique.RecursiveInputRegisters.frozen_center_queries,
-    ``Karzanov.DoubleClique.RecursiveInputRegisters.canonical_bank_queries,
     ``Karzanov.DoubleClique.OptimizedPricing.RoundedGridReply.reply_label,
     ``Karzanov.DoubleClique.OriginalScalarRead.reply_is_report,
     ``Karzanov.DoubleClique.OriginalScalarRead.both,
@@ -383,8 +380,6 @@ run_cmd do
     ``Karzanov.DoubleClique.SignSelectionReads.both,
     ``Karzanov.DoubleClique.SignedAnchorInput.both,
     ``Karzanov.DoubleClique.ProjectionIntermediateReads.original,
-    ``Karzanov.DoubleClique.CanonicalPriceVisits.indexed_run,
-    ``Karzanov.DoubleClique.CanonicalPriceVisits.original_lengths,
     ``Karzanov.DoubleClique.RoundedActualReads.observedChoice_step,
     ``Karzanov.DoubleClique.RoundedActualReads.tested_spec,
     ``Karzanov.DoubleClique.RoundedActualReads.original,

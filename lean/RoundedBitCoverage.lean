@@ -37,8 +37,7 @@ private def stages : List Name := [
   ``RepairComparisonGrid.repairAuxiliary,
   ``CompactBasisWeights.encode, ``CapacityReduction.Fractional.price, ``CapacityReduction.frameReport, ``CapacityRays.coneRun,
   ``RoundedScalar.report, ``Island.RoundedRankedWarm.run, ``Island.RoundedMidpointLeaf.solveHit,
-  ``Island.RoundedBridge.cutRows, ``Island.RoundedFrozenPhysical.read,
-  ``Island.RoundedCanonicalLeaf.closedCanonical]
+  ``Island.RoundedBridge.cutRows, ``Island.RoundedFrozenPhysical.read]
 
 /-- Use hierarchical name components. In particular a declaration whose
 last component merely starts with a routine's spelling is not a match. -/

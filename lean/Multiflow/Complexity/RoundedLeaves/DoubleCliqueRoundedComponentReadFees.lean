@@ -1,5 +1,4 @@
 import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedRecursiveVisits
-import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedCanonicalDifferential
 import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedRichDifferential
 import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedMidpointDifferential
 
@@ -8,11 +7,10 @@ per-frame query list, including the exhausted direct-edge shortcut. -/
 namespace Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
 open GeneratorRootBits RecursiveInputRegisters OptimizedPricing BridgeMassOrder LiveCore RoundedMidpointLeaf
 open SelectorPriceVisits (Query)
-open private indexed dims3 reduced midpoint midpointSite canonicalSites richSite richSites from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedLeafSites
+open private indexed dims3 reduced richSite from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedLeafSites
 open private dims resized localEuler from Multiflow.Existence.Bridges.DoubleCliqueBridgeRichCompact
 open private castBill from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedRichDifferential
 open private asTwo asTwo_euler from Multiflow.Complexity.Registers.DoubleCliqueRecursiveInputRegisters
-open private redTag blueTag from Multiflow.Results.Unweighted.DoubleCliqueColorPartition
 
 abbrev ReadFee := ∀ {a b : ℕ}, (G : Network a b) → (Fin G.nE→ℕ) → ℕ
 
@@ -57,16 +55,6 @@ theorem rich_charge (cut : BridgeBatchSearch.Cut (reduced x).graph) (side : Bool
   rw [indexed_reads,cast_charge]
   rfl
 
-theorem canonical_charge (empty : x.data.cut=[]) (mid : (midpoint x).value.hit=false)
-    (miss : (BridgeBatchSearch.run (reduced x).graph).hit=none) (fee : ReadFee)
-    (eu : ∀b,InnerEuler (reduced x).graph ((CanonicalCuts.ColorTable.prepare (reduced x).graph).value.capacity b)) :
-    let d := (CanonicalCuts.ColorTable.prepare (reduced x).graph).value.capacity
-    (((canonicalSites x empty mid miss).flatMap SquareSite.prices).map (amount (@fee))).sum=
-      RoundedCanonicalLeaf.bankCharge (by have := (dims3 x).1; omega) (d false) (eu false) redTag (fun {_} => fee)+
-      RoundedCanonicalLeaf.bankCharge (by have := (dims3 x).2; omega) (d true) (eu true) blueTag (fun {_} => fee) := by
-  dsimp only [canonicalSites]
-  simp only [List.flatMap_cons,List.flatMap_nil,List.append_nil,List.map_append,List.sum_append,indexed_reads]
-  rfl
 
 end
 end Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits

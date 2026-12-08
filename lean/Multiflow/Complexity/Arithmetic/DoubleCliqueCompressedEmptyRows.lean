@@ -2,15 +2,13 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeClassifiedLeaf
 import Multiflow.Algorithm.TerminalCuts.DoubleCliqueMidpointLeafWork
 import Multiflow.Algorithm.UnitReduction.DoubleCliqueUnitCleanup
 
-/-! The midpoint and canonical leaves return their actual positive path
-rows. Filtering is charged once per emitted row; both underlying reads
-already visit every emitted row. -/
+/-! The midpoint solve visits every emitted row before filtering.
+Filtering therefore costs at most one additional pass over the rows. -/
 namespace Karzanov.DoubleClique.Island.CompressedEmpty
 open AlgorithmArithmeticSparse ForkGridPhase LiveCore UnitCleanup GeneratorAssembly NoSleeves CutParity OptimizedPricing
 open private finish square_price atTable from Multiflow.Algorithm.TerminalCuts.DoubleCliqueMidpointLeafWork
 open private snapshot snapshot_eq from Multiflow.Optimization.Pricing.DoubleCliqueIndexedSquare
 open private squareTag from Multiflow.Algorithm.TerminalCuts.DoubleCliqueMidpointSquare
-open private upper fit from Multiflow.Algorithm.TerminalCuts.DoubleCliqueCanonicalGridLeaf
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE→ℕ}
 
 def positiveRows (r : Work (Answer G c 2)) : Work (Rows G c 2) :=
@@ -40,42 +38,5 @@ theorem midpoint_rows (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) (u : ∀e,c e�
   have h : w.value.length≤w.ops := read_length .. 
   change w.value.length≤a.ops+w.ops+16*(G.nV+G.nE+5)^2
   omega
-
-private theorem candidate_rows (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) (d : Bool→Fin G.nE→ℕ)
-    (f : ∀e,d false e+d true e≤2*c e) (eu : ∀b,InnerEuler G (d b)) :
-    let r := CanonicalBankSolve.candidate hn hm c d f eu
-    r.value.rows.length≤r.ops := by
-  unfold CanonicalBankSolve.candidate
-  dsimp only
-  omega
-
-private theorem accepted_rows (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) (u : ∀e,c e=1)
-    (base : ℕ) (cost : ∀F,Optimal G c F → (base:ℝ)=2*value F)
-    (input : CanonicalCuts.ColorTable.Prepared G) (setup : ℕ)
-    (ok : (CanonicalGridLeaf.evaluate hn hm c u base cost input setup).value.isSome) :
-    ((CanonicalGridLeaf.evaluate hn hm c u base cost input setup).value.get ok).val.length≤
-      (CanonicalGridLeaf.evaluate hn hm c u base cost input setup).ops := by
-  by_cases parity : input.parity=true
-  · have f (e) : input.capacity false e+input.capacity true e≤2*c e := by rw [input.same];exact fit c u e
-    have eu := (CanonicalCuts.ColorTable.evenTest_iff input.capacity).mp (input.tested ▸ parity)
-    let r := CanonicalBankSolve.candidate hn hm c input.capacity f eu
-    have len : r.value.rows.length≤r.ops := candidate_rows ..
-    simp only [CanonicalGridLeaf.evaluate,dif_pos parity] at ok ⊢
-    change (r.value.accept base (upper hn hm c base cost)).isSome at ok
-    by_cases hit : r.value.reward=base
-    · change ((r.value.accept base (upper hn hm c base cost)).get _).val.length≤setup+r.ops+2
-      simp only [CanonicalBankSolve.Candidate.accept,dif_pos hit,Option.get_some]
-      omega
-    · simp [CanonicalBankSolve.Candidate.accept,hit] at ok
-  · simp [CanonicalGridLeaf.evaluate,parity] at ok
-
-theorem canonical_rows (hn : 2≤n) (hm : 2≤m) (classify : AlgorithmCorrect.Classified n m)
-    (price : ℕ) (data : FrozenInput G c price) (nd : NoSleeves.NoDirect c)
-    (reach : ∀u v,CutParity.Ordinary G u → CutParity.Ordinary G v → Relation.ReflTransGen (OrdinaryLink G c) u v)
-    (empty : data.cut=[]) (mid : MidpointQuery.accepts G c ⟨0,by omega⟩ ⟨0,by omega⟩ price=false)
-    (miss : BridgeSearch.scan G=none) :
-    let r := BridgeArchiveLeaf.closedCanonical hn hm classify price data nd reach empty mid miss
-    r.value.val.length≤r.ops := by
-  apply accepted_rows
 
 end Karzanov.DoubleClique.Island.CompressedEmpty

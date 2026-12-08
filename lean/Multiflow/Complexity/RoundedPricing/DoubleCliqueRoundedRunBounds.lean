@@ -1,4 +1,4 @@
-import Multiflow.Algorithm.TerminalCuts.DoubleCliqueCanonicalPriceVisits
+import Multiflow.Complexity.Recursion.DoubleCliqueRoadPriceVisits
 import Multiflow.Complexity.Pricing.DoubleCliqueProjectionIntermediateReads
 import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedActualReads
 import Multiflow.Complexity.Rounding.DoubleCliqueSignedAnchorInput
@@ -94,7 +94,6 @@ structure Stages (hn : 0<n) (hm : 0<m) (G : Network n m) (c : Fin G.nE → ℕ) 
     SignedAnchorInput.Registers hn hm t w
 
   road : ∃ w≤W, RoadPriceVisits.FromOriginal hn hm G c w
-  canonical : ∃ w≤W, CanonicalPriceVisits.FromOriginal hn hm G c w
   scalesAndSlacks : ∃ w≤W, ProjectionIntermediateReads.FromOriginal hn hm G c w
   candidates : ∀ t : Fin G.nE → ℕ, (t=c ∨ t=StrongSparseSpectrum.doubledTable (G:=G) c) →
     ∀ a ∈ ProjectionSearchBits.sites hn hm t,
@@ -121,7 +120,6 @@ theorem Stages.mono {hn : 0<n} {hm : 0<m} {c : Fin G.nE → ℕ} {U W : ℕ}
   obtain ⟨w_selection,le_selection,v_selection⟩ := h.selection
   obtain ⟨w_anchor,le_anchor,v_anchor⟩ := h.anchor
   obtain ⟨w_road,le_road,v_road⟩ := h.road
-  obtain ⟨wCanonical,hCanonical,canonical⟩ := h.canonical
   obtain ⟨wScales,hScales,scales⟩ := h.scalesAndSlacks
   exact ⟨⟨o,ho.trans le,outer⟩,⟨b,hb.trans le,support⟩,⟨s,hs.trans le,stream⟩,
     fun t even x mode read => (h.pivots t even x mode read).trans le,
@@ -133,7 +131,7 @@ theorem Stages.mono {hn : 0<n} {hm : 0<m} {c : Fin G.nE → ℕ} {U W : ℕ}
     ⟨w_resetWrites,le_resetWrites.trans le,v_resetWrites⟩,
     ⟨w_selection,le_selection.trans le,v_selection⟩,
     ⟨w_anchor,le_anchor.trans le,v_anchor⟩,
-    ⟨w_road,le_road.trans le,v_road⟩,⟨wCanonical,hCanonical.trans le,canonical⟩,
+    ⟨w_road,le_road.trans le,v_road⟩,
     ⟨wScales,hScales.trans le,scales⟩,
     fun t mode a hit => RoundedActualReads.Scan.mono (h.candidates t mode a hit) le⟩
 
@@ -172,10 +170,9 @@ theorem original :
   obtain ⟨U₁,k₂,selection⟩ := SignSelectionReads.both
   obtain ⟨A₁,k₃,anchor⟩ := SignedAnchorInput.both
   obtain ⟨C₄,k₄,road⟩ := RoadPriceVisits.original_lengths
-  obtain ⟨C₅,k₅,canonical⟩ := CanonicalPriceVisits.original_lengths
   obtain ⟨C₆,k₆,scales⟩ := ProjectionIntermediateReads.original
   obtain ⟨C₇,k₇,candidates⟩ := RoundedActualReads.original
-  let ps := [(A,i),(B,j),(D,l),(E,r),(F,s),(M,v),(L,t₀),(R,t₁),(8000000000,5),(P,a),(T,b₀),(U,d₀),(500,2),(V,e₀),(X,f₀),(Y,g₀),(R₁,k₁),(U₁,k₂),(A₁,k₃),(C₄,k₄),(C₅,k₅),(C₆,k₆),(C₇,k₇)]
+  let ps := [(A,i),(B,j),(D,l),(E,r),(F,s),(M,v),(L,t₀),(R,t₁),(8000000000,5),(P,a),(T,b₀),(U,d₀),(500,2),(V,e₀),(X,f₀),(Y,g₀),(R₁,k₁),(U₁,k₂),(A₁,k₃),(C₄,k₄),(C₆,k₆),(C₇,k₇)]
   refine ⟨(ps.map Prod.fst).sum,(ps.map Prod.snd).sum,?_⟩
   intro n m hn hm G c
   let S := input G c
@@ -209,7 +206,6 @@ theorem original :
     ⟨_,fit (u:=U₁) (v:=k₂) (by simp [ps]),?_⟩,
     ⟨_,fit (u:=A₁) (v:=k₃) (by simp [ps]),?_⟩,
     ⟨_,fit (u:=C₄) (v:=k₄) (by simp [ps]),road hn hm G c⟩,
-    ⟨_,fit (u:=C₅) (v:=k₅) (by simp [ps]),canonical hn hm G c⟩,
     ⟨_,fit (u:=C₆) (v:=k₆) (by simp [ps]),scales hn hm G c⟩,
     fun t mode a hit => RoundedActualReads.Scan.mono (candidates hn hm G c t mode a hit)
       (fit (u:=C₇) (v:=k₇) (by simp [ps]))⟩

@@ -1,4 +1,5 @@
 import RoundedBitCoverage
+import Lean.Util.CollectAxioms
 /-! Search the compiled recursive entries down to their actual scalar price callback.
 A new direct rational operation outside the callback reports the full call path.
 This check covers the compiler's named edges. -/
@@ -79,8 +80,22 @@ private def inspect (env : Environment) (root : Name) (cuts : List Name) : Comma
   logInfo m!"{root} scanned {seen.size} stages {frontier.toList}, arithmetic {hits.toList}"
 run_cmd do
   let env ← getEnv
-  for root in [``RoundedMidpointLeaf.solveHit,``RoundedCanonicalLeaf.closedCanonical,``RoundedRichBridge.ofIntervals,
+  for root in [``RoundedMidpointLeaf.solveHit,``RoundedRichBridge.ofIntervals,
       ``RoundedFrozenPhysical.read,``RoundedBridge.cutRowsWithCalls,``RoundedMixed.localRowsWithCalls,``RoundedMixed.emptyRowsWithCalls,
       ``RoundedRankedWarm.run,``RoundedMixed.frameLeaves,``RoundedMixed.solve] do
     inspect env root [``RoundedScalar.report]
+
+/-- The bridge-miss proof is erased from compiler IR. Check its use in the
+kernel declarations, alongside the midpoint and bridge branches. -/
+run_cmd do
+  let env ← getEnv
+  for (root, branches) in [
+      (``RoundedMixed.localRowsWithCalls, [``RoundedMidpointLeaf.solveHit, ``RoundedBridge.cutRowsWithCalls]),
+      (``BridgeArchiveLeaf.classifiedEmpty, [``MidpointLeafWork.solveHit, ``BridgeMassOrder.ofCut]),
+      (``ArchivedFrozenLeaf.emptyConnected, [``PositiveCenterResidual.impossible_of_nonempty_parts]),
+      (``CompressedEmpty.solveDeferred, [])] do
+    let (_, used) := ((CollectAxioms.collect root).run env).run {}
+    for name in ``BridgeArchiveLeaf.no_center_after_miss :: branches do
+      unless used.visited.contains name do
+        throwError "The component dispatcher {root} lost {name}"
 end Karzanov.DoubleClique.RoundedLeafCoverage

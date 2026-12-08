@@ -8,7 +8,7 @@ open AlgorithmArithmeticSparse OptimizedPricing GeneratorAssembly BridgePacketRe
 open private UnitGraph resized dims localEuler from Multiflow.Existence.Bridges.DoubleCliqueBridgeRichCompact
 open private tag_separates swap_dist from Multiflow.Existence.Bridges.DoubleCliqueBridgeShoreRounding
 open private localSquare twoPole pooled from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedRichBridge
-open private indexedSquare from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedCanonicalLeaf
+open private indexedSquare from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedIndexedSquare
 variable {n m r : ℕ} {G : Network n m}
 
 private def castBill {p q : ℕ} (eq : p=2) (pos : 0<q) (H : Network p q)
