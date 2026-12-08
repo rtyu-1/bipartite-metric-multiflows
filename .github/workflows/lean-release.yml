@@ -16,7 +16,7 @@ concurrency:
 jobs:
   verify:
     name: Build and audit the formalization
-    runs-on: ubuntu-22.04
+    runs-on: ${{ fromJSON(github.event.repository.private && '["self-hosted", "linux"]' || '["ubuntu-22.04"]') }}
     timeout-minutes: 350
     env:
       LEAN_NUM_THREADS: 1

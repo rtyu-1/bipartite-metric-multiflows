@@ -2,13 +2,13 @@ import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedComponentReadFees
 import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedLocalCases
 import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedBridgeFeeInputs
 
-/-! The local work counter is changed at midpoint and canonical label
-instructions and at the gate or untagged-rich callbacks selected by a bridge. -/
+/-! The local work counter charges the midpoint label instructions and the gate or
+untagged-rich callbacks selected by a bridge. -/
 namespace Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
 open GeneratorRootBits RecursiveInputRegisters OptimizedPricing BridgeMassOrder LiveCore RoundedMidpointLeaf
 open AlgorithmArithmeticSparse UnitCleanup
 open private gate from Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedRecursiveVisits
-open private dims3 reduced midpoint midpointSite canonicalSites richSite richSites from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedLeafSites
+open private dims3 reduced midpoint midpointSite richSites from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedLeafSites
 open private continuation from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedFrameVisits
 open private squareTag from Multiflow.Algorithm.TerminalCuts.DoubleCliqueMidpointSquare
 
@@ -76,11 +76,8 @@ private theorem bridge_mark (cut : BridgeBatchSearch.Cut (reduced x).graph) (fee
       rcases pair with ⟨a|a,b|b⟩ <;> simp only [List.flatMap_cons,List.flatMap_nil,List.append_nil,List.map_nil,List.sum_nil,
       rich_charge,RoundedRichBridge.pairCharge]
 
-private def localBill (empty : x.data.cut=[]) (fee : ReadFee) : ℕ :=
-  if hit : (midpoint x).value.hit then ((midpointSite x).prices.map (amount (@fee))).sum else
-    match found : (BridgeBatchSearch.run (reduced x).graph).hit with
-    | some _ => 0
-    | none => (((canonicalSites x empty (Bool.eq_false_iff.mpr hit) found).flatMap SquareSite.prices).map (amount (@fee))).sum
+private def localBill (fee : ReadFee) : ℕ :=
+  if (midpoint x).value.hit=true then ((midpointSite x).prices.map (amount (@fee))).sum else 0
 
 private def lower (next : FrameContinuation root N f) (s : ℕ) (smaller : s<score x.leaf.graph x.leaf.capacity) (q : ℕ) : RoundedBridge.Solver s q :=
   bridgeNext (parent:=p.frame) p.short p.room p.history (@next)
@@ -92,7 +89,7 @@ private noncomputable def emptyReceipt (next : FrameContinuation root N f) (empt
 
 set_option maxHeartbeats 1600000 in
 private theorem empty_receipt_tracks (nextFrame : FrameContinuation root N f) (empty : x.data.cut=[]) (fee : ReadFee) :
-    Tracks (emptyReceipt x (@nextFrame) empty (@fee)) (emptyReceipt x (@nextFrame) empty (fun _ _ => 0)) (localBill x empty (@fee)) := by
+    Tracks (emptyReceipt x (@nextFrame) empty (@fee)) (emptyReceipt x (@nextFrame) empty (fun _ _ => 0)) (localBill x (@fee)) := by
   let T := reduced x
   let lo := dims3 x
   let d := T.emptyInput (by have := p.frame.largeRed; omega) (by have := p.frame.largeBlue; omega)
@@ -103,7 +100,7 @@ private theorem empty_receipt_tracks (nextFrame : FrameContinuation root N f) (e
     fun s less q => lower x (@nextFrame) s (less.trans_eq (T.physicalScore x.leaf.capacity)) q
   let solve (theta : AnySquareFee) := localRowsWithCalls (@centers) lo.1 lo.2 x.leaf.price d
     (T.noDirect x.noDirect) reach rfl next (@theta)
-  have inner : Tracks (solve (fun {_} => fee)) (solve (fun {_} _ _ => 0)) (localBill x empty (@fee)) := by
+  have inner : Tracks (solve (fun {_} => fee)) (solve (fun {_} _ _ => 0)) (localBill x (@fee)) := by
     let s := midpoint x
     by_cases hit : s.value.hit=true
     · have eu : InnerEuler T.graph x.leaf.capacity := fun v hv => by rw [d.normal.2 v hv]; decide
@@ -114,39 +111,15 @@ private theorem empty_receipt_tracks (nextFrame : FrameContinuation root N f) (e
       have formatted := positive_fee (item (fun _ _ => 0)) (item fee) _ value.1 value.2
       dsimp only [solve]
       rw [local_midpoint _ _ _ _ _ _ _ _ _ hit,local_midpoint _ _ _ _ _ _ _ _ _ hit]
-      rw [show localBill x empty (@fee)=((midpointSite x).prices.map (amount (@fee))).sum by
-        simp only [localBill,dif_pos (show (midpoint x).value.hit=true from hit)]]
+      rw [show localBill x (@fee)=((midpointSite x).prices.map (amount (@fee))).sum by
+        simp only [localBill,if_pos (show (midpoint x).value.hit=true from hit)]]
       rw [square_prices]
       exact quiet_tracks _ _ _ _ formatted.1 formatted.2
-    · have nope := Bool.eq_false_iff.mpr hit
-      let scan := BridgeBatchSearch.run T.graph
-      cases found : scan.hit with
-      | none =>
-        obtain ⟨eu,both⟩ := RoundedCanonicalLeaf.closed_fee (by have := lo.1; omega) (by have := lo.2; omega)
-          (centers lo.1 lo.2) x.leaf.price d (T.noDirect x.noDirect) reach rfl (s.value.same.symm.trans nope)
-          (scan.miss found) (fun {_} => fee)
-        have formatted := positive_fee _ _ _ both.1 both.2
-        have bill := canonical_charge x empty nope found (@fee) eu
-        dsimp only [solve]
-        rw [local_canonical _ _ _ _ _ _ _ _ _ nope found,local_canonical _ _ _ _ _ _ _ _ _ nope found]
-        have billEq : localBill x empty (@fee)=
-            (((canonicalSites x empty nope found).flatMap SquareSite.prices).map (amount (@fee))).sum := by
-          simp only [localBill,dif_neg (show ¬(midpoint x).value.hit=true from hit)]
-          split
-          · rename_i eq; cases eq.symm.trans found
-          · rfl
-        rw [billEq,bill]
-        exact quiet_tracks _ _ _ _ formatted.1 formatted.2
-      | some cut =>
-        have billEq : localBill x empty (@fee)=0 := by
-          simp only [localBill,dif_neg (show ¬(midpoint x).value.hit=true from hit)]
-          split
-          · rfl
-          · rename_i eq; cases eq.symm.trans found
-        rw [billEq]
-        dsimp only [solve]
-        rw [local_bridge_fee _ _ _ _ _ _ _ _ _ nope cut found]
-        exact ⟨rfl,(Nat.add_zero _).symm,rfl⟩
+    · have billEq : localBill x (@fee)=0 := if_neg hit
+      rw [billEq]
+      dsimp only [solve]
+      rw [local_fee_of_midpoint_miss _ _ _ _ _ _ _ _ _ (Bool.eq_false_iff.mpr hit)]
+      exact ⟨rfl,(Nat.add_zero _).symm,rfl⟩
   exact recover_tracks _ _ _ inner _ _ _
 
 noncomputable def emptyObserver (next : FrameContinuation root N f) (empty : x.data.cut=[]) (fee : ReadFee) :=
@@ -165,7 +138,7 @@ private theorem bridge_sum (cut : BridgeBatchSearch.Cut (reduced x).graph) (fee 
       List.sum_append,bridge_mark,ih]
 
 /-- Changing the pricing reports of a selected empty component charges
-only its actual midpoint, canonical banks, or ordered bridge callbacks.
+its actual midpoint or the ordered bridge callbacks.
 The selected bridge can perform multiple rejected gate comparisons. -/
 theorem empty_fee (empty : x.data.cut=[]) (fee : ReadFee) :
     let next := @continuation root N f (@centers)
@@ -177,7 +150,7 @@ theorem empty_fee (empty : x.data.cut=[]) (fee : ReadFee) :
   let tagged := emptyReceipt x (@next) empty (@fee)
   have diff := empty_receipt_tracks x (@next) empty (@fee)
   have same : tagged.actual.value=real.actual.value := diff.1
-  have cost : tagged.actual.ops=real.actual.ops+localBill x empty (@fee) := diff.2.1
+  have cost : tagged.actual.ops=real.actual.ops+localBill x (@fee) := diff.2.1
   have calls : tagged.calls=componentCalls (@centers) p x empty := diff.2.2
   by_cases hit : (midpoint x).value.hit=true
   · have short : componentCalls (@centers) p x empty=[] := by
@@ -185,8 +158,8 @@ theorem empty_fee (empty : x.data.cut=[]) (fee : ReadFee) :
       rw [BridgeCallbackVisits.Receipt.recover_calls]
       dsimp only [midpoint,reduced] at hit
       simp only [localRowsWithCalls,dif_pos hit,BridgeCallbackVisits.Receipt.quiet_calls]
-    have pay : ((pricesAt p x).map (amount (@fee))).sum=localBill x empty (@fee) := by
-      simp only [pricesAt,dif_pos empty,dif_pos hit,localBill]
+    have pay : ((pricesAt p x).map (amount (@fee))).sum=localBill x (@fee) := by
+      simp only [pricesAt,dif_pos empty,if_pos hit,localBill]
     rw [pay]
     unfold emptyObserver
     split
@@ -200,25 +173,17 @@ theorem empty_fee (empty : x.data.cut=[]) (fee : ReadFee) :
     · rename_i cut branch
       have observed := tagged.agrees (bridgeMark x cut (@fee))
       refine ⟨observed.1.trans same,?_⟩
-      have selected : localBill x empty (@fee)=0 := by
-        simp only [localBill,dif_neg hit]
-        split <;> simp_all
+      have selected : localBill x (@fee)=0 := if_neg hit
       have fees : ((pricesAt p x).map (amount (@fee))).sum=
           ((componentCalls (@centers) p x empty).map (bridgeMark x cut (@fee))).sum := by
         rw [bridge_sum]
-        simp only [pricesAt,dif_pos empty,dif_neg hit]
-        split
-        · rename_i proof; simp [branch] at proof
-        · rename_i other proof
-          have equal : other=cut := Option.some.inj (proof.symm.trans branch)
-          cases equal
-          rfl
+        simp only [pricesAt,dif_pos empty,if_neg hit,branch]
+        rfl
       rw [fees,←calls]
       simpa only [cost,selected,Nat.add_zero] using observed.2
     · rename_i branch
-      have pay : ((pricesAt p x).map (amount (@fee))).sum=localBill x empty (@fee) := by
-        simp only [pricesAt,localBill,dif_pos empty,dif_neg hit]
-        split <;> split <;> simp_all
+      have pay : ((pricesAt p x).map (amount (@fee))).sum=localBill x (@fee) := by
+        simp [pricesAt,localBill,empty,hit,branch]
       exact ⟨same,cost.trans (congrArg _ pay.symm)⟩
 
 

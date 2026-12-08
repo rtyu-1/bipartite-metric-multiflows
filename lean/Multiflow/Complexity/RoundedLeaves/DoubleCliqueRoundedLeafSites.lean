@@ -1,17 +1,16 @@
 import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedSquareVisits
 import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedFramePricing
-import Multiflow.Algorithm.TerminalCuts.DoubleCliqueCanonicalPriceInputs
+import Multiflow.Complexity.Registers.DoubleCliqueRecursiveInputRegisters
 import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedCatalogVisits
 
 /-! The square inputs of an actual connected component. The readers distinguish
 the inherited local price, a mandatory initial label, and the indexed-bank
 shortcut for an exhausted direct peel. -/
 namespace Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
-open GeneratorRootBits RecursiveInputRegisters OptimizedPricing BridgeMassOrder Frozen LocalReports CanonicalCuts.ColorTable
+open GeneratorRootBits RecursiveInputRegisters OptimizedPricing BridgeMassOrder Frozen LocalReports
 open SelectorPriceVisits (Query)
-open private redTag blueTag from Multiflow.Results.Unweighted.DoubleCliqueColorPartition
 open private squareTag from Multiflow.Algorithm.TerminalCuts.DoubleCliqueMidpointSquare
-open private baseReport from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedCanonicalLeaf
+open private baseReport from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedIndexedSquare
 open private dims from Multiflow.Existence.Bridges.DoubleCliqueBridgeRichCompact
 open private frozenInstance frozenVertices asTwo from Multiflow.Complexity.Registers.DoubleCliqueRecursiveInputRegisters
 open private doubledCeiling from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenUnitReports
@@ -75,37 +74,6 @@ private def midpointSite : SquareSite p.frame := by
   exact ⟨2,by decide,Q,x.leaf.capacity,eu,x.leaf.price,false,fun read =>
     .square x.data (cheaper x) (.localMidpoint tag) (by decide) x.data.normal.1 eu read⟩
 
-set_option maxHeartbeats 1600000 in
-/-- Materialize the canonical solver's two copied color banks, in red/blue
-order, and retain the cost shortcut on each indexed input. -/
-private def canonicalSites (empty : x.data.cut=[]) (mid : (midpoint x).value.hit=false)
-    (miss : (BridgeBatchSearch.run (reduced x).graph).hit=none) : List (SquareSite p.frame) := by
-  let T := reduced x
-  let Z := (CanonicalCuts.ColorTable.prepare T.graph).value.capacity
-  let R := UnitCopyRead.graph (Pooling.network T.graph redTag) (Z false)
-  let B := UnitCopyRead.graph (Pooling.network T.graph blueTag) (Z true)
-  let legal := canonical_bank_queries (x:=p.frame) x.data (cheaper x)
-  dsimp only at legal
-  rw [RoundedCanonicalLeaf.indexedInput_eq,RoundedCanonicalLeaf.indexedInput_eq] at legal
-  let h := dims3 x
-  let frozen := T.emptyInput (by have := p.frame.largeRed; omega) (by have := p.frame.largeBlue; omega)
-    ((by decide : 2≤3).trans h.1) ((by decide : 2≤3).trans h.2) x.data empty
-  have reach : ActiveEmptySolve.Reach T.graph x.leaf.capacity := fun u v hu hv =>
-    T.compactReach u v (x.reach _ _ ((T.ordinary _).mp hu) ((T.ordinary _).mp hv))
-  have layout := BridgeArchiveLeaf.layout_of_miss ((by decide : 2≤3).trans h.1)
-    ((by decide : 2≤3).trans h.2) (centers h.1 h.2) _ frozen (T.noDirect x.noDirect) reach frozen.loopless
-    (frozen.closed ((by decide : 0<3).trans_le h.1) ((by decide : 0<3).trans_le h.2)) rfl ((midpoint x).value.same.symm.trans mid)
-    ((BridgeBatchSearch.run T.graph).miss miss)
-  let tables := (CanonicalCuts.ColorTable.prepare T.graph).value
-  have parity : tables.parity=true := tables.tested.trans (tables.same.symm ▸ evenTest_layout layout)
-  have even := (evenTest_iff tables.capacity).mp (tables.tested ▸ parity)
-  have er : InnerEuler R (fun _ => 1) := by
-    exact UnitCopyRead.innerEuler _ _ (Pooling.innerEuler _ redTag _ (even false))
-  have eb : InnerEuler B (fun _ => 1) := by
-    exact UnitCopyRead.innerEuler _ _ (Pooling.innerEuler _ blueTag _ (even true))
-  exact [indexed ((by decide : 0<3).trans_le h.1) R er (legal.1 er),
-    indexed ((by decide : 0<3).trans_le h.2) B eb (legal.2 eb)]
-
 private def richSite (cut : BridgeBatchSearch.Cut (reduced x).graph) (side : Bool)
     {r : ℕ} (hr : 0<r) (tag : Terminal (reduced x).red (reduced x).blue → Terminal 2 r) :
     SquareSite p.frame := by
@@ -132,9 +100,9 @@ private def richSites (cut : BridgeBatchSearch.Cut (reduced x).graph) (large : B
 /-- Inspect the same midpoint, physical-bridge guard and erased bridge
 callback log as the component solver. -/
 noncomputable def emptySquares (empty : x.data.cut=[]) : List (SquareSite p.frame) :=
-  if known : (midpoint x).value.hit=true then [midpointSite x] else
-  match found : (BridgeBatchSearch.run (reduced x).graph).hit with
-  | none => canonicalSites x empty (Bool.eq_false_iff.mpr known) found
+  if (midpoint x).value.hit=true then [midpointSite x] else
+  match (BridgeBatchSearch.run (reduced x).graph).hit with
+  | none => []
   | some cut => (componentCalls (@centers) p x empty).flatMap fun
     | .rich flag => richSites x cut flag
     | _ => []

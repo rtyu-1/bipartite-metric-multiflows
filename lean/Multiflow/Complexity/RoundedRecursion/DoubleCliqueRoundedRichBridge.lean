@@ -1,4 +1,4 @@
-import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedCanonicalLeaf
+import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedIndexedSquare
 import Multiflow.Algorithm.Bridges.DoubleCliqueBridgePacketUnits
 
 /-! A shore with two tight terminals of the same color pools its other
@@ -12,7 +12,7 @@ open private some_rows from Multiflow.Algorithm.TerminalCuts.DoubleCliqueMidpoin
 open private small_rows from Multiflow.Algorithm.TerminalCuts.DoubleCliquePooledSquareRead
 open private squareSmall from Multiflow.Algorithm.TerminalCuts.DoubleCliqueMidpointGridLeaf
 open TwoSide.SmallPartDriver Frozen LocalReports
-open private unitAt indexedSquare base_exact onEq from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedCanonicalLeaf
+open private unitAt indexedSquare base_exact onEq from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedIndexedSquare
 open private snapshot snapshot_eq from Multiflow.Optimization.Pricing.DoubleCliqueIndexedSquare
 open private pull_opt liftRows from Multiflow.Algorithm.Bridges.DoubleCliqueBridgeRichRead
 open private tag_separates swap_dist from Multiflow.Existence.Bridges.DoubleCliqueBridgeShoreRounding

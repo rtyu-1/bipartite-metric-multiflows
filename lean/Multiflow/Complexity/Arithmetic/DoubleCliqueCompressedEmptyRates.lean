@@ -2,15 +2,15 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueCompressedEmptyRows
 import Multiflow.Complexity.Recursion.DoubleCliqueMixedRootRates
 import Multiflow.Algorithm.TerminalCuts.DoubleCliqueActiveEmptySolve
 
-/-! A connected empty-cut call at its projected arities. Both terminal
-branches include the positive-row pass, the scalar pricing, and the
-selection work. Only an actual bridge invokes the recursive callback. -/
+/-! A connected empty-cut call at its projected arities. The midpoint
+branch pays for scalar pricing, selection and the positive-row pass. A
+bridge invokes the recursive callback after the search. -/
 namespace Karzanov.DoubleClique.Island.CompressedEmpty
 open AlgorithmArithmeticSparse ForkGridPhase UnitCleanup LiveCore NoSleeves
 open BridgeTreeCredit MixedTreeCredit
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE→ℕ}
 
-/-- One dimension suffices for either leaf's scalar queries. -/
+/-- One dimension bounds the midpoint query and bridge search. -/
 def leafScope (b : ℕ) := 1200*(b+1)
 
 def queryCoefficient := 1280000000*1200^2*35*12^4
@@ -42,10 +42,10 @@ private theorem query_rate {b B : ℕ} (fits : b+1≤B) :
   ring
 
 private theorem widths {b : ℕ} (w : 1+G.nV+11*G.nE≤20*(b+1)) :
-    CanonicalBankSolve.slots G≤leafScope b ∧ 1+3*(G.nV+4)+G.nE≤leafScope b ∧
+    1+3*(G.nV+4)+G.nE≤leafScope b ∧
     G.nV+G.nE+5≤leafScope b := by
   have terms : n+m≤G.nV := by simpa [Terminal] using Fintype.card_le_of_injective G.terminal G.terminal_injective
-  unfold CanonicalBankSolve.slots leafScope
+  unfold leafScope
   omega
 
 /-- The hit test and the entire possible search together cost no more
@@ -55,7 +55,7 @@ theorem search_rate (c : Fin G.nE→ℕ) (a : Fin n) (z : Fin m) (base : ℕ) {b
     (MidpointLeafWork.probe G c a z base).ops+(BridgeBatchSearch.run G).ops≤ForkTagPhases.rate (leafScope b) := by
   let S := leafScope b
   let L := 1+Nat.clog 2 S
-  have d := (widths width).2.2
+  have d := (widths width).2
   have sz : G.nV+G.nE+1≤S := by change G.nV+G.nE+5≤S at d;omega
   have terms : n+m≤G.nV := by simpa [Terminal] using Fintype.card_le_of_injective G.terminal G.terminal_injective
   have ss : S≤S^2 := by simpa [pow_two] using Nat.le_mul_of_pos_right S (by omega)
@@ -114,9 +114,9 @@ def solveDeferred (bridge : MidpointQuery.accepts G c ⟨0,by omega⟩ ⟨0,by o
     refine ⟨⟨out.value,select.ops+out.ops⟩,terminal ?_⟩
     have mid : r.ops≤128*(G.nV+G.nE+5)*ForkTagPhases.rate S :=
       MidpointLeafWork.solveHit_bound pn pm c data.normal.1 eu price data.attained nd select.value hit
-        (fun v hv => (data.normal.2 v hv).le) S (widths width).2.1
+        (fun v hv => (data.normal.2 v hv).le) S (widths width).1
     have short := midpoint_rows pn pm c data.normal.1 eu price data.attained nd select.value hit
-    have dim : G.nV+G.nE+5≤S := (widths width).2.2
+    have dim : G.nV+G.nE+5≤S := (widths width).2
     have h := Nat.mul_le_mul_right (ForkTagPhases.rate S) (Nat.mul_le_mul_left 128 dim)
     change r.value.val.length≤r.ops at short
     change select.ops+(r.ops+r.value.val.length)≤_
@@ -135,15 +135,8 @@ def solveDeferred (bridge : MidpointQuery.accepts G c ⟨0,by omega⟩ ⟨0,by o
       change select.ops+scan.ops+out.val.ops≤(firstBudget ())*b*localPrice b+(leafFee ())*localPrice b
       omega
     | none =>
-      let no := scan.miss found
-      let r := BridgeArchiveLeaf.closedCanonical (by omega) (by omega) classify price data nd connected empty mid no
-      let out := positiveRows r
-      refine ⟨⟨out.value,select.ops+scan.ops+out.ops⟩,terminal ?_⟩
-      have run : r.ops≤320*S*ForkTagPhases.rate S := BridgeArchiveLeaf.closedCanonical_work
-        (by omega) (by omega) classify price data nd connected empty mid no S (widths width).1
-      have short : r.value.val.length≤r.ops := canonical_rows (by omega) (by omega) classify price data nd connected empty mid no
-      change select.ops+scan.ops+(r.ops+r.value.val.length)≤_
-      nlinarith only [probes,short,run]
+      exact (BridgeArchiveLeaf.no_center_after_miss (by omega) (by omega) classify price data nd
+        connected empty mid (scan.miss found)).elim
 
 end
 

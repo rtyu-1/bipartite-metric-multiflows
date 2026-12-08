@@ -1,7 +1,7 @@
 name = "karzanov"
 version = "0.1.0"
 srcDir = "lean"
-defaultTargets = ["Multiflow", "Karzanov", "PaperClaims", "PaperChecks"]
+defaultTargets = ["Multiflow", "PaperClaims", "PaperChecks"]
 
 [[require]]
 name = "mathlib"
@@ -13,14 +13,10 @@ name = "Multiflow"
 globs = ["Multiflow.*"]
 
 [[lean_lib]]
-name = "Karzanov"
-
-[[lean_lib]]
 name = "PaperClaims"
 roots = [
   "AlgorithmFinal",
   "AlgorithmMixedSharp",
-  "CenterClassification",
   "DoubleStarPhysical",
   "DoubleTriangleScoreWidths",
   "FixedTriangleDecision",

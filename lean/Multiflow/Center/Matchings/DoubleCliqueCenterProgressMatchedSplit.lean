@@ -1,4 +1,4 @@
-import Multiflow.Center.Matchings.DoubleCliqueCenterProgressMatching
+import Multiflow.Center.Configuration.DoubleCliqueCenterProgress
 import Multiflow.Center.Configuration.DoubleCliqueArmedShaving
 
 /-! An optimal stock supported on only one pair at a four-port site

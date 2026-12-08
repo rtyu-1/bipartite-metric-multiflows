@@ -1,5 +1,6 @@
 import RoundedCertifiedOutput
 import RoundedSharpSpectrum
+import Multiflow.Algorithm.Certificates.DoubleCliqueExecutableSpectrum
 import Lean.Compiler.IR.EmitUtil
 import Lean.Util.CollectAxioms
 
@@ -37,7 +38,7 @@ private def arithmeticSites (env : Environment) (calls : NameSet) : List (Name �
     let md := env.header.moduleNames[idx.toNat]!
     unless (`Multiflow).isPrefixOf md || (`Karzanov).isPrefixOf (privateToUserName n) ||
         md.toString.startsWith "Rounded" ||
-        [`AlgorithmFinal, `AlgorithmMixedSharp, `CenterClassification, `FixedTriangleDecision,
+        [`AlgorithmFinal, `AlgorithmMixedSharp, `FixedTriangleDecision,
          `DoubleTriangleScoreWidths].contains md do
       continue
     let some body := IR.findEnvDecl env n | continue
@@ -70,6 +71,19 @@ run_cmd do
     throwError "Opening price certificate still reaches the unmetered Newton run"
   let control := ``AlgorithmFinal.generalStrongReport
   let seen ← reachable env control
+  let retiredCenterCalls := #[`Karzanov.DoubleClique.Island.RoundedCanonicalLeaf.closedCanonical,
+    `Karzanov.DoubleClique.Island.BridgeArchiveLeaf.closedCanonical,
+    `Karzanov.DoubleClique.Island.CanonicalGridLeaf.attempt]
+  -- The archived and costed component dispatchers all rule out a simultaneous
+  -- midpoint and bridge miss. Check their executable paths and public callers.
+  for component in #[``Island.RoundedMixed.localRowsWithCalls, ``Island.CompressedEmpty.solveDeferred,
+      ``Island.BridgeArchiveLeaf.classifiedEmpty, ``Island.ArchivedFrozenLeaf.emptyConnected,
+      ``AlgorithmFinal.solveEulerStrong, ``AlgorithmFinal.solveGeneralStrong] do
+    let componentCalls ← reachable env component
+    for callee in retiredCenterCalls do
+      if containsCall componentCalls callee then throwError "{component} reaches retired center solver {callee}"
+  for callee in retiredCenterCalls do
+    if containsCall seen callee then throwError "{control} reaches retired center solver {callee}"
   for name in #[``BoundedQuery.runPrices, ``SparseNewton.Prepared.pricePoint,
       ``RepairTrial.sparse, ``runSparse] do
     unless containsCall seen name do
@@ -78,7 +92,7 @@ run_cmd do
       ``RoundedCertifiedOutput.euler, ``RoundedCertifiedOutput.general,
       ``RoundedSharpSpectrum.euler, ``RoundedSharpSpectrum.general] do
     let seen ← reachable env root
-    for name in forbidden do
+    for name in forbidden ++ retiredCenterCalls do
       if containsCall seen name then
         throwError "{root} reaches the old routine {name}"
     for name in required do

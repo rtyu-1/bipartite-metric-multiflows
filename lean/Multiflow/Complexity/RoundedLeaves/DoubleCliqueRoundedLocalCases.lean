@@ -1,6 +1,6 @@
 import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedMixedDriver
 
-/-! Equations for the three price-bearing branches of the connected
+/-! Equations for midpoint and bridge branches of the connected
 empty-cut solver. The bridge reuses its measured callback receipt. -/
 namespace Karzanov.DoubleClique.Island.RoundedMixed
 open AlgorithmArithmeticSparse OptimizedPricing GeneratorAssembly LiveCore BridgeMassOrder
@@ -25,29 +25,11 @@ theorem local_midpoint (hit : (select hn hm price (G:=G) (c:=c)).value.hit=true)
   dsimp only [localRowsWithCalls,select] at *
   rw [dif_pos hit]
 
-theorem local_canonical (no : (select hn hm price (G:=G) (c:=c)).value.hit=false)
-    (miss : (BridgeBatchSearch.run G).hit=none) (fee : AnySquareFee) :
-    let s := select hn hm price (G:=G) (c:=c)
-    let scan := BridgeBatchSearch.run G
-    let r := RoundedCanonicalLeaf.closedCanonical (by omega) (by omega) (centers hn hm) price d nd reach
-      empty (s.value.same.symm.trans no) (scan.miss miss) (@fee)
-    let out := CompressedEmpty.positiveRows r
-    localRowsWithCalls (@centers) hn hm price d nd reach empty next (@fee)=
-      .quiet ⟨out.value,s.ops+scan.ops+out.ops⟩ := by
-  dsimp only [localRowsWithCalls,select] at *
-  rw [dif_neg (Bool.eq_false_iff.mp no)]
-  split
-  · rename_i bad; simp [miss] at bad
-  · rfl
-
-theorem local_bridge_fee (no : (select hn hm price (G:=G) (c:=c)).value.hit=false)
-    (cut : BridgeBatchSearch.Cut G) (hit : (BridgeBatchSearch.run G).hit=some cut) (fee : AnySquareFee) :
+theorem local_fee_of_midpoint_miss (no : (select hn hm price (G:=G) (c:=c)).value.hit=false)
+    (fee : AnySquareFee) :
     localRowsWithCalls (@centers) hn hm price d nd reach empty next (@fee)=
       localRowsWithCalls (@centers) hn hm price d nd reach empty next := by
   dsimp only [localRowsWithCalls,select] at *
   rw [dif_neg (Bool.eq_false_iff.mp no),dif_neg (Bool.eq_false_iff.mp no)]
-  split
-  · rfl
-  · rename_i bad; simp [hit] at bad
 
 end Karzanov.DoubleClique.Island.RoundedMixed

@@ -1,17 +1,15 @@
 import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedRoadWork
 import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedRichBridge
-import Multiflow.Algorithm.TerminalCuts.DoubleCliqueCanonicalBankWork
 
-/-! Count both rounded square solves on a canonical bank and the single
-rounded square solve on a rich shore. Bounding ordinary degrees before
-normalization keeps their physical slot counts linear. -/
+/-! Work of the indexed two-pole solve on a rich bridge shore. Bounding ordinary
+vertex degrees before normalization keeps the physical input size linear. -/
 namespace Karzanov.DoubleClique.Island.RoundedLeafWork
 
 open OptimizedPricing
 open private RoundedPositiveCalls.allowance_mono from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedPositiveCalls
-open private RoundedCanonicalLeaf.baseReport RoundedCanonicalLeaf.base_exact
-  RoundedCanonicalLeaf.unitAt RoundedCanonicalLeaf.onEq RoundedCanonicalLeaf.indexedSquare
-  from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedCanonicalLeaf
+open private RoundedIndexedSquare.baseReport RoundedIndexedSquare.base_exact
+  RoundedIndexedSquare.unitAt RoundedIndexedSquare.onEq RoundedIndexedSquare.indexedSquare
+  from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedIndexedSquare
 open private RoundedMidpointLeaf.scalar from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedMidpointLeaf
 variable {r : ℕ}
 
@@ -40,23 +38,23 @@ private theorem roads (Q : Network 2 r) (s : ℕ) (fit : 1+3*Q.nV+Q.nE≤s) :
 theorem indexed_work [NeZero r] (Q : Network 2 r) (eu : InnerEuler Q (fun _ => 1))
     (eight : Frozen.LocalReports.DegreeEight Q (fun _ => 1)) (s : ℕ)
     (fit : 1+9*Q.nV+264*Q.nE≤s) :
-    (RoundedCanonicalLeaf.indexedSquare Q eu).ops ≤ (3+3*s)*rate s := by
+    (RoundedIndexedSquare.indexedSquare Q eu).ops ≤ (3+3*s)*rate s := by
   let one := fun _ : Fin Q.nE => 1
-  let base := RoundedCanonicalLeaf.baseReport Q
+  let base := RoundedIndexedSquare.baseReport Q
   let hr := Nat.pos_of_ne_zero (NeZero.ne r)
   have init : base.ops ≤ rate s := by
-    dsimp only [base, RoundedCanonicalLeaf.baseReport]
+    dsimp only [base, RoundedIndexedSquare.baseReport]
     split
     · exact Nat.zero_le _
     · exact (RoundedPositiveCalls.labels_cost (G:=Q) (by decide) hr one
         (fun _ => by dsimp [one]; omega)).trans (allowance Q le_rfl (by omega))
   have same {P : Network 2 r} (eq : P=Q) :
-      RoundedCanonicalLeaf.onEq P Q eq eu=RoundedCanonicalLeaf.unitAt Q eu := by cases eq; rfl
-  unfold RoundedCanonicalLeaf.indexedSquare
+      RoundedIndexedSquare.onEq P Q eq eu=RoundedIndexedSquare.unitAt Q eu := by cases eq; rfl
+  unfold RoundedIndexedSquare.indexedSquare
   rw [same]
   change base.ops+(RoundedMidpointLeaf.square Q one _ eu base.value _).ops≤_
   apply (Nat.add_le_add init (RoundedRoadWork.square_cost Q one (fun _ => le_rfl) eu base.value
-    (RoundedCanonicalLeaf.base_exact Q).symm)).trans
+    (RoundedIndexedSquare.base_exact Q).symm)).trans
   split
   · have h := roads Q s (by omega)
     nlinarith only [h, Nat.zero_le (rate s)]
@@ -71,129 +69,6 @@ theorem indexed_work [NeZero r] (Q : Network 2 r) (eu : InnerEuler Q (fun _ => 1
     nlinarith only [initH,tail]
 
 end Karzanov.DoubleClique.Island.RoundedLeafWork
-
-namespace Karzanov.DoubleClique.Island.RoundedCanonicalLeaf
-
-open GeneratorAssembly OptimizedPricing CornerReadWork Frozen.LocalReports
-open private bank candidate indexedSquare from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedCanonicalLeaf
-open private tableCharge from Multiflow.Algorithm.TerminalCuts.DoubleCliqueCanonicalBankSolve
-open private RoundedRichBridge.indexed_units from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedRichBridge
-open private rows_le edge_cap from Multiflow.Complexity.Arithmetic.DoubleCliqueCornerReadWork
-open private redTag blueTag red_metric blue_metric from Multiflow.Results.Unweighted.DoubleCliqueColorPartition
-variable {n m r : ℕ} {G : Network n m}
-
-private theorem count (Q : Network 2 r) [NeZero r] (eu : InnerEuler Q (fun _ => 1)) :
-    (indexedSquare Q eu).value.val.length≤Q.nE := by
-  let rows := (indexedSquare Q eu).value.val
-  have pos (z) (h : z∈rows) : 0<z.2 := by rw [RoundedRichBridge.indexed_units Q eu z h];decide
-  have fit := (indexedSquare Q eu).value.property.1
-  have mass : visits (CornerCopyRead.copies rows)≤1*Q.nE := by
-    rw [visits_eq_load (by decide : 0<1)]
-    simpa using Finset.sum_le_sum (s:=Finset.univ) (fun e _ => edge_cap (by decide : 0<1) rows (fun _ => le_rfl) fit e)
-  simpa using (rows_le rows pos).trans ((copies_length _).trans mass)
-
-private def stage (s : ℕ) := (3+3*s)*RoundedLeafWork.rate s+s*(72*s^2+2)+32*s^2
-
-private theorem bank_work (hr : 0<r) (tag : Terminal n m→Terminal 2 r)
-    (metric : ∀s t,tag s≠tag t → dist (tag s) (tag t)=dist s t) (rt : r≤n+m)
-    (d : Fin G.nE→ℕ) (two : ∀e,d e≤2) (eu : InnerEuler G d) (eight : DegreeEight G d)
-    (s : ℕ) (room : CanonicalBankSolve.slots G≤s) :
-    (bank hr d eu tag metric).ops≤stage s ∧ (bank hr d eu tag metric).value.rows.length≤s := by
-  letI : NeZero r := ⟨hr.ne'⟩
-  let P := Pooling.network G tag
-  let Q := UnitCopyRead.graph P d
-  let even := UnitCopyRead.innerEuler P d (Pooling.innerEuler G tag d eu)
-  let solved := indexedSquare Q even
-  let merged := UnitCopyRead.mergeCopies P d solved.value.val
-  let back := Pooling.readCountsWithWork G tag 1 merged
-  have es : Q.nE≤G.nE*2 := UnitCopyRead.edge_count_le P d two
-  have vs : Q.nV=G.nV+2+r := by change P.nV=_;simp [P,Pooling.network,Terminal,Nat.add_assoc]
-  have deg : DegreeEight Q (fun _ => 1) := fun v ord =>
-    (UnitCopyRead.degree_eq P d v).trans_le (Pooling.ordinary_degrees G tag d (·≤8) (by decide) eight v ord)
-  unfold CanonicalBankSolve.slots at room
-  have sq := RoundedLeafWork.indexed_work Q even deg s (by rw [vs];omega)
-  change solved.ops≤(3+3*s)*RoundedLeafWork.rate s at sq
-  have len : merged.length≤Q.nE := by
-    simpa only [merged,UnitCopyRead.mergeCopies_eq,List.length_map] using count Q even
-  have step := (Pooling.readCountsWithWork_ops G tag 1 merged).trans (Nat.mul_le_mul_right _ len)
-  have restore : back.ops≤s*(72*s^2+2) :=
-    step.trans (Nat.mul_le_mul (by omega) (Nat.add_le_add_right (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by omega) 2)) 2))
-  have table : tableCharge G Q.nE≤32*s^2 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by omega) 2)
-  refine ⟨(Nat.add_le_add (Nat.add_le_add sq restore) table),?_⟩
-  change back.value.length≤s
-  rw [show back=Pooling.readCountsWithWork G tag 1 merged from rfl,Pooling.readCountsWithWork_eq,List.length_map]
-  omega
-
-set_option maxHeartbeats 650000 in
-private theorem candidateCost (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) (d : Bool→Fin G.nE→ℕ)
-    (fit : ∀e,d false e+d true e≤2*c e) (eu : ∀b,InnerEuler G (d b)) (normal : UnitFour G c)
-    (s : ℕ) (room : CanonicalBankSolve.slots G≤s) : (candidate hn hm c d fit eu).ops≤2*stage s+12*s+1 := by
-  have edge (b : Bool) (e : Fin G.nE) : d b e≤2 := by
-    have unit := normal.1 e
-    have both := fit e
-    cases b <;> omega
-  have degrees (b : Bool) : DegreeEight G (d b) := by
-    intro v ord
-    have cap := IsolatingCuts.degree_budget c d fit v
-    rw [normal.2 v ord] at cap
-    cases b <;> omega
-  let R := bank hn (d false) (eu false) redTag red_metric
-  let B := bank hm (d true) (eu true) blueTag blue_metric
-  have red := bank_work hn redTag red_metric (by omega) _ (edge false) (eu false) (degrees false) s room
-  have blue := bank_work hm blueTag blue_metric (by omega) _ (edge true) (eu true) (degrees true) s room
-  change R.ops≤stage s ∧ R.value.rows.length≤s at red
-  change B.ops≤stage s ∧ B.value.rows.length≤s at blue
-  change R.ops+B.ops+6*(R.value.rows++B.value.rows).length+1≤_
-  rw [List.length_append]
-  omega
-
-private theorem candidateRate (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) (d : Bool→Fin G.nE→ℕ)
-    (fit : ∀e,d false e+d true e≤2*c e) (eu : ∀b,InnerEuler G (d b)) (normal : UnitFour G c)
-    (s : ℕ) (room : CanonicalBankSolve.slots G≤s) : (candidate hn hm c d fit eu).ops≤256*s*RoundedLeafWork.rate s := by
-  apply (candidateCost hn hm c d fit eu normal s room).trans
-  have pos : 0<s := by unfold CanonicalBankSolve.slots at room;omega
-  have square : s^2 ≤ RoundedLeafWork.rate s :=
-    (Nat.le_mul_of_pos_left _ (by decide : 0 < 256)).trans (RoundedLeafWork.square_le_rate s)
-  let rate := RoundedLeafWork.rate s
-  have s2 : s≤s^2 := by simpa [pow_two] using Nat.le_mul_of_pos_right s pos
-  have budget : s≤rate := s2.trans square
-  have big : rate≤s*rate := Nat.le_mul_of_pos_left _ pos
-  have high := Nat.mul_le_mul_left s square
-  change s*s^2≤s*rate at high
-  change 2*((3+3*s)*rate+s*(72*s^2+2)+32*s^2)+12*s+1≤256*s*rate
-  nlinarith
-
-
-/-- Includes preparing the cut table, both rounded banks, checking the
-cached objective and extracting the returned path stock. -/
-theorem closedCanonical_work {c : Fin G.nE → ℕ} (hn : 2≤n) (hm : 2≤m)
-    (classify : AlgorithmCorrect.Classified n m) (base : ℕ) (data : LiveCore.FrozenInput G c base)
-    (nd reach empty mid miss) (s : ℕ) (room : CanonicalBankSolve.slots G ≤ s) :
-    (closedCanonical hn hm classify base data nd reach empty mid miss).ops ≤
-      320*s*RoundedLeafWork.rate s := by
-  let input := CanonicalCuts.ColorTable.prepare G
-  have square : s^2 ≤ RoundedLeafWork.rate s :=
-    (Nat.le_mul_of_pos_left _ (by decide : 0 < 256)).trans (RoundedLeafWork.square_le_rate s)
-  have width : G.nV+n+m+G.nE+1≤s := by unfold CanonicalBankSolve.slots at room;omega
-  have pos : 0<s := by omega
-  have one : s≤s^2 := by simpa [pow_two] using Nat.le_mul_of_pos_right s pos
-  have setup : input.ops≤50*s^2 := by
-    apply (CanonicalCuts.ColorTable.prepare_bound G).trans
-    have v : G.nV≤s := by omega
-    have e : G.nE≤s := by omega
-    have t : n+m≤s := by omega
-    have slots := Nat.mul_le_mul v e
-    have terminals := Nat.mul_le_mul v t
-    nlinarith
-  have full := square.trans (Nat.le_mul_of_pos_left _ pos)
-  unfold closedCanonical
-  dsimp only
-  apply (Nat.add_le_add_right (Nat.add_le_add setup
-    (candidateRate (by omega) (by omega) c _ _ _ data.normal s room)) 2).trans
-  rw [Nat.mul_assoc,Nat.mul_assoc]
-  omega
-
-end Karzanov.DoubleClique.Island.RoundedCanonicalLeaf
 
 namespace Karzanov.DoubleClique.Island.RoundedRichBridge
 

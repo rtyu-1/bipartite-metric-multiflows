@@ -3,7 +3,7 @@ import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedLeafRates
 import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedTerminalWork
 
 /-! Pay an empty-cut component at its own score after the active-terminal
-projection. Its terminal cases use the two rounded measured readers. -/
+projection. The terminal case uses the rounded midpoint reader. -/
 namespace Karzanov.DoubleClique.Island.RoundedMixed
 open AlgorithmArithmeticSparse BridgeTreeCredit BridgeMassOrder LiveCore PersistentForkLoop
 open CompressedEmpty (leafScope)
@@ -54,7 +54,7 @@ private theorem localRows_work (centers : MixedSharp.Classification) (hn : 3≤n
     apply terminal
     have cap := RoundedMidpointLeaf.solveHit_work (by omega : 0<n) (by omega : 0<m) c data.normal.1
       (by intro v hv; rw [data.normal.2 v hv]; decide) price data.attained nd select.value hit
-      (fun v hv => (data.normal.2 v hv).le) s widths.2.1
+      (fun v hv => (data.normal.2 v hv).le) s widths.1
     change select.ops+_≤_
     nlinarith only [probes,cap,Nat.zero_le scan.ops,Nat.zero_le (s*RoundedLeafWork.rate s)]
   · rename_i nohit
@@ -74,11 +74,8 @@ private theorem localRows_work (centers : MixedSharp.Classification) (hn : 3≤n
         (Nat.mul_le_mul_right _ smaller))
       exact (Nat.add_le_add (probes.trans feeBound) work).trans_eq (Nat.add_comm ..)
     · rename_i found
-      apply terminal
-      have cap := RoundedCanonicalLeaf.positive_work (by omega : 2≤n) (by omega : 2≤m) (centers hn hm)
-        price data nd reach empty mid (scan.miss found) s widths.1
-      change select.ops+scan.ops+_≤_
-      nlinarith only [probes,cap]
+      exact (no_local_center (@centers) hn hm price data nd reach empty
+        (Bool.eq_false_iff.mpr nohit) found).elim
 
 /-- The projected component's recursive score is independent of the parent's
 inactive names. Projection and route restoration use the parent size. -/

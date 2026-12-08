@@ -202,19 +202,13 @@ private abbrev frozenVertices {F : Frozen.Instance n m} {U : CutParity.Component
     {fallback : Terminal n m} (P : Frozen.PhysicalBlock F U fallback) :=
   (ActiveTerminals.prepare (Frozen.CompactEdges.graph P.graph P.caps) 1 1).value
 
-/-- The square solvers at a connected leaf pool terminals, copy a capacity
-budget, or read a physical block. These constructors retain the graph on
+/-- The square solvers at a connected leaf pool terminals or read a physical block. These constructors retain the graph on
 which the square solver actually works. -/
 inductive SquareInput {J : Network n m} {z : Fin J.nE→ℕ} {base : ℕ}
     (data : LiveCore.FrozenInput J z base) : {r : ℕ} → Network 2 r → Prop where
   | localMidpoint (tag : Terminal (ActiveTerminals.prepare J 3 3).value.red
       (ActiveTerminals.prepare J 3 3).value.blue → Terminal 2 2) :
       SquareInput data (Pooling.network (shoreGraph J) tag)
-  | canonical (d : Bool → Fin J.nE → ℕ) (fit : ∀e,d false e+d true e≤2*z e) (side : Bool)
-      {r : ℕ} (tag : Terminal (ActiveTerminals.prepare J 3 3).value.red
-      (ActiveTerminals.prepare J 3 3).value.blue → Terminal 2 r)
-      (labels : 2+r≤(shoreGraph J).nV+4) :
-      SquareInput data (UnitCopyRead.graph (Pooling.network (shoreGraph J) tag) (d side))
   | frozenCenter {U fallback} (P : Frozen.PhysicalBlock (frozenInstance data) U fallback)
       {r : ℕ} (tag : Terminal (frozenVertices P).red (frozenVertices P).blue → Terminal 2 r)
       (labels : 2+r≤(frozenVertices P).size+2) :
@@ -258,11 +252,6 @@ private theorem square_space {N : ℕ} {J : Network n m} {z : Fin J.nE→ℕ} {b
   | localMidpoint tag =>
     rw [pool_room]
     unfold beforeSquare; omega
-  | canonical d fit side tag labels =>
-    have actual : physical (shoreGraph J)≤3*(60*N)+6 := by
-      change 1+J.nV+J.nE≤60*N at room
-      omega
-    exact canonical_square_input actual tag labels z d data.normal.1 fit side
   | frozenCenter P tag labels =>
     exact frozen_square_input hr hb P room 2 _ tag labels
   | frozenBlueCenter P tag labels =>

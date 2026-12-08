@@ -182,5 +182,38 @@ theorem exists_value_preserving_split {n m : ℕ} {G : Network n m}
   let B := P.toResidual dual conn loops ((BridgeSearch.miss_iff G).mpr bridgeless) ov
   exact PositiveCenterResidual.sectionSeven_no_rejected_forks B hn hm dual v ov
 
+/-- Every positive residual has an ordinary vertex. If every endpoint were
+a terminal, no-directness would zero all capacities, contradicting the
+strict degree inequality of any red terminal. -/
+private theorem hasOrdinary (hn : 0<n) (B : PositiveCenterResidual n m) :
+    ∃ v, CutParity.Ordinary B.G v := by
+  classical
+  by_contra absent
+  have endpoint (v : Fin B.G.nV) : ∃ t, v=B.G.terminal t := by
+    by_contra! no
+    exact absent ⟨v,no⟩
+  have zero (e : Fin B.G.nE) : B.c e=0 := by
+    obtain ⟨s,hs⟩ := endpoint (B.G.edge e).1
+    obtain ⟨t,ht⟩ := endpoint (B.G.edge e).2
+    exact B.noDirect e s t (.inl (Prod.ext hs ht))
+  have deg (v : Fin B.G.nV) : degree B.G B.c v = 0 := by simp [degree,zero]
+  have strict := B.strictRed ⟨0,hn⟩
+  simp only [deg, Nat.mul_zero, Finset.sum_const_zero, Nat.lt_irrefl] at strict
+
+open private three_positive from Multiflow.Center.Configuration.DoubleCliqueCenterObstruction
+
+/-- Strict terminal balance forces three labels in each nonempty part of a
+positive residual. Section 7 therefore also applies when a caller only knows
+that the input terminal parts are nonempty. -/
+theorem PositiveCenterResidual.impossible_of_nonempty_parts (B : PositiveCenterResidual n m)
+    (hn : 0 < n) (hm : 0 < m) : False := by
+  classical
+  have arity {r : ℕ} (hr : 0 < r) (a : Fin r → ℕ) (strict : ∀ i, 2 * a i < ∑ j, a j) :
+      3 ≤ r := by
+    simpa using (three_positive hr a strict).trans (Finset.card_le_univ _)
+  obtain ⟨v,ov⟩ := hasOrdinary hn B
+  exact B.sectionSeven_no_rejected_forks (arity hn _ B.strictRed) (arity hm _ B.strictBlue)
+    (fun H => pinned_minmax H hn hm) v ov
+
 end
 end Karzanov.DoubleClique.Island

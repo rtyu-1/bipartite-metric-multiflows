@@ -296,15 +296,6 @@ theorem square_charge (Q : Network 2 r) (c : Fin Q.nE→ℕ) (unit : ∀e,c e≤
     dsimp only
     omega
 
-open private snapshot snapshot_eq from Multiflow.Optimization.Pricing.DoubleCliqueIndexedSquare
-
-/-- A canonical bank prices the graph after copying its edge table into a
-vector. The copy preserves the graph, so the same input witness applies. -/
-theorem snapshot_input {n m : ℕ} {J : Network n m} {z : Fin J.nE→ℕ} {cached : ℕ}
-    {data : LiveCore.FrozenInput J z cached} {s : ℕ} {H : Network 2 s}
-    (source : SquareInput data H) : SquareInput data (snapshot H) :=
-  (snapshot_eq H).symm ▸ source
-
 /-- Apply one width to all Newton coordinates, seed construction and scalar
 readout operations in every query recorded during this square run. -/
 def CallWidths (Q : Network 2 r) (d : Fin Q.nE→ℕ) (eu : InnerEuler Q d) (base W : ℕ) : Prop :=

@@ -1,8 +1,7 @@
 import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedLeafWork
 import Multiflow.Complexity.Arithmetic.DoubleCliqueCompressedEmptyRates
 
-/-! Work of both possible terminal outcomes after a connected empty-cut
-scan, including the scan of every returned row for positive multiplicity. -/
+/-! Work of the midpoint leaf, including the scan of every returned row for positive multiplicity. -/
 namespace Karzanov.DoubleClique.Island.RoundedMidpointLeaf
 open AlgorithmArithmeticSparse GeneratorAssembly ForkGridPhase NoSleeves MidpointLeafWork CornerReadWork
 open private RoundedMidpointLeaf.atTable RoundedMidpointLeaf.scalar from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedMidpointLeaf
@@ -60,40 +59,3 @@ theorem solveHit_work (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) (u : ∀e,c e�
   nlinarith only [run,decBound,nrows,squares,setup,big,whole,linear]
 
 end Karzanov.DoubleClique.Island.RoundedMidpointLeaf
-
-namespace Karzanov.DoubleClique.Island.RoundedCanonicalLeaf
-open GeneratorAssembly LiveCore NoSleeves
-open private candidate from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedCanonicalLeaf
-variable {n m : ℕ} {G : Network n m}
-
-private theorem accepted_rows {c : Fin G.nE→ℕ} {d : Bool→Fin G.nE→ℕ} (a : CanonicalBankSolve.Candidate G c d)
-    (price : ℕ) (upper : ∀J,Feasible G c J → 2*value J≤price) (ok : (a.accept price upper).isSome) :
-    ((a.accept price upper).get ok).val=a.rows := by
-  by_cases fit : a.reward=price
-  · simp [CanonicalBankSolve.Candidate.accept,fit]
-  · simp [CanonicalBankSolve.Candidate.accept,fit] at ok
-
-private theorem candidate_rows (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) (d : Bool→Fin G.nE→ℕ)
-    (fit : ∀e,d false e+d true e≤2*c e) (eu : ∀b,InnerEuler G (d b)) :
-    let r := candidate hn hm c d fit eu
-    r.value.rows.length≤r.ops := by
-  unfold candidate
-  dsimp only
-  omega
-
-theorem positive_work {c : Fin G.nE → ℕ} (hn : 2≤n) (hm : 2≤m)
-    (classify : AlgorithmCorrect.Classified n m) (base : ℕ) (data : FrozenInput G c base)
-    (nd reach empty mid miss) (s : ℕ) (room : CanonicalBankSolve.slots G ≤ s) :
-    (CompressedEmpty.positiveRows (closedCanonical hn hm classify base data nd reach empty mid miss)).ops ≤
-      640*s*RoundedLeafWork.rate s := by
-  let r := closedCanonical hn hm classify base data nd reach empty mid miss
-  have run := closedCanonical_work hn hm classify base data nd reach empty mid miss s room
-  have rows : r.value.val.length≤r.ops := by
-    dsimp only [r, closedCanonical]
-    rw [accepted_rows]
-    exact (candidate_rows ..).trans (by omega)
-  change r.ops+r.value.val.length≤_
-  change r.ops≤_ at run
-  nlinarith only [run,rows]
-
-end Karzanov.DoubleClique.Island.RoundedCanonicalLeaf
