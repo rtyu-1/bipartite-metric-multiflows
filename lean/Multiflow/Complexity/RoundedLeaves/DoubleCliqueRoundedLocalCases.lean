@@ -25,14 +25,11 @@ theorem local_midpoint (hit : (select hn hm price (G:=G) (c:=c)).value.hit=true)
   dsimp only [localRowsWithCalls,select] at *
   rw [dif_pos hit]
 
-theorem local_bridge_fee (no : (select hn hm price (G:=G) (c:=c)).value.hit=false)
-    (cut : BridgeBatchSearch.Cut G) (hit : (BridgeBatchSearch.run G).hit=some cut) (fee : AnySquareFee) :
+theorem local_fee_of_midpoint_miss (no : (select hn hm price (G:=G) (c:=c)).value.hit=false)
+    (fee : AnySquareFee) :
     localRowsWithCalls (@centers) hn hm price d nd reach empty next (@fee)=
       localRowsWithCalls (@centers) hn hm price d nd reach empty next := by
   dsimp only [localRowsWithCalls,select] at *
   rw [dif_neg (Bool.eq_false_iff.mp no),dif_neg (Bool.eq_false_iff.mp no)]
-  split
-  · rfl
-  · rename_i bad; simp [hit] at bad
 
 end Karzanov.DoubleClique.Island.RoundedMixed

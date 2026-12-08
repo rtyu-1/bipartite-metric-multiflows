@@ -115,18 +115,11 @@ private theorem empty_receipt_tracks (nextFrame : FrameContinuation root N f) (e
         simp only [localBill,if_pos (show (midpoint x).value.hit=true from hit)]]
       rw [square_prices]
       exact quiet_tracks _ _ _ _ formatted.1 formatted.2
-    · have nope := Bool.eq_false_iff.mpr hit
-      let scan := BridgeBatchSearch.run T.graph
-      cases found : scan.hit with
-      | none =>
-        exact (no_local_center (@centers) lo.1 lo.2 x.leaf.price d (T.noDirect x.noDirect)
-          reach rfl nope found).elim
-      | some cut =>
-        have billEq : localBill x (@fee)=0 := if_neg hit
-        rw [billEq]
-        dsimp only [solve]
-        rw [local_bridge_fee _ _ _ _ _ _ _ _ _ nope cut found]
-        exact ⟨rfl,(Nat.add_zero _).symm,rfl⟩
+    · have billEq : localBill x (@fee)=0 := if_neg hit
+      rw [billEq]
+      dsimp only [solve]
+      rw [local_fee_of_midpoint_miss _ _ _ _ _ _ _ _ _ (Bool.eq_false_iff.mpr hit)]
+      exact ⟨rfl,(Nat.add_zero _).symm,rfl⟩
   exact recover_tracks _ _ _ inner _ _ _
 
 noncomputable def emptyObserver (next : FrameContinuation root N f) (empty : x.data.cut=[]) (fee : ReadFee) :=
@@ -185,6 +178,7 @@ theorem empty_fee (empty : x.data.cut=[]) (fee : ReadFee) :
           ((componentCalls (@centers) p x empty).map (bridgeMark x cut (@fee))).sum := by
         rw [bridge_sum]
         simp only [pricesAt,dif_pos empty,if_neg hit,branch]
+        rfl
       rw [fees,←calls]
       simpa only [cost,selected,Nat.add_zero] using observed.2
     · rename_i branch

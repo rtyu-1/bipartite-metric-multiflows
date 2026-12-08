@@ -85,7 +85,7 @@ run_cmd do
       ``RoundedRankedWarm.run,``RoundedMixed.frameLeaves,``RoundedMixed.solve] do
     inspect env root [``RoundedScalar.report]
 
-/-- The bridge-miss proof is erased from compiler IR. Check its use in the
+/- The bridge-miss proof is erased from compiler IR. Check its use in the
 kernel declarations, alongside the midpoint and bridge branches. -/
 run_cmd do
   let env ← getEnv
