@@ -1,0 +1,64 @@
+name = "karzanov"
+version = "0.1.0"
+srcDir = "lean"
+defaultTargets = ["Multiflow", "Karzanov", "PaperClaims", "PaperChecks"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "Multiflow"
+globs = ["Multiflow.*"]
+
+[[lean_lib]]
+name = "Karzanov"
+
+[[lean_lib]]
+name = "PaperClaims"
+roots = [
+  "AlgorithmFinal",
+  "AlgorithmMixedSharp",
+  "CenterClassification",
+  "DoubleStarPhysical",
+  "DoubleTriangleScoreWidths",
+  "FixedTriangleDecision",
+  "PaperClaims",
+  "RoundedBitBounds",
+  "RoundedBitSolver",
+  "RoundedBitWork",
+  "RoundedCertifiedOutput",
+  "RoundedExecution",
+  "RoundedFixedTriangle",
+  "RoundedFixedTriangleExecution",
+  "RoundedFixedTriangleRational",
+  "RoundedFixedTriangleWidths",
+  "RoundedPaperAlgorithm",
+  "RoundedRootVisits",
+  "RoundedSharpBounds",
+  "RoundedSharpLarge",
+  "RoundedSharpSpectrum",
+  "RoundedSharpWork",
+  "RoundedWholePricing",
+]
+moreLeanArgs = ["-j1", "-s", "131072"]
+
+[[lean_lib]]
+name = "PaperChecks"
+roots = [
+  "CheckAlgorithmMixedSharp",
+  "CheckCompactLemmas",
+  "CheckDoubleCliqueBridgeRichCompact",
+  "CheckDoubleCliqueExecutableSpectrum",
+  "CheckDoubleCliquePreparedUnitPiece",
+  "CheckDoubleCliqueUnweightedTransfer",
+  "CheckDoubleStar",
+  "RoundedBitAudit",
+  "RoundedBitCoverage",
+  "RoundedFallbackCoverage",
+  "RoundedFixedTriangleAudit",
+  "RoundedLeafCoverage",
+  "RoundedSharpCoverage",
+]
+moreLeanArgs = ["-j1", "-s", "131072"]

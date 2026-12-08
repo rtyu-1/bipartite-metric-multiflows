@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use the Lean formalization, please cite the accompanying manuscript."
+type: software
+license: MIT
+title: "Half-Integral Multiflows for Complete Bipartite Metrics (Lean 4 formalization)"
+authors:
+  - family-names: Li
+    given-names: Zongpeng
+  - family-names: Liu
+    given-names: Sirui
+repository-code: "https://github.com/rtyu-1/bipartite-metric-multiflows"
+preferred-citation:
+  type: report
+  title: "Half-Integral Multiflows for Complete Bipartite Metrics"
+  authors:
+    - family-names: Li
+      given-names: Zongpeng
+    - family-names: Liu
+      given-names: Sirui
+  year: 2026
+  url: "https://github.com/rtyu-1/bipartite-metric-multiflows/blob/main/paper/pdf/karzanov-en.pdf"
