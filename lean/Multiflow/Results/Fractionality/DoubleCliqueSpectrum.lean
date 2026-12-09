@@ -5,7 +5,7 @@ import Multiflow.Results.Fractionality.DoubleCliqueSharpness
 /-! Least *positive* universal path-weight denominators. The hypotheses of
 the assembly theorem below are explicit so that its status can be read off
 from its Lean type. -/
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 
 def denominators (n m : ℕ) : ℕ × ℕ :=
   if n + m ≤ 3 then (1, 1) else if min n m ≤ 2 then (1, 2) else (2, 4)
@@ -86,4 +86,4 @@ theorem spectrum_of_upper_and_small_witnesses
     omega
   · exact large_exact_of_half (by omega) (by omega) (large n m (by omega) (by omega))
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

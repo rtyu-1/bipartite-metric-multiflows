@@ -5,7 +5,7 @@ import Multiflow.Model.Duality.DoubleCliquePinnedMinMax
 /-! Interface between an exact rational LP backend and the value queries in
 the recursive constructor. The LP certificate may have any positive primal
 denominator; checking its objective makes no use of a target-grid theorem. -/
-namespace Karzanov.DoubleClique.Island.EdgePriceQuery
+namespace Multiflow.DoubleClique.Island.EdgePriceQuery
 
 open GeneratorAssembly OutputCheck
 
@@ -53,4 +53,4 @@ theorem exactValue_of_checked (G : Network n m) (hn : 0 < n) (hm : 0 < m)
   exactValue_of_optimal _ (pinned_minmax G hn hm)
     (fun c F hF => (answer c).value_eq c (ok c) F hF)
 
-end Karzanov.DoubleClique.Island.EdgePriceQuery
+end Multiflow.DoubleClique.Island.EdgePriceQuery

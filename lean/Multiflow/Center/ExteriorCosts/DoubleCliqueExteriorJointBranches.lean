@@ -1,6 +1,6 @@
 import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorJointBounds
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice.JointCheck
+namespace Multiflow.DoubleClique.Island.ExteriorPrice.JointCheck
 open SitePrice
 variable {n m : ℕ}
 
@@ -58,4 +58,4 @@ theorem incompatible_branches (s c : Terminal n m) (p q r : Site n m) (sep : dis
   · exact repeat_case s c _ _ sep fits cross
   · exact root_case s c _ _ sep fits cross
 
-end Karzanov.DoubleClique.Island.ExteriorPrice.JointCheck
+end Multiflow.DoubleClique.Island.ExteriorPrice.JointCheck

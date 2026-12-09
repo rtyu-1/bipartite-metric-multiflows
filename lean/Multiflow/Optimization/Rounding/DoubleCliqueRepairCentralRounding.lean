@@ -5,7 +5,7 @@ import Mathlib.Data.Nat.Size
 neighbourhood. An affine correction may spend part of that margin on
 coordinate errors in both the primal and dual vectors. -/
 
-namespace Karzanov.AlgorithmArithmetic.InitialCentral.RepairRounding
+namespace Multiflow.AlgorithmArithmetic.InitialCentral.RepairRounding
 
 open Finset Matrix AlgorithmArithmeticCG
 open AlgorithmArithmetic.InitialBox.Projection (Columns independent)
@@ -279,4 +279,4 @@ theorem gridBits_spec (m : ℕ) (ratio : ℚ) (t : ℕ) (within : t ≤ steps m 
     rw [cancel]
     nlinarith only [cub,dm,sq_nonneg (m:ℚ),mul_nonneg dm (sq_nonneg (m:ℚ))]
 
-end Karzanov.AlgorithmArithmetic.InitialCentral.RepairRounding
+end Multiflow.AlgorithmArithmetic.InitialCentral.RepairRounding

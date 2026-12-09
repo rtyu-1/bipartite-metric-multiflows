@@ -3,7 +3,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueMixedTreeCredit
 /-! Combine the actual connected calls. Every positive component except
 possibly one has at most half the parent's score. Its smaller query price
 pays the fixed cost of visiting it at the parent's dimension. -/
-namespace Karzanov.DoubleClique.Island.MixedComponentBudget
+namespace Multiflow.DoubleClique.Island.MixedComponentBudget
 open BridgeTreeCredit
 variable {α : Type}
 
@@ -127,4 +127,4 @@ theorem gather (size work : α→ℕ) (frozen : α→Bool) (xs : List α) (b K A
   have extra := Nat.mul_le_mul_right (2*A*p) count
   exact bound.trans (Nat.add_le_add_left (by simpa only [Nat.one_mul] using extra) _)
 
-end Karzanov.DoubleClique.Island.MixedComponentBudget
+end Multiflow.DoubleClique.Island.MixedComponentBudget

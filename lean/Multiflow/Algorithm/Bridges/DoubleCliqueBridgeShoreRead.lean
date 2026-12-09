@@ -3,7 +3,7 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueCornerCopyRead
 
 /-! Extract the two half-unit arms and the unchanged routes from the typed
 path-count output of a solved, singly tagged bridge shore. -/
-namespace Karzanov.DoubleClique.Island.BridgeShoreRead
+namespace Multiflow.DoubleClique.Island.BridgeShoreRead
 
 open Sewing CornerPackets BridgeSew BridgeRepair GeneratorAssembly RawPaths
 open private hit_sum indicator_hit from Multiflow.Algorithm.PathRecovery.DoubleCliqueCornerPackets
@@ -201,4 +201,4 @@ def readChild (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ)
     exact fromCounts e (fun _ => ⟨0,hn⟩) (fun _ => b) g true c nd side ow even center free
       (pinned_minmax _ hn hm) ans
 
-end Karzanov.DoubleClique.Island.BridgeShoreRead
+end Multiflow.DoubleClique.Island.BridgeShoreRead

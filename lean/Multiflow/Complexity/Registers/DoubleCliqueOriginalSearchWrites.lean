@@ -9,7 +9,7 @@ record the two-phase price computation, scale reconstruction, the objective pass
 direction solve, construction of the row multipliers, accumulation of the signed
 arc table and quantization of every cell. Repeated queries
 are recorded with their multiplicities, including the terminating query. -/
-namespace Karzanov.DoubleClique.OriginalSearchWrites
+namespace Multiflow.DoubleClique.OriginalSearchWrites
 
 open AlgorithmArithmeticSparse OptimizedPricing SparseNewton Barrier RowDual RecursiveRoundedPriceBits
 open ProjectionQueryBits
@@ -167,4 +167,4 @@ theorem original :
   rw [Nat.add_mul, Nat.two_mul]
   omega
 
-end Karzanov.DoubleClique.OriginalSearchWrites
+end Multiflow.DoubleClique.OriginalSearchWrites

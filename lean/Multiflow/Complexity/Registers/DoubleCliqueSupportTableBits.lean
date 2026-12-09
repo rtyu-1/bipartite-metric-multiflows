@@ -5,13 +5,13 @@ import Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
 successive suffixes of the input rows. Each of its rows is the unique solution
 of the original homogeneous equations with prescribed surviving coordinates.
 This gives a bit bound without multiplying the previous pivot heights. -/
-namespace Karzanov.DoubleClique.SupportTableBits
+namespace Multiflow.DoubleClique.SupportTableBits
 
 open Matrix
-open Karzanov.AlgorithmArithmeticCG (Fits)
-open Karzanov.AlgorithmArithmetic.InitialBox.Physical.SupportElimination
-open private Karzanov.AlgorithmArithmeticCG.TraceBits.sumFits from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
-open private Karzanov.AlgorithmArithmeticCG.Fits.of_rep from Multiflow.Complexity.Pricing.DoubleCliqueLinearBitSize
+open Multiflow.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmetic.InitialBox.Physical.SupportElimination
+open private Multiflow.AlgorithmArithmeticCG.TraceBits.sumFits from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
+open private Multiflow.AlgorithmArithmeticCG.Fits.of_rep from Multiflow.Complexity.Pricing.DoubleCliqueLinearBitSize
 variable {n : ℕ}
 
 private abbrev Zrow (n : ℕ) := Fin n → ℤ
@@ -117,7 +117,7 @@ theorem table_fits (rs : List (Zrow n)) (small : ∀ z ∈ rs, ∀ j, |z j|≤1)
   change a.value[j] = T i j at cell
   change (D:ℚ)*a.value[j] = (v:ℚ) at hv
   rw [cell] at hv
-  apply Karzanov.AlgorithmArithmeticCG.Fits.of_rep (n:=v) (d:=D) nz _ sz dh
+  apply Multiflow.AlgorithmArithmeticCG.Fits.of_rep (n:=v) (d:=D) nz _ sz dh
   apply (eq_div_iff (by exact_mod_cast nz : (D:ℚ)≠0)).mpr
   exact (mul_comm ..).trans hv
 
@@ -150,7 +150,7 @@ private theorem step_trace {a : Zrow n} {T : Table n} (m : ℕ)
   have term (i j) : Fits A (T i j * (a j : ℚ)) := by simpa only [Nat.add_zero] using Fits.product (ht i j) (coeff j)
   have le : (A+1)*n ≤ D := Nat.mul_le_mul (by omega) (by omega)
   have dotB (i) : Fits D ((T.mulVec (Qrow a)) i) :=
-    (Karzanov.AlgorithmArithmeticCG.TraceBits.sumFits _ _ (term i)).widen le
+    (Multiflow.AlgorithmArithmeticCG.TraceBits.sumFits _ _ (term i)).widen le
   have one : Fits 0 (1:ℚ) := by norm_num [Fits]
   refine ⟨fun i j => (term i j).widen (by dsimp only [B,stepBits,D,A]; omega), ?_,
     fun i => (dotB i).widen (by dsimp only [B,stepBits,D,A]; omega), ?_⟩
@@ -203,4 +203,4 @@ theorem selected_table_trace {E k : ℕ} (C : KernelSnap.ZMatrix E n)
       exact small _ 
     · simp
 
-end Karzanov.DoubleClique.SupportTableBits
+end Multiflow.DoubleClique.SupportTableBits

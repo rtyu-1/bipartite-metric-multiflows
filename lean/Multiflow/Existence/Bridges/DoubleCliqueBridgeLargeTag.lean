@@ -4,7 +4,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgePacketTransfer
 /-! Before calling the larger shore, the bilateral schedule has selected a
 single terminal. Its two possible continuations depend on the endpoints
 returned by that call. They also accept packets on an edited physical graph. -/
-namespace Karzanov.DoubleClique.Island.BridgeLargeTag
+namespace Multiflow.DoubleClique.Island.BridgeLargeTag
 open AlgorithmArithmeticSparse BridgeRouting BridgeSew BridgePacketRead BridgeSparseProbe
 open BridgeCountSchedule (Outcome)
 open private sameColor far_symm from Multiflow.Algorithm.Bridges.DoubleCliqueBridgeSchedule
@@ -177,4 +177,4 @@ def Plan.transfer {H : Network n m} {a b c : Fin H.nE→ℕ} {u v : Fin H.nV}
       · exact BridgePacketTransfer.close (f.move L) (by rwa [f.roots])
       · exact BridgePacketTransfer.close R same
 
-end Karzanov.DoubleClique.Island.BridgeLargeTag
+end Multiflow.DoubleClique.Island.BridgeLargeTag

@@ -5,7 +5,7 @@ import Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorAssembly
 to the parallel-edge table. Every projected step reads its original edge
 ID from this table. The optimality proof reuses the stock lifting theorem
 for the unit expansion by proving that both numberings label the same copies. -/
-namespace Karzanov.DoubleClique.UnitCopyRead
+namespace Multiflow.DoubleClique.UnitCopyRead
 
 open GeneratorAssembly
 open UnitExpansion (mapSteps)
@@ -200,4 +200,4 @@ theorem merge_opt {k : ℕ} (rows : Counts (graph G c))
   rw [← score G s.symm inv L]
   exact opt.2 _ (feasible G _ inv _ hL)
 
-end Karzanov.DoubleClique.UnitCopyRead
+end Multiflow.DoubleClique.UnitCopyRead

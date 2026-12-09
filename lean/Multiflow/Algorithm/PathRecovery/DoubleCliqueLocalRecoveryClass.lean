@@ -6,7 +6,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueLocalRestrictionObstruction
 route on a normalized obstruction. A seam is a connection between two
 outward ends of bank segments; a neutral join and a private mixed-color
 route are already visible within one segment. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery
+namespace Multiflow.DoubleClique.CutParity.Recovery
 
 open Island Island.PortGeometry
 variable {n m k : ℕ} {G : Network n m} {c : Fin G.nE → ℕ}
@@ -234,4 +234,4 @@ theorem classify_pooled_route {base} (dual : PinnedDuality G)
         (core arm.outside) (of_decide_eq_true ownerBank)
     exact .cross a d pure cross (ident P.first first) (ident P.last last)
 
-end Karzanov.DoubleClique.CutParity.Recovery
+end Multiflow.DoubleClique.CutParity.Recovery

@@ -5,7 +5,7 @@ import Multiflow.Existence.Bridges.DoubleCliqueBranchParityBridgeless
 /-! Find a bridge of the ordinary graph after direct terminal edges, zero
 capacities and loops have been removed. The returned cut can be used with
 the unique-center branch on the original physical graph. -/
-namespace Karzanov.DoubleClique.Island.BridgeSearch
+namespace Multiflow.DoubleClique.Island.BridgeSearch
 open CutSearch
 variable {n m : ℕ}
 
@@ -61,4 +61,4 @@ theorem scan_hit_empty {G : Network n m} (c : Fin G.nE → ℕ)
   exact empty_bridge_of_unique c even nd single dual e unit ord (side G e)
     (crosses G e ord (List.find?_some hit)) (closed G e)
 
-end Karzanov.DoubleClique.Island.BridgeSearch
+end Multiflow.DoubleClique.Island.BridgeSearch

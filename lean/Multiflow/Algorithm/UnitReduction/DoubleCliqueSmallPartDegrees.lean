@@ -2,7 +2,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueSmallPartArrayFork
 
 /-! Parity and degree under the literal trail-array updates. A suppressed
 loop removes exactly two incidences at its common endpoint. -/
-namespace Karzanov.DoubleClique.Island.TwoSide.SmallPartDriver
+namespace Multiflow.DoubleClique.Island.TwoSide.SmallPartDriver
 open private mapIndex from Multiflow.Algorithm.UnitReduction.DoubleCliqueSmallPartArray
 variable {r : Nat} {G : Network 2 r}
 
@@ -181,4 +181,4 @@ theorem initial_parity (c : Fin G.nE → Nat) (unit : ∀ e, c e ≤ 1) (v : Fin
   change ((List.finRange G.nE).map cost).sum = ∑ e, cost e
   rw [← List.ofFn_eq_map,List.sum_ofFn]
 
-end Karzanov.DoubleClique.Island.TwoSide.SmallPartDriver
+end Multiflow.DoubleClique.Island.TwoSide.SmallPartDriver

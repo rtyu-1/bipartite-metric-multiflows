@@ -4,7 +4,7 @@ import Multiflow.Existence.Reassembly.DoubleCliquePortGeometryArm
 /-! At a naturally labelled fork with all four arm prices positive, each
 arm determines the opposite-bank endpoint of every positive route using
 it. This color is read directly from the adjacent site label. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 open CenterSplit
 open private positive_use from Multiflow.Existence.Reassembly.DoubleCliquePortGeometryArm
 open private use_iff from Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourLocked
@@ -111,4 +111,4 @@ theorem arm_colors (D : FourFork G c v) (one : ∀ e, c e = 1) (f : Pinned G) (s
   · rw [← label.2.2.2]
     exact label.2.1
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

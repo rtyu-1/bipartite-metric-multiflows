@@ -5,7 +5,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 /-! Isolating-shore accounting on the AAA/ABB incidence structure.
 AAA sites have three active incidences and ABB sites have one. The
 remaining incidences at an ABB site are the two edges of its cycle. -/
-namespace Karzanov.DoubleClique.CanonicalCuts
+namespace Multiflow.DoubleClique.CanonicalCuts
 open scoped Classical
 variable {A B E T : Type*} [Fintype A] [Fintype B] [Fintype E] [DecidableEq A] [DecidableEq B]
 
@@ -68,4 +68,4 @@ theorem shore_capacity [DecidableEq T] (color : T → Bool) (root : A ⊕ B → 
   simp_rw [paid,← Finset.mul_sum]
   omega
 
-end Karzanov.DoubleClique.CanonicalCuts
+end Multiflow.DoubleClique.CanonicalCuts

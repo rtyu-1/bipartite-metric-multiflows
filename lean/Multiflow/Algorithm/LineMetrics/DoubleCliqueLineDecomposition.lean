@@ -5,9 +5,9 @@ import Mathlib.Data.List.Nodup
 import Mathlib.Algebra.Order.Ring.Cast
 
 /-! Decompose an integral transshipment into proper terminal paths. -/
-namespace Karzanov.DoubleClique.LineFlow
-open Karzanov.ThreeTerminal
-open Karzanov.ThreeTerminal.Paths
+namespace Multiflow.DoubleClique.LineFlow
+open Multiflow.ThreeTerminal
+open Multiflow.ThreeTerminal.Paths
 open private dot realStock endpointSum from Multiflow.Algorithm.LineMetrics.DoubleCliqueLineFlow
 open private split_at_interior cut_walk from Multiflow.Existence.Reassembly.DoubleCliqueSewnRoutes
 open private Reach reach_prepend cut_sum div_sub div_unit unit delta edge_positive from Multiflow.Model.Networks.Paths
@@ -255,4 +255,4 @@ theorem integralDecomposition : IntegralDecomposition := by
   intro e
   simpa [c,Int.cast_natAbs] using cap e
 
-end Karzanov.DoubleClique.LineFlow
+end Multiflow.DoubleClique.LineFlow

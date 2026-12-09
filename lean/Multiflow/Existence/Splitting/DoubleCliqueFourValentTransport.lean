@@ -5,9 +5,9 @@ import Batteries.Tactic.OpenPrivate
 
 /-! Transfer path stocks through switches, including paths that meet extra true terminals.
 Each route packet has edge multiplicity at most one after erasing cycles before cutting. -/
-namespace Karzanov.DoubleClique.FourValent
+namespace Multiflow.DoubleClique.FourValent
 
-open Karzanov.DegreeFour (Reach)
+open Multiflow.DegreeFour (Reach)
 open Island
 open private total total_mono load_packetStock value_packetStock from Multiflow.Algorithm.FlowAssembly.DoubleCliqueTagStock
 
@@ -103,5 +103,5 @@ theorem Wiring.gridOpt (D : Wiring G H c d) {k : ℕ} (opt : GridOpt H d k) : Gr
   obtain ⟨J',hj,up,_⟩ := D.lift_stock F' hf
   exact up.trans ((hJ.2 J' hj).trans gain)
 
-end Karzanov.DoubleClique.FourValent
+end Multiflow.DoubleClique.FourValent
 

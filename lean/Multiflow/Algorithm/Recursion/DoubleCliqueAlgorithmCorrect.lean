@@ -6,7 +6,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueCapacityReduction
 center after all physical splits have failed. The induction
 is on ordinary edge mass, then vertex count. The checked LP answers serve
 both the value queries and the primal/dual capacity-reduction certificate. -/
-namespace Karzanov.DoubleClique.AlgorithmCorrect
+namespace Multiflow.DoubleClique.AlgorithmCorrect
 open Island NoSleeves EdgePriceQuery PositiveEdgeStep WeightedComponent GeneratorAssembly
 variable {n m : ℕ}
 
@@ -116,4 +116,4 @@ noncomputable def solveGeneral (hn : 2 ≤ n) (hm : 2 ≤ m) (lp : LP) (ok : Che
     (fractional (lp G (doubleCapacity (G:=G) c))) (fractional_ok lp ok _)
     (BoundedReduction.ofUnitGrid (by decide) (fromClassifiedCenter hn hm lp ok classify))
 
-end Karzanov.DoubleClique.AlgorithmCorrect
+end Multiflow.DoubleClique.AlgorithmCorrect

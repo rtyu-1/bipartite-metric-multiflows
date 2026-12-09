@@ -5,7 +5,7 @@ import Multiflow.Algorithm.TerminalCuts.DoubleCliqueSquareBound
 physical edge. Its positive tail is one full-lane shortcut. The callback
 checks the child graph numerically and returns distinct receipt values. -/
 namespace PreparedUnitCheck
-open Karzanov.DoubleClique Island GeneratorAssembly GeneratorChannels GeneratorCore CapacityRays RawPaths
+open Multiflow.DoubleClique Island GeneratorAssembly GeneratorChannels GeneratorCore CapacityRays RawPaths
 
 private abbrev G : Network 2 2 where
   nV := 4
@@ -32,7 +32,7 @@ private def half : Piece G price where
     intro z h _
     simp only [List.mem_cons,List.not_mem_nil,or_false,or_self] at h
     subst z
-    norm_num [Ray.Tight,pathLength,Fin.sum_univ_two,price,direct,Karzanov.DoubleClique.dist,Route.uses]
+    norm_num [Ray.Tight,pathLength,Fin.sum_univ_two,price,direct,Multiflow.DoubleClique.dist,Route.uses]
 
 private def rows : List Record := [⟨0,1,1,[0]⟩]
 

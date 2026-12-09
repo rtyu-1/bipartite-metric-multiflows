@@ -2,7 +2,7 @@ import Multiflow.Existence.Bridges.DoubleCliqueBridgeRichCompact
 
 /-! A rich shore has one live physical edge after two discarded slots.
 Both doubled unit copies must be returned on original edge 2. -/
-namespace Karzanov.DoubleClique.BridgeRichChecks
+namespace Multiflow.DoubleClique.BridgeRichChecks
 open Island
 open private twoPole from Multiflow.Existence.Bridges.DoubleCliqueBridgeRichCompact
 
@@ -24,4 +24,4 @@ private def empty := twoPole (by decide) G (fun _ => 0)
 #guard empty.value.val.isEmpty
 #guard empty.ops>0
 
-end Karzanov.DoubleClique.BridgeRichChecks
+end Multiflow.DoubleClique.BridgeRichChecks

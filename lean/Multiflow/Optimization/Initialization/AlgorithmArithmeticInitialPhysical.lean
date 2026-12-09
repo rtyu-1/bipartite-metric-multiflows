@@ -5,7 +5,7 @@ import Multiflow.Optimization.SupportReduction.AlgorithmArithmeticBasis
 /-! Specialization of the boxed feasibility reduction to the actual initial
 six-commodity equality system, with one unused-capacity slack for each physical
 edge. The anchor is an exact solution of the affine equations. -/
-namespace Karzanov.AlgorithmArithmetic.InitialBox.Physical
+namespace Multiflow.AlgorithmArithmetic.InitialBox.Physical
 open AlgorithmCertificate.LP AlgorithmArithmetic.Residue Finset
 variable (G : Instance)
 
@@ -70,4 +70,4 @@ theorem decode_relative (d : Vec (Width G)) (affine : solves G d) (K ε : ℚ) (
   refine ⟨fun r=>by rw [row_add,affine r,hw r,add_zero],hm,fun i=>?_⟩
   simpa only [add_sub_cancel_left] using close i
 
-end Karzanov.AlgorithmArithmetic.InitialBox.Physical
+end Multiflow.AlgorithmArithmetic.InitialBox.Physical

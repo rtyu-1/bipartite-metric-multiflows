@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenBatchRun
 /-! Open the unit graph's scalar once. The archive, the pending vertices,
 and the objective are threaded across all fork, tag and cleanup steps.
 Their total arithmetic cost uses the same short-cone rate. -/
-namespace Karzanov.DoubleClique.Island.WarmArchiveGrid
+namespace Multiflow.DoubleClique.Island.WarmArchiveGrid
 open GeneratorAssembly ForkPhaseWork OptimizedPricing ForkGridPhase
 open private F attained from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkGridPhase
 open private scalar_le from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkPhaseSchedule
@@ -180,4 +180,4 @@ theorem solveCleanObserved_total (hn : 2≤n) (hm : 2≤m) (hk : 0<k)
   have a := f.2.2 positive
   nlinarith only [w.1,w.2.1,w.2.2,f.1,a]
 
-end Karzanov.DoubleClique.Island.WarmArchiveGrid
+end Multiflow.DoubleClique.Island.WarmArchiveGrid

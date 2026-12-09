@@ -9,7 +9,7 @@ import Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorRootBits
 solver. All assertions refer to the same input and concrete backend, including
 the distinction between an immediately successful grid test and a reassembly.
 The separate audit checks the compiled call graph. -/
-namespace Karzanov.DoubleClique.RoundedBitBounds
+namespace Multiflow.DoubleClique.RoundedBitBounds
 open OptimizedPricing GeneratorAssembly CompactTightSystem Island
 
 variable {n m : ℕ} {G : Network n m}
@@ -130,4 +130,4 @@ run_cmd do
     unless ax.all (#[``propext, ``Classical.choice, ``Quot.sound].contains) do
       throwError "Unexpected axioms in {name}: {ax}"
 
-end Karzanov.DoubleClique.RoundedBitBounds
+end Multiflow.DoubleClique.RoundedBitBounds

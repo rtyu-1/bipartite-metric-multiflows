@@ -2,7 +2,7 @@ import Multiflow.Results.Unweighted.DoubleCliqueColorPartition
 
 /-! Integral per-color budgets on the doubled physical graph may split
 an edge between the colors. Each budget must be inner Eulerian. -/
-namespace Karzanov.DoubleClique.Pooling
+namespace Multiflow.DoubleClique.Pooling
 open Island
 open scoped Classical
 open private redTag blueTag red_metric blue_metric split_value from Multiflow.Results.Unweighted.DoubleCliqueColorPartition
@@ -80,4 +80,4 @@ theorem half_of_doubled_budgets (red : EulerBound 2 m 1) (blue : EulerBound 2 n 
   have bound := add_le_add rs ts
   simpa only [S,value_scale,← mul_add,split_value,(ceiling_iff_saturated valid).mpr sat] using bound
 
-end Karzanov.DoubleClique.Pooling
+end Multiflow.DoubleClique.Pooling

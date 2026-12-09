@@ -3,9 +3,9 @@ import Multiflow.Optimization.Pricing.AlgorithmArithmeticSparse
 
 /-! Extraction of the six original-edge path families from an integral
 directed arc point. The backwards search stores only reached vertices. -/
-namespace Karzanov.AlgorithmFlow.PhysicalPeel
-open Karzanov.ThreeTerminal Karzanov.ThreeTerminal.Paths
-open Karzanov.AlgorithmArithmeticSparse (Work)
+namespace Multiflow.AlgorithmFlow.PhysicalPeel
+open Multiflow.ThreeTerminal Multiflow.ThreeTerminal.Paths
+open Multiflow.AlgorithmArithmeticSparse (Work)
 open private crossing from Multiflow.Algorithm.Certificates.AlgorithmFlowPath
 
 variable {V E : Type} [DecidableEq V] [DecidableEq E]
@@ -344,4 +344,4 @@ def shorten (G : Instance) (P : ArcPoint G) : Result G P := by
     apply (Nat.add_le_add_right costs 24).trans
     nlinarith only [Nat.zero_le G.nE,Nat.zero_le (G.nE^2),Nat.zero_le (G.nE^3),Nat.zero_le (G.nE^4)]
 
-end Karzanov.AlgorithmFlow.PhysicalPeel
+end Multiflow.AlgorithmFlow.PhysicalPeel

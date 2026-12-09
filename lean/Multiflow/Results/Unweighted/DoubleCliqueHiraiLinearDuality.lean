@@ -4,10 +4,10 @@ import Multiflow.Model.Duality.FiniteOptimalMultipliers
 
 /-! Primal attainment and edge-length duality for arbitrary endpoint weights
 on all simple terminal paths, including paths with interior terminals. -/
-namespace Karzanov.DoubleClique.HiraiPaths
+namespace Multiflow.DoubleClique.HiraiPaths
 
 noncomputable section
-open Finset Karzanov.LinearProgramming
+open Finset Multiflow.LinearProgramming
 variable {n m : ℕ} {G : Network n m}
 
 private instance finitePaths : Finite (Path G) := by
@@ -193,4 +193,4 @@ theorem unweighted_real_optimum (G : Network n m) (c : Fin G.nE → ℕ) :
   exact unweighted_price_bound H hv prices
 
 end
-end Karzanov.DoubleClique.HiraiPaths
+end Multiflow.DoubleClique.HiraiPaths

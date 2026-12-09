@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkRoles
 /-! The endpoint sum of the executed routes has a direct expression in the
 local records. Every free end counts once; a private mixed record lowers
 the reward by one, counting that record once over its two orientations. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
 
 open GeneratorAssembly
 variable {n m a : ℕ} {G : Network n m}
@@ -63,4 +63,4 @@ theorem Input.counted_reward_by_records (A : Input G a) (ok : A.valid = true)
   change _ = (∑ p, privateEnd p) - _
   linarith
 
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

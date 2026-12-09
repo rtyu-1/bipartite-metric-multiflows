@@ -3,11 +3,11 @@ import Multiflow.Complexity.Rounding.DoubleCliqueRepairInputRegisters
 /-! The outer sign loop starts at the signed preimage of the submitted
 capacities. At each reached state it chooses an anchor before rounding a
 normalized coordinate to form a query. -/
-namespace Karzanov.DoubleClique.SignInputStates
+namespace Multiflow.DoubleClique.SignInputStates
 open CompactTightSystem OriginalRecoveryBits SignProtection ProtectedReaderBits
-open Karzanov.AlgorithmArithmeticCG (Fits coordinates)
-open Karzanov.AlgorithmArithmetic.InitialCentral (SparseNewton.matrix)
-open private Karzanov.DoubleClique.RepairMesh.clip from Multiflow.Optimization.Rounding.DoubleCliqueRepairMesh
+open Multiflow.AlgorithmArithmeticCG (Fits coordinates)
+open Multiflow.AlgorithmArithmetic.InitialCentral (SparseNewton.matrix)
+open private Multiflow.DoubleClique.RepairMesh.clip from Multiflow.Optimization.Rounding.DoubleCliqueRepairMesh
 variable {n m : ℕ} {G : Network n m}
 
 private def chosenBits {E d : ℕ} (T : KernelSnap.ZMatrix E d) (I : Finset (Fin d))
@@ -26,7 +26,7 @@ structure Stage {E d : ℕ} (T : KernelSnap.ZMatrix E d) (sm : ∀ e j, |T e j|�
     let a := chosenBits T I sm x K
     let s := (K:ℚ)*SignProtection.error I a
     let raw := a i/s
-    let clipped := Karzanov.DoubleClique.RepairMesh.clip raw
+    let clipped := Multiflow.DoubleClique.RepairMesh.clip raw
     let v := (Q:ℚ)*(1-clipped)
     Fits W (a i) ∧ Fits W s ∧ Fits W raw ∧ Fits W clipped ∧ Fits W v ∧
     ∀ z∈(RawProjectionBits.descentTrace (Nat.clog 2 (2*Q+1)) v).2, Fits W z
@@ -281,4 +281,4 @@ theorem both :
     exact (le_max_left ..).trans (poly G c _ _ (SparseCoefficients.compact_length hn _) cap)
   exact ⟨one c (Nat.le_add_right ..),one _ (InputPolynomial.doubled_bits c)⟩
 
-end Karzanov.DoubleClique.SignInputStates
+end Multiflow.DoubleClique.SignInputStates

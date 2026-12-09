@@ -4,7 +4,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueBridgeTreeCredit
 /-! The two-pole solver spends its cubic-times-square-root arithmetic rate
 at its own active capacity. Original vertex IDs occur only in the linear
 number of pooled path readbacks. -/
-namespace Karzanov.DoubleClique.Island.BridgeRichCompact
+namespace Multiflow.DoubleClique.Island.BridgeRichCompact
 
 open BridgeTreeCredit
 variable {n m : ℕ}
@@ -74,4 +74,4 @@ theorem restore_pair {small large parent slots C : ℕ} (order : small≤large)
       _ = 4*C^2*(large+1)^3 := by ring
       _ ≤ _ := Nat.mul_le_mul_left _ le
 
-end Karzanov.DoubleClique.Island.BridgeRichCompact
+end Multiflow.DoubleClique.Island.BridgeRichCompact

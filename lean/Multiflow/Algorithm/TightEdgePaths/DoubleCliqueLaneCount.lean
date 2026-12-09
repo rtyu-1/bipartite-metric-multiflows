@@ -7,7 +7,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 /-! Edge count after full-lane cancellation. A full outgoing lane at an
 ordinary vertex is paired with an incoming full lane of the same class.
 Only excess outgoing lanes can start shortcuts there. -/
-namespace Karzanov.DoubleClique.LaneCount
+namespace Multiflow.DoubleClique.LaneCount
 
 variable {n m k : ℕ} {G : Network n m}
 
@@ -178,4 +178,4 @@ theorem reducedEdgeCount_le {h : ℕ} (capacity : Fin G.nE → ℕ) (terminal : 
     _ ≤ (2*k+1)*G.nE + (2*k*G.nE+h) := Nat.add_le_add allShared chains
     _ = _ := by ring
 
-end Karzanov.DoubleClique.LaneCount
+end Multiflow.DoubleClique.LaneCount

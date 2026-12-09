@@ -4,9 +4,9 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourOpposite
 /-! A heavily loaded three-edge has a unique opposite-class terminal
 arm at its natural end. The two remaining ordinary legs at that end
 both carry positive turns at zero price in the same physical stock. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 noncomputable section
 open scoped Classical
 open CenterSplit PriceFour
@@ -162,4 +162,4 @@ theorem Witness.natural_incidence {B : CenterCase n m centerOrigin} {f : Pinned 
     exact .inr ⟨right ▸ ord _ term,zero,path⟩
 
 end
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

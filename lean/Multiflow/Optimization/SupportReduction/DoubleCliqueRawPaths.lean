@@ -4,7 +4,7 @@ import Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorAssembly
 certificate. Edge directions are inferred by walking from the reported
 source. A path is returned only after checking simplicity, both terminals,
 all interior vertices, and the positive grid-unit count. -/
-namespace Karzanov.DoubleClique.RawPaths
+namespace Multiflow.DoubleClique.RawPaths
 
 open GeneratorAssembly
 variable {n m : ℕ} {G : Network n m}
@@ -201,4 +201,4 @@ theorem checkCapacity_sound (c : Fin G.nE → ℕ) (k : ℕ) (ps : Counts G)
   rw [load_interpret, div_le_iff₀ (by exact_mod_cast positive : (0:ℝ) < k), mul_comm]
   exact_mod_cast budgets e
 
-end Karzanov.DoubleClique.RawPaths
+end Multiflow.DoubleClique.RawPaths

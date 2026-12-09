@@ -4,9 +4,9 @@ import Multiflow.Center.Matchings.DoubleCliqueCenterTopologyTight
 
 /-! The three actual split children exclude an unarmed ordinary site in a
 unique-center minimum obstruction. All comparisons use the same original stock. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.CenterSplit
+namespace Multiflow.DoubleClique.Island.CenterSplit
 noncomputable section
 open scoped Classical
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
@@ -37,9 +37,9 @@ theorem three_child_costs (D : FourFork G c v) (one : ∀ e, c e = 1)
   linarith only [price,charge_eq D _ f,charge_eq D _ g,charge_eq D _ h,cut]
 
 end
-end Karzanov.DoubleClique.Island.CenterSplit
+end Multiflow.DoubleClique.Island.CenterSplit
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 open CenterSplit
 
 /-- Every four-port presentation of an ordinary site in the central
@@ -62,4 +62,4 @@ theorem CenterCase.terminal_neighbor (B : CenterCase n m centerOrigin)
   have pc : (1 : ℝ) ≤ c := by exact_mod_cast hc
   linarith
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

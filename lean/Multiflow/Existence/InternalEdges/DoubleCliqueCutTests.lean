@@ -4,7 +4,7 @@ import Multiflow.Existence.InternalEdges.DoubleCliqueTightIsland
 
 /-! Exact physical island tests on a common family of sleeve coordinates.
 An unselected edge keeps its half-profile capacities on the two copies. -/
-namespace Karzanov.DoubleClique.Island.SignedRows
+namespace Multiflow.DoubleClique.Island.SignedRows
 
 open Finset CutParity
 variable {E D : Type*} [Fintype E] [DecidableEq E] [Fintype D]
@@ -84,4 +84,4 @@ theorem cutTest_half :
   have cap := funext (shareCap_half G c U label sleeve)
   rw [cutTest_routes,hh,cap]
 
-end Karzanov.DoubleClique.Island.SignedRows
+end Multiflow.DoubleClique.Island.SignedRows

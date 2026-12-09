@@ -4,7 +4,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueGridAuxPrep
 /-! One supplied positive denominator is shared by all integer coordinate
 flows. Peeling, deleting private-leaf rows, and recovering physical paths
 pass the integral multiplicities straight through to the caller. -/
-namespace Karzanov.DoubleClique.GridProjection
+namespace Multiflow.DoubleClique.GridProjection
 open GeneratorAssembly RawPaths LeakDecomposition OptimizedPricing
 open private pay_cast from Multiflow.Existence.Reassembly.DoubleCliqueLeakDecomposition
 open private outputRows outputRow output_load price_rows pay used axisPrice axis_leaf from
@@ -177,4 +177,4 @@ theorem axisRows_spec (G : Network n m) (J : Fin G.nE → ℤ) (i : Coordinate n
     intro v _
     split <;> simp
 
-end Karzanov.DoubleClique.GridProjection
+end Multiflow.DoubleClique.GridProjection

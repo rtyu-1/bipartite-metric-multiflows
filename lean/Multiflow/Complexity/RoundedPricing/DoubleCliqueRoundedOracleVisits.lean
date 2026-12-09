@@ -4,7 +4,7 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedOracleCost
 actual order, including the terminal query. These are exactly the states
 used in the original-input bit bounds for projection, selection and Newton
 arithmetic. The oracle counter sums precisely the charges on that list. -/
-namespace Karzanov.DoubleClique.RoundedOracleVisits
+namespace Multiflow.DoubleClique.RoundedOracleVisits
 
 open CapacityRays RawPriceLoop RawPriceProgress ProjectionExecution ProjectionQueryBits OptimizedPricing
 open private RawStepWork.round RawStepWork.Round RawStepWork.Round.action RawStepWork.Round.oracleOps
@@ -123,4 +123,4 @@ theorem oracle_cost_eq (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) :
   rw [←sites_eq]
   exact sum_cost c (RoundedGridReply.meteredOracle hn hm) G.nE [] (by simp [Kept]) (by simp) (by omega)
 
-end Karzanov.DoubleClique.RoundedOracleVisits
+end Multiflow.DoubleClique.RoundedOracleVisits

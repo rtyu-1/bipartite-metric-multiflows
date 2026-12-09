@@ -4,9 +4,9 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorUnitChordPair
 /-! When a price minus-three row repeats a midpoint, the reverse join
 determines the common pin of each other row. Uncrossing those two rows
 violates the star bound in every possible choice of their selected pins. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SingleArm SitePrice JointCheck
 open private chord_cyclic from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorFourChord
 open private orders from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorSplitPair
@@ -139,4 +139,4 @@ theorem SingleArm.minus_three_no_midpoint_tail (S : SingleArm D s) (hn : 3≤n) 
     omega
   simpa only [read,ye,ze,yv,zv] using together
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

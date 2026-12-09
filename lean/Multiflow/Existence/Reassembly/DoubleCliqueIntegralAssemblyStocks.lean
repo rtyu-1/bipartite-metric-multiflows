@@ -3,7 +3,7 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueRoutedStocks
 
 /-! Transfer explicitly rounded component stocks to the unit local
 records and the physical half-unit matching used by the final assembly. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery
+namespace Multiflow.DoubleClique.CutParity.Recovery
 open scoped Classical
 open Island LocalStocks
 variable {n m : ℕ} (B : PricedFailure n m)
@@ -26,4 +26,4 @@ theorem atomic_component_stocks (hn : 2 ≤ n) (hm : 2 ≤ m) (dual : ∀ H : Ne
   exact ⟨E,atom,valid,fun r _ => classify r,E.atomicMatching (good := marked_good B) atom valid,
     E.atomicMatching_traffic (good := marked_good B) atom valid⟩
 
-end Karzanov.DoubleClique.CutParity.Recovery
+end Multiflow.DoubleClique.CutParity.Recovery

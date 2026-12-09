@@ -5,7 +5,7 @@ import Multiflow.Existence.Reassembly.DoubleCliqueSewing
 /-! Turn physical terminal walks on a common grid into an optimal path stock.
 Edge budgets count occurrences before loop erasure, including repeated
 visits and the identities of parallel supply edges. -/
-namespace Karzanov.DoubleClique.Sewing
+namespace Multiflow.DoubleClique.Sewing
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -106,4 +106,4 @@ def joinedWalk {I : Type} (S : MatchedBanks G I) {L : ℕ} {a b : I}
       ∀ t, v ≠ G.terminal t) : TerminalWalk G :=
   ⟨_, _, ne, _, (sew S join).1.validSteps, proper⟩
 
-end Karzanov.DoubleClique.Sewing
+end Multiflow.DoubleClique.Sewing

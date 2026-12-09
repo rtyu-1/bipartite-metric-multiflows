@@ -4,7 +4,7 @@ import Multiflow.Center.Configuration.DoubleCliqueCenterTerminalCount
 /-! If no ordinary vertex has precisely one terminal arm, all terminal
 edges can be saturated by length-two paths without using ordinary edges.
 Thus an actual minimal obstruction must have a singleton physical arm. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open CutParity
@@ -64,4 +64,4 @@ theorem UniqueCenterFailure.single_terminal_arm (B : UniqueCenterFailure n m)
   exact congrArg Subtype.val (unique b (TerminalArmEdge.base_eq b ov join))
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

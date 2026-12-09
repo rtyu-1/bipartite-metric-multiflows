@@ -4,7 +4,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueBridgeBilateralWork
 /-! The larger recursive call receives the particular plan chosen by the
 smaller shore. Its callback can use the stored exclusions for exactly this
 terminal. The arithmetic bound charges only the call that actually ran. -/
-namespace Karzanov.DoubleClique.Island.BridgeSelectedCall
+namespace Multiflow.DoubleClique.Island.BridgeSelectedCall
 open AlgorithmArithmeticSparse BridgeRouting BridgeSew BridgePacketRead BridgeSparseProbe BridgeLargeTag
 open BridgeCountSchedule (Outcome)
 open private sameColor far_symm from Multiflow.Algorithm.Bridges.DoubleCliqueBridgeSchedule
@@ -60,4 +60,4 @@ theorem run_ops (available : ∀ t,¬Q t → Nonempty (ShoreData G cr y t))
     BridgeLargeTag.run_eq hn hm sp sq checkP checkQ mono left stub covers]
   exact BridgeBilateral.run_ops hn hm sp sq checkP checkQ mono left stub covers a b p q lp rq la prices
 
-end Karzanov.DoubleClique.Island.BridgeSelectedCall
+end Multiflow.DoubleClique.Island.BridgeSelectedCall

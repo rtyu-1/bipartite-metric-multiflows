@@ -4,7 +4,7 @@ import Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueCapacityParityChart
 double its basis column and add it once to each of the other odd columns.
 Every operation that decides a parity reads only a column of the graph's
 incidence chart. -/
-namespace Karzanov.DoubleClique.CapacityRays
+namespace Multiflow.DoubleClique.CapacityRays
 
 open Matrix Finset
 variable {d : ℕ}
@@ -140,4 +140,4 @@ def parityChart {n m : ℕ} (G : Network n m) : ParityChart G :=
     have hv : v ∈ vs := List.mem_filter.mpr ⟨List.mem_finRange _, decide_eq_true ord⟩
     exact C.even (incidence G v) (List.mem_map.mpr ⟨v,hv,rfl⟩) j⟩
 
-end Karzanov.DoubleClique.CapacityRays
+end Multiflow.DoubleClique.CapacityRays

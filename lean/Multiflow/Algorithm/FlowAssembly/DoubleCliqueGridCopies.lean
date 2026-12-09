@@ -2,7 +2,7 @@ import Multiflow.Existence.Splitting.DoubleCliqueUnitPacket
 
 /-! Expand individual grid weights as equal units, while preserving each
 physical route and all linear observables of a stock. -/
-namespace Karzanov.DoubleClique.Sewing
+namespace Multiflow.DoubleClique.Sewing
 variable {n m : ℕ} {G : Network n m}
 
 theorem copies_of_onGrid {k : ℕ} (hk : 0 < k) (F : Stock G) (grid : OnGrid k F) :
@@ -52,4 +52,4 @@ theorem grid_edge_copies {k : ℕ} (hk : 0 < k) (F : Stock G) (grid : OnGrid k F
   · have h := test (fun p => (dist p.src p.dst : ℝ))
     simpa [value,mul_comm] using h
 
-end Karzanov.DoubleClique.Sewing
+end Multiflow.DoubleClique.Sewing

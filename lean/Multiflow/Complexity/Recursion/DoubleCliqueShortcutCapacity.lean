@@ -3,7 +3,7 @@ import Mathlib.Data.List.Flatten
 
 /-! The expansion walks of all shared slots and retained full-lane shortcuts
 jointly fit the original residual capacities. -/
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 
 open GeneratorAssembly RawPaths
 open private slot residual_interval from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorChannels
@@ -166,4 +166,4 @@ theorem expansion_capacity (pos : 0<D) (parity : Fin G.nE → Fin 2) (e : Fin G.
     exact_mod_cast room
   exact (Nat.add_le_add_left (shortcut_edge_bill G D ps e) _).trans_eq (Nat.sub_add_cancel lim)
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

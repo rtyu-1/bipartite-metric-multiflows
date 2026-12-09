@@ -6,9 +6,9 @@ import Multiflow.Center.SplitPrices.DoubleCliquePriceFourCorners
 owner arm has two ordinary zero-price partners in the original pin.
 A sole partner would have price zero for all critical pins and could
 itself be shaved beyond a sixth, forcing a bypass. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 noncomputable section
 open scoped Classical
 open CenterSplit Finset PriceFour ShavingRegion
@@ -115,4 +115,4 @@ theorem unowned_sides (dual : ∀ H : Network n m, PinnedDuality H) (D : FourFor
   · exact ⟨oz _ (zeroB f slack hi),zeroB⟩
 
 end
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

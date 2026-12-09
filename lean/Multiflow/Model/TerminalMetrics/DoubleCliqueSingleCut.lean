@@ -1,7 +1,7 @@
 import Multiflow.Model.Duality.DoubleCliquePrice
 
 /-! Cut a simple supply path at a prescribed physical edge. -/
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -34,4 +34,4 @@ theorem split_used_edge (p : Route G) (e : Fin G.nE) (he : p.uses e = true) :
   split_walk_edge e p.steps p.walksTo (edges_nodup _ p.walksTo p.simple)
     (List.contains_iff_mem.mp he)
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

@@ -1,7 +1,7 @@
 import Multiflow.Model.Duality.DoubleCliquePrice
 
 /-! Assign equal weight to a list of physical terminal paths. -/
-namespace Karzanov.DoubleClique.Sewing
+namespace Multiflow.DoubleClique.Sewing
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -72,4 +72,4 @@ theorem gridOpt_of_unitPacket : GridOpt G c k := by
 
 end Packet
 
-end Karzanov.DoubleClique.Sewing
+end Multiflow.DoubleClique.Sewing

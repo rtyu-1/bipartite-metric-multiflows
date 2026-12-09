@@ -4,12 +4,12 @@ import Multiflow.Complexity.Rounding.DoubleCliqueSignCorrectionWidths
 /-! Return from a rounded sign query through the exact kernel correction and
 the update of the current vector. The query and its corrected direction are
 those used by the compact solver. -/
-namespace Karzanov.DoubleClique.SignCorrectionTrace
+namespace Multiflow.DoubleClique.SignCorrectionTrace
 open Matrix SignProtection ProtectedReaderBits CompactTightSystem KernelSnap
-open Karzanov.AlgorithmArithmeticCG (Fits coordinates)
-open Karzanov.AlgorithmArithmetic.InitialCentral (SparseNewton.matrix)
-open private Karzanov.DoubleClique.RepairWithAuxiliary.sparseTrial from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairWithAuxiliary
-open private Karzanov.DoubleClique.SignInputStates.chosenBits from Multiflow.Complexity.Rounding.DoubleCliqueSignInputStates
+open Multiflow.AlgorithmArithmeticCG (Fits coordinates)
+open Multiflow.AlgorithmArithmetic.InitialCentral (SparseNewton.matrix)
+open private Multiflow.DoubleClique.RepairWithAuxiliary.sparseTrial from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairWithAuxiliary
+open private Multiflow.DoubleClique.SignInputStates.chosenBits from Multiflow.Complexity.Rounding.DoubleCliqueSignInputStates
 variable {n m : ℕ} {G : Network n m} {E d : ℕ}
 
 private theorem visit_affine {C : ZMatrix E d} {M : ℕ} {sm : ∀ e j, |C e j|≤M}
@@ -21,8 +21,8 @@ private theorem visit_affine {C : ZMatrix E d} {M : ℕ} {sm : ∀ e j, |C e j|�
 
 private theorem chosen_affine (C : ZMatrix E d) (I : Finset (Fin d)) (sm : ∀ e i, |C e i|≤2)
     (K : ℕ) (y : Vec d) :
-    (rational C).mulVec (Karzanov.DoubleClique.SignInputStates.chosenBits C I sm y K)=(rational C).mulVec y := by
-  unfold Karzanov.DoubleClique.SignInputStates.chosenBits RepairExecutionWork.selected
+    (rational C).mulVec (Multiflow.DoubleClique.SignInputStates.chosenBits C I sm y K)=(rational C).mulVec y := by
+  unfold Multiflow.DoubleClique.SignInputStates.chosenBits RepairExecutionWork.selected
   split
   · have eqn : (fun i : Fin d => (Vector.ofFn y)[i])=y := funext fun i => Vector.getElem_ofFn i.isLt
     rw [eqn]
@@ -59,7 +59,7 @@ def Returned (C : ZMatrix E d) (cells : AlgorithmArithmetic.InitialCentral.Spars
   let out := RepairWithAuxiliary.runWith C cells same oracle 2 K (by decide) sm pos hoff kernel I a ep available
   exact ∃ (hq : 0<Q) (box : ∀ i, |q i|≤1) (can : ∃ v : Vec d, (rational C).mulVec v=0 ∧
       (∀ i, |v i|≤1) ∧ ∀ i, -v i≤q i),
-    let t := Karzanov.DoubleClique.RepairWithAuxiliary.sparseTrial C cells same oracle q Q hq box can
+    let t := Multiflow.DoubleClique.RepairWithAuxiliary.sparseTrial C cells same oracle q Q hq box can
     let v := coordinates t.point
     let u := (KernelSnap.solve C v).point
     KernelCorrectionBits.Trace C v L ∧ out.point=RepairStateBits.update K I a (coordinates u) ∧
@@ -87,7 +87,7 @@ private theorem returned (C : ZMatrix E d) (cells : AlgorithmArithmetic.InitialC
   have kernel : KernelSnap.factor E 2≤K := by dsimp [K,StrongFeasibility.scale]; omega
   obtain ⟨hQ,box,can,eq⟩ := RepairExecutionWork.runWith_query C cells same oracle 2 K (by decide) sm pos hoff kernel I a ep available
   refine ⟨hQ,box,can,?_⟩
-  let t := Karzanov.DoubleClique.RepairWithAuxiliary.sparseTrial C cells same oracle q Q hQ box can
+  let t := Multiflow.DoubleClique.RepairWithAuxiliary.sparseTrial C cells same oracle q Q hQ box can
   let v := coordinates t.point
   let u := (KernelSnap.solve C v).point
   have vf (i) : Fits L (v i) := by
@@ -104,15 +104,15 @@ private theorem returned (C : ZMatrix E d) (cells : AlgorithmArithmetic.InitialC
   exact (Fits.addends (input i).1 move).widen (by omega)
 
 
-open private Karzanov.DoubleClique.SignReader.protectedColumns Karzanov.DoubleClique.SignReader.extract from Multiflow.Complexity.Rounding.DoubleCliqueSignReader
-open private Karzanov.DoubleClique.ProtectedReaderBits.applyReader Karzanov.DoubleClique.ProtectedReaderBits.selected from Multiflow.Complexity.Rounding.DoubleCliqueProtectedReaderBits
+open private Multiflow.DoubleClique.SignReader.protectedColumns Multiflow.DoubleClique.SignReader.extract from Multiflow.Complexity.Rounding.DoubleCliqueSignReader
+open private Multiflow.DoubleClique.ProtectedReaderBits.applyReader Multiflow.DoubleClique.ProtectedReaderBits.selected from Multiflow.Complexity.Rounding.DoubleCliqueProtectedReaderBits
 open private int_fits from Multiflow.Complexity.Rounding.DoubleCliqueCompactRecoveryBits
 open private sumFits from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
 
-abbrev rankOf (C : ZMatrix E d) := Karzanov.DoubleClique.ProtectedReaderBits.selected C |>.rank
+abbrev rankOf (C : ZMatrix E d) := Multiflow.DoubleClique.ProtectedReaderBits.selected C |>.rank
 
 private theorem rank_le (C : ZMatrix E d) : rankOf C≤d :=
-  ((Karzanov.DoubleClique.ProtectedReaderBits.selected C).rank_le (rational C) (Function.Embedding.refl (Fin E))).trans (min_le_right ..)
+  ((Multiflow.DoubleClique.ProtectedReaderBits.selected C).rank_le (rational C) (Function.Embedding.refl (Fin E))).trans (min_le_right ..)
 
 structure Products (C : ZMatrix E d) (v : Vec d) (W : ℕ) : Prop where
   each : ∀ e i, Fits W ((rational C) e i*v i)
@@ -132,10 +132,10 @@ def Rebased (C : ZMatrix E d) (I : Finset (Fin d)) (sm : ∀ e i, |C e i|≤2)
     (x : Vec d) (B W : ℕ) :=
   let mask := masked I x
   let y := (rational C).mulVec mask
-  let P := Karzanov.DoubleClique.SignReader.protectedColumns C I
-  let u := Karzanov.DoubleClique.ProtectedReaderBits.applyReader P y
+  let P := Multiflow.DoubleClique.SignReader.protectedColumns C I
+  let u := Multiflow.DoubleClique.ProtectedReaderBits.applyReader P y
   let r := y-(rational C).mulVec u
-  let v := Karzanov.DoubleClique.ProtectedReaderBits.applyReader C r
+  let v := Multiflow.DoubleClique.ProtectedReaderBits.applyReader C r
   let Y := (B+1)*d
   let X := RepairAffineRounding.coefficientBits E (rankOf P) 0 Y
   let R := Y+(X+1)*d+1
@@ -150,14 +150,14 @@ private theorem coords {k : ℕ} (f : Fin k → ℚ) : coordinates (Vector.ofFn 
 
 theorem rebase_registers (C : ZMatrix E d) (unit : ∀ e i, |C e i|≤1) (I : Finset (Fin d))
     (sm : ∀ e i, |C e i|≤2) (x : Vec d) (B W nz : ℕ) (pre : ∀ i,Fits B (x i))
-    (all : afterWidth E d nz B (rankOf (Karzanov.DoubleClique.SignReader.protectedColumns C I)) (rankOf C)≤W) :
+    (all : afterWidth E d nz B (rankOf (Multiflow.DoubleClique.SignReader.protectedColumns C I)) (rankOf C)≤W) :
     Rebased C I sm x B W := by
   let mask := masked I x
   let y := (rational C).mulVec mask
-  let P := Karzanov.DoubleClique.SignReader.protectedColumns C I
-  let u := Karzanov.DoubleClique.ProtectedReaderBits.applyReader P y
+  let P := Multiflow.DoubleClique.SignReader.protectedColumns C I
+  let u := Multiflow.DoubleClique.ProtectedReaderBits.applyReader P y
   let r := y-(rational C).mulVec u
-  let v := Karzanov.DoubleClique.ProtectedReaderBits.applyReader C r
+  let v := Multiflow.DoubleClique.ProtectedReaderBits.applyReader C r
   let Y := (B+1)*d
   let X := RepairAffineRounding.coefficientBits E (rankOf P) 0 Y
   let R := Y+(X+1)*d+1
@@ -177,7 +177,7 @@ theorem rebase_registers (C : ZMatrix E d) (unit : ∀ e i, |C e i|≤1) (I : Fi
     intro j
     simpa only [Nat.zero_add] using Fits.product (int_fits (C e j) 0 (by simpa using unit e j)) (maskfits j)
   have pr := ProtectedReaderBits.extract_trace P (fun e j => by
-    by_cases h : j∈I <;> simp [P,Karzanov.DoubleClique.SignReader.protectedColumns,h,unit]) y Y yFit
+    by_cases h : j∈I <;> simp [P,Multiflow.DoubleClique.SignReader.protectedColumns,h,unit]) y Y yFit
   have uFit (j) : Fits X (u j) := pr.output j
   have residual (e) : Fits R (r e) := by
     change Fits _ (y e-(rational C).mulVec u e)
@@ -186,7 +186,7 @@ theorem rebase_registers (C : ZMatrix E d) (unit : ∀ e i, |C e i|≤1) (I : Fi
       simpa only [Nat.zero_add] using Fits.product (int_fits (C e j) 0 (by simpa using unit e j)) (uFit j))).opposite
   have final := ProtectedReaderBits.extract_trace C unit r R residual
   have rebase_value (i) : rebase (SignReader.build C I 2 sm) x i = (x i-mask i)+(u i+v i) := by
-    simp only [rebase,rebaseTable,SignReader.build,SignReader.readWork,Karzanov.DoubleClique.ProtectedReaderBits.applyReader,
+    simp only [rebase,rebaseTable,SignReader.build,SignReader.readWork,Multiflow.DoubleClique.ProtectedReaderBits.applyReader,
       Fin.getElem_fin,Vector.getElem_ofFn,Fin.eta,coords,coordinates,mask,u,r,v,P,y]
     rfl
   refine ⟨products _ unit _ B W maskfits (by omega) (by change Y≤_; omega),pr,
@@ -215,7 +215,7 @@ def Registers (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) (W : ℕ) :=
   let L := RepairNewtonBits.graphTrialBits E d T.cells.length 0 2
   ∀ same unit can t I y, SignInputStates.ProductionVisits T.coeff T.cells same unit x can t I y →
     let sm := fun e i => (unit e i).trans (by norm_num : (1:ℤ) ≤ 2)
-    let a := Karzanov.DoubleClique.SignInputStates.chosenBits T.coeff I sm y K
+    let a := Multiflow.DoubleClique.SignInputStates.chosenBits T.coeff I sm y K
     ∃ B U : ℕ, U≤W ∧ B≤U ∧ Rebased T.coeff I sm y B U ∧
       readerWidth E d (rankOf T.coeff) ((L+1)*d)≤U ∧
       ∀ ep : 0<error I a, ∃ available, Returned T.coeff T.cells same sm I a ep available U
@@ -246,8 +246,8 @@ private theorem original (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) (B W : ℕ
   dsimp only
   intro same unit can t I y visit
   let sm := fun e i => (unit e i).trans (by norm_num : (1:ℤ)≤2)
-  let a := Karzanov.DoubleClique.SignInputStates.chosenBits T.coeff I sm y K
-  let P := Karzanov.DoubleClique.SignReader.protectedColumns T.coeff I
+  let a := Multiflow.DoubleClique.SignInputStates.chosenBits T.coeff I sm y K
+  let P := Multiflow.DoubleClique.SignReader.protectedColumns T.coeff I
   let u := rankOf P
   let v := rankOf T.coeff
   let U := afterWidth E d T.cells.length B u v
@@ -314,4 +314,4 @@ theorem both :
     dsimp only [U]; rw [mul_pow,←pow_mul]; ring
   exact ⟨one c (starts hn hm c).1,one _ (starts hn hm c).2⟩
 
-end Karzanov.DoubleClique.SignCorrectionTrace
+end Multiflow.DoubleClique.SignCorrectionTrace

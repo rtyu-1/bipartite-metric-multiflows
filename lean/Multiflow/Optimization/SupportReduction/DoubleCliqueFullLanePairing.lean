@@ -3,7 +3,7 @@ import Mathlib.Algebra.BigOperators.Fin
 
 /-! Pair full directed lane copies by their local ordinal, without expanding
 their bundle multiplicities into an array of copies. -/
-namespace Karzanov.DoubleClique.FullLanePairing
+namespace Multiflow.DoubleClique.FullLanePairing
 
 variable {M : ℕ} {S : Type*} [DecidableEq S]
 
@@ -166,4 +166,4 @@ theorem startAt_injective (width : Fin M → ℕ) (arr dep : Fin M → S) (pin :
   simp only [rank_atRank] at rank_eq
   omega
 
-end Karzanov.DoubleClique.FullLanePairing
+end Multiflow.DoubleClique.FullLanePairing

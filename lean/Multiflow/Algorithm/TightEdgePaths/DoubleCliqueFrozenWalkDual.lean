@@ -3,7 +3,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkReady
 /-! An atomic local row has mass one half. Summing its two arm fees and
 interior cost over the physical records gives twice the unscaled dual
 cost of the original input. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
 
 open CutParity CutParity.Recovery LocalStocks PortGeometry Sewing
 open private good complete from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenSewing
@@ -71,4 +71,4 @@ theorem physical_fee_dual (atom : D.Atomic)
       rw [dualCost,Finset.mul_sum]
       exact Finset.sum_congr rfl (fun e _ => congrArg (2 * ·) (mul_comm _ _))
 
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

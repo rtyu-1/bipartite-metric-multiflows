@@ -2,7 +2,7 @@ import RoundedSharpWork
 
 /-! Exact source-to-source handoff on the large-arity branch. The public
 algorithm runs the measured mixed solver and adds the original dual search. -/
-namespace Karzanov.DoubleClique.RoundedSharpLarge
+namespace Multiflow.DoubleClique.RoundedSharpLarge
 open SharpArityWork GeneratorChannels GeneratorAssembly Island
 open private RoundedSharpWork.finish RoundedSharpWork.fit RoundedSharpWork.broad from RoundedSharpWork
 variable {n m : ℕ} {G : Network n m}
@@ -49,4 +49,4 @@ theorem both (hn : 0<n) (hm : 0<m) (large : ¬min n m≤2) (c : Fin G.nE→ℕ) 
     have h := euler_path hn hm large c even
     exact ⟨congrArg Prod.fst h,congrArg (fun a : Counts G × ℕ => a.2+(RoundedDualOutput.solve hn hm c).ops) h,rfl⟩
 
-end Karzanov.DoubleClique.RoundedSharpLarge
+end Multiflow.DoubleClique.RoundedSharpLarge

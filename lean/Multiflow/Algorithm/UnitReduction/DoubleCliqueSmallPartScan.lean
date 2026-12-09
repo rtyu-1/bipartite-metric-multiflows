@@ -5,7 +5,7 @@ import Multiflow.Algorithm.Certificates.DoubleCliqueCertifiedValue
 /-! The three scalar queries in the integral small-part algorithm. At every
 ordinary vertex of a cleaned unit K₂,r input they find a lossless split;
 the physical child has fewer vertices and any integral optimum lifts. -/
-namespace Karzanov.DoubleClique.Island.TwoSide.SmallPartScan
+namespace Multiflow.DoubleClique.Island.TwoSide.SmallPartScan
 open EdgePriceQuery ForkValueScan
 
 variable {r : ℕ} {G : Network 2 r} {c : Fin G.nE → ℕ}
@@ -84,4 +84,4 @@ theorem scan_none_iff_terminal (hr : 0 < r)
     obtain ⟨t,eq⟩ := terminal v
     exact (ordinary t eq).elim
 
-end Karzanov.DoubleClique.Island.TwoSide.SmallPartScan
+end Multiflow.DoubleClique.Island.TwoSide.SmallPartScan

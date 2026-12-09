@@ -4,7 +4,7 @@ import Mathlib.Data.Nat.ModEq
 /-! Arithmetic model I. Follow an actual bottleneck trace on small residues
 modulo twice the common positive denominator. Quotient parity and the exact
 fractional part require a comparison and a subtraction. -/
-namespace Karzanov.AlgorithmArithmetic.Residue
+namespace Multiflow.AlgorithmArithmetic.Residue
 open AlgorithmFlow
 variable {E : Type} [DecidableEq E]
 
@@ -102,4 +102,4 @@ theorem parts (n d r : Nat) (hd : 0<d) (hr : r=n%(2*d)) :
   rw [f];unfold integerPart fraction;rw [mod]
   constructor <;> field_simp <;> linarith
 
-end Karzanov.AlgorithmArithmetic.Residue
+end Multiflow.AlgorithmArithmetic.Residue

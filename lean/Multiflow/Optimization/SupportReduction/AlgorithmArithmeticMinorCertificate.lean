@@ -4,7 +4,7 @@ import Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialAnswer
 /-! Build the certificate for a selected physical row/column minor directly
 from its entries. A singular selection is rejected before any cofactors
 are computed. Feasible answers still pass the original graph checks. -/
-namespace Karzanov.AlgorithmArithmetic.MinorDet
+namespace Multiflow.AlgorithmArithmetic.MinorDet
 open Matrix
 open AlgorithmArithmeticCG (Work)
 
@@ -35,9 +35,9 @@ theorem adjugate_ops {n : Nat} (A : Matrix (Fin n) (Fin n) ℤ) :
   simpa only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, mul_assoc]
     using total
 
-end Karzanov.AlgorithmArithmetic.MinorDet
+end Multiflow.AlgorithmArithmetic.MinorDet
 
-namespace Karzanov.AlgorithmArithmetic.InitialBox.Physical
+namespace Multiflow.AlgorithmArithmetic.InitialBox.Physical
 open AlgorithmArithmeticCG (Work)
 open AlgorithmArithmetic.ModelI (BasicAnswer)
 variable {G : Instance}
@@ -102,4 +102,4 @@ theorem Minor.certify_ops (b : Minor G) :
 def Minor.decode? (b : Minor G) : Option (BasicAnswer G) :=
   b.certify.value.bind fun c => (Candidate.minor c).decode
 
-end Karzanov.AlgorithmArithmetic.InitialBox.Physical
+end Multiflow.AlgorithmArithmetic.InitialBox.Physical

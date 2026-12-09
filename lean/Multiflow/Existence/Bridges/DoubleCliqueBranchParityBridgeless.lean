@@ -4,11 +4,11 @@ import Multiflow.Center.TerminalArms.DoubleCliqueOrdinaryTwoPaths
 /-! A two-branch obstruction forces a bridge in the physical ordinary
 subgraph. In the bridgeless case each color routes two halves to one
 donor site, which uses at most one half of any ordinary edge. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open CutParity TerminalArmEdge
-open Karzanov.DegreeFour (Reach)
+open Multiflow.DegreeFour (Reach)
 variable {n m : ℕ} {G : Network n m}
 
 /-- A cut of actual ordinary vertices crossed by exactly this physical
@@ -100,4 +100,4 @@ theorem UniqueCenterFailure.bridge_of_two_branching (B : UniqueCenterFailure n m
   exact B.bad (B.two_branch_grid_of_bridgeless dual red blue a b (ea ▸ eb ▸ ne) (by rw [ea,eb,both]) no)
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

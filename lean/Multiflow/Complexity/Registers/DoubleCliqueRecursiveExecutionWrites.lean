@@ -5,7 +5,7 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedMixedDriver
 /-! Expand each rounded price in the archive reader's ordered visit log into
 its Newton operations. The reader's exact charge then separates these writes
 from scalar readout and edge handling, including the batches that fail. -/
-namespace Karzanov.DoubleClique.RecursiveExecutionWrites
+namespace Multiflow.DoubleClique.RecursiveExecutionWrites
 
 open Island Island.PersistentForkLoop Island.FrozenEdgeArchive Island.RoundedPositiveCalls
 open OptimizedPricing SparseNewton GeneratorRootBits RecursiveInputRegisters
@@ -112,4 +112,4 @@ theorem bridge_call {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ}
   intro r s H t probe
   exact ⟨PricingRunWrites.events_length H t,PricingRunWrites.recursive stages root initial seen probe⟩
 
-end Karzanov.DoubleClique.RecursiveExecutionWrites
+end Multiflow.DoubleClique.RecursiveExecutionWrites

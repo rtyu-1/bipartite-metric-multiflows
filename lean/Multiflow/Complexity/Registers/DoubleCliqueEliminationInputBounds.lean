@@ -4,7 +4,7 @@ import Multiflow.Complexity.Pricing.DoubleCliqueGramInputRegisters
 /-! The two matrices are taken from the selected compact columns and the
 fallback frame built from this certificate. Bound actual pivot scans and
 all rational row operations on either physical input path. -/
-namespace Karzanov.DoubleClique.EliminationExecution
+namespace Multiflow.DoubleClique.EliminationExecution
 
 open Matrix CompactTightSystem GramInputRegisters InputPolynomial
 open private selected compactCost frameCost from Multiflow.Complexity.Pricing.DoubleCliqueGramInputRegisters
@@ -12,7 +12,7 @@ open private store from Multiflow.Complexity.Pricing.DoubleCliqueGramAnswer
 open private table from Multiflow.Complexity.Rounding.DoubleCliqueSupportExecution
 open private fits_length from Multiflow.Complexity.Registers.DoubleCliqueInputPolynomial
 open private initial check_initial from Multiflow.Optimization.Pricing.DoubleCliqueSparseGeneral
-open Karzanov.AlgorithmArithmetic Karzanov.AlgorithmArithmeticCG
+open Multiflow.AlgorithmArithmetic Multiflow.AlgorithmArithmeticCG
 open private eliminateRows from Multiflow.Optimization.SupportReduction.AlgorithmArithmeticMinorDet
 
 variable {n m : ℕ} {G : Network n m}
@@ -71,4 +71,4 @@ theorem original :
   · exact ⟨fromCertificate hc,fun even => fromFrame (fc even)⟩
   · exact ⟨fromCertificate hd,fun even => fromFrame (fd even)⟩
 
-end Karzanov.DoubleClique.EliminationExecution
+end Multiflow.DoubleClique.EliminationExecution

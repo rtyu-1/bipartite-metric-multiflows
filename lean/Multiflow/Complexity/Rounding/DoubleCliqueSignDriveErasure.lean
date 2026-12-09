@@ -1,10 +1,10 @@
 import Multiflow.Optimization.FlowRecovery.DoubleCliqueSignProtectionWork
 
 /-! Erasure of the measured sign-protection driver at every selected coordinate. -/
-namespace Karzanov.DoubleClique.SignProtection.Work
+namespace Multiflow.DoubleClique.SignProtection.Work
 open Matrix Finset
 open AlgorithmArithmeticCG (BoundedWork)
-open private Progress Karzanov.DoubleClique.SignProtection.Progress.done Karzanov.DoubleClique.SignProtection.Progress.more selectPeak advanceWork advance from Multiflow.Optimization.FlowRecovery.DoubleCliqueSignProtection
+open private Progress Multiflow.DoubleClique.SignProtection.Progress.done Multiflow.DoubleClique.SignProtection.Progress.more selectPeak advanceWork advance from Multiflow.Optimization.FlowRecovery.DoubleCliqueSignProtection
 open private prepare prepare_eq from Multiflow.Optimization.FlowRecovery.DoubleCliqueSignProtectionWork
 variable {m d : ℕ}
 
@@ -56,8 +56,8 @@ private theorem advance_value (C : Matrix (Fin m) (Fin d) ℚ) (I : Finset (Fin 
       exact repaired w v eq _ _ _ _
 
 
-open private Karzanov.DoubleClique.SignProtection.Work.drive from Multiflow.Optimization.FlowRecovery.DoubleCliqueSignProtectionWork
-open private Karzanov.DoubleClique.SignProtection.drive from Multiflow.Optimization.FlowRecovery.DoubleCliqueSignProtection
+open private Multiflow.DoubleClique.SignProtection.Work.drive from Multiflow.Optimization.FlowRecovery.DoubleCliqueSignProtectionWork
+open private Multiflow.DoubleClique.SignProtection.drive from Multiflow.Optimization.FlowRecovery.DoubleCliqueSignProtection
 
 set_option maxRecDepth 4096 in
 private theorem drive_value (C : Matrix (Fin m) (Fin d) ℚ) (b : Vec m) (K : ℚ) (H : Unit → ℚ)
@@ -66,8 +66,8 @@ private theorem drive_value (C : Matrix (Fin m) (Fin d) ℚ) (b : Vec m) (K : �
     (repair : ∀ I a, C.mulVec a=b → 0<error I a → BoundedWork (Repair C I a K (margin d K)) (PC ())) :
     ∀ (fuel : ℕ) (I : Finset (Fin d)) (room : I.card≤fuel) (x : Vec d)
       (eq : C.mulVec x=b) (hold : Protected I x (margin d K)),
-      (Karzanov.DoubleClique.SignProtection.Work.drive C b K H height scale RC PC reader repair fuel I room x eq hold).value =
-      Karzanov.DoubleClique.SignProtection.drive C b K (H ()) height scale (fun I => (reader I).plain)
+      (Multiflow.DoubleClique.SignProtection.Work.drive C b K H height scale RC PC reader repair fuel I room x eq hold).value =
+      Multiflow.DoubleClique.SignProtection.drive C b K (H ()) height scale (fun I => (reader I).plain)
         (fun I a ha ep => (repair I a ha ep).value) fuel I room x eq hold := by
   intro fuel
   induction fuel with
@@ -77,11 +77,11 @@ private theorem drive_value (C : Matrix (Fin m) (Fin d) ℚ) (b : Vec m) (K : �
     subst I
     have flat : error (∅ : Finset (Fin d)) x=0 :=
       le_antisymm (peak_le le_rfl (by simp)) (peak_nn ..)
-    rw [Karzanov.DoubleClique.SignProtection.Work.drive,Karzanov.DoubleClique.SignProtection.drive]
+    rw [Multiflow.DoubleClique.SignProtection.Work.drive,Multiflow.DoubleClique.SignProtection.drive]
     simp only [dif_pos flat]
   | succ fuel ih =>
     intro I room x eq hold
-    rw [Karzanov.DoubleClique.SignProtection.Work.drive,Karzanov.DoubleClique.SignProtection.drive]
+    rw [Multiflow.DoubleClique.SignProtection.Work.drive,Multiflow.DoubleClique.SignProtection.drive]
     by_cases flat : error I x=0
     · simp only [dif_pos flat]
     · simp only [dif_neg flat]
@@ -110,4 +110,4 @@ theorem solveWithLimits_value (C : Matrix (Fin m) (Fin d) ℚ) (K : ℚ) (H : Un
         (fun I a ha hp => (repair I a ha hp).value) :=
   drive_value C _ K H height scale RC PC reader repair d Finset.univ _ x rfl _
 
-end Karzanov.DoubleClique.SignProtection.Work
+end Multiflow.DoubleClique.SignProtection.Work

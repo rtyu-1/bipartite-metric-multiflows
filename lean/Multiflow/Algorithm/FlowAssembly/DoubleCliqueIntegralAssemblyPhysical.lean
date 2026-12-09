@@ -3,7 +3,7 @@ import Multiflow.Center.Configuration.DoubleCliqueExtendedCentersAssembly
 
 /-! The same explicit original-network assembly works in the half-grid
 case after expanding the local flows into units. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island RealSewing
 open scoped Classical
 
@@ -38,4 +38,4 @@ theorem gridOpt_of_physicalAssembly
   exact ⟨_,(P.optimal scale c admissible cap full).1,
     D.physicalAssembly_onGrid M atom traffic classify crossings dual original terminal entrance⟩
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

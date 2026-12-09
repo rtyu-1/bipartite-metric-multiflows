@@ -4,7 +4,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueBoundedGridSearch
 /-! Recover an exact grid optimum from a checked answer. A conversion succeeds
 when the returned path table has suitable multiplicities; the residual search
 may select other physical paths and is complete for every attainable grid. -/
-namespace Karzanov.DoubleClique.SharpGridCertificate
+namespace Multiflow.DoubleClique.SharpGridCertificate
 open GeneratorAssembly Island.EdgePriceQuery
 variable {n m k : ℕ} {G : Network n m}
 
@@ -21,4 +21,4 @@ theorem recover_of_hit (hk : 0<k) (c : Fin G.nE → ℕ) (a : Answer G) (ok : a.
     (found : (GridReweight.attempt hk c a ok).value=some out) :
     recover hk c a ok grid=out := by simp [recover,found]
 
-end Karzanov.DoubleClique.SharpGridCertificate
+end Multiflow.DoubleClique.SharpGridCertificate

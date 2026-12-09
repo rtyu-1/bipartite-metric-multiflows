@@ -4,7 +4,7 @@ import Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueShortConeRun
 /-! Transport the computed short-representative cone to physical edge
 coordinates and recover the dimension bound for general initial frames. -/
 
-namespace Karzanov.Algorithm.ArithmeticCone.ShortCone
+namespace Multiflow.Algorithm.ArithmeticCone.ShortCone
 
 open Matrix ArithmeticDivision
 variable {p d : ℕ} {f : Frame p} {x : Coords p}
@@ -69,4 +69,4 @@ theorem Result.dimension_cost (f : Frame p) (x : Coords p) (out : Result f x)
     (Nat.mul_le_mul_left (dropCost p (E+1)) lg)) (3*(p+1)^2)
   simpa only [h,Nat.add_assoc] using total.trans (cost.trans (dimension_budget p (a+h)))
 
-end Karzanov.Algorithm.ArithmeticCone.ShortCone
+end Multiflow.Algorithm.ArithmeticCone.ShortCone

@@ -10,7 +10,7 @@ and its certified paths feed the grid test and the generator assembly.
 Every auxiliary call in the original compact tight-system solve uses
 rounded phase I, a cached orthogonal projector and a shared comparison grid. The generator pieces use the supplied unit solver, whose
 recursive calls are independent of these two replacements. -/
-namespace Karzanov.DoubleClique.RoundedOriginalSolver
+namespace Multiflow.DoubleClique.RoundedOriginalSolver
 
 open ClassifiedOriginal GeneratorAssembly Island Island.EdgePriceQuery
 open OptimizedPricing SparseCapacityReduction
@@ -241,4 +241,4 @@ theorem general_writer_bits (hn : 0<n) (hm : 0<m) (backend : PositiveArity.Large
   rw [StrongSparseSpectrum.doubledTable_eq]
   rfl
 
-end Karzanov.DoubleClique.RoundedOriginalSolver
+end Multiflow.DoubleClique.RoundedOriginalSolver

@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeSparseProbe
 /-! Local call bounds for the compiled adaptive sparse-shore schedule. The
 large child occurs once. At most two singleton contractions on its network
 are needed even when the initial pair reveals the unique large tight root. -/
-namespace Karzanov.DoubleClique.Island.BridgeSparseProbe
+namespace Multiflow.DoubleClique.Island.BridgeSparseProbe
 
 open AlgorithmArithmeticSparse BridgeRouting BridgeSew BridgePacketRead BridgeCountSchedule
 open private fresh stored absent finishRight retryLeft from Multiflow.Algorithm.Bridges.DoubleCliqueBridgeSparseProbe
@@ -62,4 +62,4 @@ theorem versusRich_bound (Q : Tight n m) (color : Bool) (off : ∀ t : T n m,t.i
   · simp only [Nat.add_zero]
     exact (Nat.add_le_add f (Nat.add_le_add (hA _ _) hR)).trans_eq (Nat.add_assoc ..).symm
 
-end Karzanov.DoubleClique.Island.BridgeSparseProbe
+end Multiflow.DoubleClique.Island.BridgeSparseProbe

@@ -1,7 +1,7 @@
 import Multiflow.Existence.InternalEdges.DoubleCliqueCutParity
 
 /-! Lift a walk inside an island using one physical copy of each edge. -/
-namespace Karzanov.DoubleClique.CutParity
+namespace Multiflow.DoubleClique.CutParity
 
 variable {n m p q : ℕ} (G : Network n m)
 
@@ -40,4 +40,4 @@ theorem local_walk_inside (U : Finset (Fin G.nV))
     · simpa only [copy, Equiv.symm_apply_apply] using edgeIn
     · exact internal k h
 
-end Karzanov.DoubleClique.CutParity
+end Multiflow.DoubleClique.CutParity

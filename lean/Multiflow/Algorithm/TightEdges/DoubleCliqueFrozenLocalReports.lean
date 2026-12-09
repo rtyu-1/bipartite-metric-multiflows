@@ -9,7 +9,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueStrongBackendDispatch
 tight terminal-degree equation pools the other terminals on that side, solves
 the resulting two-pole problem, and reads the same edge IDs back on the
 original island. Both the degree search and the returned paths are executable. -/
-namespace Karzanov.DoubleClique.Island.Frozen.LocalReports
+namespace Multiflow.DoubleClique.Island.Frozen.LocalReports
 
 open GeneratorAssembly
 open private pull from Multiflow.Algorithm.UnitReduction.DoubleCliqueSmallPartCapacity
@@ -212,4 +212,4 @@ def center (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) (eu : InnerEuler G c)
     | .inr b => blue hn c eu sat b.val b.property
   saturatedReport c out.val out.property.1 sat
 
-end Karzanov.DoubleClique.Island.Frozen.LocalReports
+end Multiflow.DoubleClique.Island.Frozen.LocalReports

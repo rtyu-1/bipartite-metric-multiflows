@@ -5,7 +5,7 @@ import Multiflow.Algorithm.Certificates.AlgorithmCertificatePaths
 routes a quarter on each same-color pair through its center. The extra
 blue demand travels in half-units through a red terminal between an
 unrotated copy and a rotated copy. -/
-namespace Karzanov.FixedLower
+namespace Multiflow.FixedLower
 open AlgorithmCertificate
 
 private def twig (r i arm : ℕ) := 9*r+3*i+arm
@@ -71,4 +71,4 @@ theorem feasible : supply.FractionallyFeasible := by
     push_cast
     linarith
 
-end Karzanov.FixedLower
+end Multiflow.FixedLower

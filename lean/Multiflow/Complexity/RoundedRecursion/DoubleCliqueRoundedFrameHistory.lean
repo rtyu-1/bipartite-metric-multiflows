@@ -4,7 +4,7 @@ import Multiflow.Existence.Splitting.DoubleCliqueSleeveRigidity
 /-! A bridge call can change the numbers of terminals. Keep the graph and its
 capacities together as the driver recurses, with the score decrease and size
 inequality supplied by the caller on each edge of the recursion. -/
-namespace Karzanov.DoubleClique.GeneratorRootBits
+namespace Multiflow.DoubleClique.GeneratorRootBits
 open Island
 
 structure RootCall where
@@ -16,9 +16,9 @@ structure RootCall where
   capacity : Fin graph.nE → ℕ
   normal : UnitFour graph capacity
 
-end Karzanov.DoubleClique.GeneratorRootBits
+end Multiflow.DoubleClique.GeneratorRootBits
 
-namespace Karzanov.DoubleClique.RecursiveInputRegisters
+namespace Multiflow.DoubleClique.RecursiveInputRegisters
 open GeneratorRootBits Island
 
 inductive FrameHistory (x : RootCall) : RootCall → Prop where
@@ -28,4 +28,4 @@ inductive FrameHistory (x : RootCall) : RootCall → Prop where
       (width : 1+child.graph.nV+11*child.graph.nE ≤ 20*(BridgeMassOrder.score child.graph child.capacity+1)) :
       FrameHistory x child
 
-end Karzanov.DoubleClique.RecursiveInputRegisters
+end Multiflow.DoubleClique.RecursiveInputRegisters

@@ -4,7 +4,7 @@ import Multiflow.Optimization.IntegerArithmetic.DoubleCliqueIntegerReply
 /-! Recover a physical multiflow from finitely many integral signed flows on
 the same edges. Their endpoint work is evaluated against independently chosen
 scores and their absolute edge loads share a common capacity budget. -/
-namespace Karzanov.DoubleClique.SparseLaneStock
+namespace Multiflow.DoubleClique.SparseLaneStock
 open LineFlow GeneratorAssembly RawPaths
 variable {n m k : ℕ} {H : Network n m}
 
@@ -90,4 +90,4 @@ theorem unit_stock (j : Fin k → Fin H.nE → ℤ) (D : ℕ) (pos : 0 < D)
       (∑ i, ∑ e, gradient H (q i) e * (j i e : ℝ)) / D ≤ value F :=
   stock_spec (assemble H j conserved) D pos (fun _ => 1) (by simpa using load) q lip
 
-end Karzanov.DoubleClique.SparseLaneStock
+end Multiflow.DoubleClique.SparseLaneStock

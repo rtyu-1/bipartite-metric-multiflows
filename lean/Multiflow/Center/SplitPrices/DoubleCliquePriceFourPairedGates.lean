@@ -4,9 +4,9 @@ import Multiflow.Center.SplitPrices.DoubleCliquePriceFourCorners
 /-! Both actual endpoint forks of a price-four edge use a common
 indexing. The two ordinary side legs at either gate have zero price
 for every slack-one pin pricing the central edge at four. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceFour
+namespace Multiflow.DoubleClique.Island.PriceFour
 noncomputable section
 open scoped Classical
 open private ordinary_ends price_arm from Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourMatching
@@ -158,4 +158,4 @@ theorem pairedGates_of_selected (B : CenterCase n m centerOrigin) (dual : ∀ H 
   exact ⟨⟨D,main,t,arm,rest⟩,pick⟩
 
 end
-end Karzanov.DoubleClique.Island.PriceFour
+end Multiflow.DoubleClique.Island.PriceFour

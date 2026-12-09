@@ -1,7 +1,7 @@
 import Multiflow.Existence.Splitting.DoubleCliqueSleeveRigidity
 
 /-! Terminal rewards when a positive ordinary sleeve is cut. -/
-namespace Karzanov.DoubleClique.Island.TagRewards
+namespace Multiflow.DoubleClique.Island.TagRewards
 
 variable {n m : ℕ}
 
@@ -68,4 +68,4 @@ theorem endpoint_owners (red : Bool → Fin n) (blue : Bool → Fin m) (s t : Te
     simp_all [siteDist,natural,leftPrice,rightPrice,admitsOuter,owner] <;>
     split_ifs at * <;> simp_all <;> omega
 
-end Karzanov.DoubleClique.Island.TagRewards
+end Multiflow.DoubleClique.Island.TagRewards

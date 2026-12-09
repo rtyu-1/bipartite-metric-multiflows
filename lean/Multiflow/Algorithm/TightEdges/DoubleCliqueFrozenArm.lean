@@ -4,7 +4,7 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueTaggedPartners
 /-! Orient every path incident to a given terminal with that terminal
 first. This preserves the scalar, all physical edge loads and every
 rational denominator. Thus a permanently mixed slot must be ordinary. -/
-namespace Karzanov.DoubleClique.Island.FrozenColorCache
+namespace Multiflow.DoubleClique.Island.FrozenColorCache
 open CornerColorLedger
 open private grid_max from Multiflow.Algorithm.PathRecovery.DoubleCliquePureTagValue
 variable {n m : ℕ} {G : Network n m}
@@ -113,4 +113,4 @@ theorem ordinary (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) (e : Fin G.nE)
   · intro s eq
     exact no_terminal_arm hn hm c e s (G.edge e).1 (Or.inl (Prod.ext rfl eq)) frozen
 
-end Karzanov.DoubleClique.Island.FrozenColorCache
+end Multiflow.DoubleClique.Island.FrozenColorCache

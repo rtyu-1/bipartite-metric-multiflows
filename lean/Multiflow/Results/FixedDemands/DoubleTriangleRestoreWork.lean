@@ -3,7 +3,7 @@ import Multiflow.Model.Duality.DoubleCliquePrice
 
 /-! Restore the vertices of compact routes with the saved index table.
 One scan emits the physical steps together with their operation charge. -/
-namespace Karzanov.DoubleClique.Island.ActiveTerminals.View
+namespace Multiflow.DoubleClique.Island.ActiveTerminals.View
 
 open GeneratorAssembly
 open AlgorithmArithmeticSparse (Work)
@@ -76,4 +76,4 @@ theorem restoreWithWork_spec (xs : Counts T.graph) :
     rw [(T.physicalSteps_spec p.steps).2,Nat.mul_succ]
     omega
 
-end Karzanov.DoubleClique.Island.ActiveTerminals.View
+end Multiflow.DoubleClique.Island.ActiveTerminals.View

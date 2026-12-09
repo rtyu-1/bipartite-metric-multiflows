@@ -6,7 +6,7 @@ import Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorNameSupport
 /-! A pair of arms used in lockstep can be split off. This applies when
 three arms have positive price and one of their neighbor labels lies off
 every geodesic from the natural root to the opposite bank. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 open Finset CenterSplit SplitMetric
 open private perm_pair from Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorNameSupport
 open private voucher route from Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourLocked
@@ -61,4 +61,4 @@ theorem singleSplittableFork_of_exceptional (D : FourFork G c v) (one : ∀ e, c
   obtain ⟨_,_,lock⟩ := forced_pair D one f s here blocked spare ne positive exceptional F best.1 price
   exact single_of_lockstep D one dual f F best.1 price blocked spare ne lock
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

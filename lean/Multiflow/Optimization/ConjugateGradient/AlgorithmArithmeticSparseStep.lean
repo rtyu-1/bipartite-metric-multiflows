@@ -4,7 +4,7 @@ import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
 /-! Dikin feasibility and contraction of the Newton decrement for an exact
 full step in the concrete logarithmic barrier. All identities are rational. -/
-namespace Karzanov.AlgorithmArithmeticSparse.Newton
+namespace Multiflow.AlgorithmArithmeticSparse.Newton
 open AlgorithmArithmeticCG (coordinates)
 
 abbrev RowIndex (G : Instance) := Fin (constraints G).length
@@ -132,4 +132,4 @@ theorem full_step_contraction (G : Instance) {x : Vec (dimension G)} (inter : in
     rw [pow_two] at h
     exact le_of_mul_le_mul_left h hp
 
-end Karzanov.AlgorithmArithmeticSparse.Newton
+end Multiflow.AlgorithmArithmeticSparse.Newton

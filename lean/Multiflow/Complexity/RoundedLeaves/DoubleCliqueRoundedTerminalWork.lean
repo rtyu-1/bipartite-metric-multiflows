@@ -2,7 +2,7 @@ import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedLeafWork
 import Multiflow.Complexity.Arithmetic.DoubleCliqueCompressedEmptyRates
 
 /-! Work of the midpoint leaf, including the scan of every returned row for positive multiplicity. -/
-namespace Karzanov.DoubleClique.Island.RoundedMidpointLeaf
+namespace Multiflow.DoubleClique.Island.RoundedMidpointLeaf
 open AlgorithmArithmeticSparse GeneratorAssembly ForkGridPhase NoSleeves MidpointLeafWork CornerReadWork
 open private RoundedMidpointLeaf.atTable RoundedMidpointLeaf.scalar from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedMidpointLeaf
 open private square_price from Multiflow.Algorithm.TerminalCuts.DoubleCliqueMidpointLeafWork
@@ -58,4 +58,4 @@ theorem solveHit_work (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) (u : ∀e,c e�
   change ans.ops+back.ops+16*(G.nV+G.nE+5)^2+back.value.length≤_
   nlinarith only [run,decBound,nrows,squares,setup,big,whole,linear]
 
-end Karzanov.DoubleClique.Island.RoundedMidpointLeaf
+end Multiflow.DoubleClique.Island.RoundedMidpointLeaf

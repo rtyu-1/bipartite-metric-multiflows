@@ -3,7 +3,7 @@ import Multiflow.Optimization.SupportReduction.AlgorithmArithmeticConeGeometry
 /-! Bounded scans for a live residue column and the minimum-ratio pivot.
 The target enters the second scan only through rational comparisons and
 division by positive internally generated weights. -/
-namespace Karzanov.Algorithm.ArithmeticCone
+namespace Multiflow.Algorithm.ArithmeticCone
 variable {p : Nat}
 
 def tableScan (R : Mat p) : List (Fin p × Fin p) → Option (Fin p) × Nat
@@ -146,4 +146,4 @@ def scanPivot (b : Coords p) (W : Fin p → Nat) (live : ∃j,0<W j) : Chosen b 
     rw [←ok.2.1]
     exact ok.2.2 j (List.mem_finRange _) h
 
-end Karzanov.Algorithm.ArithmeticCone
+end Multiflow.Algorithm.ArithmeticCone

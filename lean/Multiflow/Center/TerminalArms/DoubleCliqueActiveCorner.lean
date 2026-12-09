@@ -4,9 +4,9 @@ import Multiflow.Center.TerminalArms.DoubleCliqueArmCornerMasks
 /-! Every active nomination admits an actual pure half from the terminal arm.
 When two or three nominations are active, their common root also determines
 the other terminal of each positive path on the selected port. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 open Island Island.ExteriorPrice Island.ExteriorPrice.SingleArm
 variable {n m : ℕ} {B : CenterCase n m centerOrigin} {v : Fin B.G.nV}
   {D : FourFork B.G B.c v} {s : Terminal n m} {S : SingleArm D s}
@@ -60,4 +60,4 @@ theorem NaturalArmWitnesses.active_corner_pure (W : NaturalArmWitnesses S)
     intro a ha pos used
     exact ⟨(paths a ha pos).1 used,fun h => (another h).elim⟩
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

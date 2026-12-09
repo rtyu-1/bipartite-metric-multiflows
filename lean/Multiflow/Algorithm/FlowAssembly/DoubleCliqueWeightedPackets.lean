@@ -5,7 +5,7 @@ import Mathlib.Tactic.FieldSimp
 
 /-! Matching real weights on two lists of ports, with optional preservation
 of a common denominator. Taking denominator zero imposes no restriction. -/
-namespace Karzanov.DoubleClique.WeightedPackets
+namespace Multiflow.DoubleClique.WeightedPackets
 open Sewing
 noncomputable section
 variable {I J A T : Type*} [Fintype I] [Fintype J]
@@ -101,4 +101,4 @@ theorem paired_budget (w : I → J → ℝ) (u : I → ℝ) (v : J → ℝ) (a :
   · simp_rw [← Finset.sum_mul,row]
 
 end
-end Karzanov.DoubleClique.WeightedPackets
+end Multiflow.DoubleClique.WeightedPackets

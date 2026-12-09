@@ -5,7 +5,7 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueTagTransport
 /-! A color whose terminal arms all end at one ordinary vertex can only
 use two-edge routes through that vertex. Other same-color routes cannot
 use any of these physical arms. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 open CutParity
 open scoped Classical
 variable {n m : ℕ} {G : Network n m}
@@ -102,4 +102,4 @@ theorem GateForColor.used_color {v : Fin G.nV} {k : Bool} (gate : GateForColor G
     simp only [mask,if_neg miss]
     cases k <;> cases hg : terminalBlue p.src <;> simp_all
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

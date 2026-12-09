@@ -2,7 +2,7 @@ import Multiflow.Model.Networks.DoubleCliqueModel
 
 /-! Adjoin unit-capacity edges with specified terminal endpoints, retaining
 all old edge identities, vertices and terminal names. -/
-namespace Karzanov.DoubleClique.Vanetik
+namespace Multiflow.DoubleClique.Vanetik
 
 variable {n m k : ℕ}
 
@@ -30,4 +30,4 @@ def withUnitCapacity (G : Network n m) (c : Fin G.nE → ℕ) (k : ℕ) : Fin (G
 @[simp] theorem withUnitCapacity_new (G : Network n m) (c : Fin G.nE → ℕ) (i : Fin k) :
     withUnitCapacity G c k (i.natAdd G.nE) = 1 := Fin.addCases_right ..
 
-end Karzanov.DoubleClique.Vanetik
+end Multiflow.DoubleClique.Vanetik

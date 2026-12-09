@@ -4,7 +4,7 @@ import Multiflow.Existence.InternalEdges.DoubleCliqueCutRoutes
 
 /-! A compact physical system on those oriented class arcs that are tight
 for an optimal pinned label. All coordinates use actual supply edges. -/
-namespace Karzanov.DoubleClique.CompactTightSystem
+namespace Multiflow.DoubleClique.CompactTightSystem
 open Finset Island Island.EdgePriceQuery CapacityRays
 open private twice_prices from Multiflow.Existence.InternalEdges.DoubleCliqueCutRoutes
 variable {n m : ℕ} {G : Network n m}
@@ -364,4 +364,4 @@ theorem liftPool_equations (hn : 0<n) (f : Pinned G) (c : E G → ℕ) (rs : Poo
   rw [←List.ofFn_getElem_eq_map,Fin.sum_ofFn]
   rfl
 
-end Karzanov.DoubleClique.CompactTightSystem
+end Multiflow.DoubleClique.CompactTightSystem

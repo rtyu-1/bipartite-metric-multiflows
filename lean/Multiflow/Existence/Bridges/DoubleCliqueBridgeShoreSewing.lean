@@ -3,7 +3,7 @@ import Multiflow.Existence.Bridges.DoubleCliqueBridgeShoreRounding
 /-! If both open shores can be rounded independently, their actual
 half-grid stocks sew with no bridge traffic. Their objective lower bound
 uses the pasted dual pin on the original network with the bridge removed. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 variable {n m : ℕ} {G : Network n m}
@@ -132,4 +132,4 @@ theorem UniqueCenterFailure.not_both_bridge_grids (B : UniqueCenterFailure n m) 
     exact (List.mem_append.mp ha).elim (lg a) (rg a)
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

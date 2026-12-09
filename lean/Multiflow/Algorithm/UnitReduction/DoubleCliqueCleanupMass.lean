@@ -3,7 +3,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueLiveCoreFrozen
 
 /-! A loop or suppressed pair consumes positive physical capacity. Its
 single chord cannot introduce new ordinary-to-ordinary mass. -/
-namespace Karzanov.DoubleClique.Island.CleanupMass
+namespace Multiflow.DoubleClique.Island.CleanupMass
 open ForkTagPotential
 open private ordinary from Multiflow.Complexity.Recursion.DoubleCliqueForkTagPotential
 open private endpoint₁ endpoint₂ from Multiflow.Algorithm.TightEdges.DoubleCliqueLiveCoreFrozen
@@ -85,4 +85,4 @@ theorem strip_strict_of_stop (t : Terminal n m) (u : ∀ e,c e≤1)
     have impossible := TwoArmSmooth.find_stop _ _ _ miss x ord
     exact (impossible (eq.symm ▸ two)).elim
 
-end Karzanov.DoubleClique.Island.CleanupMass
+end Multiflow.DoubleClique.Island.CleanupMass

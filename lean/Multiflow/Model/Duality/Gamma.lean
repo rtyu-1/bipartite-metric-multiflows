@@ -9,7 +9,7 @@ The finite inequalities below are proved by kernel reduction. They apply to
 arbitrary supply graphs: each physical edge contributes one metric term.
 -/
 
-namespace Karzanov.Gamma
+namespace Multiflow.Gamma
 
 /-- 0 is the center, 1–3 and 4–6 are the two triples, and 7–15 are the
 nine midpoints in row-major order. -/
@@ -99,4 +99,4 @@ theorem allLabels {P : Label → Prop} (h0 : P 0) (h1 : P 1) (h2 : P 2) (h3 : P 
   | 15, _ => exact h15
   | n + 16, hn => omega
 
-end Karzanov.Gamma
+end Multiflow.Gamma

@@ -4,7 +4,7 @@ import Multiflow.Optimization.Pricing.AlgorithmArithmeticSparse
 /-! The bridge retry schedule with retained paths. The two sparse probes
 share their returned banks. Only a repeated right pair triggers a retry of
 the left shore. A rich shore is solved independently only when it must close. -/
-namespace Karzanov.DoubleClique.Island.BridgeCountSchedule
+namespace Multiflow.DoubleClique.Island.BridgeCountSchedule
 
 open AlgorithmArithmeticSparse BridgeSew BridgeRouting BridgePacketRead
 open private sameColor far_symm from Multiflow.Algorithm.Bridges.DoubleCliqueBridgeSchedule
@@ -113,4 +113,4 @@ def finish (stock : Fin G.nE → ℕ) (nd : NoSleeves.NoDirect stock) (even : In
     · rw [h] at left right
       exact BridgePacketRead.both stock nd e ord side closed even unit single sep dual right left
 
-end Karzanov.DoubleClique.Island.BridgeCountSchedule
+end Multiflow.DoubleClique.Island.BridgeCountSchedule

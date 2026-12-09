@@ -5,7 +5,7 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedFrameFeeParts
 /-! The physical frozen dispatcher uses observed component solvers. The
 arbitrary fee of each reached callback is derived from its actual measured
 charge. This remains well-defined when a component occurs more than once. -/
-namespace Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+namespace Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits
 open GeneratorRootBits RecursiveInputRegisters OptimizedPricing BridgeMassOrder LiveCore RoundedMidpointLeaf
 open AlgorithmArithmeticSparse UnitCleanup ScopedFrozenBins ScopedFrozenBins.Rounded
 open private continuation from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedFrameVisits
@@ -187,4 +187,4 @@ theorem finishFee_endpoint (fee : ReadFee) :
   have leaf : x.leaf=s := Classical.choose_spec (component_exists (@centers) p s hit)
   exact (congrArg (delta (centers:=@centers) p (@fee)) leaf.symm).trans (delta_at p x (@fee))
 
-end Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+end Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits

@@ -7,10 +7,10 @@ import Multiflow.Complexity.Rounding.DoubleCliqueSupportExecution
 
 /-! The ordered protected states, their actual trial queries and the terminal
 point passed to the support encoder in the original sparse solve. -/
-namespace Karzanov.DoubleClique.SignExecutionSpine
+namespace Multiflow.DoubleClique.SignExecutionSpine
 
 open SignProtection KernelSnap CompactTightSystem
-open Karzanov.AlgorithmArithmeticCG (coordinates)
+open Multiflow.AlgorithmArithmeticCG (coordinates)
 open private SignProtection.Progress SignProtection.Progress.done SignProtection.Progress.more
   SignProtection.advance from Multiflow.Optimization.FlowRecovery.DoubleCliqueSignProtection
 open private RepairExecutionWork.follow from Multiflow.Complexity.Rounding.DoubleCliqueRepairExecutionWork
@@ -143,11 +143,11 @@ private def capture (C : ZMatrix E d) (M : ℕ) (sm : ∀ e j, |C e j|≤M) (x�
               refine ⟨⟨rfl,ep,mem,selected⟩,rfl,rfl,rfl,?_,active,depth_,edges⟩
               exact head.symm ▸ returned.symm ▸ back I a (affA.trans eqn) ep
 
-open Karzanov.AlgorithmArithmetic.InitialCentral.SparseNewton (Entries)
+open Multiflow.AlgorithmArithmetic.InitialCentral.SparseNewton (Entries)
 open private cast_rhs from Multiflow.Algorithm.Recursion.DoubleCliqueStrongOriginalBackend
 
 def Response (C : ZMatrix E d) (cells : Entries E d)
-    (same : rational C=Karzanov.AlgorithmArithmetic.InitialCentral.SparseNewton.matrix cells)
+    (same : rational C=Multiflow.AlgorithmArithmetic.InitialCentral.SparseNewton.matrix cells)
     (unit : ∀ e j, |C e j|≤1) (I : Finset (Fin d)) (a z : Vec d) : Prop :=
   let K := StrongFeasibility.scale E d 1
   let sm := fun e j => (unit e j).trans (by norm_num : (1:ℤ)≤2)
@@ -157,7 +157,7 @@ def Response (C : ZMatrix E d) (cells : Entries E d)
       (by dsimp [K,StrongFeasibility.scale];omega) I a ep available).point
 
 private def observe (C : ZMatrix E d) (cells : Entries E d)
-    (same : rational C=Karzanov.AlgorithmArithmetic.InitialCentral.SparseNewton.matrix cells)
+    (same : rational C=Multiflow.AlgorithmArithmetic.InitialCentral.SparseNewton.matrix cells)
     (unit : ∀ e j, |C e j|≤1) (x : Vec d)
     (can : ∃ z,(rational C).mulVec x=(rational C).mulVec z ∧ ∀ i,0≤z i) :
     let K := StrongFeasibility.scale E d 1
@@ -194,7 +194,7 @@ private abbrev anchor (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) :=
 existing projections of the physical solver. Every retained site certifies
 that exactly these repair decisions lead to it from the signed anchor. -/
 structure Record (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) where
-  same : rational (tab hn hm c).coeff = Karzanov.AlgorithmArithmetic.InitialCentral.SparseNewton.matrix (tab hn hm c).cells
+  same : rational (tab hn hm c).coeff = Multiflow.AlgorithmArithmetic.InitialCentral.SparseNewton.matrix (tab hn hm c).cells
   unit : ∀ e j, |(tab hn hm c).coeff e j| ≤ 1
   can : ∃ z, (rational (tab hn hm c).coeff).mulVec (anchor hn hm c) =
     (rational (tab hn hm c).coeff).mulVec z ∧ ∀ i,0≤z i
@@ -212,7 +212,7 @@ def run (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) : Record hn hm c := by
   let x := anchor hn hm c
   let f := (OptimizedPricing.RoundedGridReply.original hn hm c).1
   have eqC : T.coeff=matrix hn f.val := SparseCoefficients.compact_coeff hn f.val
-  have same : rational T.coeff=Karzanov.AlgorithmArithmetic.InitialCentral.SparseNewton.matrix T.cells := by
+  have same : rational T.coeff=Multiflow.AlgorithmArithmetic.InitialCentral.SparseNewton.matrix T.cells := by
     rw [eqC]; exact (SparseCoefficients.compact_matrix hn f.val).symm
   have unit (e j) : |T.coeff e j|≤1 := eqC ▸ entry_bound hn f.val _ _
   have rb : coordinates (Vector.ofFn b)=b := funext fun i => Vector.getElem_ofFn i.isLt
@@ -402,8 +402,8 @@ theorem trial_polynomial :
   obtain ⟨C,k,h⟩ := trial_width
   exact ⟨C,k,fun hn hm G c => trial_reads hn hm c (h hn hm G c)⟩
 
-open Karzanov.AlgorithmArithmeticCG (Fits)
-open Karzanov.AlgorithmArithmetic
+open Multiflow.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmetic
 open private GramAnswer.store from Multiflow.Complexity.Pricing.DoubleCliqueGramAnswer
 open private GramInputRegisters.selected GramInputRegisters.compactCost from Multiflow.Complexity.Pricing.DoubleCliqueGramInputRegisters
 open private SupportExecution.ready from Multiflow.Complexity.Rounding.DoubleCliqueSupportExecution
@@ -439,5 +439,5 @@ theorem basis_determinant (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) {W : ℕ}
   exact ⟨congrArg Rat.num (EliminationExecution.value ..),EliminationExecution.charge ..,
     fun op hit v mem => (EliminationExecution.registers _ read op hit v mem).widen room⟩
 
-end Karzanov.DoubleClique.SignExecutionSpine
+end Multiflow.DoubleClique.SignExecutionSpine
 

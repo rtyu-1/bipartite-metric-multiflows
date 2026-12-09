@@ -2,9 +2,9 @@ import Multiflow.Center.Configuration.DoubleCliqueUniqueCenterObstruction
 
 /-! Count true terminal arms of the unit-capacity center obstruction.
 Parallel arms retain their physical edge identifiers. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 open CutParity
 open scoped Classical
 variable {n m : ℕ}
@@ -56,4 +56,4 @@ theorem CenterCase.terminal_count (B : CenterCase n m centerOrigin) :
     have hb : ∀ t, b ≠ B.G.terminal t := right
     simp [ha,hb,arm]
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

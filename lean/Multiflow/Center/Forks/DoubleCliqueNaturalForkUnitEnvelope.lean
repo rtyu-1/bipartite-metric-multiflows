@@ -1,7 +1,7 @@
 import Multiflow.Center.Forks.DoubleCliqueNaturalForkUnitPattern
 
 /-! Root distances and opposite-root incidences of three unit links. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 
 namespace UnitPattern
 
@@ -41,4 +41,4 @@ def UnitEnvelope (w : Fin 3 → UnitPattern) (P Q : Fin 4) : Prop :=
     ∀ b d : Fin 8, b ≠ d →
       2 * (unitHits w i b + unitHits w j d) ≤ 2 * unitMidCount w + unitToll P Q i j
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

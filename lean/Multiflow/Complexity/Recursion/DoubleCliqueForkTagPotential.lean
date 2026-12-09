@@ -3,7 +3,7 @@ import Multiflow.Existence.Splitting.DoubleCliqueSleeveRigidity
 
 /-! A common physical size for stable-ID four-arm splits and pure tags.
 Both edits release at least two units even when dead slots remain allocated. -/
-namespace Karzanov.DoubleClique.Island.ForkTagPotential
+namespace Multiflow.DoubleClique.Island.ForkTagPotential
 open ForkValueScan
 open private erase_sum from Multiflow.Existence.Splitting.DoubleCliqueSleeveRigidity
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE→ℕ} {v : Fin G.nV}
@@ -147,4 +147,4 @@ theorem Trace.unit_bound {H : Network n m} {z : Fin H.nE → ℕ} {f t : ℕ}
     2*(f+t) ≤ size G c ∧ size G c ≤ 1+G.nV+11*G.nE := by
   exact ⟨(Nat.le_add_left _ _).trans path.edit_bound, ForkTagPotential.unit_bound G c unit⟩
 
-end Karzanov.DoubleClique.Island.ForkTagPotential
+end Multiflow.DoubleClique.Island.ForkTagPotential

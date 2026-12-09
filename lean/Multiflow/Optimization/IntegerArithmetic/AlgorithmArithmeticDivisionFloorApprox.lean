@@ -6,7 +6,7 @@ import Mathlib.Data.Rat.Cast.Order
 /-! Truncated Euclidean reciprocity for cyclic interval counts. Once the
 remaining summation length is small, sum its affine summand directly over
 ℚ. Each omitted floor has error less than one. -/
-namespace Karzanov.Algorithm.ArithmeticDivision
+namespace Multiflow.Algorithm.ArithmeticDivision
 open Finset
 open private slope_pos slope_eq height_eq intercept_eq constant_eq normalize dual_rows height_le frame_work from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionFloor
 
@@ -112,4 +112,4 @@ theorem estimateBad_error (lo n q a h E : ℕ) (hq : 0<q) (_hh : h≤q) (hE : 0<
   rw [show 2*(n:ℚ)/E = 2*((n:ℚ)/E) by ring]
   exact abs_le.mpr ⟨by linarith only [high.1,low.2,e],by linarith only [high.2,low.1,e]⟩
 
-end Karzanov.Algorithm.ArithmeticDivision
+end Multiflow.Algorithm.ArithmeticDivision

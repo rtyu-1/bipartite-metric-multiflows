@@ -5,7 +5,7 @@ import Multiflow.Model.Duality.DoubleCliqueWeightedUncrossing
 meet at a noncentral midpoint on the surviving far end. The cost of
 this meet on the midpoint of the two biased capacities determines exactly
 how much exterior price remains after the star is restored. -/
-namespace Karzanov.DoubleClique.Island.PhysicalCorner
+namespace Multiflow.DoubleClique.Island.PhysicalCorner
 noncomputable section
 open scoped Classical
 open private exterior from Multiflow.Center.Matchings.DoubleCliquePhysicalCorners
@@ -104,4 +104,4 @@ theorem common_nomination (D : FourFork G c v) (o f g : Pinned D.network) (Q : â
   linarith
 
 end
-end Karzanov.DoubleClique.Island.PhysicalCorner
+end Multiflow.DoubleClique.Island.PhysicalCorner

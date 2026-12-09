@@ -3,9 +3,9 @@ import Multiflow.Model.Duality.DoubleCliqueWeightedUncrossing
 
 /-! The exact region of simultaneous ordinary-edge shaves of total at
 most one is cut out by the original slack-two potentials alone. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ShavingRegion
+namespace Multiflow.DoubleClique.Island.ShavingRegion
 noncomputable section
 open scoped Classical
 open Finset
@@ -96,4 +96,4 @@ theorem two_fifths (dual : PinnedDuality B.G) (e j : Fin B.G.nE) (ne : e ≠ j)
   · have h := cap j; norm_num [δ,ne.symm,B.one] at h; linarith
 
 end
-end Karzanov.DoubleClique.Island.ShavingRegion
+end Multiflow.DoubleClique.Island.ShavingRegion

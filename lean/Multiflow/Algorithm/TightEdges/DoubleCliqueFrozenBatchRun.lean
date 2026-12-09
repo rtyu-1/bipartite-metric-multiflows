@@ -4,7 +4,7 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueConeTagRates
 
 /-! Open the scalar once and solve with the archive. The uniform budget
 includes the opening solve and both kinds of physical path recovery. -/
-namespace Karzanov.DoubleClique.Island.FrozenBatchGrid
+namespace Multiflow.DoubleClique.Island.FrozenBatchGrid
 open GeneratorAssembly ForkPhaseWork OptimizedPricing FrozenBatchSelector FrozenBatchPhase
 open private F attained from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkGridPhase
 open private scalar_le from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkPhaseSchedule
@@ -65,4 +65,4 @@ theorem solve_work (hn : 2≤n) (hm : 2≤m) (hk : 0<k) (leaf : Leaf hn hm k)
     _ = (100*(k+1))*S^3 := by ring
     _ ≤ _ := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left rise 3)
 
-end Karzanov.DoubleClique.Island.FrozenBatchGrid
+end Multiflow.DoubleClique.Island.FrozenBatchGrid

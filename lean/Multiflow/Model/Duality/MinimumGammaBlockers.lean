@@ -5,7 +5,7 @@ import Multiflow.Existence.Splitting.DegreeFourPorts
 /-! Physical minimizers certifying failed unit splits of an enlarged minimum
 counterexample. The only external input is the explicitly stated real
 free-packing min–max theorem. -/
-namespace Karzanov.Gamma
+namespace Multiflow.Gamma
 open SaturatedTerminals
 
 /-- Every original edge ID contributes its full price, including parallel copies. -/
@@ -125,9 +125,9 @@ theorem enlarged_minimizing_blocker (mm : KarzanovMinMax) (G : Instance) (hi : E
   exact_mod_cast (show (natMapCost G f : ℝ) ≤ (natMapCost G g : ℝ) by
     simpa only [natMapCost_cast] using least g hp)
 
-end Karzanov.Gamma
+end Multiflow.Gamma
 
-namespace Karzanov.Minimum
+namespace Multiflow.Minimum
 open UnitSplit Gamma
 
 /-- In the minimum-counterexample proof every real ordinary four-port unit
@@ -162,4 +162,4 @@ theorem split_blocker (mm : KarzanovMinMax) (G : Instance) (v : Fin G.nV)
     exact h.symm.trans (sat s i)
   exact enlarged_minimizing_blocker mm S hi parity satS fail
 
-end Karzanov.Minimum
+end Multiflow.Minimum

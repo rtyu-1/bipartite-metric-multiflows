@@ -4,13 +4,13 @@ import Multiflow.Optimization.Pricing.DoubleCliqueSparseSetup
 query lemma. The scale is found by rational comparisons and doubling, so the
 cost depends on the magnitude of the input, even for unreduced input budgets
 or rational objectives of very small magnitude. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.SparseNewton.ValueQuery
+namespace Multiflow.DoubleClique.OptimizedPricing.SparseNewton.ValueQuery
 
-open Karzanov.AlgorithmArithmeticSparse
-open private Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier.pairing_scale
+open Multiflow.AlgorithmArithmeticSparse
+open private Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier.pairing_scale
   from Multiflow.Optimization.Pricing.DoubleCliqueSparseGap
-open private Karzanov.DoubleClique.OptimizedPricing.SparseNewton.QueryBudget.size_bounds
-  Karzanov.DoubleClique.OptimizedPricing.SparseNewton.QueryBudget.log_monomial
+open private Multiflow.DoubleClique.OptimizedPricing.SparseNewton.QueryBudget.size_bounds
+  Multiflow.DoubleClique.OptimizedPricing.SparseNewton.QueryBudget.log_monomial
   from Multiflow.Optimization.Pricing.DoubleCliqueSparseQueryBudget
 variable {n m d : ℕ}
 
@@ -107,7 +107,7 @@ theorem solve_half (G : Network n m) (h : Vec (dim G)) {ε : ℚ} (pos : 0 < ε)
   intro w hw
   specialize near w hw
   dsimp only [p] at near
-  rw [Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier.pairing_scale,Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier.pairing_scale,← mul_sub,mul_comm,← div_eq_mul_inv] at near
+  rw [Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier.pairing_scale,Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier.pairing_scale,← mul_sub,mul_comm,← div_eq_mul_inv] at near
   have := (div_lt_iff₀ pos).mp near
   linarith
 
@@ -144,8 +144,8 @@ theorem solve_ops (G : Network n m) (h : Vec (dim G)) (ε : ℚ) :
       _ ≤ _ := k
       _ ≤ 1300000*D^2*(D.sqrt+1)*L := Nat.mul_le_mul_left _ logL
       _ = _ := by dsimp [A]; ring
-  have dpos : 1 ≤ D := (Karzanov.DoubleClique.OptimizedPricing.SparseNewton.QueryBudget.size_bounds G).1
-  have dsz : dim G ≤ D := (Karzanov.DoubleClique.OptimizedPricing.SparseNewton.QueryBudget.size_bounds G).2.1
+  have dpos : 1 ≤ D := (Multiflow.DoubleClique.OptimizedPricing.SparseNewton.QueryBudget.size_bounds G).1
+  have dsz : dim G ≤ D := (Multiflow.DoubleClique.OptimizedPricing.SparseNewton.QueryBudget.size_bounds G).2.1
   have sq : D ≤ D^2 := by simpa [pow_two] using Nat.mul_le_mul_left D dpos
   have hA : D^2 ≤ A := by
     simpa [A] using Nat.mul_le_mul_left (D^2) (show 1 ≤ D.sqrt+1 by omega)
@@ -168,7 +168,7 @@ theorem polynomial_precision (G : Network n m) (h : Vec (dim G)) (ε : ℚ) (a b
     let D := QueryBudget.graphSize G
     (solve G h ε).ops ≤ 1300040*D^2*(D.sqrt+1)*(a+b+3)*(1+Nat.clog 2 D) := by
   let D := QueryBudget.graphSize G
-  have lg  := Karzanov.DoubleClique.OptimizedPricing.SparseNewton.QueryBudget.log_monomial (magnitude h ε) D 1 a b 0 (by simpa [D] using cap)
+  have lg  := Multiflow.DoubleClique.OptimizedPricing.SparseNewton.QueryBudget.log_monomial (magnitude h ε) D 1 a b 0 (by simpa [D] using cap)
   simp only [Nat.zero_mul,Nat.add_zero] at lg
   have bound : 2+Nat.clog 2 D+Nat.clog 2 (magnitude h ε) ≤ (a+b+3)*(1+Nat.clog 2 D) := by
     nlinarith only [lg,Nat.zero_le (a*Nat.clog 2 D),Nat.zero_le b,Nat.zero_le (Nat.clog 2 D)]
@@ -183,7 +183,7 @@ theorem high_precision (G : Network n m) (h : Vec (dim G)) (ε : ℚ) (a b : ℕ
     (solve G h ε).ops ≤ 1300040*D^3*(D.sqrt+1)*(a+2)*(1+Nat.clog 2 D)^(b+1) := by
   let D := QueryBudget.graphSize G
   let L := 1+Nat.clog 2 D
-  have dpos : 1 ≤ D := (Karzanov.DoubleClique.OptimizedPricing.SparseNewton.QueryBudget.size_bounds G).1
+  have dpos : 1 ≤ D := (Multiflow.DoubleClique.OptimizedPricing.SparseNewton.QueryBudget.size_bounds G).1
   have lpos : 1 ≤ L := by dsimp [L]; omega
   have ppos : 1 ≤ L^b := Nat.one_le_pow b L lpos
   have pl : L^b ≤ L^(b+1) := by rw [pow_succ]; simpa using Nat.mul_le_mul_left (L^b) lpos
@@ -200,4 +200,4 @@ theorem high_precision (G : Network n m) (h : Vec (dim G)) (ε : ℚ) (a b : ℕ
       _ = _ := by ring
   exact (solve_ops G h ε).trans ((Nat.mul_le_mul_left _ bound).trans_eq (by dsimp [L,D]; ring))
 
-end Karzanov.DoubleClique.OptimizedPricing.SparseNewton.ValueQuery
+end Multiflow.DoubleClique.OptimizedPricing.SparseNewton.ValueQuery

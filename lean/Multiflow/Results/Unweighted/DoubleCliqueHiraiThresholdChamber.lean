@@ -3,7 +3,7 @@ import Multiflow.Results.Unweighted.DoubleCliqueHiraiSquareDistance
 
 /-! Finite common-threshold rounding on the full square of one red and one blue branch.
 Both diagonal coordinates use the same signed, nondecreasing threshold map. -/
-namespace Karzanov.DoubleClique.HiraiStar
+namespace Multiflow.DoubleClique.HiraiStar
 
 noncomputable section
 
@@ -126,4 +126,4 @@ theorem round_right_region {n m : ℕ} (i : Fin n) (j : Fin m) {x θ : ℝ}
   split_ifs <;> simp [Kind.node, HiraiRegions.region] <;> linarith
 
 end
-end Karzanov.DoubleClique.HiraiStar
+end Multiflow.DoubleClique.HiraiStar

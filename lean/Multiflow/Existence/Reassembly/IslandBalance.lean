@@ -7,7 +7,7 @@ import Mathlib.Tactic.Positivity
 
 /-! Active rows of a singleton finite affine system, and the incidence
 count for the two balance nodes into which a zero island can split. -/
-namespace Karzanov.IslandBalance
+namespace Multiflow.IslandBalance
 open Finset BigOperators
 
 variable {E R I : Type*} [Fintype E]
@@ -188,4 +188,4 @@ theorem split_rows (a b : E → ℝ) (x : E → ℝ) (m n : ℤ)
   have rc : (2:ℝ) * (((m-n)/2 : ℤ) : ℝ) = m-n := by exact_mod_cast ri
   constructor <;> linarith
 
-end Karzanov.IslandBalance
+end Multiflow.IslandBalance

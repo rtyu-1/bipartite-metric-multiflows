@@ -4,7 +4,7 @@ import Multiflow.Model.Duality.DoubleCliquePrice
 Only the integer edge numerators and their common denominator are needed.
 Relaxing distances from each terminal builds candidate vertex potentials;
 the final inequalities provide the certificate even on disconnected graphs. -/
-namespace Karzanov.DoubleClique.OutputCheck
+namespace Multiflow.DoubleClique.OutputCheck
 
 variable {n m : ℕ}
 
@@ -66,4 +66,4 @@ theorem checkLengths_sound (G : Network n m) (den : ℕ) (hden : 0 < den)
       exact_mod_cast le
     linarith [mul_comm (den:ℝ) (dist s t:ℝ)]
 
-end Karzanov.DoubleClique.OutputCheck
+end Multiflow.DoubleClique.OutputCheck

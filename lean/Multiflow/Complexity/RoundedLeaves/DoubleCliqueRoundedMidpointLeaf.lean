@@ -6,7 +6,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenCompactSolve
 initial label, the degree-reduced child price, and each tested pairing
 are obtained by rounded pricing. The emitted rows and the cached dual
 are checked on the original physical edges. -/
-namespace Karzanov.DoubleClique.Island.RoundedMidpointLeaf
+namespace Multiflow.DoubleClique.Island.RoundedMidpointLeaf
 
 open AlgorithmArithmeticSparse GeneratorAssembly OptimizedPricing EdgePriceQuery
 open TwoSide.SmallPartDriver Frozen LocalReports
@@ -201,4 +201,4 @@ def solveHit (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) (u : ∀e,c e≤1)
   let P := Pooling.network G (squareTag p.red p.blue)
   finish hn hm c u eu base cost nd p ok (snapshot P) (snapshot_eq P) fee
 
-end Karzanov.DoubleClique.Island.RoundedMidpointLeaf
+end Multiflow.DoubleClique.Island.RoundedMidpointLeaf

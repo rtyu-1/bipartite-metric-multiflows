@@ -7,7 +7,7 @@ An optimal dual length may be a sum of several metric potentials. Every
 positive edge of that length is full and every used route is tight whenever
 a stock attains the dual bound. -/
 
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -181,4 +181,4 @@ theorem tight_of_positive_weight {c : Fin G.nE → ℕ} {l : Fin G.nE → ℝ}
     ((value_le_weighted adm F feas.1).antisymm ((weighted_le_cost adm feas).trans_eq tight.symm))
     a mem pos
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

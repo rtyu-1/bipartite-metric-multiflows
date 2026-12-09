@@ -2,7 +2,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenBatchRate
 
 /-! Compare the tariff of the compact frozen children, measured in a common
 ambient size, with the budget summed over the actual cone generators. -/
-namespace Karzanov.DoubleClique.FrozenBatchRate
+namespace Multiflow.DoubleClique.FrozenBatchRate
 open Island
 
 def blockFactor : ℕ := 310000*3*(1200^2*35*12^4)
@@ -35,4 +35,4 @@ theorem compact_tariff {D : ℕ} (pos : 0<D) :
     ((by unfold blockFactor; ring : 310000*(3*D)*((1200^2*35*12^4)*ForkTagPhases.rate D) =
       blockFactor*(D*ForkTagPhases.rate D)) ▸ Nat.mul_le_mul_left blockFactor base)
 
-end Karzanov.DoubleClique.FrozenBatchRate
+end Multiflow.DoubleClique.FrozenBatchRate

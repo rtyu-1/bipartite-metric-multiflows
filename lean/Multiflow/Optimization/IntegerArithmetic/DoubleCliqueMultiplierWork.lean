@@ -2,8 +2,8 @@ import Multiflow.Optimization.Pricing.DoubleCliqueBoundedMultipliers
 
 /-! Cost of the complete bounded primal–dual row query. A physical minimizing
 label and the normalized multipliers of every sparse row share one LP run. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.BoundedMultipliers
-open Karzanov.AlgorithmArithmeticSparse SparseNewton SparseValue
+namespace Multiflow.DoubleClique.OptimizedPricing.BoundedMultipliers
+open Multiflow.AlgorithmArithmeticSparse SparseNewton SparseValue
 open private size_bounds from Multiflow.Optimization.Pricing.DoubleCliqueSparseQueryBudget
 variable {n m : ℕ} {G : Network n m}
 
@@ -88,4 +88,4 @@ theorem solveReport_physical (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ)
   dsimp only at shape ⊢
   exact (solveReport_bound hn hm c).trans (by simpa only [← Nat.mul_assoc] using shape)
 
-end Karzanov.DoubleClique.OptimizedPricing.BoundedMultipliers
+end Multiflow.DoubleClique.OptimizedPricing.BoundedMultipliers

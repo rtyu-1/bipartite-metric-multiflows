@@ -6,9 +6,9 @@ import Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorOwnership
 /-! In an original slack-two pin the natural end of each three-edge
 has the arm to its own root. Every other ordinary edge has price at most
 one, and the ordered pair of labels is fixed across all such pins. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 open CenterSplit
 open PriceFour (price)
 open private ordinary_ends price_arm from Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourMatching
@@ -60,4 +60,4 @@ theorem other_le_one (dual : ∀ H : Network n m, PinnedDuality H) (f : Pinned B
 theorem exterior_three_owner (dual : ∀ H : Network n m, PinnedDuality H) : ThreeOwner B :=
   (ownership B dual).threeOwner B dual
 
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

@@ -3,7 +3,7 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorFiniteTable
 /-! A minus-four row with an opposite selected natural root is incompatible
 with two canonical same-companion witnesses. Two uncrossings use only the
 common exterior function, with no price-three or price-four hypothesis. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SingleArm SitePrice
 variable {n m : ℕ}
 
@@ -76,4 +76,4 @@ theorem Table.no_opposite_two_companions {s : Terminal n m} {W F} (T : Table s W
   rw [star_arrange,far,natural_self] at lo₂
   omega
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

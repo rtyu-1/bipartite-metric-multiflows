@@ -5,9 +5,9 @@ import Multiflow.Complexity.Pricing.DoubleCliqueAnchorQuery
 edge breaks ties among original minimizers in favor of a chosen red root.
 If that red root occurs at a midpoint, it is at distance one; the center is
 at distance two. The returned optimal label gives the blue coordinate too. -/
-namespace Karzanov.DoubleClique.Island.FrozenSiteQuery
+namespace Multiflow.DoubleClique.Island.FrozenSiteQuery
 open OptimizedPricing EdgePriceQuery PositiveSweepWork LabelQuery AnchorQuery
-open Karzanov.AlgorithmArithmeticSparse (Work)
+open Multiflow.AlgorithmArithmeticSparse (Work)
 open private labelsReport labels_cost from Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveSweepWork
 variable {n m : ℕ} {G : Network n m}
 
@@ -151,4 +151,4 @@ theorem measured_work (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) (unit : ∀ e
   dsimp only
   split <;> exact result
 
-end Karzanov.DoubleClique.Island.FrozenSiteQuery
+end Multiflow.DoubleClique.Island.FrozenSiteQuery

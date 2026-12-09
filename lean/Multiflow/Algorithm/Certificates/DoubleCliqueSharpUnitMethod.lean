@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenScopeRate
 /-! The normalized child can retain its queue through loop and two-arm
 cleanups. The generic single-phase entry remains available to callers
 supplying a leaf. Both return the actual physical rows and their charges. -/
-namespace Karzanov.DoubleClique.Island.SharpUnitMethod
+namespace Multiflow.DoubleClique.Island.SharpUnitMethod
 open GeneratorAssembly
 variable {n m k D : ℕ}
 
@@ -76,4 +76,4 @@ theorem run_finish (hn : 2≤n) (hm : 2≤m) (hk : 0<k) (method : Method hn hm k
       (fun H d b data stop room => finish.bound H d b data stop D room)
     exact (Nat.add_le_add first last).trans_eq (Nat.add_mul ..).symm
 
-end Karzanov.DoubleClique.Island.SharpUnitMethod
+end Multiflow.DoubleClique.Island.SharpUnitMethod

@@ -5,7 +5,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenBlocks
 capacity shared by both of its occurrence IDs. Only a cut edge has distinct
 red and blue capacities. -/
 
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 
 open Island RealSewing
 open scoped Classical
@@ -62,9 +62,9 @@ theorem matched_grid {k : ℕ} (hk : 0 < k) (atom : D.GridAtomic k)
   · exact D.grid_prob M hk atom traffic classify crossings terminal
   · exact fun j => D.grid_centerGrid M hk atom traffic classify j.val
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 
-namespace Karzanov.DoubleClique.Island.Frozen
+namespace Multiflow.DoubleClique.Island.Frozen
 
 open CutParity CutParity.Restriction CutParity.Recovery LocalStocks PortGeometry RealSewing
 open private rebase_class from Multiflow.Algorithm.FlowAssembly.DoubleCliqueRoutedStocks
@@ -245,4 +245,4 @@ theorem cut_shares_and_grid {n m : ℕ} (B : Instance n m) (dual : PinnedDuality
   rintro ⟨S,opt,red⟩ U
   exact (T U).packing_of_half dual x (fun e he => (red e he).symm.trans (B.frozen.2.1 S opt e he).1)
 
-end Karzanov.DoubleClique.Island.Frozen
+end Multiflow.DoubleClique.Island.Frozen

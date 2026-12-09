@@ -6,9 +6,9 @@ import Multiflow.Center.Matchings.DoubleCliqueCenterTopologyBridge
 physical donor. A small transfer of the capacity reduction gives an
 actual saturated stock with more than half a unit on the price-four
 edge, tight for a pin with the same ordered endpoint labels. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceFour
+namespace Multiflow.DoubleClique.Island.PriceFour
 noncomputable section
 open scoped Classical
 open Finset ShavingRegion
@@ -142,4 +142,4 @@ theorem no_owner (dual : ∀ H : Network n m, PinnedDuality H) (e : Fin B.G.nE) 
       g t (right.trans r) (by rwa [siteDist_symm]) F valid sat geo heavy⟩
 
 end
-end Karzanov.DoubleClique.Island.PriceFour
+end Multiflow.DoubleClique.Island.PriceFour

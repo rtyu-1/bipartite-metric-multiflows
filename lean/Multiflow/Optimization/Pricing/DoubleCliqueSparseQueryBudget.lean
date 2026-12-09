@@ -4,10 +4,10 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueSparseWitness
 /-! Graph-parameter bounds for the two-phase sparse LP and its physical
 minimizer readout. The logarithm of the query capacity appears additively
 with the logarithm of the lifted graph size. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.SparseNewton.QueryBudget
+namespace Multiflow.DoubleClique.OptimizedPricing.SparseNewton.QueryBudget
 
-open Karzanov.AlgorithmArithmeticSparse
-open Karzanov.AlgorithmArithmeticSparse.Newton.Schedule (steps block)
+open Multiflow.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse.Newton.Schedule (steps block)
 open Barrier (coolingRatio)
 open Barrier.Schedule (pricePoint pricePoint_ops)
 variable {n m : ℕ}
@@ -230,4 +230,4 @@ theorem physical_shape (G : Network n m) {U : ℕ} (cap : U ≤ 4*G.nE+1) :
   change D^2*(D.sqrt+1)*logFactor D U ≤ 320*s^2*(s.sqrt+1)*L^4
   exact (Nat.mul_le_mul (Nat.mul_le_mul dsq sr) logs).trans_eq (by ring)
 
-end Karzanov.DoubleClique.OptimizedPricing.SparseNewton.QueryBudget
+end Multiflow.DoubleClique.OptimizedPricing.SparseNewton.QueryBudget

@@ -4,9 +4,9 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliquePhysicalCornerRecovery
 /-! The two different endpoint nominations follow directly from an
 original slack-one pin. Both indexed corner stocks and both minimizing
 pins are constructed from that original pin. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PhysicalCorner
+namespace Multiflow.DoubleClique.Island.PhysicalCorner
 noncomputable section
 variable {n m : ℕ}
 
@@ -43,4 +43,4 @@ theorem original_distinct_nominations (B : CenterCase n m centerOrigin) (dual : 
     ft.antisymm' (fbound.trans ofee.le),ht.antisymm' (hbound.trans ohfee.le),fx,gy⟩
 
 end
-end Karzanov.DoubleClique.Island.PhysicalCorner
+end Multiflow.DoubleClique.Island.PhysicalCorner

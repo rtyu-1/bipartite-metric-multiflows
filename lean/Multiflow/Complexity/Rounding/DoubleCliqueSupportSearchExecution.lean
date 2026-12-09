@@ -3,11 +3,11 @@ import Multiflow.Complexity.Rounding.DoubleCliqueSupportExecution
 
 /-! Replay the dense elimination actually used to select a support direction.
 The same table routine is also used to select rows in protected projections. -/
-namespace Karzanov.DoubleClique.SupportSearchExecution
+namespace Multiflow.DoubleClique.SupportSearchExecution
 open Matrix InputPolynomial DenseColumnExecution
-open Karzanov.AlgorithmArithmetic.InitialBox.Physical
-open Karzanov.AlgorithmArithmetic.InitialBox.Physical.SupportElimination
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmetic.InitialBox.Physical
+open Multiflow.AlgorithmArithmetic.InitialBox.Physical.SupportElimination
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open private eliminateWork pivot augmented nonzeroRow from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialDependence
 open private rowOps row_length from Multiflow.Complexity.Registers.DoubleCliqueDenseColumnExecution
 open private fits_length from Multiflow.Complexity.Registers.DoubleCliqueInputPolynomial
@@ -289,4 +289,4 @@ theorem physical :
   have pair := table_operands order _ (aug_unit T.coeff small a.point) (aug_size T.coeff a.point) pre z tail eq u v
   exact ⟨pair.1.trans (registers.2.1.2.trans room),pair.2.trans (registers.2.1.2.trans room)⟩
 
-end Karzanov.DoubleClique.SupportSearchExecution
+end Multiflow.DoubleClique.SupportSearchExecution

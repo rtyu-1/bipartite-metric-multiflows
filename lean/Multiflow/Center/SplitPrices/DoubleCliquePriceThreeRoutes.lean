@@ -4,7 +4,7 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourRemote
 /-! A three-price edge has a natural end and a midpoint end. A geodesic
 crossing it spends zero on the natural-root tail and exactly one on the
 midpoint tail. The edge labels fix both true roots. -/
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 open PriceFour (price)
 open private twice_prices from Multiflow.Existence.InternalEdges.DoubleCliqueCutRoutes
 variable {n m : ℕ} {G : Network n m}
@@ -102,4 +102,4 @@ theorem rooted_traversal (f : Pinned G) {k : Fin G.nE} {x y : Fin G.nV} {s t : T
       (by rwa [siteDist_symm]) (by rwa [siteDist_symm])
     exact .inr ⟨head,tail,shape,h,q,b,a,d,c⟩
 
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

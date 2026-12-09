@@ -10,7 +10,7 @@ import Multiflow.Complexity.Pricing.DoubleCliqueScalarSetupExecution
 /-! Integer temporaries in the ratio scans of the actual compact support and
 cone pivots. The scalar readout also increments an integral evaluation
 counter, including when a repeated candidate leaves the winner unchanged. -/
-namespace Karzanov.DoubleClique.PricePrimitiveExecution
+namespace Multiflow.DoubleClique.PricePrimitiveExecution
 
 open RatPrimitiveBits InputPolynomial ProjectionArithmeticExecution CompactTightSystem
 open SupportExecution (physicalCalls Search)
@@ -105,7 +105,7 @@ theorem cone (hn : 0<n) (hm : 0<m) (G : Network n m) (c t : Fin G.nE→ℕ)
   exact instruction op (ConePivotExecution.original hn hm G c t mode even reached large op seen)
 
 open RoundedConeExecution
-open Karzanov.Algorithm.ArithmeticCone hiding descend
+open Multiflow.Algorithm.ArithmeticCone hiding descend
 open private RoundedConeExecution.baseReads from Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedConeExecution
 open private ConeInputRegisters.liftValues from Multiflow.Optimization.SupportReduction.DoubleCliqueConeInputRegisters
 open private descend from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueShortConeRun
@@ -218,7 +218,7 @@ theorem scalar_counters (P : Fin G.nV → RatPoint n m) (c : Fin G.nE→ℕ) :
   change k<(candidates P).length at hk
   exact ⟨Nat.size_le_size (by omega),Nat.size_le_size (by omega)⟩
 
-open Karzanov.AlgorithmArithmeticSparse OptimizedPricing SparseNewton RecursiveRoundedPriceBits
+open Multiflow.AlgorithmArithmeticSparse OptimizedPricing SparseNewton RecursiveRoundedPriceBits
 open Island Island.EdgePriceQuery GeneratorRootBits RecursiveInputRegisters RoundedMixed.FrameVisits
 open private RoundedFallbackExecution.simple from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedFallbackExecution
 
@@ -389,4 +389,4 @@ theorem original : ∃ C k : ℕ, ∀ {n m : ℕ} (hn : 0<n) (hm : 0<m) (G : Net
       exact ⟨ha,hb,scalar re rf (rec G c H ha hb d price probe.capacity) ((setups hn hm G c).2 r used path probe)⟩
     exact ⟨visit .root .opening,fun {_} p _ q _ => visit p.history q.valid⟩
 
-end Karzanov.DoubleClique.PricePrimitiveExecution
+end Multiflow.DoubleClique.PricePrimitiveExecution

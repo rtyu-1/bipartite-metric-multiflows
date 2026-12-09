@@ -4,7 +4,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueCornerCountRead
 separate budget for each source color.  Projecting an untouched route keeps
 its orientation. Every route of a restored pair has the active color, since
 neither input uses an old arm of a terminal of the other color. -/
-namespace Karzanov.DoubleClique.Island.CornerColorPackets
+namespace Multiflow.DoubleClique.Island.CornerColorPackets
 open Sewing CornerPackets
 open private project from Multiflow.Algorithm.PathRecovery.DoubleCliqueCornerWalkRead
 open private indicator_hit from Multiflow.Algorithm.PathRecovery.DoubleCliqueCornerPackets
@@ -101,4 +101,4 @@ theorem paired_input_colors (color : Bool) (p : Bool→Route (tagNetwork e red b
   · rw [a] at root
     exact ⟨same.trans root,root⟩
 
-end Karzanov.DoubleClique.Island.CornerColorPackets
+end Multiflow.DoubleClique.Island.CornerColorPackets

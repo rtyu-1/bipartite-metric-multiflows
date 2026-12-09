@@ -2,7 +2,7 @@ import Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionOrder
 
 /-! The physical numerator vector W uses the original determinant D, so
 its entries feed directly into a pivot and rank-one residue update. -/
-namespace Karzanov.Algorithm.ArithmeticDivision
+namespace Multiflow.Algorithm.ArithmeticDivision
 
 structure ColumnDirection where
   order : Nat
@@ -92,4 +92,4 @@ theorem rawDirection_work {d K : Nat} (hd : 0<d) (hm : d<2^K) (as : List Nat)
     ((as.map (fun a=>natural (a*t) d)).map Result.work).sum+as.length≤_
   exact Nat.add_le_add_right (Nat.add_le_add (Nat.add_le_add G F) W) _
 
-end Karzanov.Algorithm.ArithmeticDivision
+end Multiflow.Algorithm.ArithmeticDivision

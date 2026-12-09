@@ -7,7 +7,7 @@ import Mathlib.Tactic.NormNum
 isolated, a weighted optimal stock consists of the two cross-colour edges.
 Its same-colour projection is empty. The unweighted optimum is the unit
 path between the two red terminals through the blue terminal. -/
-namespace Karzanov.DoubleClique.UnweightedProjectionExample
+namespace Multiflow.DoubleClique.UnweightedProjectionExample
 
 abbrev red (i : Fin 3) : Terminal 3 3 := .inl i
 abbrev blue : Terminal 3 3 := .inr 0
@@ -152,4 +152,4 @@ theorem projection_loses :
   rw [projection_empty,unweighted_value]
   norm_num [SameColourPacking.mass]
 
-end Karzanov.DoubleClique.UnweightedProjectionExample
+end Multiflow.DoubleClique.UnweightedProjectionExample

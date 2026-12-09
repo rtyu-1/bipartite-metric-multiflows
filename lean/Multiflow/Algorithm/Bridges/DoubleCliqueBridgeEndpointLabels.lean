@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeTightLabels
 
 /-! All tight gate labels from at most five actual augmented-shore queries
 per color. A single near-optimal feasible stock answers each queried root. -/
-namespace Karzanov.DoubleClique.Island.BridgeTightLabels
+namespace Multiflow.DoubleClique.Island.BridgeTightLabels
 
 open BridgeRepair BridgeTightAugmentation EdgePriceQuery OptimizedPricing
 attribute [local irreducible] BridgeTightAugmentation.run PhysicalPricing.reply
@@ -301,4 +301,4 @@ theorem runEndpoint_spec (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ)
   simp_rw [funext (readCounts_spec hn hm c e side _ _)]
   simpa [endpoint,terminalCeiling] using h
 
-end Karzanov.DoubleClique.Island.BridgeTightLabels
+end Multiflow.DoubleClique.Island.BridgeTightLabels

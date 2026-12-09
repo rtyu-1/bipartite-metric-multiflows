@@ -5,7 +5,7 @@ import Multiflow.Model.TerminalMetrics.DoubleCliqueSiteUncrossing
 the four physical path excesses. Equality forces four shortest metric
 chains, and constrains the actual blocker at the far four-edge endpoint.
 All coordinates may come from arbitrary terminal sets. -/
-namespace Karzanov.DoubleClique.Island.PriceFour.Blocker
+namespace Multiflow.DoubleClique.Island.PriceFour.Blocker
 noncomputable section
 open SplitMetric SitePrice
 open private d_symm d_triangle d_nonneg from Multiflow.Model.TerminalMetrics.DoubleCliqueSplitMetric
@@ -84,4 +84,4 @@ theorem centered_far {s t b c a : Terminal n m} (q x y : Site n m)
   · exact Or.inl (hc ▸ meet_self _)
 
 end
-end Karzanov.DoubleClique.Island.PriceFour.Blocker
+end Multiflow.DoubleClique.Island.PriceFour.Blocker

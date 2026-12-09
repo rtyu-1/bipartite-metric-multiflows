@@ -6,9 +6,9 @@ import Multiflow.Optimization.Pricing.DoubleCliqueBoundedGridSearch
 A three-arm shore uses the half triangle. Repeated outer terminals give
 a zero-length pair and are skipped. A two-arm shore uses the full pair.
 All physical edge IDs, including dead parallel records, are preserved. -/
-namespace Karzanov.DoubleClique.Island.EmptyBridgeRead
+namespace Multiflow.DoubleClique.Island.EmptyBridgeRead
 open GeneratorAssembly RawPaths
-open Karzanov.AlgorithmArithmeticCG (Work)
+open Multiflow.AlgorithmArithmeticCG (Work)
 variable {n m k : ℕ} {G : Network n m}
 
 private structure Arm (G : Network n m) where
@@ -220,4 +220,4 @@ def orElse (hk : 0<k) (c : Fin G.nE → ℕ) (base : ℕ) (existsOpt : ∃ J,Opt
   | some hit => ⟨hit.rows,hit.optimal⟩
   | none => fallback ()
 
-end Karzanov.DoubleClique.Island.EmptyBridgeRead
+end Multiflow.DoubleClique.Island.EmptyBridgeRead

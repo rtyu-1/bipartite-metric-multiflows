@@ -3,7 +3,7 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueCompressedEmptyRates
 /-! The active-arity projection may read the terminal names of the whole
 parent. Its two index tables and the output restoration together cost one
 parent-scale allowance, independently of how many terminals this bin uses. -/
-namespace Karzanov.DoubleClique.Island.CompressedEmpty
+namespace Multiflow.DoubleClique.Island.CompressedEmpty
 open BridgeTreeCredit BridgeMassOrder LiveCore NoSleeves
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE→ℕ}
 
@@ -36,4 +36,4 @@ theorem active_work (hn : 3≤n) (hm : 3≤m) (price : ℕ) (data : FrozenInput 
   have lower := Nat.mul_le_mul_left A mono
   nlinarith only [fee,init,lower]
 
-end Karzanov.DoubleClique.Island.CompressedEmpty
+end Multiflow.DoubleClique.Island.CompressedEmpty

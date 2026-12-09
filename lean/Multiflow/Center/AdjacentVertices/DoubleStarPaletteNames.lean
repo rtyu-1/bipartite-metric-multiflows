@@ -3,7 +3,7 @@ import Multiflow.Center.AdjacentVertices.DoubleStarBounds
 
 /-! Interpret signed canonical names in the original terminal groups, allowing
 the arm at the first center to belong to either group. -/
-namespace Karzanov.DoubleClique.DoubleStar
+namespace Multiflow.DoubleClique.DoubleStar
 open Island SitePrice
 
 namespace Palette
@@ -159,4 +159,4 @@ theorem interpret {p : List ℤ} (decode : ℤ → Terminal n m) (i : Fin n) (j 
       exact (h _).trans (F.parity x)
 
 end Palette
-end Karzanov.DoubleClique.DoubleStar
+end Multiflow.DoubleClique.DoubleStar

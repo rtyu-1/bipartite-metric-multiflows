@@ -6,9 +6,9 @@ import Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorMidpointRoutes
 prices a valid bound on every original path, yet an optimal stock would
 strictly underspend it. The physical minimizing pins can therefore be
 chosen with natural nominations on all three split children. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SingleArm
 variable {n m : ℕ} {B : CenterCase n m centerOrigin} {v : Fin B.G.nV}
   {D : FourFork B.G B.c v} {s : Terminal n m}
@@ -52,4 +52,4 @@ theorem SingleArm.natural_split_minimizers (S : SingleArm D s) (hn : 3 ≤ n) (h
   · exact (S.no_midpoint_triple (by omega) (by omega) dual x a b names
       (fun i j ij => by cases s <;> exact pairs i j ij) (fun i => (physical i).2.2)).elim
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

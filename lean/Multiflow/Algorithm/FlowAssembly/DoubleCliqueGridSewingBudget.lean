@@ -2,7 +2,7 @@ import Multiflow.Existence.Reassembly.DoubleCliqueIntegralAssemblySewing
 
 /-! Local loads on the original (undoubled) edge capacities. Two route IDs
 for an uncut physical edge share one budget; only a cut has separate color loads. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery
+namespace Multiflow.DoubleClique.CutParity.Recovery
 open Island
 open scoped Classical
 
@@ -216,4 +216,4 @@ noncomputable def pooledMatching (good : ∀ e, sleeve e = true → IsOrdinaryEd
   exact ⟨w,nnw,row,col,support,fun k => by simp_rw [row]; exact D.pooled_fibers sat good k false⟩
 
 end LocalStocks
-end Karzanov.DoubleClique.CutParity.Recovery
+end Multiflow.DoubleClique.CutParity.Recovery

@@ -4,7 +4,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueSparseQueryBudget
 /-! Scalar work after the capped solve. Both passes use the same star table.
 The second pass includes the score test on every threshold and enough work
 to materialize every vertex label, even for the rejected thresholds. -/
-namespace Karzanov.DoubleClique.ConstantCover
+namespace Multiflow.DoubleClique.ConstantCover
 open Threshold CoordinateDistances OptimizedPricing
 variable {n m : ℕ} {G : Network n m}
 
@@ -56,4 +56,4 @@ theorem sweepOps_le_cubic (p : SparseWitness.Prices G) (hn : 0<n) (hm : 0<m) :
   have lin := Nat.pow_le_pow_right hS (show 1≤3 by decide)
   nlinarith only [sq,lin]
 
-end Karzanov.DoubleClique.ConstantCover
+end Multiflow.DoubleClique.ConstantCover

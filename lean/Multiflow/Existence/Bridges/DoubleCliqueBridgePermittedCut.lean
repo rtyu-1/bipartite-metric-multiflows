@@ -5,7 +5,7 @@ import Multiflow.Existence.Bridges.DoubleCliqueBridgeLargeTag
 /-! Instantiate distant fork transport at the actual physical cut and
 cached scalar price. The child's nontight tag fixes its exact saturated
 price; the geometry and fork incidence need no further input. -/
-namespace Karzanov.DoubleClique.Island.BridgeRichPermit
+namespace Multiflow.DoubleClique.Island.BridgeRichPermit
 
 open AlgorithmArithmeticSparse OptimizedPricing ForkValueScan BridgeRouting BridgeRepair BridgeSew BridgePacketRead
 open BridgeSparseProbe
@@ -73,4 +73,4 @@ theorem onCut (grid : EulerBound n m 2) (t : Terminal n m)
   · exact current.trans (congrArg (fun z : ℝ => 2*z) (childPrice.trans capPrice.symm))
 
 end
-end Karzanov.DoubleClique.Island.BridgeRichPermit
+end Multiflow.DoubleClique.Island.BridgeRichPermit

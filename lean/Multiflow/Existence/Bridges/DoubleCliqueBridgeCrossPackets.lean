@@ -4,7 +4,7 @@ import Multiflow.Existence.Bridges.DoubleCliqueBridgeShoreData
 
 /-! Two pairs of physical half paths can use the bridge once in each
 copy. The two open shore stocks may come from different tagged graphs. -/
-namespace Karzanov.DoubleClique.Island.BridgeSew
+namespace Multiflow.DoubleClique.Island.BridgeSew
 noncomputable section
 open scoped Classical
 open Finset CornerPackets Sewing
@@ -115,4 +115,4 @@ theorem sew_shores (B : UniqueCenterFailure n m) (e : Fin B.G.nE) (ord : IsOrdin
     (by simpa only [← sides] using R.budget) L.reward (by simpa only [← sides] using R.reward)
 
 end
-end Karzanov.DoubleClique.Island.BridgeSew
+end Multiflow.DoubleClique.Island.BridgeSew

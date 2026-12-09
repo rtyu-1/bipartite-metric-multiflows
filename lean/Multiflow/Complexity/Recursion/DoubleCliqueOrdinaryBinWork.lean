@@ -4,7 +4,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueDirectPeelWork
 /-! Physical accounting for ordinary-component decomposition. The pricing pin
 is obtained once. The counters travel alongside the child answers used in
 the joined stock, and the route-restore bound sums over disjoint live slots. -/
-namespace Karzanov.DoubleClique.Island.LiveCore.BinWork
+namespace Multiflow.DoubleClique.Island.LiveCore.BinWork
 open CutParity EdgePriceQuery OptimizedPricing ForkGridPhase GeneratorAssembly AlgorithmArithmeticSparse
 open private labelsReport labels_cost from Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveSweepWork
 open private collect from Multiflow.Algorithm.TerminalCuts.DoubleCliqueOrdinaryBinAssembly
@@ -218,4 +218,4 @@ theorem restore_bound (hn : 0<n) (hm : 0<m) (hk : 0<k) (finish : MeteredFinish n
   rw [show (B.ids.map size).sum=G.nE from component_edges B old.one] at joined
   exact joined.trans (Nat.add_le_add_left (Nat.mul_le_mul_left _ B.ids_le) _)
 
-end Karzanov.DoubleClique.Island.LiveCore.BinWork
+end Multiflow.DoubleClique.Island.LiveCore.BinWork

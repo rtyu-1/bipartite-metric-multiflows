@@ -2,7 +2,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliquePositiveCounts
 
 /-! Scale each output coefficient and discard zero counts in the same pass.
 No generator or path is expanded into its integer multiplicity. -/
-namespace Karzanov.DoubleClique.GeneratorAssembly.WeightedOutput
+namespace Multiflow.DoubleClique.GeneratorAssembly.WeightedOutput
 variable {n m : ℕ} {G : Network n m}
 
 def scale (a : ℕ) : Counts G → Counts G × ℕ
@@ -40,4 +40,4 @@ theorem join_spec {α : Type*} (weight : α → ℕ) (stock : α → Counts G) (
     simp only [List.flatMap_cons,join,first.1,first.2,ih.1,ih.2,RawPaths.positiveCounts,
       List.filter_append,List.length_append,multiply,List.length_map,Nat.mul_add,and_self]
 
-end Karzanov.DoubleClique.GeneratorAssembly.WeightedOutput
+end Multiflow.DoubleClique.GeneratorAssembly.WeightedOutput

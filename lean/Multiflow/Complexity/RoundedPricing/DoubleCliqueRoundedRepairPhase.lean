@@ -6,15 +6,15 @@ import Multiflow.Optimization.Rounding.DoubleCliqueRepairCentralRounding
 affine projections always use the same starting point. A single dyadic mesh
 works for every step up to the prescribed stopping time. -/
 
-namespace Karzanov.DoubleClique.RoundedRepairPhase
+namespace Multiflow.DoubleClique.RoundedRepairPhase
 
 open Matrix Finset
-open Karzanov.AlgorithmArithmeticCG (coordinates)
-open Karzanov.AlgorithmArithmetic
+open Multiflow.AlgorithmArithmeticCG (coordinates)
+open Multiflow.AlgorithmArithmetic
 open InitialCentral
 open InitialBox (l1 mass AuxiliaryAnswer)
 open InitialBox.Projection (Columns independent)
-open Karzanov.AlgorithmArithmeticSparse.Newton.Schedule (rate rate_spec steps factor)
+open Multiflow.AlgorithmArithmeticSparse.Newton.Schedule (rate rate_spec steps factor)
 open RepairAffineRounding (Affine reset error)
 open private advanceSparse advance_value from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialSparsePhaseOne
 open private extended extended_independent swapped swapped_near recovered recovered_affine
@@ -230,4 +230,4 @@ def repairAuxiliary {E d : ℕ} (cells : SparseNewton.Entries E d) :
   rw [eq]
   exact RepairWithAuxiliary.bounded_base _ q hr feasible
 
-end Karzanov.DoubleClique.RoundedRepairPhase
+end Multiflow.DoubleClique.RoundedRepairPhase

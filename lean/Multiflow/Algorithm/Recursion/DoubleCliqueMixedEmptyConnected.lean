@@ -6,7 +6,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueStrongBackendDispatch
 /-! Execute the connected empty-cut branch using its observed physical
 score. The scalar, compressed terminal leaves, and recursive cut reader
 share that rank and one parent-scale charge. -/
-namespace Karzanov.DoubleClique.Island.MixedEmptyConnected
+namespace Multiflow.DoubleClique.Island.MixedEmptyConnected
 open AlgorithmArithmeticSparse LiveCore BridgeTreeCredit BridgeMassOrder MixedTreeCredit MixedExecutionRate
 variable {n m : ℕ} {J : Network n m} {z : Fin J.nE→ℕ}
 
@@ -85,4 +85,4 @@ theorem read_work (centers : Centers) (hn : 3≤n) (hm : 3≤m) (root b : ℕ) (
   dsimp only [fee] at paid
   nlinarith only [scan,paid,both]
 
-end Karzanov.DoubleClique.Island.MixedEmptyConnected
+end Multiflow.DoubleClique.Island.MixedEmptyConnected

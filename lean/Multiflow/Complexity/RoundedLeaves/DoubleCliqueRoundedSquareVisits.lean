@@ -4,7 +4,7 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueSelectorPriceVisits
 /-! Ordered rounded scalar calls of a unit square. A forced single pairing
 does not run the oracle. With several alternatives the scan stops on its
 first hit and the remaining vertices use exactly the chosen road table. -/
-namespace Karzanov.DoubleClique.Island.RoundedMidpointLeaf.Visits
+namespace Multiflow.DoubleClique.Island.RoundedMidpointLeaf.Visits
 open AlgorithmArithmeticSparse OptimizedPricing RecursiveInputRegisters RecursivePriceScope
 open TwoSide.SmallPartDriver
 open private tablePrice scan scan_value choose run small scalar from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedMidpointLeaf
@@ -250,4 +250,4 @@ theorem square_differential (Q : Network 2 r) (c : Fin Q.nE→ℕ) (unit : ∀e,
     rw [result.2]
     ac_rfl
 
-end Karzanov.DoubleClique.Island.RoundedMidpointLeaf.Visits
+end Multiflow.DoubleClique.Island.RoundedMidpointLeaf.Visits

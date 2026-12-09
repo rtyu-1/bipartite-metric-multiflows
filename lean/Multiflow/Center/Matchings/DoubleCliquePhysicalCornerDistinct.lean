@@ -4,9 +4,9 @@ import Multiflow.Center.Matchings.DoubleCliquePhysicalCornerRestrict
 /-! The two failed unit splits nominate different terminal labels on
 their common surviving gate. Restoring an equal nomination would give
 an original noncentral pin of cost Q+1/4. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PhysicalCorner
+namespace Multiflow.DoubleClique.Island.PhysicalCorner
 noncomputable section
 open scoped Classical
 open private exterior from Multiflow.Center.Matchings.DoubleCliquePhysicalCorners
@@ -71,4 +71,4 @@ theorem distinct_nominations (B : CenterCase n m centerOrigin) {x : Fin B.G.nV} 
   linarith only [loss,restore,bill]
 
 end
-end Karzanov.DoubleClique.Island.PhysicalCorner
+end Multiflow.DoubleClique.Island.PhysicalCorner

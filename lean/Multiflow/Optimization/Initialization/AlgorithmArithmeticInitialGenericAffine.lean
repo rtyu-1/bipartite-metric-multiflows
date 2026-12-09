@@ -8,7 +8,7 @@ elimination on [A | -b] extracts an affine point by normalizing a row with
 nonzero last coordinate, while a second elimination on A gives a kernel basis.
 The consistency witness is used only to rule out failure of the last-coordinate
 scan. -/
-namespace Karzanov.AlgorithmArithmetic.InitialBox.Physical.GenericAffine
+namespace Multiflow.AlgorithmArithmetic.InitialBox.Physical.GenericAffine
 open Matrix Projection
 variable {r n : Nat}
 
@@ -177,4 +177,4 @@ theorem ofConsistentWork_le (A : Matrix (Fin r) (Fin n) ℚ) (b : Vec r)
   gcongr
   · simpa only [homogeneous_eq] using aug
 
-end Karzanov.AlgorithmArithmetic.InitialBox.Physical.GenericAffine
+end Multiflow.AlgorithmArithmetic.InitialBox.Physical.GenericAffine

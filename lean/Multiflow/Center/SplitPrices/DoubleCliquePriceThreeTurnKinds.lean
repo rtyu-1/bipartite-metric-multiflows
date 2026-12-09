@@ -4,7 +4,7 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourMarginals
 /-! The two distinguished ports of a natural price-three gate carry
 paths in opposite terminal banks. In particular their edge loads count
 disjoint sets of positive path entries in the original stock. -/
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 
 noncomputable section
 open CenterSplit PriceFour.Mixed
@@ -91,4 +91,4 @@ theorem balanced_natural_end (D : FourFork G c v) (one : ∀ e, c e=1) (f : Pinn
     exact budget
 
 end
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

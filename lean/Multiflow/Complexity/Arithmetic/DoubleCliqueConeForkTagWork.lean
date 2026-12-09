@@ -4,9 +4,9 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueForkTagPhases
 /-! Fork-scalar arithmetic throughout the supplied successful tag traces on
 all positive cone generators. The cone descent, selection and testing of
 tags, and the bridge and shore reductions are outside this counter. -/
-namespace Karzanov.DoubleClique.ConeForkTagWork
+namespace Multiflow.DoubleClique.ConeForkTagWork
 open CapacityRays GeneratorChannels GeneratorAssembly Island.ForkTagPhases
-open Karzanov.AlgorithmArithmeticSparse (Work)
+open Multiflow.AlgorithmArithmeticSparse (Work)
 open private dims from Multiflow.Complexity.Arithmetic.DoubleCliqueConeFirstForkWork
 open private drive_valid from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkTagPhases
 
@@ -167,4 +167,4 @@ theorem runSelected_work (hn : 0<n) (hm : 0<m) (S : Start G c l p) (adm : Admiss
     (runSelected hn hm S adm select).ops ≤ coefficient*N^4*(N.sqrt+1)*L^11 :=
   run_work hn hm S adm (selected hn hm (coneRun S) adm select)
 
-end Karzanov.DoubleClique.ConeForkTagWork
+end Multiflow.DoubleClique.ConeForkTagWork

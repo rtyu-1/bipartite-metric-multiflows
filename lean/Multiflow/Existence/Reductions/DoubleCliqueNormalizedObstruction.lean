@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliquePrunedEdges
 /-! Existence of a minimum normalized obstruction for the free metric theorem.
 The secondary order counts ordinary vertices. With fixed terminal labels this
 is equivalent to counting all vertices, including after a physical deletion. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 variable {n m k : ℕ}
 
@@ -93,5 +93,5 @@ theorem normalized_obstruction_of_failure (fail : ¬ EulerBound n m k) :
     omega
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island
 

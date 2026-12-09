@@ -4,7 +4,7 @@ import Mathlib.Logic.Equiv.Fin.Basic
 /-! Exercise the complete original-input reports on empty edge tables
 at two different arities. The default build also runs the positive
 generator and rich-shore physical edge ID regressions. -/
-namespace Karzanov.DoubleClique.AlgorithmFinal.MixedSharpChecks
+namespace Multiflow.DoubleClique.AlgorithmFinal.MixedSharpChecks
 
 open RawPaths
 
@@ -30,4 +30,4 @@ private theorem even (n m : ℕ) : InnerEuler (empty n m) Fin.elim0 := by
   let r := generalStrongReport (by decide) (by decide) G Fin.elim0
   r.answer.val.isEmpty && OutputCheck.check G Fin.elim0 4 [] 1 Fin.elim0 && r.doublingOps == 0
 
-end Karzanov.DoubleClique.AlgorithmFinal.MixedSharpChecks
+end Multiflow.DoubleClique.AlgorithmFinal.MixedSharpChecks

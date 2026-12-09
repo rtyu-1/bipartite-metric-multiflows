@@ -3,7 +3,7 @@ import Multiflow.Optimization.ConjugateGradient.AlgorithmArithmeticSparseEnergy
 /-! The sparse rational constraints have exactly the price of the fifteen
 free terminal pairs. Positive data flow from a free packing gives the lower
 bound; an optimal pinned Γ-map gives a feasible rational LP optimum. -/
-namespace Karzanov.AlgorithmArithmeticSparse
+namespace Multiflow.AlgorithmArithmeticSparse
 open AlgorithmPrice Gamma
 
 def Feasible (G : Instance) (x : Vec (dimension G)) : Prop :=
@@ -130,4 +130,4 @@ theorem free_value_le (L : FreeLP) {G : Instance} (c : Fin G.nE→ℚ) (nn : ∀
   dsimp only [len] at bound
   exact_mod_cast bound
 
-end Karzanov.AlgorithmArithmeticSparse
+end Multiflow.AlgorithmArithmeticSparse

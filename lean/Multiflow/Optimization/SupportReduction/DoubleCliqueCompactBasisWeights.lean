@@ -5,8 +5,8 @@ import Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialSupport
 into integer numerators with a graph-controlled common denominator. Only
 the Gram matrix is inverted; the right-hand side enters by integer
 matrix-vector multiplication. -/
-namespace Karzanov.DoubleClique.CompactBasisWeights
-open Matrix Finset Karzanov.AlgorithmArithmetic.InitialBox Karzanov.AlgorithmArithmetic.InitialBox.Physical
+namespace Multiflow.DoubleClique.CompactBasisWeights
+open Matrix Finset Multiflow.AlgorithmArithmetic.InitialBox Multiflow.AlgorithmArithmetic.InitialBox.Physical
 open AlgorithmArithmeticCG (Work BoundedWork coordinates)
 variable {E d : ℕ}
 private abbrev Mat := Matrix (Fin E) (Fin d) ℤ
@@ -116,4 +116,4 @@ def encode (C : Mat (E:=E) (d:=d)) (b : Fin E → ℕ) (x : Vec d)
     nlinarith only [Nat.zero_le E,Nat.zero_le d,Nat.zero_le (E*d),Nat.zero_le (E^2*d^2),
       Nat.zero_le (E^3*d),Nat.zero_le (E*d^3),Nat.zero_le (E^2*d),Nat.zero_le (E*d^2),
       Nat.zero_le (d^2),Nat.zero_le (d^3),Nat.zero_le (d^4),Nat.zero_le (E^2),Nat.zero_le (E^3),Nat.zero_le (E^4)]
-end Karzanov.DoubleClique.CompactBasisWeights
+end Multiflow.DoubleClique.CompactBasisWeights

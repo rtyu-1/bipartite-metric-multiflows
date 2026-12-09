@@ -6,7 +6,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 A minimum-ratio pivot stays in the affine fiber and removes a positive
 coordinate. Repeating these pivots yields a feasible point whose supported
 columns have trivial kernel. -/
-namespace Karzanov.AlgorithmArithmetic.InitialBox.Physical
+namespace Multiflow.AlgorithmArithmetic.InitialBox.Physical
 open Finset
 variable {G : Instance} {n : Nat}
 
@@ -256,4 +256,4 @@ theorem ReducedSupport.linearIndependent {x : Vec (Width G)} (b : ReducedSupport
       fun r : AlgorithmCertificate.LP.Row G => (((physicalColumns G).get i.val).entry r : ℚ)) :=
   linearIndependent_activeColumns b.point b.independent
 
-end Karzanov.AlgorithmArithmetic.InitialBox.Physical
+end Multiflow.AlgorithmArithmetic.InitialBox.Physical

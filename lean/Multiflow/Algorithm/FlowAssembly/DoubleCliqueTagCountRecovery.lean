@@ -2,7 +2,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueCornerCountRead
 import Multiflow.Algorithm.UnitReduction.DoubleCliqueForkTagPhases
 
 /-! Reverse exactly the physical color edit stored in the persistent trace. -/
-namespace Karzanov.DoubleClique.Island.CornerCountRead
+namespace Multiflow.DoubleClique.Island.CornerCountRead
 open GeneratorAssembly PersistentForkLoop OptimizedPricing PureTagResume
 variable {n m k : ℕ}
 
@@ -14,4 +14,4 @@ def recover (hn : 0<n) (hm : 0<m) (hk : 0<k) {o : Output n m} (a : ForkTagPhases
     ((UnitEdgeDecision.test_correct o.capacity a.edge a.red a.blue a.f _
       (BoundedQuery.exact_value (G:=tagNetwork a.edge a.red a.blue) hn hm) (pinned_minmax _ hn hm) a.color).mp a.passed) answer
 
-end Karzanov.DoubleClique.Island.CornerCountRead
+end Multiflow.DoubleClique.Island.CornerCountRead

@@ -3,7 +3,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueBridgeCountSchedule
 /-! Query sparse large-shore roots on demand. If the first repeated small
 pair happens to be tight across the bridge, that probe reveals the sole
 large tight root. Retry on the smaller shore in the opposite color. -/
-namespace Karzanov.DoubleClique.Island.BridgeSparseProbe
+namespace Multiflow.DoubleClique.Island.BridgeSparseProbe
 
 open AlgorithmArithmeticSparse BridgeRouting BridgeSew BridgePacketRead BridgeCountSchedule
 open private sameColor far_symm from Multiflow.Algorithm.Bridges.DoubleCliqueBridgeSchedule
@@ -140,4 +140,4 @@ def versusRich (hn : 2≤n) (hm : 2≤m) (P Q : Tight n m) (sp : Sparse P)
       else
         (rich ()).bind fun R => ⟨.close (BridgePacketRead.close L eq) R,0⟩
 
-end Karzanov.DoubleClique.Island.BridgeSparseProbe
+end Multiflow.DoubleClique.Island.BridgeSparseProbe

@@ -4,7 +4,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueGateBridgeDebit
 /-! At a selected bridge the mixed unit solver recurses on strictly smaller
 tagged shores. Retain the original score, queue and path restoration, while
 passing each child's measured charge back to the rounded gate test. -/
-namespace Karzanov.DoubleClique.Island.RoundedBridge
+namespace Multiflow.DoubleClique.Island.RoundedBridge
 open AlgorithmArithmeticSparse OptimizedPricing BridgeRepair BridgeRouting BridgeSew BridgePacketRead
 open BridgeMassOrder BridgeTreeCredit MixedTreeCredit GeneratorAssembly PersistentForkLoop
 open BridgeGateQueue (Seed)
@@ -134,4 +134,4 @@ theorem cutRows_calls (hn : 3≤n) (hm : 3≤m) (grid : EulerBound n m 2) (c : F
     (visits.observed fee).value=actual.value ∧ (visits.observed fee).ops=actual.ops+(visits.calls.map fee).sum :=
   (cutRowsWithCalls hn hm grid c normal nd single one conn cut closed next).agrees fee
 
-end Karzanov.DoubleClique.Island.RoundedBridge
+end Multiflow.DoubleClique.Island.RoundedBridge

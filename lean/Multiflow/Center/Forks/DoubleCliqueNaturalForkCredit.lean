@@ -4,7 +4,7 @@ import Multiflow.Center.TerminalArms.DoubleCliqueTwoActiveReceiver
 /-! The three critical links each save two units on the positive routes
 of a common original optimum. Two physical arms cannot pay for all
 three savings. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 open CenterSplit SplitMetric ExteriorPrice PriceFour.Mixed
 open private routeCharge stock_charge_le invoice_bound from Multiflow.Center.Forks.DoubleCliqueNaturalForkLinkTraffic
 open private turn_le_charge from Multiflow.Center.Forks.DoubleCliqueNaturalForkLinkGeodesics
@@ -130,4 +130,4 @@ theorem LinkObstruction.false_of_two_port_bound (B : LinkObstruction n m) (P Q :
   simp only [Fin.sum_univ_three,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,Nat.cast_ite,Nat.cast_zero] at low ⊢
   linarith only [low]
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

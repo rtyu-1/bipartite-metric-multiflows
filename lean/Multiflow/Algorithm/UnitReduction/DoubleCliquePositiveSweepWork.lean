@@ -5,8 +5,8 @@ import Multiflow.Complexity.Recursion.DoubleCliquePersistentCost
 /-! The post-fork edge sweep obtains the price and its maximizing labels
 from a single perturbed bounded solve. The same label bills the parent and
 supplies both tagged gates. The scan stops on a pure recursive child. -/
-namespace Karzanov.DoubleClique.Island.PositiveSweepWork
-open EdgePriceQuery PositiveEdgeStep OptimizedPricing Karzanov.AlgorithmArithmeticSparse
+namespace Multiflow.DoubleClique.Island.PositiveSweepWork
+open EdgePriceQuery PositiveEdgeStep OptimizedPricing Multiflow.AlgorithmArithmeticSparse
 open private usingLabels usingLabels_correct from Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveEdgeStep
 variable {n m : ℕ} {G : Network n m}
 
@@ -303,4 +303,4 @@ theorem run_weighted (hn : 2≤n) (hm : 2≤m) (c : Fin G.nE → ℕ) (normal : 
       omega
     _ = _ := by unfold PersistentCost.full PersistentCost.query; dsimp [A,s]; ring
 
-end Karzanov.DoubleClique.Island.PositiveSweepWork
+end Multiflow.DoubleClique.Island.PositiveSweepWork

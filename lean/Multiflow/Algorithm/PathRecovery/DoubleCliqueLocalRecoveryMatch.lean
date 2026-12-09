@@ -4,7 +4,7 @@ import Mathlib.Algebra.BigOperators.Fin
 /-! Index sleeve ends by the position of the physical packet and the end of
 that packet. Matching these occurrences preserves parallel edges, copy bits
 and the multiplicity of identical local paths. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery
+namespace Multiflow.DoubleClique.CutParity.Recovery
 variable {n m p q p' q' : ℕ} {G : Network n m} {U V : Finset (Fin G.nV)}
 
 def Segment.arm (P : Segment G U) : Bool → Arm G U
@@ -60,4 +60,4 @@ theorem match_grid_stocks {k : ℕ} (hk : 0 < k)
   let f := Fintype.equivOfCardEq card
   exact ⟨f,fun i => i.port.opposite (f i).port separate (i.key.trans (f i).key.symm)⟩
 
-end Karzanov.DoubleClique.CutParity.Recovery
+end Multiflow.DoubleClique.CutParity.Recovery

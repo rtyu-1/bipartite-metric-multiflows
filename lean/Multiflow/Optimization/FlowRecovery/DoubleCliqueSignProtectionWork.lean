@@ -2,7 +2,7 @@ import Multiflow.Optimization.FlowRecovery.DoubleCliqueSignProtection
 
 /-! Pay for the actual basis reads and sign repairs taken by the protected
 coordinate iteration. The final stopping scan is charged even at rank zero. -/
-namespace Karzanov.DoubleClique.SignProtection.Work
+namespace Multiflow.DoubleClique.SignProtection.Work
 open Matrix Finset
 open AlgorithmArithmeticCG (BoundedWork)
 open private Progress advanceWork feasible_of_zero from Multiflow.Optimization.FlowRecovery.DoubleCliqueSignProtection
@@ -85,4 +85,4 @@ def solve (C : Matrix (Fin m) (Fin d) ℚ) (K H : ℚ) (height : 0≤H)
     BoundedWork (Answer C (C.mulVec x) d) (2*d+1+d*perRound m d RC PC) :=
   solveWithLimits C K (fun _ => H) height scale (fun _ => RC) (fun _ => PC) reader x repair
 
-end Karzanov.DoubleClique.SignProtection.Work
+end Multiflow.DoubleClique.SignProtection.Work

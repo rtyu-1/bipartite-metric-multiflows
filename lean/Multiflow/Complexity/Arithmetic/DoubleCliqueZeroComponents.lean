@@ -3,7 +3,7 @@ import Multiflow.Model.Duality.DoubleCliqueOptimalPrice
 
 /-! Connected components of ordinary vertices after cutting every edge
 on which a minimum pinned potential changes. -/
-namespace Karzanov.DoubleClique.CutParity
+namespace Multiflow.DoubleClique.CutParity
 
 variable {n m p q : ℕ} (G : Network n m) (c : Fin G.nE → ℕ)
 
@@ -103,4 +103,4 @@ noncomputable def zeroComponentIsland (base : Fin G.nV) (ordinary : Ordinary G b
     Island.LocalIsland (localNetwork G (zeroComponent G c base) label) :=
   physicalIsland G _ label ⟨base, zeroComponent_self G c ordinary⟩ (zeroComponent_connected G c base)
 
-end Karzanov.DoubleClique.CutParity
+end Multiflow.DoubleClique.CutParity

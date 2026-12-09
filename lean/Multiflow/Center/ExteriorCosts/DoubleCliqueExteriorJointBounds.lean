@@ -4,7 +4,7 @@ import Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorTwoShape
 the specified port of the second split. A repeated output has the known
 price of that witness. The four lower tests on each output use only the
 true root and its three labels. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice.JointCheck
+namespace Multiflow.DoubleClique.Island.ExteriorPrice.JointCheck
 open SitePrice
 variable {n m : ℕ}
 
@@ -43,4 +43,4 @@ def consistent (s : Terminal n m) (X Y : Triple n m) : Prop :=
   let v := secondFee s Y
   2 * known s X Y v (pair meet X Y) + known s X Y v (pair join X Y) + known s X Y v (pair join Y X) ≤ 2*(-4+v)
 
-end Karzanov.DoubleClique.Island.ExteriorPrice.JointCheck
+end Multiflow.DoubleClique.Island.ExteriorPrice.JointCheck

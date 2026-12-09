@@ -6,7 +6,7 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedExecutionBounds
 
 /-! The graph-size work estimate, original-capacity register estimates and
 the path/edge-length certificates refer to the same rounded public solver. -/
-namespace Karzanov.DoubleClique.RoundedExecution
+namespace Multiflow.DoubleClique.RoundedExecution
 open GeneratorAssembly InputPolynomial Island
 variable {n m : ℕ} {G : Network n m}
 
@@ -63,4 +63,4 @@ run_cmd do
   unless ax.all (#[``propext, ``Classical.choice, ``Quot.sound].contains) do
     throwError "Unexpected axioms in RoundedExecution.both: {ax}"
 
-end Karzanov.DoubleClique.RoundedExecution
+end Multiflow.DoubleClique.RoundedExecution

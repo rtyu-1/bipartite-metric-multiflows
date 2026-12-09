@@ -5,7 +5,7 @@ import Mathlib.Data.List.FinRange
 /-! Computable ranks for finite dependent graph data. Products use mixed-radix
 arithmetic and disjoint sums use consecutive blocks. A filtered index is ranked
 by its position in the list of retained original indices. -/
-namespace Karzanov
+namespace Multiflow
 structure Numbering (α : Type) where
   size : Nat
   index : α ≃ Fin size
@@ -36,4 +36,4 @@ def cardinal {α : Type} [Fintype α] (a : Numbering α) : α ≃ Fin (Fintype.c
   a.index.trans (finCongr (by simpa using (Fintype.card_congr a.index).symm))
 
 end Numbering
-end Karzanov
+end Multiflow

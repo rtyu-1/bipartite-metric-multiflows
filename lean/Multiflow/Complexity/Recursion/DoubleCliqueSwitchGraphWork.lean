@@ -4,7 +4,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueSparseSetup
 /-! Materialize the physical switch and padding tables. Use one array of
 turns, one contact list shared by every port, one last crossing per wire,
 and one endpoint/degree table for all padding slots. -/
-namespace Karzanov.DoubleClique.StockLanes.SwitchFrame
+namespace Multiflow.DoubleClique.StockLanes.SwitchFrame
 open SparseTurns SparseTurns.SwitchGraph GeneratorAssembly AlgorithmArithmeticSparse FourValent
 open private number contacts wire base entrance segments lastPort sitePorts pairs closeSite internalEdges terminal
   from Multiflow.Optimization.Pricing.DoubleCliqueOptimizedSize
@@ -140,4 +140,4 @@ theorem prepare_ops {S : ℕ} (fit : 1+G.nV+G.nE+rows.length≤S) :
   have sq : S≤S*S := Nat.le_mul_of_pos_right _ (by omega)
   nlinarith only [a,b,c,d,e,f,sq]
 
-end Karzanov.DoubleClique.StockLanes.SwitchFrame
+end Multiflow.DoubleClique.StockLanes.SwitchFrame

@@ -5,7 +5,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueMixedTreeCredit
 /-! Recursive convex accounting on the physical warm and component frames.
 Only a smaller bridge shore can invoke another frame. The continuation
 receives its actual rank and the failed-scan cache of its frontier. -/
-namespace Karzanov.DoubleClique.Island.MixedSharp
+namespace Multiflow.DoubleClique.Island.MixedSharp
 open CutParity GeneratorAssembly AlgorithmArithmeticSparse LiveCore FrozenEdgeArchive
 open BridgeMassOrder BridgeTreeCredit MixedTreeCredit BridgeGateQueue MixedMeasuredFrame ScopedFrozenBins
 variable {n m : ℕ}
@@ -70,4 +70,4 @@ def driveUsing (root : ℕ) (K Q : ℕ→ℕ) (reader : ConnectedReader root (K 
     exact ⟨r,MixedMeasuredFrame.run_work ph pm S G c seed.vs a normal seed.base seed.cost seed.cache room
       leaves b (Q (root+1)) (K (root+1)) rank (scale span top) four (continuation_paid (K:=K) (Q:=Q) reader hn hm G c rank top next width)⟩
 
-end Karzanov.DoubleClique.Island.MixedSharp
+end Multiflow.DoubleClique.Island.MixedSharp

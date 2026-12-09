@@ -7,7 +7,7 @@ import Multiflow.Complexity.Registers.DoubleCliqueLabelExecution
 
 /-! Tie the projection, query, certificate, grid and readout records to each
 call of the metered original-graph search, including its stopping call. -/
-namespace Karzanov.DoubleClique.RoundedOpeningExecution
+namespace Multiflow.DoubleClique.RoundedOpeningExecution
 open OptimizedPricing ProjectionQueryBits ProjectionSearchBits InputPolynomial
 open private one_width from Multiflow.Complexity.Registers.DoubleCliqueOriginalSearchWrites
 variable {n m : ℕ} {G : Network n m}
@@ -82,4 +82,4 @@ theorem original :
       ⟨ww,room,distance.1,distance.2,LabelExecution.outer h t mode a reached,
         ⟨w,hw,threshold⟩⟩⟩
 
-end Karzanov.DoubleClique.RoundedOpeningExecution
+end Multiflow.DoubleClique.RoundedOpeningExecution

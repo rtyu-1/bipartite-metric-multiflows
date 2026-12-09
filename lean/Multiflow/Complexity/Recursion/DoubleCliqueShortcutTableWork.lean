@@ -5,7 +5,7 @@ import Multiflow.Optimization.SupportReduction.DoubleCliqueSparseGeneratorDimens
 /-! Construct all full-lane shortcuts of a cone generator from shared input
 cells and cached site-local ranks. Chain traversal, including discarded
 loops, performs a single charged successor lookup per visited lane copy. -/
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 open GeneratorAssembly AlgorithmArithmeticSparse FullLanePairing
 open private slot from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorChannels
 open private first forward fuel seeds fromVertex toVertex chain_walk ends siteIndex pinned startsAt
@@ -160,4 +160,4 @@ theorem traceTable_work {l : Fin G.nE → ℝ} (g : GeneratorCore.Piece G l) (ad
     nlinarith only [Nat.mul_le_mul_right (N^3) nc]
   nlinarith only [h₁,h₂,h₃,h₄,h₅,h₆,G1,G2,Nat.zero_le ((C+1)^2*N^3)]
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

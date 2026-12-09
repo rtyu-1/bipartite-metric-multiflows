@@ -5,7 +5,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueLiveCoreReach
 /-! Solve disjoint ordinary components on their compact physical supports.
 One dual pricing call is shared by all bins. Each connected continuation
 receives its cached scalar, the original frozen cut and the pinning invariant. -/
-namespace Karzanov.DoubleClique.Island.LiveCore
+namespace Multiflow.DoubleClique.Island.LiveCore
 open CutParity EdgePriceQuery OptimizedPricing ForkGridPhase
 open private labelsReport labels_cost from Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveSweepWork
 variable {n m k : ℕ} {G : Network n m} {c : Fin G.nE→ℕ}
@@ -65,4 +65,4 @@ def withConnected (hn : 0<n) (hm : 0<m) (finish : ConnectedFinish n m k) : NoDir
     let pin : f∈minimizers G c := BoundedQuery.labels_minimize hn hm c
     B.assemble hn hm f pin (part hn hm finish B f pin old noDirect)
 
-end Karzanov.DoubleClique.Island.LiveCore
+end Multiflow.DoubleClique.Island.LiveCore

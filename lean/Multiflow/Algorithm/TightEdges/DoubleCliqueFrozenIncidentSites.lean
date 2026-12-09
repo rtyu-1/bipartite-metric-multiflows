@@ -5,9 +5,9 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenRedVisit
 
 /-! Classify a frozen component using only its incident edge pins and their
 red-bank labels. The geodesic used to prove coverage is erased. -/
-namespace Karzanov.DoubleClique.Island.Frozen.IncidentSites
+namespace Multiflow.DoubleClique.Island.Frozen.IncidentSites
 open CutParity CutParity.Restriction CutParity.Recovery PortGeometry EdgePriceQuery OptimizedPricing
-open Karzanov.AlgorithmArithmeticSparse (Work)
+open Multiflow.AlgorithmArithmeticSparse (Work)
 variable {n m : ℕ} {G : Network n m}
 
 private def red (hn : 0<n) : Terminal n m → Fin n
@@ -124,4 +124,4 @@ theorem measured_work (B : Instance n m) (hn : 0<n) (hm : 0<m) (conn : Connected
   · rw [← candidate_length hn U.val pins fallback (PortBudget.edges B.G U.val)]
     apply FrozenSiteQuery.among_work hn hm B.c (fun e => (B.one e).le)
 
-end Karzanov.DoubleClique.Island.Frozen.IncidentSites
+end Multiflow.DoubleClique.Island.Frozen.IncidentSites

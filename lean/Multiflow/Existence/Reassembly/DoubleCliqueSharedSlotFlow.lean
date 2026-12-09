@@ -1,7 +1,7 @@
 import Multiflow.Complexity.Arithmetic.DoubleCliqueChannelWork
 
 /-! Signed class flow read from the turns of the residual-capacity packer. -/
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 
 open GeneratorAssembly StockLanes SparseTurns
 open private lots_mass chanIndex from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorChannels
@@ -104,4 +104,4 @@ theorem slot_total (D : ℕ) (pos : 0 < D) (ps : Counts G) (parity : Fin G.nE �
     (∑ j : Fin (shared G D ps parity e), slotFlow G D pos ps parity ⟨e,j⟩ c) = remainderNet G D ps e c := by
   simp only [slotFlow,Finset.sum_sub_distrib,← Nat.cast_sum,slot_amount,remainderNet]
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

@@ -4,9 +4,9 @@ import Multiflow.Model.Networks.DoubleCliqueModel
 /-! Physical reachability through a replacement of ordinary vertices.
 The two directions track original edge owners before any walk is simplified. -/
 
-namespace Karzanov.DoubleClique.FourValent
+namespace Multiflow.DoubleClique.FourValent
 
-open Karzanov.DegreeFour (Reach)
+open Multiflow.DegreeFour (Reach)
 variable {n m : ℕ}
 
 private theorem append_walk {G : Network n m} {u w v : Fin G.nV} {a b}
@@ -140,5 +140,5 @@ theorem down_reach {G H : Network n m} {c : Fin G.nE → ℕ} {d : Fin H.nE → 
 
 
 
-end Karzanov.DoubleClique.FourValent
+end Multiflow.DoubleClique.FourValent
 

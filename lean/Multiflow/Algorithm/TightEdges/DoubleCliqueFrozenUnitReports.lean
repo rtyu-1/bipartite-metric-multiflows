@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TerminalCuts.DoubleCliqueMidpointGridLeaf
 /-! Local unit capacities need only the two-pole road eliminator and, for a
 midpoint, one shared minimizing-label query. A saturated center starts the
 road eliminator with twice its terminal capacity ceiling. -/
-namespace Karzanov.DoubleClique.Island.Frozen.LocalReports
+namespace Multiflow.DoubleClique.Island.Frozen.LocalReports
 
 open AlgorithmArithmeticSparse GeneratorAssembly OptimizedPricing EdgePriceQuery
 open private separate red_opt liftRows from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenLocalReports
@@ -97,4 +97,4 @@ def unitSmallMeasured (Q : Network 2 2) (c : Fin Q.nE → Nat) (unit : ∀ e,c e
 def unitSmall (Q : Network 2 2) (c : Fin Q.nE → Nat) (unit : ∀ e,c e≤1) (eu : InnerEuler Q c) :
     Checked Q c := (unitSmallMeasured Q c unit eu).value
 
-end Karzanov.DoubleClique.Island.Frozen.LocalReports
+end Multiflow.DoubleClique.Island.Frozen.LocalReports

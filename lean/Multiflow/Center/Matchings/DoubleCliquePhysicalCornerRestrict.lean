@@ -4,7 +4,7 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorPrice
 /-! Restriction of the original near-optimal price is a common tight
 price for both actual half-corners. Restoration of the four original
 legs uses the same exterior account. -/
-namespace Karzanov.DoubleClique.Island.PhysicalCorner
+namespace Multiflow.DoubleClique.Island.PhysicalCorner
 noncomputable section
 open scoped Classical
 open private exterior old_price from Multiflow.Center.Matchings.DoubleCliquePhysicalCorners
@@ -66,4 +66,4 @@ theorem restricted_half_corners (rho : Pinned G) (Q : ℝ) (s t b : Terminal n m
   constructor <;> linarith
 
 end
-end Karzanov.DoubleClique.Island.PhysicalCorner
+end Multiflow.DoubleClique.Island.PhysicalCorner

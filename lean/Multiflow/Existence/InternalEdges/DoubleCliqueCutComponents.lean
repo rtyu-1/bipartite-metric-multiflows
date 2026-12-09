@@ -2,7 +2,7 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueGridSewing
 
 /-! The component criterion in the frozen case, with all local layouts supplied
 by the component construction and primal-dual equality supplied by min-max. -/
-namespace Karzanov.DoubleClique.Island.Frozen
+namespace Multiflow.DoubleClique.Island.Frozen
 open CutParity CutParity.Restriction CutParity.Recovery LocalStocks
 
 variable {n m : ℕ}
@@ -28,4 +28,4 @@ theorem component_cut_criterion (hn : 0<n) (hm : 0<m) (B : Instance n m)
         tagColorLoad S e (fun r => terminalBlue r.src) false = x e :=
   cut_shares_and_grid B (pinned_minmax B.G hn hm) (componentLayout hn B) nd x
 
-end Karzanov.DoubleClique.Island.Frozen
+end Multiflow.DoubleClique.Island.Frozen

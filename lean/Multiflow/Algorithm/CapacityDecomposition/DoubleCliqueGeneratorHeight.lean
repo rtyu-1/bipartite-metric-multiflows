@@ -3,7 +3,7 @@ import Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueCapacityHeight
 /-! The computed generator capacities themselves have polynomial bit length
 independent of the input capacities. Bound the certificate weights backwards
 through the unimodular pivots, then return to physical edge coordinates. -/
-namespace Karzanov.DoubleClique.CapacityRays
+namespace Multiflow.DoubleClique.CapacityRays
 open Algorithm.ArithmeticCone Matrix Finset GeneratorAssembly
 variable {p n m : ℕ} {G : Network n m}
 
@@ -38,4 +38,4 @@ theorem generator_capacity_bound (c : Fin G.nE → ℕ) (euler : InnerEuler G c)
   exact (S.generator_capacity_le i e).trans <|
     Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide) (Nat.add_le_add_right rounds 1))
 
-end Karzanov.DoubleClique.CapacityRays
+end Multiflow.DoubleClique.CapacityRays

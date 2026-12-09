@@ -2,7 +2,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueScopedWarmRates
 
 /-! Pay the work of the same resumed frame by its incoming pending list,
 its strictly spent shore score, and the slots in its realized compact cut. -/
-namespace Karzanov.DoubleClique.Island.ScopedWarm
+namespace Multiflow.DoubleClique.Island.ScopedWarm
 open GeneratorAssembly OptimizedPricing PersistentForkLoop FrozenEdgeArchive WarmArchiveGrid
 open FrozenBatchSelector ForkPhaseWork PositiveSweepWork
 open private allowance_mono from Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveSweepWork
@@ -72,9 +72,9 @@ theorem price_at {S b overall : ℕ} (size : S+20≤40*(b+1)) (ceiling : b+1≤o
   exact (Nat.mul_le_mul_left _ (Nat.mul_le_mul (Nat.mul_le_mul_left (x^2) root)
     (Nat.pow_le_pow_left logs 4))).trans_eq (by dsimp only [priceCoefficient,BridgeTreeCredit.localPrice,x];ring)
 
-end Karzanov.DoubleClique.Island.ScopedWarm
+end Multiflow.DoubleClique.Island.ScopedWarm
 
-namespace Karzanov.DoubleClique.Island.RankedWarm
+namespace Multiflow.DoubleClique.Island.RankedWarm
 open GeneratorAssembly OptimizedPricing PersistentForkLoop FrozenEdgeArchive WarmArchiveGrid
 open FrozenBatchSelector ForkPhaseWork PositiveSweepWork
 open ScopedWarm (frameOps unitPrice)
@@ -162,4 +162,4 @@ theorem resume_payment (hn : 2≤n) (hm : 2≤m) (S : ℕ) (G : Network n m)
     F*(ForkTagPhases.rate S+visitBudget S+1024*slots)
   nlinarith only [rd,tr,prep,up,lift,build,fork,sel',last,probes,costA,costB,costC]
 
-end Karzanov.DoubleClique.Island.RankedWarm
+end Multiflow.DoubleClique.Island.RankedWarm

@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueMixedTagLiftLedger
 import Multiflow.Model.Duality.DoubleCliquePinnedMinMax
 
 /-! The physical cut of a positive unit edge at an arbitrary legal red share. -/
-namespace Karzanov.DoubleClique.Island.MixedTagLift
+namespace Multiflow.DoubleClique.Island.MixedTagLift
 
 open CornerPackets
 
@@ -140,4 +140,4 @@ theorem cutting_unit_edge (c : Fin G.nE → ℕ) (e : Fin G.nE) (unit : c e = 1)
       (by linarith) k grid
     exact ⟨F,opt,onGrid,by rw [price],color false⟩
 
-end Karzanov.DoubleClique.Island.MixedTagLift
+end Multiflow.DoubleClique.Island.MixedTagLift

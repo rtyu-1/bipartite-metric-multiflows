@@ -3,7 +3,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueCornerCountRead
 /-! Physical volumes of the copy lists actually consumed by the corner
 readback. The accounting is independent of the pin, the passed color
 certificate, and the dual witnesses. -/
-namespace Karzanov.DoubleClique.Island.CornerReadWork
+namespace Multiflow.DoubleClique.Island.CornerReadWork
 open CornerPackets GeneratorAssembly Sewing RawPaths
 open private copy_spec from Multiflow.Complexity.Arithmetic.DoubleCliqueCornerCopyRead
 open private erase_sum from Multiflow.Existence.Splitting.DoubleCliqueSleeveRigidity
@@ -217,4 +217,4 @@ theorem measureCounts_le (hk : 0<k) (ps : Counts H) (x y : Fin H.nE) {d : Fin H.
     measureCounts ps x y ≤ (H.nV+2)*(k*H.nE)+(4*H.nV+n+m+16)*(k*H.nE+k)+2*k :=
   (measureCounts_eq ps x y).le.trans (measure_le hk ps x y positive unit fit)
 
-end Karzanov.DoubleClique.Island.CornerReadWork
+end Multiflow.DoubleClique.Island.CornerReadWork

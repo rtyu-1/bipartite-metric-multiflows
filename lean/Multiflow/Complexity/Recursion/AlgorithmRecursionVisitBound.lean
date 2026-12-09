@@ -2,7 +2,7 @@ import Multiflow.Complexity.Recursion.AlgorithmRecursionBounds
 
 /-! A single potential bounds all physical classifier visits, including
 same-score isolate deletions and a possible repeat of the smaller bridge shore. -/
-namespace Karzanov.Algorithm.Recursion
+namespace Multiflow.Algorithm.Recursion
 
 def visitBudget (vertices score : Nat) : Nat := (vertices+1)*(4*score*score+1)
 
@@ -37,4 +37,4 @@ theorem visitBudget_bridge {v a d b : Nat} (small : a≤d) (lost : a+d<b) :
     nlinarith [Nat.zero_le (a*a)]
   have scaled := Nat.mul_le_mul_left (v+1) units
   unfold visitBudget;simp only [Nat.mul_add,Nat.mul_one] at scaled ⊢;omega
-end Karzanov.Algorithm.Recursion
+end Multiflow.Algorithm.Recursion

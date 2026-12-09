@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenIncidentSites
 /-! The computed frozen catalog shares the original edge pins across
 all blocks. Only the recorded boundary edges of a block can trigger
 additional site queries for that block. -/
-namespace Karzanov.DoubleClique.Island.Frozen.PhysicalBlock
+namespace Multiflow.DoubleClique.Island.Frozen.PhysicalBlock
 open PositiveSweepWork
 variable {n m : ℕ}
 
@@ -33,4 +33,4 @@ theorem prepareIncident_work (B : Instance n m) (hn : 0<n) (hm : 0<m) (connected
     apply Nat.mul_le_mul_right cost
     omega
 
-end Karzanov.DoubleClique.Island.Frozen.PhysicalBlock
+end Multiflow.DoubleClique.Island.Frozen.PhysicalBlock

@@ -1,7 +1,7 @@
 import Multiflow.Results.Unweighted.DoubleCliqueHiraiRegions
 
 /-! Leg distances in Hirai's first complex in signed diagonal coordinates. -/
-namespace Karzanov.DoubleClique.HiraiStar
+namespace Multiflow.DoubleClique.HiraiStar
 
 open HiraiRegions
 variable {n m : ℕ}
@@ -160,4 +160,4 @@ theorem distance_le (a : Fin n) (b : Fin m) (a' : Fin n) (b' : Fin m) (k q : Kin
   rw [← actual_bound]
   exact_mod_cast bound
 
-end Karzanov.DoubleClique.HiraiStar
+end Multiflow.DoubleClique.HiraiStar

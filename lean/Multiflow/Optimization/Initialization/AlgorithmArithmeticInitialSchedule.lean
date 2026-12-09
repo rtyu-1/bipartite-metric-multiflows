@@ -5,7 +5,7 @@ import Mathlib.Tactic.Linarith
 
 /-! Choose the number of short-step blocks by rational comparisons and
 halving. The ceiling logarithm specifies the result in the proof. -/
-namespace Karzanov.AlgorithmArithmetic.InitialCentral
+namespace Multiflow.AlgorithmArithmetic.InitialCentral
 
 private abbrev bits (q : ℚ) := Nat.clog 2 ⌈q⌉₊
 
@@ -47,4 +47,4 @@ def countBlocks (q : ℚ) : BlockCount q :=
 termination_by bits q
 decreasing_by have := bits_half q h; omega
 
-end Karzanov.AlgorithmArithmetic.InitialCentral
+end Multiflow.AlgorithmArithmetic.InitialCentral

@@ -4,11 +4,11 @@ import Multiflow.Complexity.Pricing.DoubleCliqueProjectionInputBits
 grid reply. Before that comparison the solver has already built the scale
 for the final dual multipliers. We bound the operands of both calculations
 at every call of the original and doubled projection loops. -/
-namespace Karzanov.DoubleClique.ProjectionIntermediateReads
+namespace Multiflow.DoubleClique.ProjectionIntermediateReads
 
 open CapacityRays RawPriceLoop RawPriceProgress OptimizedPricing SparseNewton
-open Karzanov.AlgorithmArithmeticCG (Fits)
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticSparse
 open Barrier.RoundedSchedule ProjectionSearchBits ProjectionQueryBits InputPolynomial
 open private ProjectionInputBits.Site ProjectionInputBits.Site.mk ProjectionInputBits.prec
   ProjectionInputBits.width ProjectionInputBits.height ProjectionInputBits.width_polynomial
@@ -198,5 +198,5 @@ theorem original :
   rw [Nat.add_mul,Nat.one_mul]
   omega
 
-end Karzanov.DoubleClique.ProjectionIntermediateReads
+end Multiflow.DoubleClique.ProjectionIntermediateReads
 

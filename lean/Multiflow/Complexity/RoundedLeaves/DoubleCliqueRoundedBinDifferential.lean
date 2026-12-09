@@ -4,7 +4,7 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedPositiveCalls
 /-! Independently charge the actual shared label of a disconnected graph and
 each of its invoked connected components. The exact identity includes direct
 peeling, both compact recoveries, and every duplicate in the component list. -/
-namespace Karzanov.DoubleClique.Island.ScopedFrozenBins.Rounded
+namespace Multiflow.DoubleClique.Island.ScopedFrozenBins.Rounded
 open LiveCore GeneratorAssembly ForkGridPhase AlgorithmArithmeticSparse
 open private noDirect splitWithin from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedPositiveCalls
 variable {n m k : ℕ} {G : Network n m} {c : Fin G.nE→ℕ} {V : Validity n m} [Hereditary V]
@@ -73,9 +73,9 @@ theorem dispatcher_exact (hn : 0<n) (hm : 0<m) (hk : 0<k) (finish : ConnectedUnd
     rw [shared.2,leaves.2]
     ac_rfl⟩
 
-end Karzanov.DoubleClique.Island.ScopedFrozenBins.Rounded
+end Multiflow.DoubleClique.Island.ScopedFrozenBins.Rounded
 
-namespace Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+namespace Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits
 open GeneratorRootBits ScopedFrozenBins ScopedFrozenBins.Rounded BridgeMassOrder
 open private binLabel from Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedRecursiveVisits
 open private continuation from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedFrameVisits
@@ -109,4 +109,4 @@ theorem frame_dispatch_exact {root : RootCall} {N f : ℕ} (centers : MixedSharp
   rw [←read]
   apply dispatcher_exact
 
-end Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+end Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits

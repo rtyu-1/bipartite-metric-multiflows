@@ -4,7 +4,7 @@ import Lean
 
 /-! In Lemma C.6 the adjacent vertex has one or two terminal edges.
 Audit both adjacent-star certificates and the Section 7 value-preserving split in the input graph. -/
-open Lean Elab Command Karzanov.DoubleClique in
+open Lean Elab Command Multiflow.DoubleClique in
 run_cmd do
   let roots := [
     ``DoubleStarPatterns.cover_one, ``DoubleStarPatterns.cover_two,

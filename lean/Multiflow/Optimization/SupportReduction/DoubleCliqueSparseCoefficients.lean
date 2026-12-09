@@ -5,9 +5,9 @@ import Multiflow.Optimization.SupportReduction.DoubleCliqueKernelSnap
 /-! Integer coefficients for exact recovery and the nonzero coordinate triples
 for sparse phase I are prepared together. The compact physical constructor
 examines at most three possible rows per column. -/
-namespace Karzanov.DoubleClique.SparseCoefficients
-open Finset Karzanov.AlgorithmArithmetic.InitialCentral
-open Karzanov.DoubleClique.CompactTightSystem
+namespace Multiflow.DoubleClique.SparseCoefficients
+open Finset Multiflow.AlgorithmArithmetic.InitialCentral
+open Multiflow.DoubleClique.CompactTightSystem
 open private possible ordinary incidence from Multiflow.Optimization.SupportReduction.DoubleCliqueCompactTightSystem
 variable {E d n m : ℕ} {G : Network n m}
 
@@ -168,7 +168,7 @@ private def construction (G : Network n m) :=
 /-- Cache prices per edge, class potentials per vertex, terminal membership
 per vertex and enabled flags per column. Only the candidate rows of each
 column are evaluated, including both endpoints of a loop only once. -/
-def compactMeasured (hn : 0<n) (f : Island.Pinned G) : Karzanov.AlgorithmArithmeticSparse.Work
+def compactMeasured (hn : 0<n) (f : Island.Pinned G) : Multiflow.AlgorithmArithmeticSparse.Work
     (Table (rowCount G) (colCount G)) :=
   let owners := Owner G
   let active := Prepared.flags hn f
@@ -278,4 +278,4 @@ theorem compactSetupBudget_poly (G : Network n m) :
   have high : a^2 ≤ a^4 := Nat.pow_le_pow_right ap (by decide : 2≤4)
   exact (b.trans (Nat.mul_le_mul_left _ high)).trans_eq (by dsimp [a]; ring)
 
-end Karzanov.DoubleClique.SparseCoefficients
+end Multiflow.DoubleClique.SparseCoefficients

@@ -5,9 +5,9 @@ import Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorCanonicalNominations
 /-! The three physical split minimizers at a single-arm site have zero
 chord cost. They can be chosen simultaneously with a common exterior
 function, and their nominated sites obey the pairwise metric tests. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SingleArm
 variable {n m : ℕ} {B : CenterCase n m centerOrigin} {v : Fin B.G.nV}
   {D : FourFork B.G B.c v} {s : Terminal n m}
@@ -69,4 +69,4 @@ theorem SingleArm.normal_split_minimizers (S : SingleArm D s) (hn : 3≤n) (hm :
     exact S.canonical_nominations dual (PriceThree.exterior_three_owner B dual) T i j ij _ _
       (names i) (names j)
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

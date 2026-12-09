@@ -5,7 +5,7 @@ import Multiflow.Optimization.Rounding.DoubleCliqueGridEncoding
 grid stock: expand the given counts, pair the unique end of each color at
 each physical sleeve, and sew. Serialize those particular journeys using
 the dual prices already checked for the parent value query. -/
-namespace Karzanov.DoubleClique.Island.Frozen
+namespace Multiflow.DoubleClique.Island.Frozen
 
 open CutParity CutParity.Recovery LocalStocks GeneratorAssembly EdgePriceQuery
 variable {n m : ℕ} (B : Instance n m) (dual : PinnedDuality B.G) {fallback : Terminal n m}
@@ -44,4 +44,4 @@ theorem parentRows_check (nd : NoSleeves.NoDirect B.c) (answer : Answer B.G)
   apply RawPaths.check_counts (by decide) _ _ answer ok
   rwa [RawPaths.interpret_stockCounts (by decide) _ grid]
 
-end Karzanov.DoubleClique.Island.Frozen
+end Multiflow.DoubleClique.Island.Frozen

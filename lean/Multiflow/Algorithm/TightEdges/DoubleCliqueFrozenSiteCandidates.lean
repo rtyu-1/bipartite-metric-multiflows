@@ -1,9 +1,9 @@
 import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenSiteQuery
 
 /-! Price only red roots that can occur at the given physical vertex. -/
-namespace Karzanov.DoubleClique.Island.FrozenSiteQuery
+namespace Multiflow.DoubleClique.Island.FrozenSiteQuery
 open PositiveSweepWork
-open Karzanov.AlgorithmArithmeticSparse (Work)
+open Multiflow.AlgorithmArithmeticSparse (Work)
 open private scan missed probe probe_work from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenSiteQuery
 variable {n m : ℕ} {G : Network n m}
 
@@ -42,4 +42,4 @@ theorem among_work (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) (unit : ∀ e,c 
   dsimp only
   split <;> exact result
 
-end Karzanov.DoubleClique.Island.FrozenSiteQuery
+end Multiflow.DoubleClique.Island.FrozenSiteQuery

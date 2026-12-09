@@ -6,7 +6,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeRichTagSchedule
 observer may assign a different counter to each gate test, terminal child,
 and untagged rich solve. The same work-returning routines then identify all
 callbacks via the exact increment in their observed charge. -/
-namespace Karzanov.DoubleClique.Island.BridgeCallbackVisits
+namespace Multiflow.DoubleClique.Island.BridgeCallbackVisits
 open AlgorithmArithmeticSparse (Work)
 open BridgeRouting BridgeSew BridgePacketRead BridgeSparseProbe BridgeLargeTag
 open BridgeCountSchedule (Outcome)
@@ -345,4 +345,4 @@ def richReceipt (l : Work (Table G a)) (r : Work (Table G b)) : Receipt n m (Out
 
 end
 
-end Karzanov.DoubleClique.Island.BridgeCallbackVisits
+end Multiflow.DoubleClique.Island.BridgeCallbackVisits

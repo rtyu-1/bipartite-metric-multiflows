@@ -6,7 +6,7 @@ import Multiflow.Model.Duality.DoubleCliquePinnedMinMax
 called once, after the last scan, and its actual rows are lifted through the
 successful pairings in reverse order. Reconstructing a split needs no LP
 query. The reported scalar cost is that of the physical persistent phase. -/
-namespace Karzanov.DoubleClique.Island.ForkGridPhase
+namespace Multiflow.DoubleClique.Island.ForkGridPhase
 open GeneratorAssembly PersistentForkLoop ForkValueScan ForkPhaseWork EdgePriceQuery OptimizedPricing
 open private optimal_value from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkValueScan
 open private runWork scanWork scanWork_spec lift_local_bound within_split from Multiflow.Complexity.Arithmetic.DoubleCliqueForkPhaseWork
@@ -211,4 +211,4 @@ theorem solveAtValue_work (hn : 0<n) (hm : 0<m) (hk : 0<k) (leaf : Leaf n m k)
   exact ⟨(Nat.le_add_left _ _).trans (solve_scalarOps hn hm leaf G c u eu),
     solve_readOps hn hm hk leaf G c u eu⟩
 
-end Karzanov.DoubleClique.Island.ForkGridPhase
+end Multiflow.DoubleClique.Island.ForkGridPhase

@@ -6,7 +6,7 @@ The residual uses the original vertex and edge identifiers. It assigns
 capacity zero to the selected edge and subtracts twice that capacity
 from its commodity numerator in the enlarged class.
 -/
-namespace Karzanov.SaturatedTerminals
+namespace Multiflow.SaturatedTerminals
 
 private theorem ends_ne (G : Instance) (k : Commodity) : G.source k ≠ G.target k := by
   intro eq
@@ -240,4 +240,4 @@ theorem direct_descent {G : Instance} (e : Fin G.nE) (k : Commodity)
   obtain ⟨di,ei,smaller⟩ := direct_induction_data e k edge bound positive deg eu
   exact ⟨di,ei,real,smaller,restore_direct_half e k edge bound⟩
 
-end Karzanov.SaturatedTerminals
+end Multiflow.SaturatedTerminals

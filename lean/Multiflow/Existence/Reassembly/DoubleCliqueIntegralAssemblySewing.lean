@@ -5,7 +5,7 @@ import Multiflow.Algorithm.Certificates.DoubleCliqueGlobalBillSum
 /-! Sew the actual distributed stocks on the original graph. The real
 assembly preserves the given red share on every paid sleeve, and for
 bijectively matched unit records it gives a half-grid optimum. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island RealSewing
 open scoped Classical
 
@@ -67,4 +67,4 @@ theorem original_sewn_half (atom : D.Atomic)
   exact D.gridOpt_of_physicalAssembly M atom traffic classify crossings dual original terminal entry
     (fun e => (bounds e).1) (fun e => (bounds e).2)
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

@@ -4,9 +4,9 @@ import Multiflow.Center.Matchings.DoubleCliqueCenterLeafShore
 /-! Two equal-price pins at the reduced capacity of a physical edge
 identify a separator and constrain every terminal on its opposite shore.
 The edge need not be known to be a bridge in advance. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.LeafMetric
+namespace Multiflow.DoubleClique.Island.LeafMetric
 noncomputable section
 open scoped Classical
 open private across skip_account from Multiflow.Center.Matchings.DoubleCliqueCenterLeafMetric
@@ -61,9 +61,9 @@ theorem pair_cost (c : Fin G.nE → ℕ) (e : Fin G.nE) (f g : Pinned G) :
   ring
 
 end
-end Karzanov.DoubleClique.Island.LeafMetric
+end Multiflow.DoubleClique.Island.LeafMetric
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open LeafMetric
@@ -121,4 +121,4 @@ theorem CenterCase.two_gate_separator (B : CenterCase n m centerOrigin)
   exact_mod_cast (show (dist s r : ℝ) + dist t r=2 by linarith)
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

@@ -6,7 +6,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueSparseSetup
 cost is twice the center cost, because every active terminal arm lies in
 the metric interval of the two roots. Thus a full tight-root LP sweep is
 unnecessary when deciding whether the large shore is rich. -/
-namespace Karzanov.DoubleClique.Island.BridgeConstantPair
+namespace Multiflow.DoubleClique.Island.BridgeConstantPair
 
 open AlgorithmArithmeticSparse OptimizedPricing.SparseNewton.Prepared
 open BridgeRouting GateQuery EdgePriceQuery BridgeRepair BridgeSew
@@ -146,4 +146,4 @@ theorem sound (c : Fin G.nE → ℕ) (center : SaturatedCenter.pin G∈minimizer
     ∃ f∈minimizers G c,f.val v=natural t :=
   ⟨_,(candidate_iff _ center t).mp mem,at_ordinary _ ord⟩
 
-end Karzanov.DoubleClique.Island.BridgeConstantPair
+end Multiflow.DoubleClique.Island.BridgeConstantPair

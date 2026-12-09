@@ -4,7 +4,7 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueConePositiveTagWork
 /-! Per-generator bounds for the driver which restores both fork and tag
 edits to physical paths. All bounds use the common bound on the normalized
 input size to make them additive over cone pieces. -/
-namespace Karzanov.DoubleClique.ConeTagRates
+namespace Multiflow.DoubleClique.ConeTagRates
 open Island Island.TagGridPhase
 open private scanBudget_mono from Multiflow.Complexity.Arithmetic.DoubleCliqueConePositiveTagWork
 open private bill bill_mono from Multiflow.Complexity.Arithmetic.DoubleCliqueConeForkTagWork
@@ -67,4 +67,4 @@ theorem physical (hn : 2≤n) (hm : 2≤m) (hk : 0<k) (leaf : Leaf hn hm k)
     _ ≤ D*((100*(k+1))*D^2) := Nat.mul_le_mul_right _ ft
     _ = _ := by ring
 
-end Karzanov.DoubleClique.ConeTagRates
+end Multiflow.DoubleClique.ConeTagRates

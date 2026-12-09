@@ -4,7 +4,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueTagRecovery
 /-! Physical recovery on one bank of a tagged bridge instance. The two
 tagged copies are kept as walks to the gate. Every untagged copy is
 restored on its old physical records. -/
-namespace Karzanov.DoubleClique.Island.BridgeSew
+namespace Multiflow.DoubleClique.Island.BridgeSew
 noncomputable section
 open scoped Classical
 open Sewing CornerPackets
@@ -89,4 +89,4 @@ theorem of_bank_copies (e : Fin G.nE) (red : Bool → Fin n) (blue : Bool → Fi
     linarith
 
 end
-end Karzanov.DoubleClique.Island.BridgeSew
+end Multiflow.DoubleClique.Island.BridgeSew

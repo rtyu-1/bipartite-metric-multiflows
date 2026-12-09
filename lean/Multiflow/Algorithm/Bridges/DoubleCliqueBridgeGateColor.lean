@@ -4,7 +4,7 @@ import Multiflow.Model.Duality.DoubleCliqueWeightedUncrossing
 /-! On each bank of an ordinary bridge, no midpoint is a tight gate
 label. Meet closure then forces every tight natural gate label on that
 bank to have the same color. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open private skipEdge price_skip from Multiflow.Center.Matchings.DoubleCliqueCenterTopologyLeafPins
@@ -76,4 +76,4 @@ theorem UniqueCenterFailure.bridge_gate_monochrome (dual : PinnedDuality B.G)
   exact ⟨SitePrice.pinMeet f g,by simp [SitePrice.pinMeet,SitePrice.combine,fl,gr,SitePrice.meet],tight⟩
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

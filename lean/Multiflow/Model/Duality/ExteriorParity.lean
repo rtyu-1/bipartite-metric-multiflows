@@ -4,7 +4,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Nat.ModEq
 
 /-! # Parity of a physical Γ potential and the original two-unit price gap -/
-namespace Karzanov.Gamma
+namespace Multiflow.Gamma
 
 def midpointFlag (x : Label) : Nat := if 7 ≤ x.val then 1 else 0
 
@@ -62,11 +62,11 @@ theorem even_cost {V : Type u} [DecidableEq V] (es : List (SupplyEdge V)) (f : V
     · simp [midpointFlag, hm]
   exact Nat.dvd_of_mod_eq_zero (Eq.trans (show cost f es % 2 = incidenceCost f es % 2 from cost_parity f es) (Nat.mod_eq_zero_of_dvd hi))
 
-end Karzanov.Gamma
+end Multiflow.Gamma
 
-namespace Karzanov.LevelZero.DeletedStar
+namespace Multiflow.LevelZero.DeletedStar
 
-open Karzanov.Gamma (Label cost degreeAt even_cost)
+open Multiflow.Gamma (Label cost degreeAt even_cost)
 
 variable {W : Type u} (G : DeletedStar W)
 
@@ -101,4 +101,4 @@ theorem bounds_of_euler_minimum [DecidableEq (Option (Site W))] (target : Int)
     obtain ⟨k, hk⟩ := he
     omega
 
-end Karzanov.LevelZero.DeletedStar
+end Multiflow.LevelZero.DeletedStar

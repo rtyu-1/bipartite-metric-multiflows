@@ -3,7 +3,7 @@ import Multiflow.Center.TerminalArms.DoubleCliqueOrdinaryTwoFan
 
 /-! Route the two equal singleton roots to the two arms of a donor site
 along two disjoint physical paths. Every other arm rotates at its base. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open CutParity TerminalArmEdge
@@ -211,4 +211,4 @@ theorem UniqueCenterFailure.two_branch_opposite (B : UniqueCenterFailure n m)
   cases u <;> cases v <;> simp_all [dist]
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

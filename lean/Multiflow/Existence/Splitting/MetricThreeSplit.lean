@@ -4,7 +4,7 @@ import Multiflow.Existence.Splitting.MetricThreeSplitGraph
 /-! The diameter-one three-split bound (paper, Lemma 7.3). The objective
 in each of the four networks is optimized over its own feasible physical
 terminal-to-terminal path stocks with arbitrary real weights. -/
-namespace Karzanov.MetricThreeSplit
+namespace Multiflow.MetricThreeSplit
 open DoubleClique DoubleClique.HiraiPaths DoubleClique.Island
 open CenterSplit (Ports)
 noncomputable section
@@ -99,4 +99,4 @@ theorem three_split_loss (R : Reward (Terminal n m)) (P : Ports G)
       (show (0:ℝ) ≤ 2*b from mul_nonneg (by norm_num) b0)
 
 end
-end Karzanov.MetricThreeSplit
+end Multiflow.MetricThreeSplit

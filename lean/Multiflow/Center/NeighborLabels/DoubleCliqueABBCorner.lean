@@ -2,9 +2,9 @@ import Multiflow.Center.NeighborLabels.DoubleCliqueABBCornerCompact
 import Multiflow.Center.NeighborLabels.DoubleCliqueABBCornerCheck
 
 /-! The all-half corner inequality at an ABB arm, with arbitrary terminal sets. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice.ABBCorner
+namespace Multiflow.DoubleClique.Island.ExteriorPrice.ABBCorner
 open SingleArm SitePrice
 variable {n m : ℕ} {B : CenterCase n m centerOrigin} {v : Fin B.G.nV}
   {D : FourFork B.G B.c v} {s : Terminal n m}
@@ -20,4 +20,4 @@ theorem inequality (S : SingleArm D s) (hn : 3≤n) (hm : 3≤m)
   inequality_of_check S hn hm dual i c b d U hx hy hz
     (universal s c b d same oppB oppD distinct _) z
 
-end Karzanov.DoubleClique.Island.ExteriorPrice.ABBCorner
+end Multiflow.DoubleClique.Island.ExteriorPrice.ABBCorner

@@ -4,9 +4,9 @@ import Multiflow.Center.Configuration.DoubleCliqueArmedSplitThird
 /-! Exterior lower bounds on a physical single-arm star. Restoring a
 star at any site gives an even slack. Shaving all three ordinary ports
 raises this slack to at least four if their total price exceeds six. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 noncomputable section
 open scoped Classical
 open CutParity Finset
@@ -84,4 +84,4 @@ theorem spare_four (i : FourPorts) (s : Terminal n m) (own : D.neighbor i = B.G.
   linarith
 
 end
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenArchiveLoss
 /-! Credit for a mixed execution of warm fork phases, component splits
 and three-small/one-large bridge retries. The queue term is the number
 of genuinely pending vertices supplied by the calling physical frontier. -/
-namespace Karzanov.DoubleClique.Island.MixedTreeCredit
+namespace Multiflow.DoubleClique.Island.MixedTreeCredit
 open BridgeTreeCredit BridgeMassOrder ForkValueScan
 
 def potential (K Q b pending : ℕ) := K*budget b+(Q*pending)*localPrice b
@@ -149,4 +149,4 @@ structure Frontier (hn : 0<n) (hm : 0<m) (G : Network n m) (c : Fin G.nE→ℕ) 
   queue : List (Fin G.nV)
   preserved : PersistentForkLoop.Cached (PureTagResume.prices hn hm) G c queue
 
-end Karzanov.DoubleClique.Island.MixedTreeCredit
+end Multiflow.DoubleClique.Island.MixedTreeCredit

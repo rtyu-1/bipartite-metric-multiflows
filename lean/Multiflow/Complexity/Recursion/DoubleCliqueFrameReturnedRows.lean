@@ -3,7 +3,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueCapacityReduction
 /-! A generator starts with at most one row per original edge. Its remainders
 have weight less than one, so their total reward is at most twice the row
 count. Every positive returned row consumes at least one unit of reward. -/
-namespace Karzanov.DoubleClique.GeneratorReturnedRows
+namespace Multiflow.DoubleClique.GeneratorReturnedRows
 
 open GeneratorAssembly GeneratorCore CapacityRays RawPaths
 open private GeneratorCore.Piece.solveTail from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorCore
@@ -122,4 +122,4 @@ theorem capacity_general (c : Fin G.nE → ℕ) (hk : 0<k) (a : CapacityReductio
     (CapacityReduction.solveGeneral c hk a ok method).val.length ≤ (1+2*k)*G.nE^2 :=
   capacity_euler _ _ hk a ok method
 
-end Karzanov.DoubleClique.GeneratorReturnedRows
+end Multiflow.DoubleClique.GeneratorReturnedRows

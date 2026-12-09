@@ -3,7 +3,7 @@ import Multiflow.Model.Networks.Components
 
 /-! Positive supply edges between two true terminals, including terminal loops,
 are excluded by enlarged-class minimality. -/
-namespace Karzanov.Minimum
+namespace Multiflow.Minimum
 open Finset SaturatedTerminals UnitSplit
 
 private theorem nonLoop_step {G : Instance} {a z : Fin G.nV} (es : List (Fin G.nE × Fin G.nV))
@@ -96,4 +96,4 @@ theorem no_direct_terminals {G : Instance} (h : Minimal G) (e : Fin G.nE) (pos :
     · apply noCommodityDirect h e ⟨i,p⟩ _ pos
       simpa [Instance.source,Instance.target,hp.1,hp.2,Instance.Joins,or_comm] using edge
 
-end Karzanov.Minimum
+end Multiflow.Minimum

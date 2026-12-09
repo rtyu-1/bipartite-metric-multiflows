@@ -4,7 +4,7 @@ import Multiflow.Algorithm.Certificates.DoubleCliqueLengthCheck
 /-! Soundness of checking the physical path counts and dual edge lengths
 returned by the free weighted double-clique constructor. The reported
 objective is recoverable from the paths. -/
-namespace Karzanov.DoubleClique.OutputCheck
+namespace Multiflow.DoubleClique.OutputCheck
 
 open GeneratorAssembly
 variable {n m : ℕ}
@@ -62,4 +62,4 @@ theorem check_sound (G : Network n m) (c : Fin G.nE → ℕ) (k : ℕ)
   obtain ⟨ps, parsed, hk, feas, adm, eq⟩ := check_primal_dual G c k rows den lengths ok
   exact ⟨ps, parsed, optimal_of_dual adm feas eq, grid_interpret k hk _⟩
 
-end Karzanov.DoubleClique.OutputCheck
+end Multiflow.DoubleClique.OutputCheck

@@ -7,7 +7,7 @@ import Mathlib.Tactic.Positivity
 
 /-! Split a positive supply edge into genuine parallel physical edges; path
 multiplicities on the half grid are integral after the usual doubling. -/
-namespace Karzanov.UnitCopies
+namespace Multiflow.UnitCopies
 
 def split (G : Instance) (e : Fin G.nE) : Instance where
   nV := G.nV
@@ -552,4 +552,4 @@ theorem enlarged_existence_iff_unit : Enlarged.Existence ↔
     obtain ⟨_,_,_,hdeg,ej,fr,ha⟩ := hs.preserves
     exact ha.mp (h H hu (hdeg.mpr hi) (ej.mpr he) (fr.mpr hf))
 
-end Karzanov.UnitCopies
+end Multiflow.UnitCopies

@@ -2,7 +2,7 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourMarginals
 
 /-! Four full arms whose positive turns join different terminal names
 admit a perfect pairing of different names. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 open CenterSplit PriceFour.Mixed
 open private use_iff from Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourLocked
 open private measure_port from Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourMarginals
@@ -62,4 +62,4 @@ theorem matching_names (D : FourFork G c v) (one : ∀ e, c e=1) (F : Stock G)
       exact Or.inr (Or.inl ⟨both.1,last ▸ both.2⟩)
     · exact Or.inl ⟨first,last⟩
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

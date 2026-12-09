@@ -3,7 +3,7 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorJointBounds
 /-! The two ends of a unit split chord. Restoring the star at its four
 specified labels restricts the remote labels even before a second split
 witness is considered. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SingleArm JointCheck
 variable {n m : ℕ}
 
@@ -126,4 +126,4 @@ private theorem no_remote (s : Terminal n m) (M C : Site n m) (Y : Triple n m)
     | midpoint a' b => simp [natural,siteDist,rightPrice] at far; split at far <;> contradiction
 
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

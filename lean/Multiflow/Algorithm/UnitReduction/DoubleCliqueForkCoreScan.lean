@@ -6,7 +6,7 @@ import Multiflow.Existence.Reductions.DoubleCliqueNaturalReductionParallel
 hypothesis of the positive-edge algorithm. The scan may use any ordering
 of the four incident physical edge IDs, including in the presence of
 parallel edges. -/
-namespace Karzanov.DoubleClique.Island.ForkCoreScan
+namespace Multiflow.DoubleClique.Island.ForkCoreScan
 
 open EdgePriceQuery PositiveEdgeStep
 open private incident neighbor_unique from Multiflow.Existence.Reductions.DoubleCliqueNaturalReductionParallel
@@ -64,4 +64,4 @@ theorem core_of_scan (W : ValueOracle n m) (exactW : ∀ H, ExactValue H (W H))
   | left a => exact (noRoot ⟨.inl a,site⟩).elim
   | right b => exact (noRoot ⟨.inr b,site⟩).elim
 
-end Karzanov.DoubleClique.Island.ForkCoreScan
+end Multiflow.DoubleClique.Island.ForkCoreScan

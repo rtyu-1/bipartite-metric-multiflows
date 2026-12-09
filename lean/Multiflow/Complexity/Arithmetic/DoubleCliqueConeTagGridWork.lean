@@ -4,7 +4,7 @@ import Multiflow.Complexity.Arithmetic.DoubleCliquePreparedConeWork
 /-! Aggregate the two recorded costs of the path-producing recursion on the
 actual sparse cone. Each nonzero generator contributes one report independently
 of its integer multiplicity. -/
-namespace Karzanov.DoubleClique.ConeTagGrid
+namespace Multiflow.DoubleClique.ConeTagGrid
 open private pieceSpec from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueConeTagGrid
 open Island CapacityRays GeneratorChannels GeneratorAssembly SparseCapacityReduction
 open private dims from Multiflow.Complexity.Arithmetic.DoubleCliqueConeFirstForkWork
@@ -126,4 +126,4 @@ theorem assemble_switch (hn : 2≤n) (hm : 2≤m) (hk : 0<k) (method : SharpUnit
   simp only [entries,List.map_map,Function.comp_def]
   exact switch_cone_bound hn hm hk method r adm
 
-end Karzanov.DoubleClique.ConeTagGrid
+end Multiflow.DoubleClique.ConeTagGrid

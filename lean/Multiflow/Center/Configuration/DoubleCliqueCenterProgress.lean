@@ -5,7 +5,7 @@ import Multiflow.Model.Duality.DoubleCliquePinnedMinMax
 
 /-! Positive interfaces for the unique-center branch. In particular a strict
 loss is certified by the actual split scan, without any grid obstruction. -/
-namespace Karzanov.DoubleClique.Island.CenterProgress
+namespace Multiflow.DoubleClique.Island.CenterProgress
 noncomputable section
 open scoped Classical
 open EdgePriceQuery NoSleeves
@@ -140,4 +140,4 @@ def ofScan (G : Network n m) (c : Fin G.nE → ℕ)
     linarith
 
 end
-end Karzanov.DoubleClique.Island.CenterProgress
+end Multiflow.DoubleClique.Island.CenterProgress

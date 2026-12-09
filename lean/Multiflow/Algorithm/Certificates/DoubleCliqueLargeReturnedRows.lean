@@ -5,7 +5,7 @@ import Multiflow.Algorithm.Certificates.DoubleCliqueExecutableSpectrum
 /-! On the immediate grid return the converter preserves the length of the
 compact physical certificate. On a miss the writer concatenates the
 positive generator rows. Both branches return the table bounded below. -/
-namespace Karzanov.DoubleClique.GeneratorReturnedRows
+namespace Multiflow.DoubleClique.GeneratorReturnedRows
 
 open GeneratorAssembly Island CapacityRays
 open private initial check_initial from Multiflow.Optimization.Pricing.DoubleCliqueSparseGeneral
@@ -75,4 +75,4 @@ theorem large_general (hn : 0<n) (hm : 0<m) (large : ¬min n m≤2)
     (StrongSparseSpectrum.doubledTable (G:=G) c)
     ((StrongSparseSpectrum.doubledTable_eq (G:=G) c).symm ▸ innerEuler_doubleCapacity (G:=G) c)
 
-end Karzanov.DoubleClique.GeneratorReturnedRows
+end Multiflow.DoubleClique.GeneratorReturnedRows

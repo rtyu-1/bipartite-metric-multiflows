@@ -4,7 +4,7 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueWiringReadIndex
 /-! The external edges occupy the initial interval of the switch edge numbering.
 A single comparison therefore decides whether a path step survives projection. -/
 
-namespace Karzanov.DoubleClique.FourValent
+namespace Multiflow.DoubleClique.FourValent
 
 variable {n m : ℕ} (G : Network n m) (he : InnerEuler G (fun _ => 1))
 
@@ -65,4 +65,4 @@ def switchDecoder : (wiring G he).Decoder where
       exact Or.inl (Prod.ext rfl rfl)
     · simp
 
-end Karzanov.DoubleClique.FourValent
+end Multiflow.DoubleClique.FourValent

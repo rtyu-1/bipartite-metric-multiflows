@@ -3,9 +3,9 @@ import Multiflow.Complexity.Rounding.DoubleCliqueCompactRecoveryBits
 /-! A replay of the rational operations in the pivoted integer determinant.
 The pivot scan stops on the same row as the original routine. The counters
 allow a full pivot scan and a sign change even if these are unnecessary. -/
-namespace Karzanov.DoubleClique.EliminationExecution
+namespace Multiflow.DoubleClique.EliminationExecution
 
-open Karzanov.AlgorithmArithmetic Karzanov.AlgorithmArithmeticCG CompactRecoveryBits
+open Multiflow.AlgorithmArithmetic Multiflow.AlgorithmArithmeticCG CompactRecoveryBits
 open private Rows entries firstPivot trailing eliminateRows from Multiflow.Optimization.SupportReduction.AlgorithmArithmeticMinorDet
 
 inductive Op
@@ -204,4 +204,4 @@ theorem integer {n L : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) (small : ∀ i j, |
       ∀ op ∈ tape.2, ∀ z ∈ op.registers, Fits (3 * determinantBits n L) z :=
   ⟨congrArg Rat.num (value ..),charge ..,registers _ (integer_elimination_fits A L small)⟩
 
-end Karzanov.DoubleClique.EliminationExecution
+end Multiflow.DoubleClique.EliminationExecution

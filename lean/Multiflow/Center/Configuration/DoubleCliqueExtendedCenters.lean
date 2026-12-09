@@ -5,7 +5,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueMixedCenter
 /-! Realization of positive centers using both the oriented stock banks
 and private terminal arms of the original graph. Every middle comes with
 its exact cost for arbitrary fees on the original physical edge numbers. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island Island.PortGeometry Sewing
 open private entry_data from Multiflow.Existence.Reassembly.DoubleCliquePhysicalSeam
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} (D : LocalStocks G c)
@@ -100,5 +100,5 @@ noncomputable def extendedTerminalEntry (dual : PinnedDuality G)
   · intro fee
     simp [CenterRecord.walk,P,Arm.terminalBank,CoreWalk.original,Walk.price]
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 

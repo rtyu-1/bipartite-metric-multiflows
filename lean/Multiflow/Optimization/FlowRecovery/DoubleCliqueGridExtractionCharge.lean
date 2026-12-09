@@ -3,7 +3,7 @@ import Multiflow.Optimization.Rounding.DoubleCliqueGridPricingWork
 /-! Operations after the multiplier vector is available. Use the charges of
 the actual materialized arc table, grid, coordinate decompositions and final
 physical path assembly. The grid comparison count is already in its charge. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.GridExtractionCharge
+namespace Multiflow.DoubleClique.OptimizedPricing.GridExtractionCharge
 open SparseNewton RowDual SparseNewton.Barrier
 open private GridPricing.support_table GridPricing.grid_width from Multiflow.Optimization.Rounding.DoubleCliqueGridPricingWork
 open private GridPricing.numerator from Multiflow.Optimization.Rounding.DoubleCliqueGridPricing
@@ -70,4 +70,4 @@ theorem bounded_width (b : Fin G.nE → ℕ)
   unfold allowance
   gcongr
 
-end Karzanov.DoubleClique.OptimizedPricing.GridExtractionCharge
+end Multiflow.DoubleClique.OptimizedPricing.GridExtractionCharge

@@ -4,7 +4,7 @@ import RoundedBitAudit
 /-! Follow the rounded six-demand entry in compiler IR. Check the two modes,
 the single compact solve and the identity of the rows consumed by the quota
 test and the successful physical restoration. -/
-namespace Karzanov.DoubleClique.RoundedFixedTriangleAudit
+namespace Multiflow.DoubleClique.RoundedFixedTriangleAudit
 
 open Lean Elab Command RoundedFixedTriangle
 open private RoundedFixedTriangle.execute from RoundedFixedTriangle
@@ -95,8 +95,8 @@ run_cmd do
 
   let (ps,recovery) ← body env ``recover
   let (restored,restoreArgs) ← one recovery ``Island.ActiveTerminals.View.restoreWithWork
-  let (physical,physicalArgs) ← one recovery ``Karzanov.DoubleTrianglePhysicalRouting.prepareOriginal
-  let (_,shortenArgs) ← one recovery ``Karzanov.AlgorithmFlow.PhysicalPeel.shorten
+  let (physical,physicalArgs) ← one recovery ``Multiflow.DoubleTrianglePhysicalRouting.prepareOriginal
+  let (_,shortenArgs) ← one recovery ``Multiflow.AlgorithmFlow.PhysicalPeel.shorten
   unless field recovery ps[5]!.x 0 restoreArgs.back? && field recovery restored 0 physicalArgs[3]? &&
       field recovery physical 0 shortenArgs.back? do
     throwError "Expected returned rows, restored physical paths, then path shortening"
@@ -127,4 +127,4 @@ run_cmd do
   unless unexpected.isEmpty do throwError "Unexpected six-demand axioms: {unexpected}"
   logInfo m!"Six-demand solver, complexity and bit-width axioms: {state.axioms.qsort Name.lt}"
 
-end Karzanov.DoubleClique.RoundedFixedTriangleAudit
+end Multiflow.DoubleClique.RoundedFixedTriangleAudit

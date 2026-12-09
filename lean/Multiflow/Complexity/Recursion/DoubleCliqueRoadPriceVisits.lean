@@ -5,9 +5,9 @@ import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedMidpointLeaf
 candidate roads. The scan stops at its first success. A single available
 pairing is accepted without a price call. Record the tested road lists in
 order and recover the complete measured result of the original recursion. -/
-namespace Karzanov.DoubleClique.RoadPriceVisits
+namespace Multiflow.DoubleClique.RoadPriceVisits
 
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 open Island Island.TwoSide.SmallPartDriver OptimizedPricing GeneratorAssembly
 open OptimizedPricing.RecursivePriceScope RecursiveInputRegisters
 open private scan choose run tablePrice small scalar from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedMidpointLeaf
@@ -341,4 +341,4 @@ theorem original_lengths :
     intro q seen
     exact all hn hm G c root actual reached (shore_queries data cheaper e side flag hs tag base q seen)
 
-end Karzanov.DoubleClique.RoadPriceVisits
+end Multiflow.DoubleClique.RoadPriceVisits

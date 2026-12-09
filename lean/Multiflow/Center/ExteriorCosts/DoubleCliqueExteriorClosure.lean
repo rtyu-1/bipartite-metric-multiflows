@@ -2,9 +2,9 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorRows
 
 /-! Integer propagation rules for actual one-arm exterior prices. The floors
 and ceilings use Euclidean remainder and therefore also cover negative prices. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice.SingleArm
+namespace Multiflow.DoubleClique.Island.ExteriorPrice.SingleArm
 open CutParity CenterSplit
 variable {n m : ℕ} {B : CenterCase n m centerOrigin} {v : Fin B.G.nV}
   {D : FourFork B.G B.c v} {s : Terminal n m} (S : SingleArm D s)
@@ -143,4 +143,4 @@ theorem transfer (U V : Row n m) (u v m l r : ℤ)
   exact ⟨S.upper_grid (by omega),S.upper_grid (by omega),S.upper_grid (by omega),
     S.lower_grid (by omega),S.lower_grid (by omega)⟩
 
-end Karzanov.DoubleClique.Island.ExteriorPrice.SingleArm
+end Multiflow.DoubleClique.Island.ExteriorPrice.SingleArm

@@ -2,7 +2,7 @@ import Multiflow.Optimization.SupportReduction.DoubleCliqueIndependentCapacityRa
 
 /-! Complete independent tight capacity rays by testing the doubled slack
 axes, assigning weight zero to every accepted extension. -/
-namespace Karzanov.DoubleClique.CapacityRays
+namespace Multiflow.DoubleClique.CapacityRays
 open AlgorithmArithmetic.InitialBox AlgorithmArithmetic.InitialBox.Physical
 open Matrix Finset Submodule
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {l : Fin G.nE → ℝ}
@@ -97,4 +97,4 @@ def complete (b : Independent G c l) : FullBasis G c l := by
   intro e
   exact (T.sum_comp (fun i => P.weight i * vec (P.ray i) e)).trans (P.capacity e)
 
-end Karzanov.DoubleClique.CapacityRays
+end Multiflow.DoubleClique.CapacityRays

@@ -5,7 +5,7 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourCharges
 
 /-! Splitting off a naturally labeled ordinary site with four positively
 priced arms. The real optimum survives one of the three physical pairings. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 open CenterSplit SplitMetric
 open Rooted (pathSum edgeMetric)
 open private d_symm d_triangle d_le from Multiflow.Model.TerminalMetrics.DoubleCliqueSplitMetric
@@ -119,4 +119,4 @@ theorem singleSplittableFork_of_positive (D : FourFork G c v) (one : ∀ e, c e=
   exact single_of_child_prices (D.permuted σ) dual f (fun p =>
     price.symm.le.trans (price_pairing D one F best.1 b s opp full names σ pairs p))
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

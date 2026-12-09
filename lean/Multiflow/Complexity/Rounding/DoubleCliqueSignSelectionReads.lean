@@ -4,9 +4,9 @@ import Multiflow.Complexity.Rounding.DoubleCliqueSignCorrectionTrace
 it repairs the selected anchor and protects the coordinate with largest
 absolute value. The maximum routine scans the active list from the right.
 Each step compares the candidate with the value saved on the remaining list. -/
-namespace Karzanov.DoubleClique.SignSelectionReads
+namespace Multiflow.DoubleClique.SignSelectionReads
 open Matrix SignProtection CompactTightSystem
-open Karzanov.AlgorithmArithmeticCG (Fits coordinates)
+open Multiflow.AlgorithmArithmeticCG (Fits coordinates)
 open private SignProtection.maximum SignProtection.Maximum.value SignProtection.Maximum.index
   SignProtection.Maximum.attained SignProtection.activeList SignProtection.selectPeak
   SignProtection.advance SignProtection.advanceWork SignProtection.Progress
@@ -161,4 +161,4 @@ theorem both :
   have r : B*N^l≤(A+B)*N^(max j l) := Nat.mul_le_mul (Nat.le_add_left ..) (Nat.pow_le_pow_right pos (le_max_right ..))
   exact ⟨of_registers hn hm c _ ((start hn hm c).1.mono s) ((correct hn hm c).1.mono r),
     of_registers hn hm _ _ ((start hn hm c).2.mono s) ((correct hn hm c).2.mono r)⟩
-end Karzanov.DoubleClique.SignSelectionReads
+end Multiflow.DoubleClique.SignSelectionReads

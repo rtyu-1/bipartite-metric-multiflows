@@ -3,7 +3,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueLocalRecoveryProper
 /-! Build a real assembly from matched copies, local middle records, and
 their incoming and outgoing mass marginals. No original-network bank or
 center walk is required as an input. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery
+namespace Multiflow.DoubleClique.CutParity.Recovery
 open Sewing RealSewing Island
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {I J : Type}
   (base : I → Fin G.nV) (seg : (i : I) → Segment G (zeroComponent G c (base i)))
@@ -230,4 +230,4 @@ theorem centerBankBill_positive {e : Fin G.nE} (priced : 0 < Island.cutLength c 
   simp [centerBankBill,CenterRecord.positive_edge_bill _ _ _ _ priced,
     Segment.positive_edge_bill _ priced,apply_ite (fun k : ℕ => (k : ℝ))]
 
-end Karzanov.DoubleClique.CutParity.Recovery
+end Multiflow.DoubleClique.CutParity.Recovery

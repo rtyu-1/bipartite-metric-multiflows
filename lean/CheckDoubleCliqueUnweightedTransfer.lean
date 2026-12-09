@@ -5,7 +5,7 @@ import Lean
 
 /-! Audit the graph reductions and the dual constructions independently of
 the literature implication for the full unweighted spectrum. -/
-open Lean Elab Command Karzanov.DoubleClique in
+open Lean Elab Command Multiflow.DoubleClique in
 run_cmd do
   let roots := [``HiraiSplit.reduce_parallel, ``HiraiExtended.critical_short_link,
     ``HiraiStar.first_complex_duality, ``SameColourPacking.euler_value_halfIntegral,

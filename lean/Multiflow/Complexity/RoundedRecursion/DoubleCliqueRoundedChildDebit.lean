@@ -2,7 +2,7 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedBridgeContinuati
 
 /-! The two recursive bridge calls pay for live-edge and active-terminal
 preparation, restoring both sets of edge names, and reading the two arms. -/
-namespace Karzanov.DoubleClique.Island.RoundedBridge
+namespace Multiflow.DoubleClique.Island.RoundedBridge
 open AlgorithmArithmeticSparse OptimizedPricing BridgeRepair BridgeRouting BridgeSew BridgePacketRead
 open BridgeMassOrder GeneratorAssembly PersistentForkLoop
 open BridgeGateQueue (Seed)
@@ -73,4 +73,4 @@ theorem largeRun_work (grid : EulerBound n m 2) (rank : ℕ) (rankEq : ∀t,scor
   childRun_work hn hm stock normal one cut (!g) t rank 1 (rankEq t) _ (@solve) limit (@paid)
 
 end
-end Karzanov.DoubleClique.Island.RoundedBridge
+end Multiflow.DoubleClique.Island.RoundedBridge

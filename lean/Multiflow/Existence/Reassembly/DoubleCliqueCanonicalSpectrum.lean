@@ -5,7 +5,7 @@ import Multiflow.Results.Fractionality.DoubleCliqueCorollaries
 /-! The structural classification is the missing implication. Once it
 supplies a physical layout on a minimum obstruction, the proof of
 the spectrum and its private-stem double-triangle corollary is closed. -/
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 open Island
 
 def HasCanonicalLayout {n m : ℕ} (G : Network n m) : Prop :=
@@ -49,4 +49,4 @@ theorem triangle_of_center_classification
   Triangle.doubleTriangle_of_full_spectrum
     (spectrum_of_center_classification two dual single classify) fixedLower
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

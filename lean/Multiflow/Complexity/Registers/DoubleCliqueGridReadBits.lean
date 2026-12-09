@@ -4,14 +4,14 @@ import Multiflow.Complexity.Rounding.DoubleCliqueCompactDecodeBits
 half-integral grid. It tests a common multiplier, then tests row weights
 separately if needed. The certificate bit bound controls every product
 used in those tests, including candidates that fail. -/
-namespace Karzanov.GridReadPrivate
+namespace Multiflow.GridReadPrivate
 open private scale from Multiflow.Optimization.Rounding.DoubleCliqueGridReweight
 private abbrev scaleCounts {n m : ℕ} {G : DoubleClique.Network n m} (q : ℕ)
     (ps : DoubleClique.GeneratorAssembly.Counts G) := scale q ps
-end Karzanov.GridReadPrivate
+end Multiflow.GridReadPrivate
 
-namespace Karzanov.DoubleClique.GridReadBits
-open Karzanov.GridReadPrivate
+namespace Multiflow.DoubleClique.GridReadBits
+open Multiflow.GridReadPrivate
 open CompactTightSystem CompactTightRead CompactBasisRead Island Island.EdgePriceQuery
 open GeneratorAssembly RawPaths
 open private multiple boundedRows parsed from Multiflow.Optimization.Rounding.DoubleCliqueGridReweight
@@ -122,4 +122,4 @@ theorem general_registers (hn : 0<n) (hm : 0<m) (c : E G → ℕ) :
   obtain ⟨pos,den,rows⟩ := CompactDecodeBits.general_weights hn hm c
   exact checked_registers _ _ (by decide) (pos.trans_le den) _ _ _ den (fun r hr => (rows r hr).1)
 
-end Karzanov.DoubleClique.GridReadBits
+end Multiflow.DoubleClique.GridReadBits

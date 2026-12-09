@@ -3,7 +3,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkPorts
 /-! The submitted number table decodes every genuine local path: remove a
 paid first/last stub and retain a private terminal stub. The remaining walk
 uses precisely the original edges of that segment, in their input order. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
 
 open CutParity CutParity.Recovery LocalStocks PortGeometry Sewing
 open private physical_dictionary from Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkPorts
@@ -93,4 +93,4 @@ theorem physical_body (i : Fin a) : ((physicalInput B D index).body i).isSome = 
   rw [Input.originalIds,trim_correct,decode]
   exact congrArg some (span_ids P f l).symm
 
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

@@ -7,9 +7,9 @@ import Multiflow.Existence.Reassembly.DoubleCliqueTwoSideIntegral
 /-! A common saturated stock strictly underspends the exterior cost of
 every nonconstant canonical split witness. The priced edge is an actual
 ordinary edge away from the deleted star. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SingleArm
 open private other filled from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorGate
 
@@ -74,4 +74,4 @@ theorem SingleArm.strict_exterior_stock (S : SingleArm D s) (hn : 2 ≤ n) (hm :
   refine ⟨e,Finset.mem_sdiff.mpr ⟨Finset.mem_univ _,outside⟩,mul_lt_mul_of_pos_left ?_ pos⟩
   simpa only [B.one,Nat.cast_one] using spare e oe
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

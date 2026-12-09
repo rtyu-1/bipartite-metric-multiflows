@@ -2,7 +2,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueMixedBoundaryShare
 
 /-! Compaction preserves each live physical cut slot exactly once.
 The realized nonempty flags therefore select precisely the terminal bins. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE→ℕ}
 namespace LiveCore.View
 
@@ -62,4 +62,4 @@ theorem projected_scores (B : Bins G c) (xs : List (Fin G.nE)) (live : ∀e∈xs
   rw [←List.sum_toFinset _ nd,selected]
   rfl
 end MixedTreeCredit
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

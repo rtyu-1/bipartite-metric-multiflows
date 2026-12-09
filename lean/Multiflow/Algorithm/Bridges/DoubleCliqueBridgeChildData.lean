@@ -6,7 +6,7 @@ import Multiflow.Model.Duality.DoubleCliquePinnedMinMax
 /-! Retain the two terminal-to-gate half paths of a solved one-arm child.
 Relabeling its single temporary edge into the corresponding tagged bank lets
 the existing physical extraction read exactly the same route records. -/
-namespace Karzanov.DoubleClique.Island.BridgeRepair
+namespace Multiflow.DoubleClique.Island.BridgeRepair
 open Sewing BridgeSew CornerPackets
 variable {n m : ℕ} {G : Network n m}
 
@@ -182,4 +182,4 @@ theorem child_certificate (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ)
     intro F opt grid
     exact shore_of_optimum e (fun _ => ⟨0,hn⟩) (fun _ => b) g true c nd side ow even center free dual F opt grid
 
-end Karzanov.DoubleClique.Island.BridgeRepair
+end Multiflow.DoubleClique.Island.BridgeRepair

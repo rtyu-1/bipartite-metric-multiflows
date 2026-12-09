@@ -6,11 +6,11 @@ import Multiflow.Complexity.Registers.DoubleCliqueInputPolynomial
 into distances to terminals, and tests a common threshold. It returns the
 winning label and its integral bill. The recursion only has to supply the
 already established bound on the final Newton point and the probe capacities. -/
-namespace Karzanov.DoubleClique.ScalarReadRegisters
-open Karzanov.AlgorithmArithmeticSparse OptimizedPricing SparseNewton SparseNewton.Barrier SparseValue
+namespace Multiflow.DoubleClique.ScalarReadRegisters
+open Multiflow.AlgorithmArithmeticSparse OptimizedPricing SparseNewton SparseNewton.Barrier SparseValue
 open RecursivePriceScope RecursiveRoundedPriceBits CoordinateDistances Threshold
 open Island Island.EdgePriceQuery InputPolynomial
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open private from_sizes from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
 open private entry_sparseTable from Multiflow.Model.TerminalMetrics.DoubleCliqueCoordinateDistances
 open private absFit difference one from Multiflow.Complexity.Registers.DoubleCliqueLabelReadoutBits
@@ -187,4 +187,4 @@ theorem original_polynomial :
   change 4*stateBits S+32 ≤ _
   omega
 
-end Karzanov.DoubleClique.ScalarReadRegisters
+end Multiflow.DoubleClique.ScalarReadRegisters

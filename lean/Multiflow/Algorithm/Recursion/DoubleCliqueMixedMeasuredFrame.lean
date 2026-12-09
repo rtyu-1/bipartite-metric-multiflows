@@ -4,7 +4,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueScopedBinEnvelope
 
 /-! Pay the actual warm phase, then direct peeling, all ordinary components,
 and the positive-row read, using the costs of their realized continuations. -/
-namespace Karzanov.DoubleClique.Island.MixedMeasuredFrame
+namespace Multiflow.DoubleClique.Island.MixedMeasuredFrame
 open GeneratorAssembly AlgorithmArithmeticSparse BridgeMassOrder BridgeTreeCredit
 open PersistentForkLoop FrozenEdgeArchive ForkGridPhase LiveCore ScopedFrozenBins
 variable {n m : ℕ}
@@ -110,4 +110,4 @@ theorem run_work (hn : 2≤n) (hm : 2≤m) (S : ℕ) (G : Network n m) (c : Fin 
   rw [budget_eq,baseFee]
   nlinarith only [fees,charge,frame,times,outer,childPay,aCut,travel,missing,start]
 
-end Karzanov.DoubleClique.Island.MixedMeasuredFrame
+end Multiflow.DoubleClique.Island.MixedMeasuredFrame

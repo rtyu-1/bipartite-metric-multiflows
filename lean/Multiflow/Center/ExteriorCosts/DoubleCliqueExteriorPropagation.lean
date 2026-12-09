@@ -3,7 +3,7 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorFiniteTable
 /-! Exterior closure with coincident meet and join rows counted together.
 A derivation consists of the seed inequalities and finitely many rounded
 uncrossing steps. Its soundness applies to the restricted tables as well. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SitePrice SingleArm
 variable {n m : ℕ}
 
@@ -88,4 +88,4 @@ theorem refute {U l h} (lo : Lower s W U l) (hi : Upper s W U h) (bad : h < l) :
   exact (not_le_of_gt bad) ((lo.sound T).trans (hi.sound T))
 
 end Closure
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

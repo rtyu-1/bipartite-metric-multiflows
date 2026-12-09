@@ -3,9 +3,9 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveTagSelector
 
 /-! Fork pricing and physical positive-edge selection on all live generator
 tails. Each recorded report comes from one execution. -/
-namespace Karzanov.DoubleClique.ConePositiveTagWork
+namespace Multiflow.DoubleClique.ConePositiveTagWork
 open CapacityRays GeneratorChannels GeneratorAssembly Island.ForkTagPhases
-open Karzanov.AlgorithmArithmeticSparse (Work)
+open Multiflow.AlgorithmArithmeticSparse (Work)
 open Island.PositiveTagSelector (scanBudget)
 open private dims from Multiflow.Complexity.Arithmetic.DoubleCliqueConeFirstForkWork
 open private allowance_mono from Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveSweepWork
@@ -174,4 +174,4 @@ theorem physical_work (hn : 2≤n) (hm : 2≤m) (S : Start G c l p) (adm : Admis
     (run hn hm S adm).ops ≤ coefficient*N^5*(N.sqrt+1)*L^13 := by
   exact (run_work hn hm S adm).trans (cone_budget G)
 
-end Karzanov.DoubleClique.ConePositiveTagWork
+end Multiflow.DoubleClique.ConePositiveTagWork

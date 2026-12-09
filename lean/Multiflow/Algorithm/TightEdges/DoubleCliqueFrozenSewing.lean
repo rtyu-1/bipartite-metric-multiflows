@@ -4,7 +4,7 @@ import Multiflow.Existence.Reassembly.DoubleCliqueIntegralAssemblyAtoms
 
 /-! Sewing the physically indexed component paths supplied on a frozen cut.
 The output below is the stock read from the constructed journeys. -/
-namespace Karzanov.DoubleClique.Island.Frozen
+namespace Multiflow.DoubleClique.Island.Frozen
 
 open scoped Classical
 open CutParity CutParity.Recovery LocalStocks PortGeometry RealSewing
@@ -127,4 +127,4 @@ theorem real_rigid (nd : NoSleeves.NoDirect B.c) (x : Fin B.G.nE → ℝ)
   intro e member
   exact (loads e member).symm.trans (B.frozen.2.1 S opt e member).1
 
-end Karzanov.DoubleClique.Island.Frozen
+end Multiflow.DoubleClique.Island.Frozen

@@ -5,7 +5,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueDirectPeelRecovery
 /-! Label the ordinary components of the live graph and store the owner of
 each physical slot. Terminals may occur in several components. The positive
 edges of different bins are disjoint, including parallel records. -/
-namespace Karzanov.DoubleClique.Island.OrdinaryBins
+namespace Multiflow.DoubleClique.Island.OrdinaryBins
 open CutParity OptimizedPricing.SparseNewton.Prepared
 open private pass label links preserves pass_cells from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenComponentIndex
 open private ordinaryList ordinaryList_spec from Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveSweepWork
@@ -21,7 +21,7 @@ structure Bins (G : Network n m) (c : Fin G.nE→ℕ) where
   path : ∀ q u v,group u=q → group v=q → Relation.ReflTransGen
     (OrdinaryLink G (fun i => if owner i=q then c i else 0)) u v
 
-def prepare (G : Network n m) (c : Fin G.nE→ℕ) : Karzanov.AlgorithmArithmeticSparse.Work (Bins G c) := by
+def prepare (G : Network n m) (c : Fin G.nE→ℕ) : Multiflow.AlgorithmArithmeticSparse.Work (Bins G c) := by
   let own := ownerTable G
   let es := (ordinaryList G own.value).filter fun e => 0<c e
   let result := pass G es
@@ -127,4 +127,4 @@ theorem normal (unit : ∀e,c e≤1) (degrees : ∀ x,Ordinary G x → degree G 
     rw [B.masked_degree q v ord,degrees v ord]; split <;> simp
 
 end Bins
-end Karzanov.DoubleClique.Island.OrdinaryBins
+end Multiflow.DoubleClique.Island.OrdinaryBins

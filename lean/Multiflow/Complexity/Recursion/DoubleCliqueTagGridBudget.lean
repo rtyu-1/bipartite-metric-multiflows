@@ -3,7 +3,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueTagGridPhase
 /-! Query and fork-read charges for the same recursion returning the physical
 sharp-grid paths. Successful tag scans and the terminal failed scan are
 included. Tag path lifting is charged by the physical corner reader volume. The final leaf is separate. -/
-namespace Karzanov.DoubleClique.Island.TagGridPhase
+namespace Multiflow.DoubleClique.Island.TagGridPhase
 open GeneratorAssembly PersistentForkLoop ForkValueScan ForkPhaseWork OptimizedPricing
 open ForkTagPhases (Tag)
 open EdgePriceQuery
@@ -175,4 +175,4 @@ theorem solve_work (hn : 2≤n) (hm : 2≤m) (hk : 0<k) (leaf : Leaf hn hm k)
     apply Nat.add_le_add _ b.sweeps
     exact (Nat.add_le_add sp b.forks).trans_eq (by rw [Nat.add_mul, Nat.one_mul])
 
-end Karzanov.DoubleClique.Island.TagGridPhase
+end Multiflow.DoubleClique.Island.TagGridPhase

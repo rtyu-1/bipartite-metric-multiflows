@@ -6,7 +6,7 @@ import Multiflow.Algorithm.Certificates.DoubleCliqueSmoothForkCache
 /-! The failure of every pairing survives peeling direct terminals and
 restricting to a component of the ordinary-edge graph. The baseline of
 each new query is read from the same minimizing parent labeling. -/
-namespace Karzanov.DoubleClique.Island.FrozenForkClosure
+namespace Multiflow.DoubleClique.Island.FrozenForkClosure
 open CutParity EdgePriceQuery ForkValueScan LiveCore OptimizedPricing
 open private bill_split bill_split_le star chords from Multiflow.Complexity.Recursion.DoubleCliquePersistentScan
 open private slice keep_min from Multiflow.Algorithm.TerminalCuts.DoubleCliqueOrdinaryBinPins
@@ -148,4 +148,4 @@ theorem compactComponent (hn : 0<n) (hm : 0<m) (B : OrdinaryBins.Bins G c) (f : 
     ∀ x,∀ Q : FourFork T.graph T.capacity x,queryScan (PureTagResume.prices hn hm) (bill (B.mask q) f) Q=none :=
   compact hn hm T (B.cached_value q hn hm f pin) (component hn hm B f pin old.attained closed q)
 
-end Karzanov.DoubleClique.Island.FrozenForkClosure
+end Multiflow.DoubleClique.Island.FrozenForkClosure

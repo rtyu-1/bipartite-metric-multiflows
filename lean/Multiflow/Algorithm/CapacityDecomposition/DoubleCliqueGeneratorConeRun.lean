@@ -4,7 +4,7 @@ import Multiflow.Complexity.Arithmetic.AlgorithmArithmeticConeSize
 /-! Cache the measured descent once and materialize only its positive
 physical generators. The determinant estimate uses the original doubled
 slack and path-incidence columns, before changing parity coordinates. -/
-namespace Karzanov.DoubleClique.CapacityRays
+namespace Multiflow.DoubleClique.CapacityRays
 
 open Algorithm.ArithmeticCone GeneratorAssembly GeneratorCore Matrix
 open private basisMatrix basis_nonsingular physical_basis from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueCapacityStart
@@ -124,4 +124,4 @@ theorem ConeRun.read_bound (S : Start G c l p) (r : ConeRun S) : r.readOps ≤ 4
     _ ≤ G.nE + G.nE*(1+2*G.nE*G.nE) := by gcongr <;> first | exact S.width | exact r.size S
     _ ≤ _ := by nlinarith only [Nat.zero_le G.nE,Nat.zero_le (G.nE^2),Nat.zero_le (G.nE^3)]
 
-end Karzanov.DoubleClique.CapacityRays
+end Multiflow.DoubleClique.CapacityRays

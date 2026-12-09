@@ -2,7 +2,7 @@ import Multiflow.Algorithm.TerminalCuts.DoubleCliqueConstantCoverLP
 
 /-! The integer gap between optimal and nonoptimal labeling bills controls
 the capped reward of every edge missed by an optimal common threshold. -/
-namespace Karzanov.DoubleClique.ConstantCover
+namespace Multiflow.DoubleClique.ConstantCover
 open Island Island.EdgePriceQuery Island.BatchPriceQuery
 variable {n m : ℕ} {G : Network n m}
 
@@ -101,4 +101,4 @@ theorem threshold_cover {ι : Type*} [Fintype ι] (c : Fin G.nE → ℕ)
     8 * ((∑ e, z e) - (penalty U.card : ℝ) * T) + 1 at near
   nlinarith only [sumB,near,eq,mul_le_mul_of_nonneg_right cube slack]
 
-end Karzanov.DoubleClique.ConstantCover
+end Multiflow.DoubleClique.ConstantCover

@@ -3,7 +3,7 @@ import Multiflow.Algorithm.TerminalCuts.DoubleCliqueIsolatingCuts
 
 /-! The one-colour free packing value at integral capacities is half the
 sum of the minimum isolating cut capacities at its terminals. -/
-namespace Karzanov.DoubleClique.SameColourPacking
+namespace Multiflow.DoubleClique.SameColourPacking
 
 open Island IsolatingCuts
 open scoped Classical
@@ -183,4 +183,4 @@ theorem oneColourCutMinMax (hr : 0 < r) (G : Network r 0) (c : Fin G.nE → ℕ)
   refine ⟨_,fv,eq,fun H hh => ?_⟩
   linarith [two_mass_le_isolatingSum hh]
 
-end Karzanov.DoubleClique.SameColourPacking
+end Multiflow.DoubleClique.SameColourPacking

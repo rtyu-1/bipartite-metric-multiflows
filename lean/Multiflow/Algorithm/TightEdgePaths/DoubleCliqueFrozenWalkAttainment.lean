@@ -7,7 +7,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkCompare
 /-! Match the reward of the physical rows emitted by the frozen reader
 with the certified parent dual cost. The equality is independent of the
 numbering of the local unit records. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
 
 open CutParity CutParity.Recovery LocalStocks PortGeometry GeneratorAssembly
 open private cost_div from Multiflow.Model.Duality.DoubleCliqueOptimalPrice
@@ -46,4 +46,4 @@ theorem physical_counted_value (nd : NoSleeves.NoDirect B.c) :
   push_cast
   linarith only [fees, mul_comm (cutScale B.G B.c : ℝ) (RawPaths.rewardUnits (A.countedPaths ok) : ℝ)]
 
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

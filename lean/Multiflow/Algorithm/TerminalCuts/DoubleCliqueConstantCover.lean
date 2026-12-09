@@ -4,7 +4,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueBoundedQuery
 /-! The one-query support reduction of Lemma B.5. The solver returns only
 a feasible rational point at ordinary additive-one accuracy. The common
 rational threshold sweep derives both the minimum and the covering labels. -/
-namespace Karzanov.DoubleClique.ConstantCover
+namespace Multiflow.DoubleClique.ConstantCover
 open Island Island.EdgePriceQuery Island.BatchPriceQuery OptimizedPricing
 open OptimizedPricing.SparseValue
 variable {n m : ℕ} {G : Network n m}
@@ -125,4 +125,4 @@ theorem sweep_correct (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) (U : Finset (
       unfold cutLength
       exact Finset.sum_pos' (fun _ _ => Nat.zero_le _) ⟨f,all f hf,pos⟩⟩
 
-end Karzanov.DoubleClique.ConstantCover
+end Multiflow.DoubleClique.ConstantCover

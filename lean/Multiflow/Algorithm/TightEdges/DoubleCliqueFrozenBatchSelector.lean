@@ -3,9 +3,9 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueBatchColorClassify
 /-! Probe the unclassified physical slots together. One positive witness
 leads to an actual red/blue candidate test. A failure permanently retires
 one slot and a zero batch clears the whole remaining search. -/
-namespace Karzanov.DoubleClique.Island.FrozenBatchSelector
+namespace Multiflow.DoubleClique.Island.FrozenBatchSelector
 open EdgePriceQuery PositiveSweepWork PositiveTagSelector OptimizedPricing
-open PersistentForkLoop ForkTagPhases FrozenColorCache Karzanov.AlgorithmArithmeticSparse
+open PersistentForkLoop ForkTagPhases FrozenColorCache Multiflow.AlgorithmArithmeticSparse
 open private marked marked_ops from Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveTagSelector
 open private labelsReport labels_cost allowance_mono ordinaryList ordinaryList_spec from Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveSweepWork
 variable {n m : ℕ}
@@ -190,4 +190,4 @@ def select (hn : 2≤n) (hm : 2≤m) (o : Output n m) (unit : ∀ j,o.capacity j
     (elig : ∀ j∈U,IsOrdinaryEdge o.graph j ∧ o.capacity j=1) :=
   selectAux hn hm o unit S room U.card U le_rfl elig
 
-end Karzanov.DoubleClique.Island.FrozenBatchSelector
+end Multiflow.DoubleClique.Island.FrozenBatchSelector

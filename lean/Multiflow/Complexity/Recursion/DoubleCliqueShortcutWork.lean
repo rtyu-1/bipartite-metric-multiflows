@@ -3,7 +3,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueShortcutCapacity
 /-! Full-channel work after endpoint matching. The partial matching cancels
 every joined arrival and departure, including those on closed cycles. The
 remaining ends are in bijection with the actual enumerated open chains. -/
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 open FullLaneChains GeneratorAssembly
 open private first forward backward startsAt pinned siteIndex fuel fuel_card started ends
   seeds fromVertex toVertex from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorShortcuts
@@ -176,4 +176,4 @@ theorem shortcut_work_class (c : StockLanes.Class n m) (q : Fin G.nV → ℝ) :
     by_cases h : i=c <;> simp [h]
   simpa only [same,sub,ite_mul,zero_mul] using w
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

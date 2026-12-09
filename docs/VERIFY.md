@@ -4,16 +4,16 @@
 
 This guide explains how to verify the Lean 4 formalization in this repository, covering:
 
-- the weighted fractionality classification of Theorem 3.1 and Table 1 for all nonempty terminal groups (`Karzanov.DoubleClique.exact_spectrum`);
+- the weighted fractionality classification of Theorem 3.1 and Table 1 for all nonempty terminal groups (`Multiflow.DoubleClique.exact_spectrum`);
 - the exact fractionality and constructive solver for prescribed demands on $K_3+K_3$ (`fixed_triangle_exact` and `RoundedFixedTriangle`);
 - the correctness, strongly polynomial arithmetic count, and polynomial bit-length bounds of the rounded solvers; and
 - the kernel-checked enumeration of all $366$ cases for two adjacent inner vertices in Lemma C.6.
 
-You can inspect the automated verification logs directly on GitHub or build and query every declaration locally. [Theorem 3.1 and Table 1](../paper/pdf/karzanov-en.pdf#page=6) · [Main theorem in Lean](../lean/Multiflow/Results/Fractionality/DoubleCliqueExact.lean#L11)
+You can inspect the automated verification logs directly on GitHub or build and query every declaration locally. [Theorem 3.1 and Table 1](../paper/pdf/multiflow-en.pdf#page=6) · [Main theorem in Lean](../lean/Multiflow/Results/Fractionality/DoubleCliqueExact.lean#L11)
 
 ## Inspect the GitHub Actions report
 
-In the repository’s **Actions** tab, select a successful **Lean paper release** run for the revision you want to check and download the artifact whose name starts with `lean-release-`. Its `commit.txt` gives the Git commit. In `verification.log`, search for `Karzanov.DoubleClique.exact_spectrum:` to see which axioms its proof uses. The first local Lean example below also prints the theorem’s statement. [Paper results and Lean statements](PAPER_TO_LEAN.md) · [Verification workflow](../.github/workflows/lean-release.yml)
+In the repository’s **Actions** tab, select a successful **Lean paper release** run for the revision you want to check and download the artifact whose name starts with `lean-release-`. Its `commit.txt` gives the Git commit. In `verification.log`, search for `Multiflow.DoubleClique.exact_spectrum:` to see which axioms its proof uses. The first local Lean example below also prints the theorem’s statement. [Paper results and Lean statements](PAPER_TO_LEAN.md) · [Verification workflow](../.github/workflows/lean-release.yml)
 
 ## Build the project locally
 
@@ -32,11 +32,11 @@ After building, run the examples from the repository root. `lake env` gives Lean
 lake env lean --stdin <<'LEAN'
 import PaperClaims
 
-#check Karzanov.DoubleClique.exact_spectrum
-#print axioms Karzanov.DoubleClique.exact_spectrum
-#check Karzanov.DoubleClique.fixed_triangle_exact
-#check Karzanov.DoubleClique.AlgorithmFinal.generalStrongReport_spec
-#check Karzanov.DoubleClique.AlgorithmFinal.generalStrongReport_isBigO
+#check Multiflow.DoubleClique.exact_spectrum
+#print axioms Multiflow.DoubleClique.exact_spectrum
+#check Multiflow.DoubleClique.fixed_triangle_exact
+#check Multiflow.DoubleClique.AlgorithmFinal.generalStrongReport_spec
+#check Multiflow.DoubleClique.AlgorithmFinal.generalStrongReport_isBigO
 LEAN
 ```
 
@@ -46,13 +46,13 @@ In `exact_spectrum`, `n` and `m` are the terminal group sizes $p$ and $q$. Whene
 
 ## Query the constructed flows, operation counts, and bit lengths
 
-To inspect Theorem 3.4 and the constructive six-demand solver for $K_3+K_3$, run the command below after a full build. The `open Karzanov.DoubleClique` line omits the shared namespace prefix. The first two theorems give the weighted solver’s optimality, path count, operation bound, and intermediate bit lengths for a single run; the last three give the feasibility decision, operation count including path recovery, and bound on all intermediate bit lengths for six prescribed demands. [Weighted output certificate](../lean/RoundedSharpWork.lean#L147) · [Six-demand bit-length theorem](../lean/RoundedFixedTriangleExecution.lean#L105)
+To inspect Theorem 3.4 and the constructive six-demand solver for $K_3+K_3$, run the command below after a full build. The `open Multiflow.DoubleClique` line omits the shared namespace prefix. The first two theorems give the weighted solver’s optimality, path count, operation bound, and intermediate bit lengths for a single run; the last three give the feasibility decision, operation count including path recovery, and bound on all intermediate bit lengths for six prescribed demands. [Weighted output certificate](../lean/RoundedSharpWork.lean#L147) · [Six-demand bit-length theorem](../lean/RoundedFixedTriangleExecution.lean#L105)
 
 ```sh
 lake env lean --stdin <<'LEAN'
 import RoundedPaperAlgorithm
 import RoundedFixedTriangleExecution
-open Karzanov.DoubleClique
+open Multiflow.DoubleClique
 
 #check RoundedSharpWork.both
 #check RoundedPaperAlgorithm.both
@@ -72,7 +72,7 @@ After a full build, run the command below from the repository root to inspect Le
 lake env lean --stdin <<'LEAN'
 import DoubleStarPhysical
 import Multiflow.Center.AdjacentVertices.DoubleStarPhysicalExclusion
-open Karzanov.DoubleClique
+open Multiflow.DoubleClique
 
 #check DoubleStarPatterns.census
 #check DoubleStar.certified_exclusion

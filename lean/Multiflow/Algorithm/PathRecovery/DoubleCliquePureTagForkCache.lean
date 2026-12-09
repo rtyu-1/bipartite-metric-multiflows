@@ -4,7 +4,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueUnitEdgeDecision
 /-! Local use of stored failed-fork certificates across a pure tagged edit.
 The only numerical compatibility test reads the two endpoint labels of
 each old failed pairing; it does not solve a new value problem. -/
-namespace Karzanov.DoubleClique.Island.PureTagForkCache
+namespace Multiflow.DoubleClique.Island.PureTagForkCache
 open EdgePriceQuery ForkValueScan OptimizedPricing
 open private star chords bill_split from Multiflow.Complexity.Recursion.DoubleCliquePersistentScan
 open private erase_sum from Multiflow.Existence.Splitting.DoubleCliqueSleeveRigidity
@@ -94,7 +94,7 @@ all three labels were already computed by the required scalar calls and
 are stored without re-solving. -/
 def capture (hn : 0<n) (hm : 0<m) (Q : FourFork G c v) (base : ℕ)
     (old : BoundedQuery.value hn hm c=base) :
-    Karzanov.AlgorithmArithmeticSparse.Work (Fin 3 ⊕ Record Q base) := by
+    Multiflow.AlgorithmArithmeticSparse.Work (Fin 3 ⊕ Record Q base) := by
   let P (i) := Q.permuted (permutation i)
   let a := read hn hm (P 0)
   if h0 : a.price=base then exact ⟨.inl 0,a.ops+1⟩ else
@@ -324,4 +324,4 @@ theorem skip (hn : 0<n) (hm : 0<m) {base} (tab : Table G c base) (pending : Fins
     simpa [rejected,stored] using ok
   exact ⟨far,retained hn hm Q base R e one red blue r far u w passed good⟩
 
-end Karzanov.DoubleClique.Island.PureTagForkCache
+end Multiflow.DoubleClique.Island.PureTagForkCache

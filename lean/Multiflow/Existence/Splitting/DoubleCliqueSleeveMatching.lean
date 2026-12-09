@@ -7,7 +7,7 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 the identities of their physical local paths. Real shares use a nonnegative
 coupling; for shares on a common grid each numerator is split into actual
 unit copies and paired bijectively. -/
-namespace Karzanov.DoubleClique.Sewing
+namespace Multiflow.DoubleClique.Sewing
 
 variable {A B K : Type*} [Fintype A] [Fintype B] [DecidableEq K]
 
@@ -185,4 +185,4 @@ theorem matched_physical_edge {n m : ℕ} (G : Network n m)
   have h : right b = left a.1 := (matchUnits left right u v balanced).2 a
   exact ⟨congrArg Prod.snd h, Or.inl (by rw [h])⟩
 
-end Karzanov.DoubleClique.Sewing
+end Multiflow.DoubleClique.Sewing

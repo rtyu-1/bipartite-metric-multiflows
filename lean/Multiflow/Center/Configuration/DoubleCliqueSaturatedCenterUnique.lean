@@ -3,7 +3,7 @@ import Multiflow.Center.Configuration.DoubleCliqueSaturatedCenterPrice
 /-! On a network without positive terminal-to-terminal edges, the cost of
 any constant ordinary label is determined by the individual terminal degrees.
 Strict root balance makes every constant noncentral label strictly more expensive. -/
-namespace Karzanov.DoubleClique.Island.SaturatedCenter
+namespace Multiflow.DoubleClique.Island.SaturatedCenter
 noncomputable section
 open scoped Classical
 open private constant_of_walk from Multiflow.Existence.Splitting.DoubleCliqueNoSleeves
@@ -163,5 +163,5 @@ theorem center_failure_absent_iff_singleton (C : CenterFailure n m)
     absent_of_singleton⟩
 
 end
-end Karzanov.DoubleClique.Island.SaturatedCenter
+end Multiflow.DoubleClique.Island.SaturatedCenter
 

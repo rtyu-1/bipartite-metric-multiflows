@@ -3,7 +3,7 @@ import Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorMidpointBypass
 /-! A route through the four-port center pays three on each side of its visit.
 The distinguished arm pays directly; at every other arm the three exterior
 pins charge the terminal-to-port segment. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open CenterSplit
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
 
@@ -65,4 +65,4 @@ theorem midpointBill_route (D : FourFork G c v) (one : ∀ e, c e = 1)
     have bound : (dist p.src p.dst : ℝ) ≤ 2 := by exact_mod_cast ub
     linarith only [a,b,eq,bound]
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

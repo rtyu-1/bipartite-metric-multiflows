@@ -6,7 +6,7 @@ import Multiflow.Existence.Bridges.DoubleCliqueBranchParityBridgeless
 /-! Every ordinary bridge is impossible in the all-center minimum
 obstruction. Two tag completions provide compatible half-packets on
 the original shores. This also removes the entire two-branch case. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 variable {n m : ℕ} (B : UniqueCenterFailure n m)
 
 theorem UniqueCenterFailure.no_ordinary_bridge (dual : ∀ H : Network n m, PinnedDuality H)
@@ -40,4 +40,4 @@ theorem CenterCase.no_ordinary_bridge {origin : CenterOrigin} (B : CenterCase n 
   | minimal => exact UniqueCenterFailure.no_ordinary_bridge B dual red blue hn hm e
   | scanned => exact B.noBridgeCut e
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

@@ -5,7 +5,7 @@ import Mathlib.Data.Nat.Sqrt
 /-! The three-small/one-large retry tree pays a local quadratic-times-square-
 root price at every bridge. Its total polynomial exponent is seven halves.
 The credit uses the actual additive ordinary mass of the physical shores. -/
-namespace Karzanov.DoubleClique.Island.BridgeTreeCredit
+namespace Multiflow.DoubleClique.Island.BridgeTreeCredit
 
 open BridgeMassOrder
 variable {n m : ℕ} {G : Network n m}
@@ -164,4 +164,4 @@ theorem physical_score (c : Fin G.nE → ℕ) (nd : NoSleeves.NoDirect c) (e : F
   · change w.2+w.1<BridgeMassOrder.score G c
     omega
 
-end Karzanov.DoubleClique.Island.BridgeTreeCredit
+end Multiflow.DoubleClique.Island.BridgeTreeCredit

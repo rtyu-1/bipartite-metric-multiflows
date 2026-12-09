@@ -3,7 +3,7 @@ import Mathlib.Data.Finset.Max
 
 /-! A minimum separating shore and a parity-preserving maximum signed flow
 on an integral undirected network with two exceptional vertices. -/
-namespace Karzanov.ThreeTerminal
+namespace Multiflow.ThreeTerminal
 open Finset
 
 private theorem sum_mod_eq {I : Type*} (A : Finset I) (f g : I → ℤ)
@@ -94,4 +94,4 @@ theorem two_terminal_parity_flow (l r : E → V) (c : E → ℕ) (u v : V) (ne :
     · simp [a,b,nonneg]
   obtain ⟨j,hj,hd⟩ := signedTransshipment l r c b (by rw [balance]; simp) divEven bound
   exact ⟨X,j,hu,hv,hj,hd⟩
-end Karzanov.ThreeTerminal
+end Multiflow.ThreeTerminal

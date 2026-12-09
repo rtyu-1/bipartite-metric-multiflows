@@ -1,8 +1,8 @@
 import Multiflow.Optimization.Rounding.DoubleCliqueRepairSchedule
 
 /-! Shared arithmetic for the integer scale used throughout sign repair. -/
-namespace Karzanov.DoubleClique.RepairSchedule
-open Karzanov.AlgorithmArithmeticSparse (Work)
+namespace Multiflow.DoubleClique.RepairSchedule
+open Multiflow.AlgorithmArithmeticSparse (Work)
 open private cofactorBound from Multiflow.Optimization.SupportReduction.DoubleCliqueKernelSnap
 
 private structure Products where
@@ -50,4 +50,4 @@ theorem scaleWork_value (E d M : ℕ) : (scaleWork E d M).value = scale E d M :=
 theorem scaleWork_ops (E d M : ℕ) : (scaleWork E d M).ops = 4*E+24 := by
   exact congrArg (·+24) (products_spec (E*(M*M)+1) ((E+1)*(M*M)+1) E).2.2.2
 
-end Karzanov.DoubleClique.RepairSchedule
+end Multiflow.DoubleClique.RepairSchedule

@@ -3,7 +3,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkPrice
 /-! Sum signed port credits on the actual submitted table. Contributions
 from matched ends cancel after splitting their common physical edge fee
 in half. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
 open CutParity CutParity.Recovery PortGeometry LocalStocks
 variable {n m a : ℕ} {G : Network n m}
 
@@ -140,4 +140,4 @@ theorem record_price_sum (dual : PinnedDuality B.G)
   simp_rw [credits]
   rw [← Finset.mul_sum]; ring
 
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

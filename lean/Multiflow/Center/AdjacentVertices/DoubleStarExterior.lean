@@ -2,7 +2,7 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorUncrossing
 
 /-! The exterior left by removing two adjacent centers. Each cut incidence
 has its own leaf, including when several incidences have the same neighbor. -/
-namespace Karzanov.DoubleClique.DoubleStarExterior
+namespace Multiflow.DoubleClique.DoubleStarExterior
 
 open Island Island.SitePrice
 open scoped Classical
@@ -88,4 +88,4 @@ theorem submodular (U V : Fin d → Site n m) :
   simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat] at base' leaves'
   linarith
 
-end Karzanov.DoubleClique.DoubleStarExterior
+end Multiflow.DoubleClique.DoubleStarExterior

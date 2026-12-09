@@ -4,7 +4,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueSmallPartComplete
 
 /-! Round a connected, nonempty frozen cut by solving the actual local
 small-part networks, then match their half-unit paths on physical edges. -/
-namespace Karzanov.DoubleClique.Island.Frozen
+namespace Multiflow.DoubleClique.Island.Frozen
 
 open CutParity CutParity.Restriction PortGeometry SignedRows GeneratorAssembly EdgePriceQuery
 open scoped Classical
@@ -111,4 +111,4 @@ noncomputable def construct (hn : 2 ≤ n) (hm : 2 ≤ m)
   let localPackets := packets B (dual B.G) blocks F opt grid
   exact ⟨interpret 2 localPackets.readCounts,localPackets.readCounts_correct (dual B.G) nd⟩
 
-end Karzanov.DoubleClique.Island.Frozen
+end Multiflow.DoubleClique.Island.Frozen

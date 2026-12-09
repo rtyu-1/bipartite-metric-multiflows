@@ -2,7 +2,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeChildTerminals
 
 /-! Restrict terminal arities before a ranked recursive call. The callback
 gets the same strict parent rank without assuming a closed grid theorem. -/
-namespace Karzanov.DoubleClique.Island.BridgeChildTerminals
+namespace Multiflow.DoubleClique.Island.BridgeChildTerminals
 open AlgorithmArithmeticSparse GeneratorAssembly ForkGridPhase
 variable {n m k : ℕ} {G : Network n m}
 
@@ -35,4 +35,4 @@ def below (hn : 2≤n) (hm : 2≤m) (c : Fin G.nE→ℕ) (normal : UnitFour G c)
   let ps := out.value.val
   exact ⟨T.recover c out.value,prep.ops+out.ops+3*ps.length+2*(ps.map fun z => z.1.steps.length).sum⟩
 
-end Karzanov.DoubleClique.Island.BridgeChildTerminals
+end Multiflow.DoubleClique.Island.BridgeChildTerminals

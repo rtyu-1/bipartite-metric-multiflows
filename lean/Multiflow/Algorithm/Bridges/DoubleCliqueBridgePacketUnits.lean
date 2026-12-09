@@ -5,7 +5,7 @@ import Multiflow.Existence.Bridges.DoubleCliqueBridgeRichCompact
 /-! The adaptive bridge outputs unit counts. Its two open-arm closures
 form unit packets; an independent rich solution retains the unit weight on
 each doubled copy when it is unpooled. -/
-namespace Karzanov.DoubleClique.Island.BridgePacketUnits
+namespace Multiflow.DoubleClique.Island.BridgePacketUnits
 open AlgorithmArithmeticSparse BridgeRepair BridgeRouting BridgeSew BridgePacketRead BridgeSparseProbe
 open GeneratorAssembly BridgeCountSchedule BridgeLargeTag
 open private twoPole pooled twoPole_units from Multiflow.Existence.Bridges.DoubleCliqueBridgeRichCompact
@@ -131,4 +131,4 @@ theorem largeSparse_units (sparse : Sparse Q) (probe : ∀t,Probe (Q t)) (color 
   · trivial
   · exact ⟨close_units _ _,positive⟩
 end
-end Karzanov.DoubleClique.Island.BridgePacketUnits
+end Multiflow.DoubleClique.Island.BridgePacketUnits

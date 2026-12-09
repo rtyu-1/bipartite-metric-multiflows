@@ -4,9 +4,9 @@ import Multiflow.Center.AdjacentVertices.DoubleStarPatternsCheck
 import Multiflow.Center.AdjacentVertices.DoubleStarPhysicalTwoLaws
 import Multiflow.Center.TerminalArms.DoubleCliqueActiveNeighborInventory
 
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 open Island Island.ExteriorPrice Island.ExteriorPrice.SingleArm
 open DoubleStarWitness DoubleStarPatterns
 variable {n m : ℕ} {s : Terminal n m}
@@ -113,4 +113,4 @@ theorem NaturalArmWitnesses.adjacent_stars {B : CenterCase n m centerOrigin}
   obtain ⟨i,rfl⟩ := atPort a nt
   exact ⟨i,ea,other,W.opposite_at_internal_edge hn hm i⟩
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

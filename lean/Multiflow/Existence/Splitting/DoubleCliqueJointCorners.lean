@@ -1,9 +1,9 @@
 import Multiflow.Existence.Splitting.DoubleCliqueJointCornerBounds
 import Multiflow.Center.SplitPrices.DoubleCliquePriceFourPairedGates
 
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceFour
+namespace Multiflow.DoubleClique.Island.PriceFour
 noncomputable section
 variable {n m : ℕ} {B : CenterCase n m centerOrigin} {e : Fin B.G.nE}
 
@@ -30,4 +30,4 @@ theorem PairedGates.joint_half_stock (P : PairedGates B e) (dual : ∀ H : Netwo
   exact ⟨F,valid,sat,half,fun b => by cases b; exact h0; exact h1⟩
 
 end
-end Karzanov.DoubleClique.Island.PriceFour
+end Multiflow.DoubleClique.Island.PriceFour

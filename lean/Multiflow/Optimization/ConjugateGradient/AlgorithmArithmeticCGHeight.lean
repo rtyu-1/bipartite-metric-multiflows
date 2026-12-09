@@ -4,7 +4,7 @@ import Mathlib.Data.Rat.Lemmas
 
 /-! Magnitudes of a common integer denominator and numerators for all
 coordinates of each computed CG iterate on an integral SPD system. -/
-namespace Karzanov.AlgorithmArithmeticCG
+namespace Multiflow.AlgorithmArithmeticCG
 open Matrix Submodule
 
 variable {d r : Nat}
@@ -204,5 +204,5 @@ theorem intermediate_encoding_scaled (h : Product d) (A : Operator d) (realizes 
   · simpa only [pow_mul] using nh j
 
 
-end Karzanov.AlgorithmArithmeticCG
+end Multiflow.AlgorithmArithmeticCG
 

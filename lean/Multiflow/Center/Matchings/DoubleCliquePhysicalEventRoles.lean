@@ -2,7 +2,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliquePhysicalBankRecords
 
 /-! A positive matched exit of a bank enters another bank of the same root.
 The index of that receiving bank is recovered from its actual local route. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island Island.PortGeometry
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} (D : LocalStocks G c)
 
@@ -148,4 +148,4 @@ theorem obstruction_crossings {k : ℕ} (B : NormalizedObstruction n m k) (hk : 
     exact ordinary_outside _ (ordinary _ a.property)
   exact ho _ terminal
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

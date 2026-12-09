@@ -1,7 +1,7 @@
 import Multiflow.Results.Fractionality.DoubleCliqueExact
 import Multiflow.Results.Unweighted.DoubleCliqueHiraiTransfer
 
-namespace Karzanov.DoubleClique.HiraiPaths
+namespace Multiflow.DoubleClique.HiraiPaths
 
 /-- For two cliques of size at least three, the published even-denominator
 transfer is the sole external hypothesis for the unweighted grid classification. -/
@@ -15,4 +15,4 @@ theorem unweighted_spectrum_of_hirai (transfer : Hirai75Even) {n m : ℕ}
   rw [row] at weighted
   exact unweighted_spectrum_of_weighted_half transfer hn hm weighted
 
-end Karzanov.DoubleClique.HiraiPaths
+end Multiflow.DoubleClique.HiraiPaths

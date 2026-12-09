@@ -4,7 +4,7 @@ import Multiflow.Center.Configuration.DoubleCliqueArmedShaving
 /-! An optimal stock supported on only one pair at a four-port site
 survives the complete split that couples this pair. The proof uses the
 split-dual price identity and never needs to erase loops in a new route. -/
-namespace Karzanov.DoubleClique.Island.CenterProgress
+namespace Multiflow.DoubleClique.Island.CenterProgress
 noncomputable section
 open scoped Classical
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
@@ -55,4 +55,4 @@ theorem Input.not_two_unused (B : Input n m) {v} (D : FourFork B.G B.c v)
   exact (not_lt_of_ge survives) (B.strict D Q opt)
 
 end
-end Karzanov.DoubleClique.Island.CenterProgress
+end Multiflow.DoubleClique.Island.CenterProgress

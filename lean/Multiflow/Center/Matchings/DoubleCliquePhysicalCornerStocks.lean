@@ -4,7 +4,7 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourHalfTurns
 /-! A crossed original stock pays for every pin on the four-shortcut
 physical network using precisely the four measured turn masses.
 Pinned duality then realizes a stock on that same shortcut network. -/
-namespace Karzanov.DoubleClique.Island.PhysicalCorner
+namespace Multiflow.DoubleClique.Island.PhysicalCorner
 noncomputable section
 open scoped Classical
 open CenterSplit SplitMetric PriceFour.Mixed
@@ -147,4 +147,4 @@ theorem stock_of_turn_masses (D : FourFork G c v) (one : ∀ e, c e = 1)
   exact ⟨H,positive,cap,(corner_cost D one F feas routing ai bj aj bi h01 h23 h03 h21 g).trans_eq eq.symm⟩
 
 end
-end Karzanov.DoubleClique.Island.PhysicalCorner
+end Multiflow.DoubleClique.Island.PhysicalCorner

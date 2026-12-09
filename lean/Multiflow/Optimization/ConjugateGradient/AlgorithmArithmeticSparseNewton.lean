@@ -3,7 +3,7 @@ import Multiflow.Optimization.ConjugateGradient.AlgorithmArithmeticCGCorrect
 
 /-! Apply the executable conjugate-gradient subroutine to the actual
 fifteen-pair pricing Hessian without constructing its dense matrix. -/
-namespace Karzanov.AlgorithmArithmeticSparse
+namespace Multiflow.AlgorithmArithmeticSparse
 namespace Newton
 open AlgorithmArithmeticCG (coordinates Operator SPD)
 
@@ -83,4 +83,4 @@ theorem quadratic (G : Instance) (x rhs : Vec (dimension G)) :
     Nat.zero_le (G.nV^2),Nat.zero_le (G.nE^2)]
 
 end Newton
-end Karzanov.AlgorithmArithmeticSparse
+end Multiflow.AlgorithmArithmeticSparse

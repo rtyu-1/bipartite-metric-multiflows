@@ -3,7 +3,7 @@ import Multiflow.Center.Matchings.DoubleCliquePhysicalEventRoles
 /-! Positive sleeve flow out of a selected root-facing stock record goes
 entirely to successor banks. The transition matrix therefore has its
 prescribed row mass without any source/sink balance assumption. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island Island.PortGeometry
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} (D : LocalStocks G c)
   {sleeve : Fin G.nE → Bool} {x : Fin G.nE → ℝ}
@@ -118,4 +118,4 @@ noncomputable def positive_bank_step (i j : D.BankState (D.chosenKind classify))
   rw [edge,ids.2.2,Nat.add_comm]
   exact height.symm
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

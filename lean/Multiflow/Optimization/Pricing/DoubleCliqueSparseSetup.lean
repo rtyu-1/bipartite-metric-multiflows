@@ -3,9 +3,9 @@ import Multiflow.Optimization.Pricing.DoubleCliqueSparseQueryBudget
 /-! Prepare the sparse row table once per physical graph. Vertex ownership
 is searched once per vertex, then every arc row is emitted using the two
 cached owners. The same compiled table is passed to all Newton iterations. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Prepared
+namespace Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Prepared
 
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 open Barrier.Schedule (Centered)
 variable {n m : ℕ}
 
@@ -341,4 +341,4 @@ theorem pricePoint_bound (G : Network n m) (p : Vec (dim G)) (U B : ℕ)
   (pricePoint_ops G p B).trans
     (QueryBudget.pricePoint_with_extra G p U B 80 _ bound le_rfl)
 
-end Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Prepared
+end Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Prepared

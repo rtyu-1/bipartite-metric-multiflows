@@ -2,7 +2,7 @@ import Multiflow.Center.Configuration.DoubleCliqueExtendedCenters
 
 /-! A local neutral or cross-color occurrence contributes its interior
 once, and only an exterior bank contributes a crossing edge. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island Island.PortGeometry Sewing
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} (D : LocalStocks G c)
   {sleeve : Fin G.nE → Bool} {x : Fin G.nE → ℝ}
@@ -137,5 +137,5 @@ noncomputable def extendedCrossCenter (r : D.Record) {a : Fin n} {b : Fin m}
   intro fee
   simp [CenterRecord.walk,centerArmFee,P]
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 

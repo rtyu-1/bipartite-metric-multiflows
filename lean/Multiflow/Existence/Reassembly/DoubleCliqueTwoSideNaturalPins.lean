@@ -5,7 +5,7 @@ import Mathlib.Tactic.FinCases
 ordinary complete-bipartite terminal metrics. Each minimizing potential
 therefore has two minimizing extensions that map every vertex to a
 terminal. These are the zero-extensions in the (2,r)-metric theorem. -/
-namespace Karzanov.DoubleClique.Island.TwoSide
+namespace Multiflow.DoubleClique.Island.TwoSide
 noncomputable section
 variable {r : ℕ} {G : Network 2 r}
 
@@ -88,4 +88,4 @@ theorem terminal_partition_duality (dual : PinnedDuality G) (c : Fin G.nE → �
     ring
 
 end
-end Karzanov.DoubleClique.Island.TwoSide
+end Multiflow.DoubleClique.Island.TwoSide

@@ -7,7 +7,7 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueCornerReadWork
 then makes exactly two unit copies per live edge, and no copies for edges
 on the opposite shore. Reindex the incident vertices and terminals before
 the two-pole solver. All restored paths retain their original identifiers. -/
-namespace Karzanov.DoubleClique.Island.BridgeRichCompact
+namespace Multiflow.DoubleClique.Island.BridgeRichCompact
 
 open AlgorithmArithmeticSparse GeneratorAssembly OptimizedPricing BridgePacketRead
 open private pull_opt liftRows from Multiflow.Algorithm.Bridges.DoubleCliqueBridgeRichRead
@@ -212,4 +212,4 @@ theorem ofIntervals_work (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) (s t : Termi
     | inl b => simp [dist] at apart
     | inr b => exact pooled_work hn (fun z => Pooling.ownerTag a z.swap) c four (by omega)
 
-end Karzanov.DoubleClique.Island.BridgeRichCompact
+end Multiflow.DoubleClique.Island.BridgeRichCompact

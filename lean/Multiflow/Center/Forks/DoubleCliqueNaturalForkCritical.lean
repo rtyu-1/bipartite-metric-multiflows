@@ -3,7 +3,7 @@ import Multiflow.Center.Forks.DoubleCliqueNaturalForkSubdivision
 
 /-! The restoring capacity at any unsplittable natural fork is one or two.
 A two-site potential in the local link attains the exact threshold. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
 
 structure CriticalLink (D : FourFork G c v) (f : Pinned G) (s : Terminal n m) where
@@ -78,4 +78,4 @@ theorem criticalLink_of_no_split (D : FourFork G c v) (eu : InnerEuler G c)
     apply critical_at D eu f minim s here 2 (Or.inr rfl) (by simpa using restore_two D f minim)
     simpa using one
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

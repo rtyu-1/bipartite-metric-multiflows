@@ -6,7 +6,7 @@ import Mathlib.Tactic.Ring
 The selected row is processed once per column. For all other rows the input
 to this procedure consists solely of old residues, the reduced selected
 quotient, and graph-bounded cone data. -/
-namespace Karzanov.Algorithm.ArithmeticDivision
+namespace Multiflow.Algorithm.ArithmeticDivision
 
 structure Value where
   value : Int
@@ -90,4 +90,4 @@ theorem selected_work (d g zi : Int) (k : Nat) (large : zi.natAbs<2^k)
   dsimp only [selected]
   omega
 
-end Karzanov.Algorithm.ArithmeticDivision
+end Multiflow.Algorithm.ArithmeticDivision

@@ -4,7 +4,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueLocalRecoveryTerminal
 /-! The exit of a classified local bank either crosses an ordinary sleeve
 or ends at its own original terminal. In the terminal case the price of
 the last edge is the entire remaining bank height. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery
+namespace Multiflow.DoubleClique.CutParity.Recovery
 open Island Island.PortGeometry
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ}
 
@@ -73,4 +73,4 @@ noncomputable def obstruction_unmarked_step {k : ℕ} (B : NormalizedObstruction
   exact stocks.terminal_bank_step classes i (dual B.G) original endpt.choose_spec
 
 end LocalStocks
-end Karzanov.DoubleClique.CutParity.Recovery
+end Multiflow.DoubleClique.CutParity.Recovery

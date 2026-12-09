@@ -3,7 +3,7 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedOriginalSolver
 
 /-! Read the phase calls made while recovering the certificate on the
 minimizing label returned by the rounded original-input price solver. -/
-namespace Karzanov.DoubleClique.PhysicalRepairExecutionWork
+namespace Multiflow.DoubleClique.PhysicalRepairExecutionWork
 
 open Island Island.EdgePriceQuery CompactTightSystem OptimizedPricing
 open private cast_rhs from Multiflow.Algorithm.Recursion.DoubleCliqueStrongOriginalBackend
@@ -65,4 +65,4 @@ theorem actual_phase_work (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) :
   exact ⟨out.property,len,out.val.queries_le,out.val.rounds_le,CachedRepairBudget.physical_phase_sum hn _ _
     ((len.trans out.val.queries_le).trans out.val.rounds_le)⟩
 
-end Karzanov.DoubleClique.PhysicalRepairExecutionWork
+end Multiflow.DoubleClique.PhysicalRepairExecutionWork

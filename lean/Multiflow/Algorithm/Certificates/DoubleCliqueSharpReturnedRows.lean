@@ -3,7 +3,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueSmallPartReturnedRows
 
 /-! Number of original-edge path records returned by the sharp-grid solvers
 for every pair of nonempty terminal parts. -/
-namespace Karzanov.DoubleClique.AlgorithmFinal
+namespace Multiflow.DoubleClique.AlgorithmFinal
 
 variable {p q : ℕ}
 
@@ -43,4 +43,4 @@ theorem solveGeneralStrong_length (hp : 0 < p) (hq : 0 < q) (G : Network p q)
         StrongBackendDispatch.checked G c)).le.trans (bound.trans room)
   · exact GeneratorReturnedRows.large_general hp hq small c
 
-end Karzanov.DoubleClique.AlgorithmFinal
+end Multiflow.DoubleClique.AlgorithmFinal

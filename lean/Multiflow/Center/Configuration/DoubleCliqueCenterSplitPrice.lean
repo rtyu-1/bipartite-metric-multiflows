@@ -4,9 +4,9 @@ import Multiflow.Existence.Splitting.DoubleCliqueLoopReduction
 
 /-! The unsplit dual price of an actual four-port blocker at every possible
 replacement site, with all surviving edge contributions kept exactly. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 noncomputable section
 open scoped Classical
@@ -130,4 +130,4 @@ theorem CenterCase.split_certificate (B : CenterCase n m centerOrigin)
     exact_mod_cast (show (2 : ℝ) * ((p-k : ℕ) : ℝ) + D.asRows.chordCharge g + 2 ≤ D.asRows.starCharge g a by linarith)
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

@@ -3,16 +3,16 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedWarmPaymentBound
 /-! The price for a warm frame follows the actual queue and the cleanup
 recursion. The active entries of the archive carry the selector credit
 from one phase to the next. -/
-namespace Karzanov.DoubleClique.Island.RoundedRankedWarm
+namespace Multiflow.DoubleClique.Island.RoundedRankedWarm
 
 open AlgorithmArithmeticSparse GeneratorAssembly EdgePriceQuery OptimizedPricing PersistentForkLoop
 open FrozenEdgeArchive ForkGridPhase ForkValueScan LiveCore BridgeMassOrder
 open private attained base_eq from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkGridPhase
 open private Continuation phasePackage advanceFrame drive_succ from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedRankedWarm
-open private Karzanov.DoubleClique.Island.RoundedRankedWarm.leafAt Karzanov.DoubleClique.Island.RoundedRankedWarm.drive
-  Karzanov.DoubleClique.Island.RoundedRankedWarm.Charges.phase
-  Karzanov.DoubleClique.Island.RoundedRankedWarm.Charges.terminal
-  Karzanov.DoubleClique.Island.RoundedRankedWarm.Charges.restore from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedRankedWarm
+open private Multiflow.DoubleClique.Island.RoundedRankedWarm.leafAt Multiflow.DoubleClique.Island.RoundedRankedWarm.drive
+  Multiflow.DoubleClique.Island.RoundedRankedWarm.Charges.phase
+  Multiflow.DoubleClique.Island.RoundedRankedWarm.Charges.terminal
+  Multiflow.DoubleClique.Island.RoundedRankedWarm.Charges.restore from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedRankedWarm
 variable {n m S bound roof : ℕ}
 
 open private Paid phase_paid cleanup_paid ready_paid from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedWarmPaymentBounds
@@ -27,11 +27,11 @@ private theorem phase_balance {fee child live last rank parent q current cut pri
 private theorem phase_ops {root : Network n m} {caps : Fin root.nE→ℕ} {calls forks selectors : ℕ}
     (survey : RoundedWarmBatchGrid.Survey n m S calls forks selectors) (extra : ℕ)
     (later : Charges n m S root caps) :
-    (Karzanov.DoubleClique.Island.RoundedRankedWarm.Charges.phase survey extra later).ops =
+    (Multiflow.DoubleClique.Island.RoundedRankedWarm.Charges.phase survey extra later).ops =
       forks+selectors+extra+later.ops := by
-  dsimp only [Karzanov.DoubleClique.Island.RoundedRankedWarm.Charges.phase]
+  dsimp only [Multiflow.DoubleClique.Island.RoundedRankedWarm.Charges.phase]
 
-attribute [local irreducible] Karzanov.DoubleClique.Island.RoundedRankedWarm.Charges.phase
+attribute [local irreducible] Multiflow.DoubleClique.Island.RoundedRankedWarm.Charges.phase
 
 private theorem phasePackage_ops {root G : Network n m} {caps : Fin root.nE→ℕ} {c : Fin G.nE→ℕ}
     {q stored : ℕ} (r : RoundedWarmBatchGrid.Run G c 2 S q stored (fun _ _ => Charges n m S root caps)) :
@@ -40,7 +40,7 @@ private theorem phasePackage_ops {root G : Network n m} {caps : Fin root.nE→�
   dsimp only [phasePackage]
   rw [phase_ops, Nat.add_zero]
 
-attribute [local irreducible] Karzanov.DoubleClique.Island.RoundedRankedWarm.drive
+attribute [local irreducible] Multiflow.DoubleClique.Island.RoundedRankedWarm.drive
   RoundedWarmBatchGrid.solveWithinScore phasePackage RoundedLiveCore.regularMeterObservedAt
 
 private def ContinuationPaid (hn : 2≤n) (hm : 2≤m) (S bound : ℕ) (root : Network n m)
@@ -48,7 +48,7 @@ private def ContinuationPaid (hn : 2≤n) (hm : 2≤m) (S bound : ℕ) (root : N
     (fuel : ℕ) (recur : Continuation hn hm 2 S bound root caps fuel) : Prop :=
     ∀ (G : Network n m) (c : Fin G.nE→ℕ) (vs : List (Fin G.nV)) (a : Archive G c)
       (unit : ∀ e,c e≤1) (eu : InnerEuler G c) (four : WarmBatchGrid.FourBound G c) (base : ℕ)
-      (cost : ∀ J,Optimal G c J → (base:ℝ)=2*Karzanov.DoubleClique.value J)
+      (cost : ∀ J,Optimal G c J → (base:ℝ)=2*Multiflow.DoubleClique.value J)
       (cache : Cached (PureTagResume.prices (by omega : 0<n) (by omega : 0<m)) G c vs)
       (room : ForkTagPotential.size G c≤S) (limit : ForkTagPotential.mass G c≤bound)
       (scoreRoom : score G c≤score root caps) (short : ForkTagPotential.size G c<fuel),
@@ -64,7 +64,7 @@ private theorem leaf_paid (hn : 2≤n) (hm : 2≤m) (S bound : ℕ) (root : Netw
     (G : Network n m) (c : Fin G.nE→ℕ) (four : WarmBatchGrid.FourBound G c) (room : ForkTagPotential.size G c≤S)
     (limit : ForkTagPotential.mass G c≤bound) (scoreRoom : score G c≤score root caps)
     (fuel : ForkTagPotential.size G c<f+1) :
-    let leaf := Karzanov.DoubleClique.Island.RoundedRankedWarm.leafAt hn hm (by decide : 0<2)
+    let leaf := Multiflow.DoubleClique.Island.RoundedRankedWarm.leafAt hn hm (by decide : 0<2)
       S bound root caps rootBound finish f recurse G c four room limit scoreRoom fuel
     ∀ (o : Output n m) (archive : Archive o.graph o.capacity) ceiling mass scoreCeil shape u e value witness closed frozen,
         Paid finish S 13 archive.live.card (score o.graph o.capacity) (leaf o archive ceiling mass scoreCeil shape u e value witness closed frozen).2.ops := by
@@ -77,7 +77,7 @@ private theorem leaf_paid (hn : 2≤n) (hm : 2≤m) (S bound : ℕ) (root : Netw
   have parent : W o.graph o.capacity=value := base_eq pn pm witness
   have empty : Cached W o.graph o.capacity [] := fun x _ Q => parent ▸ closed x Q
   let scan := WarmCleanup.inspect pn pm (by decide : 0<2) S o.graph o.capacity archive u e (shape four) empty space
-  dsimp only [Karzanov.DoubleClique.Island.RoundedRankedWarm.leafAt]
+  dsimp only [Multiflow.DoubleClique.Island.RoundedRankedWarm.leafAt]
   split
   · rename_i norm free eq
     have cap (T : LiveCore.View o.graph o.capacity) : ForkTagPotential.mass T.graph T.capacity≤bound :=
@@ -99,7 +99,7 @@ private theorem step_paid (hn : 2≤n) (hm : 2≤m) (S bound : ℕ) (root : Netw
     ContinuationPaid hn hm S bound root caps finish (f+1)
       (advanceFrame hn hm (by decide : 0<2) S bound root caps rootBound finish f recurse) := by
   intro G c vs a unit eu four base cost cache room limit scoreRoom fuel
-  let leaf := Karzanov.DoubleClique.Island.RoundedRankedWarm.leafAt hn hm (by decide : 0<2)
+  let leaf := Multiflow.DoubleClique.Island.RoundedRankedWarm.leafAt hn hm (by decide : 0<2)
     S bound root caps rootBound finish f recurse G c four room limit scoreRoom fuel
   let r := RoundedWarmBatchGrid.solveWithinScore hn hm (by decide : 0<2) S G c vs a leaf unit eu base cost cache room
   let claim {i j : ℕ} (bill : (fun _ _ : ℕ => Charges n m S root caps) i j) (live rank : ℕ) :=
@@ -127,12 +127,12 @@ private theorem driver_paid (hn : 2≤n) (hm : 2≤m) (S bound : ℕ) (root : Ne
     (caps : Fin root.nE→ℕ) (rootBound : bound≤ForkTagPotential.mass root caps) (finish : RankedWarm.Finish n m 2 bound (score root caps) ℕ) :
     ∀ (fuel : ℕ) (G : Network n m) (c : Fin G.nE→ℕ) (vs : List (Fin G.nV)) (a : Archive G c)
       (unit : ∀ e,c e≤1) (eu : InnerEuler G c) (four : WarmBatchGrid.FourBound G c) (base : ℕ)
-      (cost : ∀ J,Optimal G c J → (base:ℝ)=2*Karzanov.DoubleClique.value J)
+      (cost : ∀ J,Optimal G c J → (base:ℝ)=2*Multiflow.DoubleClique.value J)
       (cache : Cached (PureTagResume.prices (by omega : 0<n) (by omega : 0<m)) G c vs)
       (room : ForkTagPotential.size G c≤S) (limit : ForkTagPotential.mass G c≤bound)
       (scoreRoom : score G c≤score root caps) (short : ForkTagPotential.size G c<fuel),
       Paid finish S (3*vs.length+16) a.live.card (score G c)
-        (Karzanov.DoubleClique.Island.RoundedRankedWarm.drive hn hm (by decide : 0<2) S bound root caps rootBound finish fuel G c vs a unit eu four base cost cache room limit scoreRoom short).2.ops := by
+        (Multiflow.DoubleClique.Island.RoundedRankedWarm.drive hn hm (by decide : 0<2) S bound root caps rootBound finish fuel G c vs a unit eu four base cost cache room limit scoreRoom short).2.ops := by
   intro f
   change ContinuationPaid hn hm S bound root caps finish f _
   induction f with
@@ -152,7 +152,7 @@ private theorem run_balance {ops live rank current cut q price tail : ℕ} (orde
 actual queue, score drop, final frozen cut and compact continuation. -/
 theorem run_payment (hn : 2≤n) (hm : 2≤m) (S : ℕ) (G : Network n m) (c : Fin G.nE→ℕ)
     (vs : List (Fin G.nV)) (a : Archive G c) (normal : UnitFour G c)
-    (base : ℕ) (cost : ∀ J,Optimal G c J → (base:ℝ)=2*Karzanov.DoubleClique.value J)
+    (base : ℕ) (cost : ∀ J,Optimal G c J → (base:ℝ)=2*Multiflow.DoubleClique.value J)
     (cache : Cached (PureTagResume.prices (by omega : 0<n) (by omega : 0<m)) G c vs)
     (room : ForkTagPotential.size G c≤S)
     (leaves : MixedMeasuredFrame.Leaves n m (ForkTagPotential.mass G c) (score G c)) :
@@ -169,4 +169,4 @@ theorem run_payment (hn : 2≤n) (hm : 2≤m) (S : ℕ) (G : Network n m) (c : F
     (3*vs.length+16+16*score G c+16*x.cut.length)*p at pay
   exact run_balance rank pay
 
-end Karzanov.DoubleClique.Island.RoundedRankedWarm
+end Multiflow.DoubleClique.Island.RoundedRankedWarm

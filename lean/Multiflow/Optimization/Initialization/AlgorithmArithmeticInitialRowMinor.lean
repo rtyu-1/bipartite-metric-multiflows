@@ -7,7 +7,7 @@ import Mathlib.Data.Finset.Sort
 
 /-! Choose independent original rows for a reduced support by eliminating
 the transpose of the supported physical matrix once. -/
-namespace Karzanov.AlgorithmArithmetic.InitialBox.Physical
+namespace Multiflow.AlgorithmArithmetic.InitialBox.Physical
 open Matrix AlgorithmCertificate.LP Submodule
 variable {n k : Nat}
 
@@ -337,4 +337,4 @@ theorem exists_independent_minor (G : Instance) (v : Vec (Width G))
   rw [Finset.range_orderEmbOfFin]
   exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,hi⟩
 
-end Karzanov.AlgorithmArithmetic.InitialBox.Physical
+end Multiflow.AlgorithmArithmetic.InitialBox.Physical

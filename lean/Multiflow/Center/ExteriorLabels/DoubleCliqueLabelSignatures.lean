@@ -4,7 +4,7 @@ import Multiflow.Model.Duality.DoubleCliquePotentials
 /-! A pinned Γ site is determined by its distances to the natural roots.
 Two scans for zero distance identify a root. At a midpoint, the two roots
 at distance one identify its two owners. -/
-namespace Karzanov.DoubleClique.LabelQuery
+namespace Multiflow.DoubleClique.LabelQuery
 
 open Island
 variable {n m : ℕ}
@@ -118,4 +118,4 @@ theorem recoverSite_readValue {ι : Type} [DecidableEq ι] (anchors : List (ι �
     (as := anchors), readValue_augmented _ bound]
   exact recoverSite_exact anchors f v covered
 
-end Karzanov.DoubleClique.LabelQuery
+end Multiflow.DoubleClique.LabelQuery

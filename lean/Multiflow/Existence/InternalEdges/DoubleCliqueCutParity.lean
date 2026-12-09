@@ -6,7 +6,7 @@ import Mathlib.Logic.Equiv.Fin.Basic
 /-! Physical cuts and the integer row constants at an island in the free
 double-clique metric proof. Edge sums range over the original edge identifiers,
 so a loop contributes twice to its vertex degree and zero to a cut. -/
-namespace Karzanov.DoubleClique.CutParity
+namespace Multiflow.DoubleClique.CutParity
 
 variable {n m : ℕ} (G : Network n m) (c : Fin G.nE → ℕ)
 
@@ -304,4 +304,4 @@ theorem doubled_root_degree (U : Finset (Fin G.nV))
 
 end DoubledIsland
 
-end Karzanov.DoubleClique.CutParity
+end Multiflow.DoubleClique.CutParity

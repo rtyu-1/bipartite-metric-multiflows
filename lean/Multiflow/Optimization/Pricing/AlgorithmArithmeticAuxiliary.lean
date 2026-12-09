@@ -2,7 +2,7 @@ import Multiflow.Optimization.Pricing.AlgorithmArithmeticSchedule
 
 /-! Initialize the decreasing phase with the auxiliary objective computed
 by the same sparse gradient routine as the Newton solver. -/
-namespace Karzanov.AlgorithmArithmeticSparse.Newton
+namespace Multiflow.AlgorithmArithmeticSparse.Newton
 open AlgorithmArithmeticCG (coordinates)
 
 /-- Compute the gradient sum Σaᵢ/sᵢ by passing the zero objective to the
@@ -163,4 +163,4 @@ theorem auxiliary_start_norm (G : Instance) :
     _ ≤ ∑ _i : Fin (dimension G),b^2 := Finset.sum_le_sum (fun i _=>h i)
     _ = _ := by simp [b]
 
-end Karzanov.AlgorithmArithmeticSparse.Newton
+end Multiflow.AlgorithmArithmeticSparse.Newton

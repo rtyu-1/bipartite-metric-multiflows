@@ -2,7 +2,7 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorBarrier
 
 /-! Two applications of exterior uncrossing exclude the BBB family directly.
 The derivation is uniform in the two part sizes and in the color of the true arm. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SingleArm SitePrice
 open private corridor natural_join barrier_chord from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorBarrier
 variable {n m : ℕ}
@@ -98,4 +98,4 @@ theorem Table.natural_pattern {s : Terminal n m} {W : Fin 3 → Row n m} {F : Ro
   · intro i j ne op eq
     exact T.distinct_opposite i j ne op (wi i) (by simpa [eq] using wi j)
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

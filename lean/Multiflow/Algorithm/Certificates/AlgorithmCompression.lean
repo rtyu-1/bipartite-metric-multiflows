@@ -6,7 +6,7 @@ decomposition on the original graph. Every output still uses the original edge
 identities. Reserved integer multiplicities are stored in binary-sized natural
 numbers, one per input record. -/
 
-namespace Karzanov.AlgorithmCompression
+namespace Multiflow.AlgorithmCompression
 variable {G : Instance}
 
 /-- Rational feasibility for a given list of weighted paths on the input. -/
@@ -205,4 +205,4 @@ theorem restore_feasible (F : Stock G ℚ) (hf : Feasible F) :
   rintro ⟨T,hq,hc⟩
   exact ⟨restore F T, restore_correct F hf T hq hc⟩
 
-end Karzanov.AlgorithmCompression
+end Multiflow.AlgorithmCompression

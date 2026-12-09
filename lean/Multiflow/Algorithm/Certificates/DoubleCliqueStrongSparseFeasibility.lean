@@ -5,7 +5,7 @@ import Multiflow.Complexity.Rounding.DoubleCliqueRepairScaleWork
 
 /-! A capacity-independent arithmetic bill for recovery of nonnegative
 coordinates. Each actual sign-repair query uses its sparse Newton system. -/
-namespace Karzanov.DoubleClique.StrongFeasibility
+namespace Multiflow.DoubleClique.StrongFeasibility
 open Matrix KernelSnap SignProtection
 open AlgorithmArithmetic.InitialCentral
 open AlgorithmArithmeticCG (BoundedWork coordinates)
@@ -130,4 +130,4 @@ theorem sparseRhs_work (C : ZMatrix E d) (cells : SparseNewton.Entries E d)
       15000010500*s^4*(s.sqrt+1)*RepairSchedule.logarithm E d (M+1) :=
   (sparseRhs C cells eq M small b feasible).ops_le.trans (sparseRhsBudget_le ..)
 
-end Karzanov.DoubleClique.StrongFeasibility
+end Multiflow.DoubleClique.StrongFeasibility

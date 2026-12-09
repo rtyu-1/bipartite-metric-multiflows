@@ -3,7 +3,7 @@ import Multiflow.Existence.Reassembly.FullEdgeTags
 /-! Cut and close a true crossing into two physical paths in the tagged
 multigraph. Both new paths use disjoint pieces of the original crossing,
 along with their own private tags. -/
-namespace Karzanov.FullEdgeTags
+namespace Multiflow.FullEdgeTags
 open Gamma
 variable {G : Instance}
 
@@ -271,4 +271,4 @@ theorem replace_one (e : Fin G.nE) (B : Bool → Bank) (r : Route G) (f : Fin G.
       simp [NatStock.load,Stock.load,Stock.weightWhere,tag_uses]
 
 
-end Karzanov.FullEdgeTags
+end Multiflow.FullEdgeTags

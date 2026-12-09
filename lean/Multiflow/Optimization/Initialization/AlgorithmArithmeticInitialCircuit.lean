@@ -3,7 +3,7 @@ import Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialBox
 /-! Direction spaces of the boxed system preserve circuits and all absolute
 coordinate ratios. Every extra entry is a signed copy of an original entry,
 and every original entry still occurs in the first block. -/
-namespace Karzanov.AlgorithmArithmetic.InitialBox
+namespace Multiflow.AlgorithmArithmetic.InitialBox
 variable {n : Nat}
 
 def copy (d : Vec n) (R : ℚ) (w : Vec n) : Box d R
@@ -103,4 +103,4 @@ theorem directions_iff (W : Vec n → Prop) (d : Vec n) (R : ℚ) (v : Box d R) 
       · exact lo i
       · exact kept i
 
-end Karzanov.AlgorithmArithmetic.InitialBox
+end Multiflow.AlgorithmArithmetic.InitialBox

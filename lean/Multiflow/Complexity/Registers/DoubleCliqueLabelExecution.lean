@@ -4,7 +4,7 @@ import Multiflow.Complexity.Registers.DoubleCliqueDistanceExecution
 each bank of terminals in order and keeps the nearer of the candidate and
 the incumbent. Equal distances keep the incumbent. From each of the two
 winning distances it subtracts from one and truncates at zero. -/
-namespace Karzanov.DoubleClique.LabelExecution
+namespace Multiflow.DoubleClique.LabelExecution
 
 open CoordinateDistances GeneratorRootBits RecursiveInputRegisters
 open InputPolynomial (numdenWidth)
@@ -175,4 +175,4 @@ theorem recursive {hn : 0<n} {hm : 0<m} {c : Fin G.nE → ℕ} {W : ℕ}
   have all := of_registers report
   exact ⟨ha,hb,fun v op mem => widen op (all v op mem) hw⟩
 
-end Karzanov.DoubleClique.LabelExecution
+end Multiflow.DoubleClique.LabelExecution

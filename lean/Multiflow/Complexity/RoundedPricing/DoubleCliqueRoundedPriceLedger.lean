@@ -3,7 +3,7 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedOracleCost
 /-! Charge mesh construction on each actual bounded price query, alongside
 its numerical certificate and physical extraction. The rank search returns
 its own complete arithmetic report after a single traversal. -/
-namespace Karzanov.DoubleClique.RoundedPriceLedger
+namespace Multiflow.DoubleClique.RoundedPriceLedger
 
 open OptimizedPricing SparseNewton Barrier
 open private physical_budgets from Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedProjectionCost
@@ -62,4 +62,4 @@ theorem work (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) :
   change r.oracleOps+r.projectionOps+r.stepOps ≤ 2000000000000000*s^4*l^6
   nlinarith only [oracleFee,proj,step,one,Nat.mul_le_mul_left (s^4) more]
 
-end Karzanov.DoubleClique.RoundedPriceLedger
+end Multiflow.DoubleClique.RoundedPriceLedger

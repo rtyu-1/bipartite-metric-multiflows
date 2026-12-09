@@ -5,7 +5,7 @@ import Multiflow.Optimization.FlowRecovery.DoubleCliqueGridPeelWork
 /-! Read a compact independent integer support using the prepared physical
 coefficient table. The charge includes signed preparation, integral route
 peeling, and writing the certificate on the original network. -/
-namespace Karzanov.DoubleClique.CompactBasisRead
+namespace Multiflow.DoubleClique.CompactBasisRead
 open Finset CompactTightSystem CompactTightRead Island Island.EdgePriceQuery
 open AlgorithmArithmeticCG (Work)
 open private traceOps_bound from Multiflow.Optimization.FlowRecovery.DoubleCliqueGridPeelWork
@@ -153,4 +153,4 @@ def certified {hn : 0<n} {f : Pinned G} {c : E G → ℕ} (C : Coeff G)
   let r := read C same b
   ⟨⟨r.value,read_check C same b⟩,r.ops,read_work C same b⟩
 
-end Karzanov.DoubleClique.CompactBasisRead
+end Multiflow.DoubleClique.CompactBasisRead

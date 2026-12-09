@@ -3,7 +3,7 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedPositiveCalls
 
 /-! Arithmetic on a two-pole road run includes each rejected rounded
 pricing probe, the local manipulations of roads and the final output. -/
-namespace Karzanov.DoubleClique.Island.RoundedRoadWork
+namespace Multiflow.DoubleClique.Island.RoundedRoadWork
 
 open AlgorithmArithmeticSparse OptimizedPricing TwoSide.SmallPartDriver
 open private scan choose run tablePrice scalar scan_value small from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedMidpointLeaf
@@ -125,4 +125,4 @@ theorem square_cost (Q : Network 2 r) (c : Fin Q.nE→ℕ) (unit : ∀e,c e≤1)
     rw [RoundedMidpointLeaf.square,dif_neg h]
     exact Nat.add_le_add ((Nat.add_zero run.ops).le.trans seed) tree
 
-end Karzanov.DoubleClique.Island.RoundedRoadWork
+end Multiflow.DoubleClique.Island.RoundedRoadWork

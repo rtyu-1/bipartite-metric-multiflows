@@ -3,10 +3,10 @@ import Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialProjected
 
 /-! Exact correction of a small rational equation residual. All changed
 coordinates belong to an independent family of original integer columns. -/
-namespace Karzanov.DoubleClique.KernelSnap
+namespace Multiflow.DoubleClique.KernelSnap
 open Matrix Finset
-open Karzanov.AlgorithmArithmetic.InitialBox
-open Karzanov.AlgorithmArithmeticCG
+open Multiflow.AlgorithmArithmetic.InitialBox
+open Multiflow.AlgorithmArithmeticCG
 variable {E d r : ℕ}
 
 abbrev ZMatrix (E d : ℕ) := Matrix (Fin E) (Fin d) ℤ
@@ -25,7 +25,7 @@ private theorem gram_height (B : ZMatrix E r) (M : ℕ) (small : ∀ i j, |B i j
   have per (e : Fin E) : |B e i * B e j| ≤ (M:ℤ)^2 := by
     rw [abs_mul,pow_two]
     exact mul_le_mul (small e i) (small e j) (abs_nonneg _) (Nat.cast_nonneg _)
-  have bound := Karzanov.AlgorithmArithmeticCG.boundSum _ _ per
+  have bound := Multiflow.AlgorithmArithmeticCG.boundSum _ _ per
   push_cast
   exact bound.trans (by omega)
 
@@ -35,7 +35,7 @@ private theorem adj_bound {r E M : ℕ} (H : ZMatrix r r) (dim : r ≤ E)
   cases r with
   | zero => exact i.elim0
   | succ k =>
-    have det := Karzanov.AlgorithmArithmeticCG.det_height (H.submatrix j.succAbove i.succAbove)
+    have det := Multiflow.AlgorithmArithmeticCG.det_height (H.submatrix j.succAbove i.succAbove)
       ((E*M^2+1:ℕ):ℤ) (fun a b => small _ _)
     rw [Matrix.adjugate_fin_succ_eq_det_submatrix,abs_mul,abs_pow]
     simp only [abs_neg,abs_one,one_pow,one_mul]
@@ -232,4 +232,4 @@ theorem solve_work (C : ZMatrix E d) (v : Fin d → ℚ) :
       nlinarith only [Nat.zero_le E,Nat.zero_le d,Nat.zero_le (E*d),Nat.zero_le (E^2),
         Nat.zero_le (d^2),Nat.zero_le (E^3),Nat.zero_le (d^3),Nat.zero_le (E*d^2),Nat.zero_le (E^2*d)]
 
-end Karzanov.DoubleClique.KernelSnap
+end Multiflow.DoubleClique.KernelSnap

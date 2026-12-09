@@ -2,7 +2,7 @@ import Multiflow.Algorithm.TerminalCuts.DoubleCliqueOrdinaryBins
 
 /-! Read the terminal-owner vector once, relabel along ordinary edges, and
 stop comparing component labels at the first distinct pair. -/
-namespace Karzanov.DoubleClique.Island.FrozenConnectivity
+namespace Multiflow.DoubleClique.Island.FrozenConnectivity
 open AlgorithmArithmeticSparse OptimizedPricing.SparseNewton.Prepared CutParity
 open private pass label pass_cells ordinaryVertices from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenComponentIndex
 open private ordinaryList ordinaryList_spec from Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveSweepWork
@@ -79,4 +79,4 @@ theorem measured_bound (G : Network n m) :
   change (ownerTable G).ops+3*G.nE+6*tab.2+3*G.nV+(inspect (vs.map (label tab.1))).ops≤_
   omega
 
-end Karzanov.DoubleClique.Island.FrozenConnectivity
+end Multiflow.DoubleClique.Island.FrozenConnectivity

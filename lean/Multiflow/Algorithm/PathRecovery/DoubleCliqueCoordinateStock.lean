@@ -3,7 +3,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueSparseSetup
 /-! Read a decomposed rational coordinate flow on physical edge IDs.
 Paths between true terminals contribute their original reward. An ordinary
 endpoint costs at most one unit of lost reward per unit of imbalance. -/
-namespace Karzanov.DoubleClique.CoordinateStock
+namespace Multiflow.DoubleClique.CoordinateStock
 open OptimizedPricing OptimizedPricing.SparseNewton.Prepared
 open private sign from Multiflow.Optimization.Pricing.DoubleCliqueOptimizedPricing
 variable {n m : ℕ} {G : Network n m}
@@ -233,4 +233,4 @@ theorem stock_profit (xs : List (Strand G)) (sameSign : OneSided xs) :
   rw [stock_value]
   exact_mod_cast (sub_le_iff_le_add.mpr (reward_and_imbalance xs sameSign))
 
-end Karzanov.DoubleClique.CoordinateStock
+end Multiflow.DoubleClique.CoordinateStock

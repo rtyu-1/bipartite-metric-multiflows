@@ -3,9 +3,9 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorSplitPair
 /-! Compatibility of two canonical split witnesses on different ports.
 Restoring their uncrossed rows forbids a center nomination and restricts
 how a midpoint can meet the other nominated label. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SitePrice SingleArm JointCheck
 variable {n m : ℕ}
 
@@ -135,4 +135,4 @@ theorem SingleArm.no_opposite_midpoint {B : CenterCase n m centerOrigin} {v : Fi
   rw [natural_distance,op] at h
   rcases h with h | h <;> omega
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

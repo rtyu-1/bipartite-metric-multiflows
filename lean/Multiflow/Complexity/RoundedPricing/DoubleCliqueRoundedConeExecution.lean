@@ -4,11 +4,11 @@ import Multiflow.Complexity.Registers.DoubleCliqueConeMultiplierExecution
 /-! The chronological frame sequence of the physical cone descent, including
 its unimodular terminal frame. Each active frame uses the actual multiplier,
 selected pivot and child coordinates, on both descent and return. -/
-namespace Karzanov.DoubleClique.RoundedConeExecution
+namespace Multiflow.DoubleClique.RoundedConeExecution
 
 open CapacityRays CapacityDecompositionBits InputPolynomial
-open Karzanov.Algorithm.ArithmeticCone hiding descend
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.Algorithm.ArithmeticCone hiding descend
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open private descend from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueShortConeRun
 open private nextPoint liftValues from Multiflow.Optimization.SupportReduction.DoubleCliqueConeInputRegisters
 open private cast_fits modulus_le from Multiflow.Complexity.Registers.DoubleCliqueCapacityDecompositionBits
@@ -154,4 +154,4 @@ theorem per_frame (S : Start G c l p) (v : State p) (visit : Visit S v.f v.b v.p
       exact pay _ (.lift i j (v.next large).nn _ hv)
   · simpa only [registers,entryReads,returnReads,baseReads,dif_neg large,List.append_nil] using base
 
-end Karzanov.DoubleClique.RoundedConeExecution
+end Multiflow.DoubleClique.RoundedConeExecution

@@ -3,7 +3,7 @@ import Multiflow.Results.Unweighted.DoubleCliqueHiraiRegions
 /-! The leg graph of Hirai's extended complex for the two-clique scheme.
 The two coordinates contract the two complementary sets of edge orbits.
 An edge changes exactly one coordinate. -/
-namespace Karzanov.DoubleClique.HiraiExtended
+namespace Multiflow.DoubleClique.HiraiExtended
 open HiraiPaths
 open private HiraiRegions.height HiraiRegions.height_step HiraiRegions.height_zero
   HiraiRegions.height_region from Multiflow.Results.Unweighted.DoubleCliqueHiraiRegions
@@ -302,4 +302,4 @@ theorem indicatorGrid_of_extended_certificate (hn : 0 < n) (hm : 0 < m) (ρ : Fi
     (grid : Grid k F) : IndicatorGrid G c k :=
   ⟨F,valid,(summand_optimality hn hm ρ pin valid tight).1,grid⟩
 
-end Karzanov.DoubleClique.HiraiExtended
+end Multiflow.DoubleClique.HiraiExtended

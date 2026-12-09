@@ -3,7 +3,7 @@ import Mathlib.Data.Matrix.Notation
 
 /-! The seven unit supply edges in the example following Vanetik's Claim 3.2.
 The two edges from the central vertex to the first red terminal have distinct IDs. -/
-namespace Karzanov.DoubleClique.Vanetik
+namespace Multiflow.DoubleClique.Vanetik
 
 abbrev a1 : Terminal 3 3 := .inl 0
 abbrev a2 : Terminal 3 3 := .inl 1
@@ -30,4 +30,4 @@ def graph : Network 3 3 where
 
 def capacity (_ : Fin graph.nE) : ℕ := 1
 
-end Karzanov.DoubleClique.Vanetik
+end Multiflow.DoubleClique.Vanetik

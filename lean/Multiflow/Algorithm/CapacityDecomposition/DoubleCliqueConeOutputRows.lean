@@ -3,7 +3,7 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueCornerReadWork
 
 /-! Final row counts and arithmetic for copying generator coefficients,
 returning the reserved integer paths, and discarding zero output rows. -/
-namespace Karzanov.DoubleClique.ConeTagGrid
+namespace Multiflow.DoubleClique.ConeTagGrid
 open private pieceSpec from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueConeTagGrid
 open Island GeneratorAssembly GeneratorChannels CapacityRays RawPaths
 open private readCompressedCounts_eq from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueCompressedRead
@@ -84,4 +84,4 @@ theorem assemble_output_work (hn : 2≤n) (hm : 2≤m) (hk : 0<k) (method : Shar
   rw [(WeightedOutput.join_spec _ _ table).2,mul_assoc]
   exact Nat.mul_le_mul_left _ (assemble_rows hn hm hk method r adm)
 
-end Karzanov.DoubleClique.ConeTagGrid
+end Multiflow.DoubleClique.ConeTagGrid

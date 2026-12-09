@@ -2,7 +2,7 @@ import Multiflow.Existence.InternalEdges.DoubleCliqueNeutralRounding
 import Multiflow.Model.TerminalMetrics.DoubleCliquePadding
 
 /-! Integral saturation when a blue terminal carries half the blue degree. -/
-namespace Karzanov.DoubleClique.Pooling
+namespace Multiflow.DoubleClique.Pooling
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -43,4 +43,4 @@ theorem integral_saturation_of_dominant_blue
       ((ceiling_iff_saturated validH).mpr satH).symm.le⟩, gridH⟩
   exact saturatedGrid_of_gridOpt ⟨F, valid, sat⟩ ((D.gridOpt_iff c 1).mp grid)
 
-end Karzanov.DoubleClique.Pooling
+end Multiflow.DoubleClique.Pooling

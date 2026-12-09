@@ -4,7 +4,7 @@ import Multiflow.Center.Configuration.DoubleCliqueCenterScanFacts
 /-! The tests on the input component supply every field of the positive
 central residual. Its network, capacities and four-port splits are the
 original physical ones. -/
-namespace Karzanov.DoubleClique.Island.CenterProgress.Input
+namespace Multiflow.DoubleClique.Island.CenterProgress.Input
 
 open CutParity
 
@@ -32,4 +32,4 @@ def toResidual {n m : ℕ} (B : Input n m)
     noBridgeCut := fun e cut => (BridgeSearch.miss_iff B.G).mp miss ⟨e,cut⟩
     rejected := fun _ D S feas => B.rejected dual D S feas } : CenterScanFacts B.G B.c)
 
-end Karzanov.DoubleClique.Island.CenterProgress.Input
+end Multiflow.DoubleClique.Island.CenterProgress.Input

@@ -4,7 +4,7 @@ import Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialProjectio
 /-! One physical initial feasibility-oracle call. It uses the exact computed
 rational projection, supplies the prescribed relative tolerance and decodes
 either outcome. The inner relative-error LP routine is a parameter. -/
-namespace Karzanov.AlgorithmArithmetic.InitialBox
+namespace Multiflow.AlgorithmArithmetic.InitialBox
 open Matrix Projection
 open AlgorithmArithmeticCG (coordinates)
 variable {n r : Nat}
@@ -99,4 +99,4 @@ def oracleStep (affine : solves G d) (k : 1≤K) (eps : 0<ε) (small : ε≤K)
       (orthogonal _ (lifted_independent _ _ full) _))
 
 end Physical
-end Karzanov.AlgorithmArithmetic.InitialBox
+end Multiflow.AlgorithmArithmetic.InitialBox

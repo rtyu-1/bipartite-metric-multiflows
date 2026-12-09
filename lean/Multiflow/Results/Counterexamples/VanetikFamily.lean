@@ -5,9 +5,9 @@ import Multiflow.Results.Unweighted.DoubleCliqueHiraiTransfer
 
 /-! Attach each extra red (blue) terminal to the old terminal b₂ (a₂) by
 one unit edge. Neither endpoint belongs to the exceptional pair {a₁,b₁}. -/
-namespace Karzanov.DoubleClique.Vanetik
+namespace Multiflow.DoubleClique.Vanetik
 namespace Family
-open private Karzanov.DoubleClique.Padding.stock_surjective from Multiflow.Model.TerminalMetrics.DoubleCliquePadding
+open private Multiflow.DoubleClique.Padding.stock_surjective from Multiflow.Model.TerminalMetrics.DoubleCliquePadding
 
 private def tagged (p q : ℕ) : Terminal 3 3 → Terminal (3+p) (3+q)
   | .inl i => .inl (i.castAdd p)
@@ -291,4 +291,4 @@ theorem family_counterexample {p q : ℕ} (hp : 3≤p) (hq : 3≤q) :
   · rw [Family.deficit_target,Family.amount_eq]
     norm_num
 
-end Karzanov.DoubleClique.Vanetik
+end Multiflow.DoubleClique.Vanetik

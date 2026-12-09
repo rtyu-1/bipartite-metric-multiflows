@@ -6,7 +6,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueForkGridPhase
 /-! Remove all physical terminal-to-terminal slots simultaneously. Each
 nonloop contributes its full integral capacity on that very edge, and a
 terminal loop contributes zero. Every minimizing pin has the same offset. -/
-namespace Karzanov.DoubleClique.Island.DirectPeel
+namespace Multiflow.DoubleClique.Island.DirectPeel
 open GeneratorAssembly RawPaths OptimizedPricing.SparseNewton.Prepared
 open private mem_direct from Multiflow.Existence.InternalEdges.DoubleCliqueDirectTerminalEdges
 variable {n m k : ℕ} {G : Network n m}
@@ -78,7 +78,7 @@ structure Data (G : Network n m) (c : Fin G.nE→ℕ) (k : ℕ) where
 /-- One terminal-owner vector and one cell per physical edge, including
 distinct records for parallel edges. -/
 def prepare (G : Network n m) (c : Fin G.nE→ℕ) (k : ℕ) :
-    Karzanov.AlgorithmArithmeticSparse.Work (Data G c k) := by
+    Multiflow.AlgorithmArithmeticSparse.Work (Data G c k) := by
   let roots := ownerTable G
   let entry (e : Fin G.nE) : (j : Fin G.nE) × Cell c k j := ⟨e,cell c k roots.value rfl e⟩
   let slots := Vector.ofFn entry
@@ -127,4 +127,4 @@ def prepare (G : Network n m) (c : Fin G.nE→ℕ) (k : ℕ) :
 theorem prepare_ops (G : Network n m) (c : Fin G.nE→ℕ) (k : ℕ) :
     (prepare G c k).ops≤G.nV*(n+m)+20*G.nE+1 := Nat.add_le_add_right (Nat.add_le_add_right (owner_table_ops G) _) _
 
-end Karzanov.DoubleClique.Island.DirectPeel
+end Multiflow.DoubleClique.Island.DirectPeel

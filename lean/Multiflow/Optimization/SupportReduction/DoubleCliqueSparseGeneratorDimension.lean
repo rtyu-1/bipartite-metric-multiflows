@@ -3,7 +3,7 @@ import Mathlib.Data.Nat.Log
 
 /-! The size of each actual sparse recursive child in the original input
 scale, with both logarithmic factors written explicitly. -/
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -44,4 +44,4 @@ theorem piece_child_dimension {l : Fin G.nE → ℝ} (g : GeneratorCore.Piece G 
     _ ≤ 4*N*L^2+(3328*L^2)*N := Nat.add_le_add (base.trans (Nat.le_mul_of_pos_right _ oneSq)) (Nat.mul_le_mul B be)
     _ = _ := by ring
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

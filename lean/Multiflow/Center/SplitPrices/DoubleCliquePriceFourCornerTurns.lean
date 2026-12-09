@@ -3,9 +3,9 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourHalfTurns
 /-! A half-unit reduction on the four-edge and on one adjacent zero
 leg fixes all turn masses. The true arm divides equally, while the
 four-edge uses only the unshaved zero leg. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceFour.Mixed
+namespace Multiflow.DoubleClique.Island.PriceFour.Mixed
 noncomputable section
 open scoped Classical
 open Finset CenterSplit SplitMetric
@@ -126,4 +126,4 @@ theorem corner_turns_second (dual : ∀ H : Network n m, PinnedDuality H)
   · exact b
 
 end
-end Karzanov.DoubleClique.Island.PriceFour.Mixed
+end Multiflow.DoubleClique.Island.PriceFour.Mixed

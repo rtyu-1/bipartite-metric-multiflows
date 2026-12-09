@@ -1,7 +1,7 @@
 import Multiflow.Algorithm.Recursion.DoubleCliqueMixedTagLift
 
 /-! Representative terminals and the two pure cuts of a positive unit edge. -/
-namespace Karzanov.DoubleClique.Island.MixedTagLift
+namespace Multiflow.DoubleClique.Island.MixedTagLift
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -88,4 +88,4 @@ theorem exists_cutting_unit_edge (hn : 2≤n) (hm : 2≤m) (c : Fin G.nE → ℕ
   · exact fun x legal => cutting_unit_edge c e unit ord f ((mem_minimizers c f).1 hf)
       red blue bank priced x legal
 
-end Karzanov.DoubleClique.Island.MixedTagLift
+end Multiflow.DoubleClique.Island.MixedTagLift

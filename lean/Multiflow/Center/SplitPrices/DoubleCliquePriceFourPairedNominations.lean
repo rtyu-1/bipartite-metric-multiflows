@@ -4,9 +4,9 @@ import Multiflow.Center.SplitPrices.DoubleCliquePriceFourPairedGates
 /-! Orienting both forks on the same physical record interchanges the
 two original natural roots. Hence the two local nomination systems act
 on the same two banks of true terminals. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceFour.PairedGates
+namespace Multiflow.DoubleClique.Island.PriceFour.PairedGates
 noncomputable section
 open PhysicalCorner
 open private neighbor_unique from Multiflow.Existence.Reductions.DoubleCliqueNaturalReductionParallel
@@ -39,4 +39,4 @@ theorem nominations (dual : ∀ H : Network n m, PinnedDuality H) (rho : Pinned 
   exact ⟨s,t,ls,lt,st,sm,rm,N,M⟩
 
 end
-end Karzanov.DoubleClique.Island.PriceFour.PairedGates
+end Multiflow.DoubleClique.Island.PriceFour.PairedGates

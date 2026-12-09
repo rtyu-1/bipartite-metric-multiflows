@@ -5,9 +5,9 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorThreeSeedObstruction
 /-! Two midpoint nominations on distinct ports have different coordinates
 on the bank opposite the true arm. Two uncrossings suffice, even when
 the nominated midpoints coincide. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SingleArm SitePrice
 open private barrier_chord corridor natural_join from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorBarrier
 open private lower_off from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorThreeSeedObstruction
@@ -152,4 +152,4 @@ theorem SingleArm.canonical_midpoint_pair {B : CenterCase n m centerOrigin} {v :
     have h := conditions.2 (by simp [natural,siteDist,rightPrice,tb])
     simp [natural,siteDist,rightPrice,td,join,ne,bd] at h
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

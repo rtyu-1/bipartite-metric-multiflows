@@ -3,7 +3,7 @@ import Mathlib.Tactic.FinCases
 
 /-! Opposite terminals on each bank of the four-cycle give the two
 binary strings 00,11 and 01,10 respectively. -/
-namespace Karzanov.DoubleClique.LineFlow
+namespace Multiflow.DoubleClique.LineFlow
 variable {G : Network 2 2}
 
 def squareBit (second : Bool) : Terminal 2 2 → Bool
@@ -17,4 +17,4 @@ theorem square_distance (a b : Terminal 2 2) :
   rcases a with a|a <;> rcases b with b|b <;> fin_cases a <;> fin_cases b <;>
     norm_num [dist,squareBit]
 
-end Karzanov.DoubleClique.LineFlow
+end Multiflow.DoubleClique.LineFlow

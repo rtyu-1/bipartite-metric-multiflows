@@ -8,7 +8,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueTagGridPhase
 square elimination uses the cached optimum and scalar pairing probes. Each
 output row is read back along its original edge IDs and its integral weight
 is converted to half-grid units. -/
-namespace Karzanov.DoubleClique.Island.MidpointGridLeaf
+namespace Multiflow.DoubleClique.Island.MidpointGridLeaf
 open AlgorithmArithmeticSparse GeneratorAssembly OptimizedPricing EdgePriceQuery NoSleeves TwoSide.SmallPartDriver
 open private square_metric from Multiflow.Algorithm.TerminalCuts.DoubleCliqueMidpointSquare
 open private EvenFour reduce_total initial_value from Multiflow.Algorithm.UnitReduction.DoubleCliqueSmallPartComplete
@@ -177,4 +177,4 @@ def wrap (hn : 2≤n) (hm : 2≤m) (otherwise : TagGridPhase.Leaf hn hm 2) : Tag
     orElse (by omega) (by omega) o.capacity unit eu base cost
       (fun _ => otherwise o unit eu base cost closed failed)
 
-end Karzanov.DoubleClique.Island.MidpointGridLeaf
+end Multiflow.DoubleClique.Island.MidpointGridLeaf

@@ -5,7 +5,7 @@ import Multiflow.Algorithm.Certificates.DoubleCliqueSharpUnitMethod
 /-! Reference result for the four-regular solve and its two physical inverse
 projections. The generator preprocessor proves equality of all original
 fields of the public execution against this specification. -/
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 open GeneratorAssembly Island AlgorithmArithmeticSparse RawPaths StockLanes SparseTurns.SwitchGraph
 variable {n m k : ℕ} {G : Network n m} {l : Fin G.nE→ℝ}
 
@@ -152,4 +152,4 @@ theorem switch_cone_ref_bound {p : ℕ} {c : Fin G.nE→ℕ} (hk : 0<k) (solver 
     switchCoefficient k*N^4*L^8).le.trans (Nat.mul_le_mul_left _ high))
 
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

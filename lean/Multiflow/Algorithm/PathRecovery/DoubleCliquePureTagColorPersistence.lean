@@ -3,7 +3,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueCornerColorLedger
 /-! A passed physical tag can lift a grid optimum without increasing either
 color load on any other old slot. In particular, a formerly frozen unit
 retains both half shares on the child. -/
-namespace Karzanov.DoubleClique.Island.CornerColorLedger
+namespace Multiflow.DoubleClique.Island.CornerColorLedger
 open CornerPackets Sewing
 open private indicator_hit length_le_two hit_sum from Multiflow.Algorithm.PathRecovery.DoubleCliqueCornerPackets
 variable {n m k : ℕ} {G H : Network n m}
@@ -189,4 +189,4 @@ theorem lift (hk : 0<k) (c : Fin G.nE→ℕ) (e : Fin G.nE)
     linarith)
   exact ⟨_,tight.1,tight.2.1,cost⟩
 
-end Karzanov.DoubleClique.Island.CornerColorLedger
+end Multiflow.DoubleClique.Island.CornerColorLedger

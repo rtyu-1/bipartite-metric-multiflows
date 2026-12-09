@@ -4,9 +4,9 @@ import Multiflow.Center.Matchings.DoubleCliqueCenterTopologyBridge
 /-! An ordinary leaf has three true arms. Splitting off two of them
 forces the child minimizer to pin its sole ordinary neighbor to the
 root of the third arm, with loss exactly one. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 variable {n m : ℕ} (B : CenterCase n m centerOrigin)
@@ -128,4 +128,4 @@ theorem CenterCase.pendant_empty (dual : PinnedDuality B.G)
   simp [side,both.1,both.2]
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

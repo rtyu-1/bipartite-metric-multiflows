@@ -5,7 +5,7 @@ import Mathlib.Tactic.GCongr
 
 /-! Integer generators and numerical determinant bounds used for exact
 Galerkin coordinates. Bounds are on integers, not on executed operations. -/
-namespace Karzanov.AlgorithmArithmeticCG
+namespace Multiflow.AlgorithmArithmeticCG
 open Matrix Submodule
 
 abbrev ZVec (d : Nat) := Fin d → ℤ
@@ -74,4 +74,4 @@ theorem det_height {r : Nat} (M : ZMatrix r) (C : ℤ) (b : ∀ i j,|M i j|≤C)
   refine (Finset.sum_le_sum (fun s (_ : s∈Finset.univ)=>one s)).trans ?_
   simp [Fintype.card_perm]
 
-end Karzanov.AlgorithmArithmeticCG
+end Multiflow.AlgorithmArithmeticCG

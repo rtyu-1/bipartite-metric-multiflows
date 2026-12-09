@@ -5,7 +5,7 @@ physical edges. One record holds the integral paths reserved from a generator,
 its feasible fractional tail, and the grid paths returned for its residual
 capacity. The code multiplies integer path counts, without expanding a generator
 into a list of copies. -/
-namespace Karzanov.DoubleClique.GeneratorAssembly
+namespace Multiflow.DoubleClique.GeneratorAssembly
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -164,4 +164,4 @@ theorem from_doubled (k : ℕ) (hk : 0 < k) (c : Fin G.nE → ℕ) (ps : Counts 
     exact optimal_half solved
   · exact grid_interpret _ (by omega) _
 
-end Karzanov.DoubleClique.GeneratorAssembly
+end Multiflow.DoubleClique.GeneratorAssembly

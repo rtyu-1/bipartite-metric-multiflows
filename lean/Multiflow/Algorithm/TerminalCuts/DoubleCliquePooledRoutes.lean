@@ -5,7 +5,7 @@ import Mathlib.Logic.Equiv.Fin.Basic
 
 /-! Physical path transport when several terminal labels are identified.
 Each edge keeps its original identifier, including parallel boundary arms. -/
-namespace Karzanov.DoubleClique.Pooling
+namespace Multiflow.DoubleClique.Pooling
 
 variable {n m p q : ℕ} (G : Network n m) (tag : Terminal n m → Terminal p q)
 
@@ -199,4 +199,4 @@ theorem innerEuler (c : Fin G.nE → ℕ) (h : InnerEuler G c) :
     InnerEuler (network G tag) c :=
   ordinary_degrees G tag c Even ⟨0,rfl⟩ h
 
-end Karzanov.DoubleClique.Pooling
+end Multiflow.DoubleClique.Pooling

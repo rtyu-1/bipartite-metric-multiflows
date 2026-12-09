@@ -1,6 +1,6 @@
 import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedSquareVisits
 
-namespace Karzanov.DoubleClique.Island.RoundedMidpointLeaf
+namespace Multiflow.DoubleClique.Island.RoundedMidpointLeaf
 open AlgorithmArithmeticSparse OptimizedPricing GeneratorAssembly ForkGridPhase NoSleeves
 open private atTable finish scalar from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedMidpointLeaf
 open private square_price from Multiflow.Algorithm.TerminalCuts.DoubleCliqueMidpointLeafWork
@@ -36,4 +36,4 @@ theorem hit_fee (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) (u : ∀e,c e≤1)
   rw [packed.1,packed.2]
   ac_rfl
 
-end Karzanov.DoubleClique.Island.RoundedMidpointLeaf
+end Multiflow.DoubleClique.Island.RoundedMidpointLeaf

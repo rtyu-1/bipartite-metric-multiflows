@@ -8,7 +8,7 @@ For the half- and quarter-integral grids, feasibility alone bounds a path
 count by four times the capacity of any edge on that path. The same bound
 holds for every partial load of that edge while summing path counts. -/
 
-namespace Karzanov.DoubleClique.PathBitSize
+namespace Multiflow.DoubleClique.PathBitSize
 
 open GeneratorAssembly RawPaths
 
@@ -176,4 +176,4 @@ theorem partial_reward_bits {k : ℕ} {c : Fin G.nE → ℕ} {rows part : Counts
   have h4 : Nat.size 4 ≤ 3 := Nat.size_le.mpr (by decide)
   exact ⟨ha, (Nat.size_le_size hn).trans ha, (Nat.size_le_size (hd.trans grid)).trans h4⟩
 
-end Karzanov.DoubleClique.PathBitSize
+end Multiflow.DoubleClique.PathBitSize

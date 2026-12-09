@@ -3,7 +3,7 @@ import Multiflow.Model.Networks.Transshipment
 
 /-! Decomposition of integral transshipments into simple unit paths. -/
 
-namespace Karzanov.ThreeTerminal
+namespace Multiflow.ThreeTerminal
 namespace Paths
 
 variable {V E : Type*}
@@ -279,4 +279,4 @@ theorem singleAndFanStocks (G : Instance) (side : Bool) (p q u : ℕ) (f g : Fin
     simp [single,fan,k12,k01,k02,triangleQuota,List.count_replicate,hb,Ne.symm]
 
 end Paths
-end Karzanov.ThreeTerminal
+end Multiflow.ThreeTerminal

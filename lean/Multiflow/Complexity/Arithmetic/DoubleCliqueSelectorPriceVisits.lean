@@ -3,9 +3,9 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedRunBounds
 /-! The rounded positive-edge selector probes whole sets of edge slots.
 If its chosen edge is in the core, the two corner checks may issue zero,
 one or two further price calls. On a failed mark only that slot is erased. -/
-namespace Karzanov.DoubleClique.SelectorPriceVisits
+namespace Multiflow.DoubleClique.SelectorPriceVisits
 
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 open Island Island.EdgePriceQuery Island.PositiveEdgeStep Island.PersistentForkLoop
 open Island.RoundedPositiveCalls Island.FrozenEdgeArchive OptimizedPricing GeneratorRootBits RecursiveInputRegisters
 open private ordinaryList ordinaryList_spec from Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveSweepWork
@@ -251,4 +251,4 @@ theorem of_stages {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {hn : 0<n
   have classified := after_fork (frame:=frame) ceiling unit base vs event q picked
   exact reads root actual history classified
 
-end Karzanov.DoubleClique.SelectorPriceVisits
+end Multiflow.DoubleClique.SelectorPriceVisits

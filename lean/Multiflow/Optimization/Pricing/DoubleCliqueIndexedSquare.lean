@@ -4,7 +4,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueDirectPeel
 
 /-! Materialize edge endpoints before a two-pole solve. Pooled terminal
 identification and parallel-copy decoding are evaluated once per slot. -/
-namespace Karzanov.DoubleClique.Island.IndexedSquare
+namespace Multiflow.DoubleClique.Island.IndexedSquare
 open AlgorithmArithmeticSparse OptimizedPricing ForkGridPhase
 variable {r : ℕ} [NeZero r]
 
@@ -94,4 +94,4 @@ theorem ops_bound (Q : Network 2 r) (eu : InnerEuler Q (fun _ => 1))
   unfold ForkTagPhases.rate
   ring
 
-end Karzanov.DoubleClique.Island.IndexedSquare
+end Multiflow.DoubleClique.Island.IndexedSquare

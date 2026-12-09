@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeGateQueue
 /-! Transport three chord tests and the physical pending gate across a change of
 terminal arities. All edge slots remain in order. The transfer theorem is
 proof-only, and the queue constructor reads one endpoint on the compact graph. -/
-namespace Karzanov.DoubleClique.Island.ActiveTerminals.View
+namespace Multiflow.DoubleClique.Island.ActiveTerminals.View
 open ForkValueScan PersistentForkLoop OptimizedPricing
 open private optimal_value from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkValueScan
 variable {n m : ℕ} {G : Network n m} (T : View G) {c : Fin G.nE → ℕ}
@@ -93,4 +93,4 @@ theorem gate_cached (hn : 0<n) (hm : 0<m) (hr : 0<T.red) (hb : 0<T.blue) (live :
   exact List.mem_singleton.mpr (T.vertex.injective
     ((List.mem_singleton.mp mem).trans (T.left (BridgeGateQueue.lastSlot G live)).symm))
 
-end Karzanov.DoubleClique.Island.ActiveTerminals.View
+end Multiflow.DoubleClique.Island.ActiveTerminals.View

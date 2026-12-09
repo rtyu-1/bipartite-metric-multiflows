@@ -4,7 +4,7 @@ import Multiflow.Results.Unweighted.DoubleCliqueHiraiTransfer
 The leg graph has an additional vertex for each maximal stable set.
 The vertices of a terminal's region are its own point and the
 anticlique tips of the hypotenuses incident to that point. -/
-namespace Karzanov.DoubleClique.HiraiRegions
+namespace Multiflow.DoubleClique.HiraiRegions
 open HiraiPaths
 open private HiraiGeometry.height HiraiGeometry.height_step from Multiflow.Results.Unweighted.DoubleCliqueHiraiGeometry
 variable {n m : ℕ}
@@ -236,4 +236,4 @@ theorem indicatorGrid_of_equal_cost (hn : 0 < n) (hm : 0 < m) (ρ : Fin G.nV →
   have bound := weak_duality hn hm ρ pin hH
   linarith
 
-end Karzanov.DoubleClique.HiraiRegions
+end Multiflow.DoubleClique.HiraiRegions

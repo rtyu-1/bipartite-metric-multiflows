@@ -2,7 +2,7 @@ import Multiflow.Existence.Reductions.DoubleCliqueNoSleeveComponents
 import Multiflow.Existence.InternalEdges.DoubleCliqueNeutralSides
 
 /-! Root degrees at a remaining saturated center obstruction. -/
-namespace Karzanov.DoubleClique.NoSleeves
+namespace Multiflow.DoubleClique.NoSleeves
 
 open Island CutParity
 
@@ -95,4 +95,4 @@ theorem centerPart_strict (hn : 0 < n) (hm : 0 < m) (twoRed : EulerBound 2 m 1)
     exact noIntegral (Pooling.integral_saturation_of_dominant_blue twoBlue d eu i eq F valid sat)
   exact ⟨center,eu,⟨F,valid,sat⟩,excluded,sr,sb,three_positive hn red sr,three_positive hm blue sb⟩
 
-end Karzanov.DoubleClique.NoSleeves
+end Multiflow.DoubleClique.NoSleeves

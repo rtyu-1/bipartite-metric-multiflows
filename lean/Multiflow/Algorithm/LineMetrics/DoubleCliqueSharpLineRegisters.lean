@@ -5,11 +5,11 @@ import Multiflow.Complexity.Registers.DoubleCliquePathBitSize
 path table has a signed edge numerator bounded by twice the input capacity.
 The odd orientation, signed sum, division by two and subsequent bottleneck
 subtractions satisfy bounds on the original edge identifiers. -/
-namespace Karzanov.DoubleClique.LineFlow
+namespace Multiflow.DoubleClique.LineFlow
 
 open GeneratorAssembly RawPaths
 open private signs signs_eq from Multiflow.Algorithm.LineMetrics.DoubleCliqueLineNumerator
-open private Karzanov.DoubleClique.LineFlow.edges_nodup Karzanov.DoubleClique.LineFlow.abs_signal from Multiflow.Algorithm.LineMetrics.DoubleCliqueLineFlow
+open private Multiflow.DoubleClique.LineFlow.edges_nodup Multiflow.DoubleClique.LineFlow.abs_signal from Multiflow.Algorithm.LineMetrics.DoubleCliqueLineFlow
 open private sublist_loadUnits_le size_of_grid_count from Multiflow.Complexity.Registers.DoubleCliquePathBitSize
 open private minimum from Multiflow.Algorithm.LineMetrics.DoubleCliqueLineDecomposeRead
 variable {n m : ℕ} {G : Network n m}
@@ -37,9 +37,9 @@ theorem numerator_part_bits (score : Terminal n m→ℕ) (ps : Counts G) (c : E 
 /-- During the route scan every partial signed incidence is zero or a unit sign. -/
 theorem signs_part (r : Route G) (walk : List (E G × V G)) (part : walk.Sublist r.steps) (e : E G) :
     |signs G e walk|≤1 := by
-  have nd := (part.map Prod.fst).nodup (Karzanov.DoubleClique.LineFlow.edges_nodup r.walksTo r.simple)
+  have nd := (part.map Prod.fst).nodup (Multiflow.DoubleClique.LineFlow.edges_nodup r.walksTo r.simple)
   have eq := congrArg abs (signs_eq e walk)
-  rw [Karzanov.DoubleClique.LineFlow.abs_signal walk nd e] at eq
+  rw [Multiflow.DoubleClique.LineFlow.abs_signal walk nd e] at eq
   by_cases mem : e∈walk.map Prod.fst
   · rw [if_pos mem] at eq
     exact_mod_cast eq.le
@@ -92,4 +92,4 @@ theorem peeling_registers {limit : ℕ} (finder : SupportFinder G limit) (start 
     have := initial e
     split <;> omega
 
-end Karzanov.DoubleClique.LineFlow
+end Multiflow.DoubleClique.LineFlow

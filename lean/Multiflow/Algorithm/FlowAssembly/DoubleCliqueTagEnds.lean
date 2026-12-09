@@ -2,7 +2,7 @@ import Multiflow.Model.TerminalMetrics.DoubleCliqueSingleCut
 import Multiflow.Existence.Splitting.DoubleCliqueSleeveRigidity
 
 /-! Orient a used terminal tag and recover the adjacent physical walk. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -53,4 +53,4 @@ theorem tag_at_end {e : Fin G.nE} {red : Bool → Fin n} {blue : Bool → Fin m}
       simp only [List.map_append, List.map_cons, List.dropLast_append_cons, List.mem_append]
       exact Or.inl mem
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

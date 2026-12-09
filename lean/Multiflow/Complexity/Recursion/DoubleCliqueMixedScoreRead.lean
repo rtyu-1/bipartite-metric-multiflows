@@ -2,7 +2,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeMassOrder
 
 /-! A cache of vertex owners gives the additive bridge score of an all-one
 connected input without rechecking its terminal names for every edge. -/
-namespace Karzanov.DoubleClique.Island.MixedScoreRead
+namespace Multiflow.DoubleClique.Island.MixedScoreRead
 open AlgorithmArithmeticSparse OptimizedPricing.SparseNewton.Prepared
 open private ordinary_none from Multiflow.Algorithm.Bridges.DoubleCliqueBridgeMassOrder
 variable {n m : ℕ}
@@ -36,4 +36,4 @@ theorem bound (G : Network n m) (D : ℕ) (room : 1+G.nV+G.nE≤D) : (run G).ops
   change (ownerTable G).ops+8*G.nE+2≤12*D^2
   nlinarith only [own,room,pos,h,Nat.zero_le G.nV]
 
-end Karzanov.DoubleClique.Island.MixedScoreRead
+end Multiflow.DoubleClique.Island.MixedScoreRead

@@ -2,7 +2,7 @@ import Multiflow.Center.Configuration.DoubleCliqueCenterProgress
 
 /-! The algorithms tested all three split pairs. If a normalized
 unique-center vertex has no terminal arm, one of these tests must succeed. -/
-namespace Karzanov.DoubleClique.Island.CenterProgress.Input
+namespace Multiflow.DoubleClique.Island.CenterProgress.Input
 noncomputable section
 open scoped Classical
 open CenterSplit Finset
@@ -256,4 +256,4 @@ theorem terminal_arm_pair (D : FourFork B.G B.c v)
 
 end
 end
-end Karzanov.DoubleClique.Island.CenterProgress.Input
+end Multiflow.DoubleClique.Island.CenterProgress.Input

@@ -3,7 +3,7 @@ import Multiflow.Center.Configuration.DoubleCliqueCenterEntrances
 
 /-! Positively weighted center slots have original physical middle walks.
 The fee formula keeps the original interior and each attached sleeve. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island Island.PortGeometry Sewing RealSewing
 open scoped Classical
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} (D : LocalStocks G c)
@@ -93,5 +93,5 @@ theorem positive_entrances (i : D.CState classify) :
   convert h using 1 <;> apply Finset.sum_congr rfl <;> intro z _ <;>
     dsimp only [f] <;> split_ifs <;> rfl
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 

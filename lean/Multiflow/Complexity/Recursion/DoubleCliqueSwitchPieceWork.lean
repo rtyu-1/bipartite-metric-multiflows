@@ -6,7 +6,7 @@ import Multiflow.Optimization.SupportReduction.DoubleCliqueSparseGeneratorDimens
 /-! One materialized padded graph and one inverse projection per live cone
 piece. Bounds refer to its actual row table and are independent of the
 generator coefficient and rational input denominator. -/
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 open GeneratorAssembly StockLanes SparseTurns.SwitchGraph AlgorithmArithmeticSparse
 open private compactRows_size from Multiflow.Algorithm.TightEdgePaths.DoubleCliqueSparseStockNormalization
 variable {n m k : ℕ} {G : Network n m} {l : Fin G.nE→ℝ}
@@ -75,4 +75,4 @@ theorem piece_bounds {β : (H : Network n m) → (Fin H.nE→ℕ) → Type}
   exact ⟨build.trans_eq (by ring),read.trans ((Nat.add_le_add (Nat.add_le_add base row) out).trans (by
     nlinarith only [Nat.zero_le (D*D),Nat.zero_le (k*(D*D))]))⟩
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

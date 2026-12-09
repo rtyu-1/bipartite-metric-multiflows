@@ -7,7 +7,7 @@ import Multiflow.Model.TerminalMetrics.DoubleCliqueTerminalDistances
 /-! Projection of the physical, unweighted path-packing dual to the product
 of two unit stars. Distances and star radii here are in twice the physical
 price units. Opposite-colour terminal balls may overlap. -/
-namespace Karzanov.DoubleClique.HiraiStar
+namespace Multiflow.DoubleClique.HiraiStar
 open SameColourPacking (Clique)
 open private SameColourPacking.Clique.idx SameColourPacking.Clique.idx_inj
   SameColourPacking.Clique.walk SameColourPacking.one_colour_distance
@@ -121,4 +121,4 @@ theorem optimal_projection (hn : 0 < n) (hm : 0 < m) (G : Network n m) (c : Fin 
   obtain ⟨p,pins,edges⟩ := price_projection hn hm feas
   exact ⟨F,l,p,valid,feas,eq,best,pins,edges⟩
 
-end Karzanov.DoubleClique.HiraiStar
+end Multiflow.DoubleClique.HiraiStar

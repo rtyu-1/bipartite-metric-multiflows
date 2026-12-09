@@ -3,7 +3,7 @@ import Multiflow.Results.FixedDemands.DoubleCliqueTriangle
 
 /-! The prescribed double triangle follows by taking the (3,3) entry
 of the metric spectrum. -/
-namespace Karzanov.DoubleClique.Triangle
+namespace Multiflow.DoubleClique.Triangle
 
 theorem problem51_of_exact_spectrum (h : ExactSpectrum 3 3 (denominators 3 3)) :
     DoubleTriangleExistence :=
@@ -22,4 +22,4 @@ theorem doubleTriangle_of_full_spectrum
   have entry := spectrum 3 3 (by decide) (by decide)
   exact ⟨problem51_of_exact_spectrum entry, fixed_exact_of_exact_spectrum lower entry⟩
 
-end Karzanov.DoubleClique.Triangle
+end Multiflow.DoubleClique.Triangle

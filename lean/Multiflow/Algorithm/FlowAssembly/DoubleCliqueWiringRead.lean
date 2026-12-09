@@ -6,7 +6,7 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueTagStock
 /-! Project each switch walk to its old physical edges, erase closed
 excursions, then cut at transit terminals. The surviving external edge IDs
 are an ordered sublist of the original child route. -/
-namespace Karzanov.DoubleClique.FourValent.Wiring
+namespace Multiflow.DoubleClique.FourValent.Wiring
 
 open Island
 open private eraseSteps from Multiflow.Algorithm.PathRecovery.DoubleCliqueEraseRoute
@@ -65,4 +65,4 @@ theorem readPacket_hits (q : Route H) (e : Fin G.nE) :
     packetHits (D.readPacket q) e ≤ if q.uses (D.external e) then 1 else 0 :=
   D.readPacketWith_hits D.decoder q e
 
-end Karzanov.DoubleClique.FourValent.Wiring
+end Multiflow.DoubleClique.FourValent.Wiring

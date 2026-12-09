@@ -9,7 +9,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 one private lane. A pair of incidences meets at its own cross-link, so all
 traffic on either lane comes from paths using that original incidence. -/
 
-namespace Karzanov.DegreeFour.Switch
+namespace Multiflow.DegreeFour.Switch
 
 abbrev Port (n : Nat) := Fin (n+n)
 abbrev Site (n : Nat) := Port n × Fin (n+n+1)
@@ -137,4 +137,4 @@ theorem connect {n} (i j : Port n) :
     (toColumn j i.castSucc).mono (fun _ h => Or.inr h)
   exact (h₁.trans (.edge (cross i j) (Or.inl rfl))).trans h₂.symm
 
-end Karzanov.DegreeFour.Switch
+end Multiflow.DegreeFour.Switch

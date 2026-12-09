@@ -5,7 +5,7 @@ import Multiflow.Existence.Reassembly.DoubleCliquePortGeometrySewing
 /-! A terminal label can be followed along an entire open chain using just
 one predicate on port roles. It holds at the entering end of each atom,
 fails at its exit, and holds again after crossing a physical seam. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
 
 open PortGeometry CutParity.Recovery
 variable {T : Type} {n m a : ℕ} {G : Network n m} {D : Diagram G a}
@@ -106,4 +106,4 @@ theorem Input.journey_pair (A : Input G a) (ok : A.valid = true) (P : PortLaws (
   let j := A.journey ok p free
   exact P.terminal_pair j.path free j.first j.last j.first_at j.last_at
 
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

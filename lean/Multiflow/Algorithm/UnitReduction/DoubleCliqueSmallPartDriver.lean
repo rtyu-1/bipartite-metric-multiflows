@@ -6,7 +6,7 @@ An edge of the current graph records its physical realization as a binary
 tree of joins at deleted ordinary vertices. Four live ports give three
 candidate pairings, two give one, and an isolated vertex requires no query.
 The final typed stock is checked against the original LP value. -/
-namespace Karzanov.DoubleClique.Island.TwoSide.SmallPartDriver
+namespace Multiflow.DoubleClique.Island.TwoSide.SmallPartDriver
 
 open EdgePriceQuery GeneratorAssembly
 open private terminalAt from Multiflow.Optimization.SupportReduction.DoubleCliqueRawPaths
@@ -188,4 +188,4 @@ two original same-color physical paths in the correct edge orientation. -/
 example : ((solve starAnswer star (fun _ => 1)).map (List.map RawPaths.render)) =
     some starRows := by decide +kernel
 
-end Karzanov.DoubleClique.Island.TwoSide.SmallPartDriver
+end Multiflow.DoubleClique.Island.TwoSide.SmallPartDriver

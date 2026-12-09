@@ -17,7 +17,7 @@ import Multiflow.Complexity.Rounding.DoubleCliqueSignPeakExecution
 /-! Give the two capacity modes, recursive graphs and their caller the
 same polynomial in the original input. The obligations below use the
 physical search, sign, grid and recursive visit records. -/
-namespace Karzanov.DoubleClique.RoundedExecutionBounds
+namespace Multiflow.DoubleClique.RoundedExecutionBounds
 open InputPolynomial GeneratorRootBits Island
 open RoundedMixed.FrameVisits
 open private part from Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedRunBounds
@@ -161,4 +161,4 @@ theorem original :
       (room 22000 4 (by simp [ps])),
     fun even q hq => (live.pivots t even q mode hq).trans bound⟩
 
-end Karzanov.DoubleClique.RoundedExecutionBounds
+end Multiflow.DoubleClique.RoundedExecutionBounds

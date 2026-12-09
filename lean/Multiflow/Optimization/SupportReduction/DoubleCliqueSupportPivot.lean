@@ -5,7 +5,7 @@ import Mathlib.Data.List.MinMax
 /-! Streaming rational support reduction for the physical path/slack matrix.
 Insert a row into the current independent family and pivot on the unique
 dependence, choosing the orientation that does not decrease reward. -/
-namespace Karzanov.DoubleClique.SupportPivot
+namespace Multiflow.DoubleClique.SupportPivot
 open CapacityRays RawPriceProgress Finset
 open private Frame frame Decomp applyFrame frame_work apply_work expand entry entry_spec
   from Multiflow.Complexity.Pricing.DoubleCliqueRawPriceProjection
@@ -299,4 +299,4 @@ theorem solve_work (rows : Pool G) (nn : ∀ z ∈ rows, 0 ≤ z.2) :
     rw [Nat.succ_mul]
     nlinarith only [h,locateCost,size,Nat.zero_le G.nE,Nat.zero_le (G.nE^2),Nat.zero_le (G.nE^3)]
 
-end Karzanov.DoubleClique.SupportPivot
+end Multiflow.DoubleClique.SupportPivot

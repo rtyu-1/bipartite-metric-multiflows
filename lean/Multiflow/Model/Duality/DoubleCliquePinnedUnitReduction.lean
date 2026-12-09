@@ -4,7 +4,7 @@ import Multiflow.Existence.Reductions.DoubleCliqueSaturatedUnitExpansion
 /-! Physical unit expansion preserves every pinned cost as well as the
 multiflow objective. Thus the general real-capacity duality theorem reduces
 to the all-unit case with even degree at every vertex, terminals included. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open Finset
 open private pinnedDuality_of_even_integer from Multiflow.Model.Duality.DoubleCliquePinnedIntegerReduction
@@ -63,4 +63,4 @@ theorem pinnedDuality_of_unit_even
     (SaturatedUnitExpansion.project_value G c F).trans (eq.trans (one.trans (prune.trans copies)))⟩
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

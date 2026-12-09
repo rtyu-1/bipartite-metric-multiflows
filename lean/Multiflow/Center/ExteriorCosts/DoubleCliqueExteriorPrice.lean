@@ -3,9 +3,9 @@ import Multiflow.Center.Configuration.DoubleCliqueArmedSplitUnit
 /-! The three split witnesses use one exterior price function on the same
 physical graph. Its argument records the site at each of the four port
 endpoints; a true terminal port is already pinned to its natural site. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 noncomputable section
 open scoped Classical
 open CutParity CenterSplit
@@ -137,4 +137,4 @@ theorem sharp_split (dual : ∀ H : Network n m, PinnedDuality H) (σ : Equiv.Pe
   linarith
 
 end
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

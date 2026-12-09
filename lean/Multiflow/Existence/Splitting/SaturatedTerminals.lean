@@ -7,7 +7,7 @@ import Multiflow.Model.Networks.Enlarged
 supply capacity and the incident demand numerator forces saturation of
 every incident edge and prohibits positive transit through that terminal.
 -/
-namespace Karzanov.SaturatedTerminals
+namespace Multiflow.SaturatedTerminals
 
 def hit {α : Type*} [DecidableEq α] (v a : α) : Nat := if a = v then 1 else 0
 
@@ -308,4 +308,4 @@ theorem direct_same_colour {G : Instance} {b c : Bool} {i j : Fin 3} {e : Fin G.
     first | exact (G.terminal_injective hs).1.trans (G.terminal_injective ht).1.symm
           | exact (G.terminal_injective ht).1.trans (G.terminal_injective hs).1.symm
 
-end Karzanov.SaturatedTerminals
+end Multiflow.SaturatedTerminals

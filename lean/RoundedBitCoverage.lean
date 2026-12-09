@@ -11,10 +11,10 @@ and named initializers). An indirect invocation of a closure does not identify i
 target. Structural reads and inlined rational constructors need their own
 value bounds. A cut supplies neither an execution trace for a solver input
 nor a bound on the arithmetic performed inside its vertices. -/
-namespace Karzanov.DoubleClique.RoundedBitCoverage
+namespace Multiflow.DoubleClique.RoundedBitCoverage
 
 open Lean Elab Command OptimizedPricing
-open Karzanov.AlgorithmArithmetic.InitialBox.Physical
+open Multiflow.AlgorithmArithmetic.InitialBox.Physical
 open private fillAxes from Multiflow.Optimization.Pricing.DoubleCliqueMeasuredCapacityBasis
 open private locate from Multiflow.Optimization.SupportReduction.DoubleCliqueSupportPivot
 open private weightedPiece from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorConeRun
@@ -130,4 +130,4 @@ run_cmd do
       throwError "{root} reached no algorithm routine in the cut"
     logInfo m!"{root}: the residual graph has {result.visited.size} visited declarations; reached {result.frontier.size} named cut families."
 
-end Karzanov.DoubleClique.RoundedBitCoverage
+end Multiflow.DoubleClique.RoundedBitCoverage

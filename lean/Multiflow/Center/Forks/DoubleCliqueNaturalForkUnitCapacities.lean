@@ -4,7 +4,7 @@ import Multiflow.Center.Forks.DoubleCliqueNaturalForkUnitCycle
 /-! A natural-fork link obstruction has three unit restoring capacities.
 A larger link would be traversed in opposite directions from the same
 terminal on two of the four positive turns of an optimal stock. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 open CenterSplit ExteriorPrice PriceFour.Mixed
 open private cut_oriented from Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourDestinations
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
@@ -78,4 +78,4 @@ theorem LinkObstruction.all_unit (B : LinkObstruction n m) (k : Fin 3) : (B.crit
   have eq := same_start_reversed_link hp hq
   exact (Nat.ne_of_gt (B.critical k).positive) ((siteDist_eq_zero _ _).mpr eq)
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

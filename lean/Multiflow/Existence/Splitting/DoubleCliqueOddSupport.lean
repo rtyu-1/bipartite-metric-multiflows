@@ -3,9 +3,9 @@ import Multiflow.Model.Networks.ThreeTerminal
 
 /-! At a zero-divergence vertex, the physical edges carrying an odd
 integer flow have even degree. A loop contributes both its endpoints. -/
-namespace Karzanov.DoubleClique.LineFlow
+namespace Multiflow.DoubleClique.LineFlow
 
-open Karzanov.ThreeTerminal
+open Multiflow.ThreeTerminal
 variable {n m : ℕ}
 
 /-- Each physical edge carrying an odd signed flow occurs once, in index order. -/
@@ -50,4 +50,4 @@ theorem oddEdges_even (G : Network n m) (x : E G → ℤ) (v : V G)
     exact_mod_cast same
   rw [List.count_append,Nat.even_iff,Nat.add_mod,eq,← Nat.two_mul,Nat.mul_mod_right]
 
-end Karzanov.DoubleClique.LineFlow
+end Multiflow.DoubleClique.LineFlow

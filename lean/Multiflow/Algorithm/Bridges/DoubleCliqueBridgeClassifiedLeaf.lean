@@ -5,7 +5,7 @@ import Multiflow.Center.Configuration.DoubleCliquePositiveCenterFromScan
 /-! A connected frozen component retains its failed fork tests. If the
 midpoint and bridge searches both miss, it produces the residual that
 Section 7 excludes. -/
-namespace Karzanov.DoubleClique.Island.BridgeArchiveLeaf
+namespace Multiflow.DoubleClique.Island.BridgeArchiveLeaf
 
 open AlgorithmArithmeticSparse GeneratorAssembly OptimizedPricing LiveCore CutParity NoSleeves
 open ForkValueScan EdgePriceQuery
@@ -50,4 +50,4 @@ theorem no_center_after_miss (hn : 2≤n) (hm : 2≤m) (classify : AlgorithmCorr
   obtain ⟨v,ov⟩ := ordinary
   exact classify (P.toResidual dual conn (fun w _ => data.loopless w) miss ov)
 
-end Karzanov.DoubleClique.Island.BridgeArchiveLeaf
+end Multiflow.DoubleClique.Island.BridgeArchiveLeaf

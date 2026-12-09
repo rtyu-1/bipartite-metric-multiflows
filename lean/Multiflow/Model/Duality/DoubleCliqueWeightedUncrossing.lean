@@ -3,7 +3,7 @@ import Multiflow.Model.Duality.DoubleCliqueFreeDuality
 
 /-! Meet and the two directional joins preserve simultaneous tightness
 for an arbitrary nonnegative real physical capacity vector. -/
-namespace Karzanov.DoubleClique.Island.SitePrice
+namespace Multiflow.DoubleClique.Island.SitePrice
 noncomputable section
 open scoped Classical
 variable {n m : ℕ} {G : Network n m}
@@ -44,4 +44,4 @@ theorem tight_uncross (cap : Fin G.nE → ℝ) (nonneg : ∀ e, 0 ≤ cap e) (f 
   · constructor <;> linarith
 
 end
-end Karzanov.DoubleClique.Island.SitePrice
+end Multiflow.DoubleClique.Island.SitePrice

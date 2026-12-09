@@ -4,7 +4,7 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedFrameVisits
 /-! Integers in the connected leaf's two midpoint comparisons and in its
 returned physical path counts. Bounds apply to every recursive frame reached
 from an original generator and to the active-terminal projection it uses. -/
-namespace Karzanov.DoubleClique.Island.RoundedLeafIntegers
+namespace Multiflow.DoubleClique.Island.RoundedLeafIntegers
 open OptimizedPricing RecursivePriceScope GeneratorRootBits RecursiveInputRegisters GeneratorAssembly
 open private InputPolynomial.generator_shape from Multiflow.Complexity.Registers.DoubleCliqueInputPolynomial
 open private RecursiveInputRegisters.history_frame from Multiflow.Complexity.Registers.DoubleCliqueRecursiveInputRegisters
@@ -137,4 +137,4 @@ theorem reached_components (centers : MixedSharp.Classification) (hn : 0<n) (hm 
   have bound := original hn hm G c root visited p.history x.data (x.price.trans (endpoint (@centers) p).cheaper)
   exact ⟨bound.1,fun h => bound.2 (x.cut.trans h)⟩
 
-end Karzanov.DoubleClique.Island.RoundedLeafIntegers
+end Multiflow.DoubleClique.Island.RoundedLeafIntegers

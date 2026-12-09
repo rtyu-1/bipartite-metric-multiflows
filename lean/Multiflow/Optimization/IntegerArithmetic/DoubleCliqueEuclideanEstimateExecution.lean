@@ -5,9 +5,9 @@ Only the cutoff path divides the affine sum by the modulus. A reciprocal
 step forms the undivided constant, runs its child and adds the return value.
 The short direct loop and the one-quotient exit work on natural numbers up
 to the cast of their answer. -/
-namespace Karzanov.DoubleClique.EuclideanEstimateExecution
+namespace Multiflow.DoubleClique.EuclideanEstimateExecution
 
-open Karzanov.Algorithm.ArithmeticDivision FastFloor FastFloorBits
+open Multiflow.Algorithm.ArithmeticDivision FastFloor FastFloorBits
 open private FastFloor.direct from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticFastFloorRun
 open private smooth from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionFloorApprox
 open private FastFloor.initial FastFloor.initial_spec FastFloor.startRun from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticFastFloorBlock
@@ -225,4 +225,4 @@ theorem start_classify (x : ℚ) (mem : x∈startRegisters q a n b Q R slope sta
   classify n E _ (FastFloor.initial_spec q a n b Q R slope start rem prod).1.le x mem
 
 end Block
-end Karzanov.DoubleClique.EuclideanEstimateExecution
+end Multiflow.DoubleClique.EuclideanEstimateExecution

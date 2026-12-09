@@ -8,7 +8,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueClassification
 /-! A positive formulation of the remaining large-side rounding question.
 The core conditions below contain neither a grid obstruction nor a
 minimality assumption. The short line case is proved in this project. -/
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 open Island CutParity
 
 structure CentralCore {n m : ℕ} (G : Network n m) (c : Fin G.nE → ℕ) : Prop where
@@ -74,4 +74,4 @@ theorem spectrum_of_central_core
     (euler_iff_central_core hp hq (dual p q) (dual 2 2) (single p q hp hq)
       (two q (by omega)) (two p (by omega)) (two 2 (by decide))).mpr (round p q hp hq)) hn hm
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

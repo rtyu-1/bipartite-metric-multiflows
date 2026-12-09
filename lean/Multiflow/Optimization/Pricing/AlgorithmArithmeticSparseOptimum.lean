@@ -2,7 +2,7 @@ import Multiflow.Optimization.Pricing.AlgorithmArithmeticSparseDual
 
 /-! A minimizing Γ label constructs an optimal rational point of the
 specific compact length LP consumed by the Newton kernels. -/
-namespace Karzanov.AlgorithmArithmeticSparse
+namespace Multiflow.AlgorithmArithmeticSparse
 open AlgorithmPrice Gamma
 
 def metricPoint (G : Instance) (f : Fin G.nV → Label) : Vec (dimension G) :=
@@ -71,4 +71,4 @@ theorem compact_optimum (L : FreeLP) (gamma : CriterionSufficient) (G : Instance
   exact ⟨⟨metricPoint G f,metricPoint_feasible pin,(metricPoint_value f c).trans score⟩,
     fun x hx=>free_value_le L c nn hx⟩
 
-end Karzanov.AlgorithmArithmeticSparse
+end Multiflow.AlgorithmArithmeticSparse

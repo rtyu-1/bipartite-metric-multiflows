@@ -4,7 +4,7 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourHalfTurns
 incompatible turn may carry unequal real masses. Pair the smaller mass
 against the larger by bounding the cheapest exterior segment in the
 latter group. -/
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 noncomputable section
 open scoped Classical
 open Finset CenterSplit SplitMetric PriceFour.Mixed
@@ -81,4 +81,4 @@ theorem swapped_mass_bound (P : Ports G) (F : Stock G) (nn : ∀ z∈F, 0≤z.2)
   nlinarith only [paid,mul_nonneg (sub_nonneg.mpr compare) nk]
 
 end
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

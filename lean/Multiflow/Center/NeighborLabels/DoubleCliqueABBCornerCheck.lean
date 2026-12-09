@@ -1,9 +1,9 @@
 import Multiflow.Center.NeighborLabels.DoubleCliqueABBCornerTest
 import Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorNormalForm
 
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice.ABBCorner
+namespace Multiflow.DoubleClique.Island.ExteriorPrice.ABBCorner
 open SingleArm SitePrice JointCheck
 variable {n m : ℕ}
 
@@ -92,4 +92,4 @@ theorem inequality_of_check {B : CenterCase n m centerOrigin} {v : Fin B.G.nV}
   change costTest s (entries i U) (pair meet (entries i Y) (entries i Z)) ≤ _ at tyz
   omega
 
-end Karzanov.DoubleClique.Island.ExteriorPrice.ABBCorner
+end Multiflow.DoubleClique.Island.ExteriorPrice.ABBCorner

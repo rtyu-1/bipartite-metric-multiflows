@@ -5,7 +5,7 @@ import Multiflow.Optimization.Pricing.AlgorithmArithmeticSparse
 /-! Linear-time transport of sharp path tables on the original edge identifiers.
 The two maps below invert terminal exchange and singleton padding on every
 visited vertex. Their executable code never searches for a terminal or parses a walk. -/
-namespace Karzanov.DoubleClique.SharpPaddingWork
+namespace Multiflow.DoubleClique.SharpPaddingWork
 open AlgorithmArithmeticSparse (Work)
 open Island GeneratorAssembly GeneratorChannels
 open private SmallPartCapacity.pull from Multiflow.Algorithm.UnitReduction.DoubleCliqueSmallPartCapacity
@@ -121,4 +121,4 @@ theorem pull_ops {D : Padding G p q} (I : Inverse D) (c : Fin G.nE→ℕ) (hk : 
   change out.value.val.length*(4*D.size+6) ≤ 5*G.nE^2*(4*D.size+6) at cap
   omega
 
-end Karzanov.DoubleClique.SharpPaddingWork
+end Multiflow.DoubleClique.SharpPaddingWork

@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeTagForkWitness
 /-! A fork strictly inside the larger shore preserves the small shore's
 budget and assigns both new chords to the large shore. The bridge stays
 ordinary and all terminal degrees are still accounted for. -/
-namespace Karzanov.DoubleClique.Island.BridgeForkAllocation
+namespace Multiflow.DoubleClique.Island.BridgeForkAllocation
 open ForkValueScan
 variable {n m : ℕ} {G : Network n m} {a b c : Fin G.nE→ℕ} {v : Fin G.nV}
 
@@ -55,4 +55,4 @@ theorem splitOrdinary (P : FourFork G c v) (e : Fin G.nE) (ord : IsOrdinaryEdge 
     IsOrdinaryEdge (queryGraph P) (e.castAdd 2) := by
   simpa only [IsOrdinaryEdge,queryGraph,Fin.addCases_left] using ord
 
-end Karzanov.DoubleClique.Island.BridgeForkAllocation
+end Multiflow.DoubleClique.Island.BridgeForkAllocation

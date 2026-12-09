@@ -4,7 +4,7 @@ import Mathlib.Data.List.Basic
 /-! First-occurrence numbering of the names in a colored word. The two
 color classes have independent counters, and the dictionary is invertible on
 the names actually occurring in the word. -/
-namespace Karzanov.DoubleClique.DoubleStarPatterns
+namespace Multiflow.DoubleClique.DoubleStarPatterns
 variable {α : Type} [DecidableEq α]
 
 structure Book (α : Type) where
@@ -138,4 +138,4 @@ theorem scan_grows (c : α → Bool) (s : Book α) (l : List α) :
           simpa [Book.add,Book.fee,h,e,afterR,afterB,negative_toNat,max_eq_left (Nat.succ_le_of_lt t)] using z
         · simpa [Book.add,Book.fee,h,e,afterR,afterB,negative_toNat,List.idxOf_eq_length_iff.mpr e] using z
 
-end Karzanov.DoubleClique.DoubleStarPatterns
+end Multiflow.DoubleClique.DoubleStarPatterns

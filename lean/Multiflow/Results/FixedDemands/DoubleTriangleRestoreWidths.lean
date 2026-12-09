@@ -6,18 +6,18 @@ import Multiflow.Complexity.Registers.DoubleCliquePathBitSize
 /-! Integer registers in recovery of fixed six-demand paths. All suffix
 bounds apply to actual recursive calls, including a direction scan stopped
 at its first hit. The path multiplicities are never expanded. -/
-namespace Karzanov.DoubleTriangleRestoreWidths
+namespace Multiflow.DoubleTriangleRestoreWidths
 
 open DoubleClique DoubleClique.Island DoubleClique.GeneratorAssembly
 open AlgorithmFlow AlgorithmArithmetic.Repack
 open private physicalSteps physicalSteps_spec physicalRoute from Multiflow.Results.FixedDemands.DoubleTriangleRestoreWork
 open private uses_some_edge row_le_loadUnits loadUnits_le from Multiflow.Complexity.Registers.DoubleCliquePathBitSize
-open private Karzanov.DoubleTriangleCountWork.scan Karzanov.DoubleTriangleCountWork.query
-  Karzanov.DoubleTriangleCountWork.scan_spec Karzanov.DoubleTriangleCountWork.query_spec
-  Karzanov.DoubleTriangleCountWork.cell Karzanov.DoubleTriangleCountWork.atSlot from Multiflow.Results.FixedDemands.DoubleTriangleCountWork
+open private Multiflow.DoubleTriangleCountWork.scan Multiflow.DoubleTriangleCountWork.query
+  Multiflow.DoubleTriangleCountWork.scan_spec Multiflow.DoubleTriangleCountWork.query_spec
+  Multiflow.DoubleTriangleCountWork.cell Multiflow.DoubleTriangleCountWork.atSlot from Multiflow.Results.FixedDemands.DoubleTriangleCountWork
 open private count_load from Multiflow.Optimization.Pricing.AlgorithmArithmeticRepack
-open private Karzanov.DoubleTriangleMetricRead.move Karzanov.DoubleTriangleMetricRead.move_value from Multiflow.Results.FixedDemands.DoubleTriangleMetricRead
-open private Karzanov.DoubleTriangleRouteRead.scan from Multiflow.Results.FixedDemands.DoubleTriangleRouteRead
+open private Multiflow.DoubleTriangleMetricRead.move Multiflow.DoubleTriangleMetricRead.move_value from Multiflow.Results.FixedDemands.DoubleTriangleMetricRead
+open private Multiflow.DoubleTriangleRouteRead.scan from Multiflow.Results.FixedDemands.DoubleTriangleRouteRead
 
 variable {G : Instance} {k : ℕ}
 
@@ -44,7 +44,7 @@ private theorem count_edge (P : NatStock G) (j : Commodity) (a : Arc G) :
   dsimp only [f] at room
   cases b <;> dsimp only <;> omega
 
-private theorem weight_le (P : NatStock G) (z : Karzanov.Route G × ℕ) (hz : z∈P) :
+private theorem weight_le (P : NatStock G) (z : Multiflow.Route G × ℕ) (hz : z∈P) :
     z.2≤P.amount z.1.commodity := by
   induction P with
   | nil => simp at hz
@@ -55,24 +55,24 @@ private theorem weight_le (P : NatStock G) (z : Karzanov.Route G × ℕ) (hz : z
     · exact (ih h).trans (Nat.le_add_left ..)
 
 private theorem strip_scan (xs : List (Fin (G.nE+6) × Fin (G.nV+6))) :
-    (Karzanov.DoubleTriangleRouteRead.scan G xs).2 ≤ 2*xs.length := by
+    (Multiflow.DoubleTriangleRouteRead.scan G xs).2 ≤ 2*xs.length := by
   induction xs with
-  | nil => simp [Karzanov.DoubleTriangleRouteRead.scan]
+  | nil => simp [Multiflow.DoubleTriangleRouteRead.scan]
   | cons a xs ih =>
     obtain ⟨e,v⟩ := a
-    simp only [Karzanov.DoubleTriangleRouteRead.scan,List.length_cons,Nat.mul_succ]
+    simp only [Multiflow.DoubleTriangleRouteRead.scan,List.length_cons,Nat.mul_succ]
     split <;> (try split) <;> dsimp only <;> omega
 
 /-- Reads of weighted rows, all intermediate per-direction query sums and
 both numbers and work-counter in every physical vector cell. -/
 structure Counted (P : NatStock G) (Z cap quota : ℕ) : Prop where
   row : ∀ z∈P,z.2≤quota
-  steps : ∀ (p : Karzanov.Route G) (xs : List (Fin G.nE × Fin G.nV)), xs <:+ p.steps →
-    ∀ a : Arc G, (Karzanov.DoubleTriangleCountWork.scan a xs).2≤4*G.nE
+  steps : ∀ (p : Multiflow.Route G) (xs : List (Fin G.nE × Fin G.nV)), xs <:+ p.steps →
+    ∀ a : Arc G, (Multiflow.DoubleTriangleCountWork.scan a xs).2≤4*G.nE
   queries : ∀ j a Q, Q <:+ P →
-    (Karzanov.DoubleTriangleCountWork.query j a Q).1≤cap ∧
-    (Karzanov.DoubleTriangleCountWork.query j a Q).2≤(4*G.nE+2)*Z
-  entries : ∀ j e, let row := Karzanov.DoubleTriangleCountWork.cell P j e
+    (Multiflow.DoubleTriangleCountWork.query j a Q).1≤cap ∧
+    (Multiflow.DoubleTriangleCountWork.query j a Q).2≤(4*G.nE+2)*Z
+  entries : ∀ j e, let row := Multiflow.DoubleTriangleCountWork.cell P j e
     row.1.1≤cap ∧ row.1.2≤cap ∧ row.2≤2*((4*G.nE+2)*Z)+4
   rowMeters : ∀ i : Fin 6, ∀ sumPart : List ℕ,
     sumPart <:+ List.ofFn (fun e : Fin G.nE =>
@@ -83,12 +83,12 @@ structure Counted (P : NatStock G) (Z cap quota : ℕ) : Prop where
 private theorem counted (P : NatStock G) (Z cap quota : ℕ) (length : P.length≤Z)
     (capacity : ∀e,P.load e≤cap) (demand : ∀j,P.amount j≤quota) : Counted P Z cap quota := by
   have queries (j) (a : Arc G) (Q) (sub : Q <:+ P) :
-      (Karzanov.DoubleTriangleCountWork.query j a Q).1≤cap ∧
-      (Karzanov.DoubleTriangleCountWork.query j a Q).2≤(4*G.nE+2)*Z := by
-    have spec := Karzanov.DoubleTriangleCountWork.query_spec j a Q
+      (Multiflow.DoubleTriangleCountWork.query j a Q).1≤cap ∧
+      (Multiflow.DoubleTriangleCountWork.query j a Q).2≤(4*G.nE+2)*Z := by
+    have spec := Multiflow.DoubleTriangleCountWork.query_spec j a Q
     exact ⟨spec.1.le.trans ((count_suffix j a P Q sub).trans ((count_edge P j a).trans (capacity a.1))),
       spec.2.trans (Nat.mul_le_mul_left _ (sub.length_le.trans length))⟩
-  have cells (j) (e : Fin G.nE) : let row := Karzanov.DoubleTriangleCountWork.cell P j e
+  have cells (j) (e : Fin G.nE) : let row := Multiflow.DoubleTriangleCountWork.cell P j e
       row.1.1≤cap ∧ row.1.2≤cap ∧ row.2≤2*((4*G.nE+2)*Z)+4 := by
     have lo := queries j (e,false) P ⟨[],rfl⟩
     have hi := queries j (e,true) P ⟨[],rfl⟩
@@ -97,14 +97,14 @@ private theorem counted (P : NatStock G) (Z cap quota : ℕ) (length : P.length�
   · intro p xs sub a
     have len := routeArcs_length p
     simp only [routeArcs,List.length_map] at len
-    exact (Karzanov.DoubleTriangleCountWork.scan_spec a xs).2.trans (Nat.mul_le_mul_left _ (sub.length_le.trans len))
+    exact (Multiflow.DoubleTriangleCountWork.scan_spec a xs).2.trans (Nat.mul_le_mul_left _ (sub.length_le.trans len))
   · intro i rest sub
     obtain ⟨pre,eq⟩ := sub
     have total : (List.ofFn (fun e : Fin G.nE => ((DoubleTriangleCountWork.table P).entries[i][e]).2)).sum ≤
         G.nE*(2*((4*G.nE+2)*Z)+4) := by
       rw [Fin.sum_ofFn]
       exact (Finset.sum_le_sum (s:=Finset.univ) (fun e _ => by
-        simpa [DoubleTriangleCountWork.table] using (cells (Karzanov.DoubleTriangleCountWork.atSlot i) e).2.2)).trans_eq (by simp)
+        simpa [DoubleTriangleCountWork.table] using (cells (Multiflow.DoubleTriangleCountWork.atSlot i) e).2.2)).trans_eq (by simp)
     rw [←eq,List.sum_append] at total
     omega
   · apply (DoubleTriangleCountWork.table_bound P).trans
@@ -173,10 +173,10 @@ structure Restored (T : ActiveTerminals.View (Stem G)) (xs : Counts T.graph) (Z 
     (DoubleTrianglePhysicalRouting.readOriginal qs).ops≤(16*G.nE+58)*Z
   reverse : ∀ p : DoubleClique.Route (Stem G), (DoubleTriangleMetricRead.inspect p).reverseSteps≤G.nE+6
   move : ∀ (u : Fin (G.nV+6)) (qs acc : List (Fin (G.nE+6) × Fin (G.nV+6))) (work : ℕ),
-    work+qs.length≤G.nE+6 → (Karzanov.DoubleTriangleMetricRead.move (G:=Stems.attach G) u qs acc work).2≤G.nE+6
-  strip : ∀ p : Karzanov.Route (Stems.attach G), ∀ qs, qs <:+ p.steps →
-    (Karzanov.DoubleTriangleRouteRead.scan G qs).2≤2*(G.nE+6)
-  stripResult : ∀ p : Karzanov.Route (Stems.attach G), (DoubleTriangleRouteRead.route p).2≤2*G.nE+2
+    work+qs.length≤G.nE+6 → (Multiflow.DoubleTriangleMetricRead.move (G:=Stems.attach G) u qs acc work).2≤G.nE+6
+  strip : ∀ p : Multiflow.Route (Stems.attach G), ∀ qs, qs <:+ p.steps →
+    (Multiflow.DoubleTriangleRouteRead.scan G qs).2≤2*(G.nE+6)
+  stripResult : ∀ p : Multiflow.Route (Stems.attach G), (DoubleTriangleRouteRead.route p).2≤2*G.nE+2
 
 private theorem restored (T : ActiveTerminals.View (Stem G)) (xs : Counts T.graph) (hk : 0<k)
     (C Z : ℕ) (core : ∀e,(Stems.attach G).capacity e≤C) (length : xs.length≤Z)
@@ -207,7 +207,7 @@ private theorem restored (T : ActiveTerminals.View (Stem G)) (xs : Counts T.grap
     exact (DoubleTrianglePhysicalRouting.readOriginal_spec qs).2.2.trans (Nat.mul_le_mul_left _ (sub.length_le.trans (len.le.trans length)))
   · exact DoubleTriangleMetricRead.reverse_bound
   · intro u qs acc work h
-    rw [Karzanov.DoubleTriangleMetricRead.move_value]; exact h
+    rw [Multiflow.DoubleTriangleMetricRead.move_value]; exact h
   · intro p qs sub
     have step := routeArcs_length p
     simp only [routeArcs,List.length_map] at step
@@ -313,4 +313,4 @@ theorem short_loads (P : ArcPoint G) (Q : NatStock G) (tail : Q <:+ (PhysicalPee
     rw [←eq,NatStock.amount_append] at bound
     omega
 
-end Karzanov.DoubleTriangleRestoreWidths
+end Multiflow.DoubleTriangleRestoreWidths

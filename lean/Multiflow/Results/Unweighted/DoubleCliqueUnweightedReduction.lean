@@ -2,7 +2,7 @@ import Multiflow.Results.Unweighted.DoubleCliqueUnweightedUnitExpansion
 import Multiflow.Results.Unweighted.DoubleCliqueUnweightedCutBudgets
 
 /-! A normalized edge allocation criterion for the complete unweighted spectrum. -/
-namespace Karzanov.DoubleClique.SameColourPacking
+namespace Multiflow.DoubleClique.SameColourPacking
 
 /-- On a normalized graph a positive edge supplies two units to the two
 colours together. Unused units may remain. Each colour has even total
@@ -33,4 +33,4 @@ theorem spectrum_iff_unitFourBudgets {p q : ℕ} (hp : 3 ≤ p) (hq : 3 ≤ q) :
     obtain ⟨H, d, unit, project⟩ := normalize G c parity
     exact project 2 ((half_iff_priced_cut_budgets (by omega) (by omega) d).2 (alloc H d unit))
 
-end Karzanov.DoubleClique.SameColourPacking
+end Multiflow.DoubleClique.SameColourPacking

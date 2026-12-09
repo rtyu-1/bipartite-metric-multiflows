@@ -3,9 +3,9 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorUnitChordPair
 
 /-! A minus-three row cannot have a natural terminal at its repeated
 remote ports. The witness on the next port violates a single uncrossing. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SingleArm SitePrice JointCheck
 variable {n m : ℕ}
 
@@ -48,4 +48,4 @@ theorem SingleArm.minus_three_midpoint_tail {B : CenterCase n m centerOrigin} {v
   | right b => exact (noNatural (.inr b) h).elim
   | midpoint a b => exact ⟨a,b,rfl⟩
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

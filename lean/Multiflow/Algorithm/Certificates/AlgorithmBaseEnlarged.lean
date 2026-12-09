@@ -4,7 +4,7 @@ import Multiflow.Algorithm.Certificates.AlgorithmBasePaths
 /-! Pass the enlarged half-quota base through the five-terminal solver
 on doubled physical capacities. The old edge identities and the stored
 half-unit multiplicities survive projection unchanged. -/
-namespace Karzanov.AlgorithmBase
+namespace Multiflow.AlgorithmBase
 
 def doubled (G : Instance) : Instance := G.withData (fun e => 2*G.capacity e) G.demand
 
@@ -57,4 +57,4 @@ theorem solveEnlarged_spec (O : ZeroSolver) (G : Instance) (m : Commodity) (zero
     Stock.weightWhere_map F _ id rfl (fun _ _ => rfl) test
   exact ⟨fun j => (back _).trans (ok.1 j),fun e => (back _).le.trans (ok.2 e)⟩
 
-end Karzanov.AlgorithmBase
+end Multiflow.AlgorithmBase

@@ -2,7 +2,7 @@ import Multiflow.Algorithm.TerminalCuts.DoubleCliqueConstantCover
 
 /-! The cover oracle uses a strict additive-one accuracy contract. Feasible
 rational answers exist for every input, including an empty candidate set. -/
-namespace Karzanov.DoubleClique.ConstantCover
+namespace Multiflow.DoubleClique.ConstantCover
 open Island Island.EdgePriceQuery Island.BatchPriceQuery OptimizedPricing
 open OptimizedPricing.SparseValue
 variable {n m : ℕ} {G : Network n m}
@@ -50,4 +50,4 @@ theorem run_correct (solve : ∀ (c : Fin G.nE → ℕ) (U : Finset (Fin G.nE)),
       ∀ e ∈ U, (e ∈ support c U ↔ ∃ f ∈ fs, 0 < edgeLength f e) :=
   ⟨sweep_length ..,sweep_correct hn hm c U live _ (solve c U).property.1 (solve c U).property.2⟩
 
-end Karzanov.DoubleClique.ConstantCover
+end Multiflow.DoubleClique.ConstantCover

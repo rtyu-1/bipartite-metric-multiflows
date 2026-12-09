@@ -2,7 +2,7 @@ import Multiflow.Complexity.Pricing.DoubleCliqueAnchorQuery
 
 /-! Search all still-unclassified physical edges in one perturbation.
 Each nonfinal batch certifies a previously unknown positive edge. -/
-namespace Karzanov.DoubleClique.Island.BatchPriceQuery
+namespace Multiflow.DoubleClique.Island.BatchPriceQuery
 open EdgePriceQuery
 
 variable {n m k : ℕ} {G : Network n m}
@@ -220,4 +220,4 @@ theorem scanValues_correct (G : Network n m) (c : Fin G.nE → ℕ)
 
 end ScalarScan
 
-end Karzanov.DoubleClique.Island.BatchPriceQuery
+end Multiflow.DoubleClique.Island.BatchPriceQuery

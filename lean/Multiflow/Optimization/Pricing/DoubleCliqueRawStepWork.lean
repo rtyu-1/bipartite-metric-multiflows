@@ -4,7 +4,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueOriginalQueryBudget
 /-! Arithmetic performed by the physical query and column-selection stages
 of one original-price iteration. All edge-indexed tables store their entries
 before either their values or their charges are read. -/
-namespace Karzanov.DoubleClique.RawStepWork
+namespace Multiflow.DoubleClique.RawStepWork
 open Island Island.EdgePriceQuery GeneratorAssembly CapacityRays RawPriceProgress RawPriceLoop
 open private scan scan_spec entry entry_spec from Multiflow.Complexity.Pricing.DoubleCliqueRawPriceProjection
 variable {n m : ℕ} {G : Network n m}
@@ -447,4 +447,4 @@ theorem solve_step_bound (c : Fin G.nE → ℕ)
   have fit : (solve c _ bounded).calls ≤ s := by dsimp [s]; omega
   exact (solve c _ bounded).step_le.trans ((Nat.mul_le_mul fit (stepAllowance_bound G)).trans_eq (by ring))
 
-end Karzanov.DoubleClique.RawStepWork
+end Multiflow.DoubleClique.RawStepWork

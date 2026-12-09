@@ -4,7 +4,7 @@ import Multiflow.Complexity.Pricing.DoubleCliqueProjectionInputBits
 the rows and enforces the scaled physical capacities before it returns a
 reply to the price search. Follow each remaining capacity and each path
 count through this last sweep, including rows later discarded. -/
-namespace Karzanov.DoubleClique.GridPathReadBits
+namespace Multiflow.DoubleClique.GridPathReadBits
 
 open OptimizedPricing SparseNewton SparseNewton.RowDual GeneratorAssembly RawPaths
 open ProjectionQueryBits ProjectionSearchBits
@@ -166,4 +166,4 @@ theorem both :
     omega
   exact ⟨fun a _ => run _ a,fun a _ => run _ a⟩
 
-end Karzanov.DoubleClique.GridPathReadBits
+end Multiflow.DoubleClique.GridPathReadBits

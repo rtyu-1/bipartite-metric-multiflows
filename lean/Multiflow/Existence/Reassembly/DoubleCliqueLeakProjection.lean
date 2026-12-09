@@ -5,7 +5,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueLastExit
 /-! Returning proper terminal routes from the auxiliary leaf graph. Only
 rows with two original terminals contribute to the output. Every discarded
 mixed row pays for its signed coordinate reward on its unique leaf edge. -/
-namespace Karzanov.DoubleClique.LeakProjection
+namespace Multiflow.DoubleClique.LeakProjection
 open OptimizedPricing LeakDecomposition
 open private sign from Multiflow.Optimization.Pricing.DoubleCliqueOptimizedPricing
 open private dropLast_sublist from Multiflow.Existence.Reassembly.DoubleCliqueSewnRoutes
@@ -370,4 +370,4 @@ theorem axisRows_spec (G : Network n m) (z : Fin G.nE → ℚ) (i : Coordinate n
           ∑ v, (if SparseNewton.fixed G v then 0 else |imbalance G z v|) :=
   ⟨axisRows_nonneg G z,axisRows_count G z,axisRows_load G z,axisRows_payoff G z i⟩
 
-end Karzanov.DoubleClique.LeakProjection
+end Multiflow.DoubleClique.LeakProjection

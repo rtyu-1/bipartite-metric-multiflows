@@ -6,7 +6,7 @@ import Mathlib.Algebra.Algebra.Rat
 import Multiflow.Model.Duality.DoubleCliqueOptimalPrice
 
 /-! Sparse rational certificates on the face selected by an optimal pinned label. -/
-namespace Karzanov.DoubleClique.OptimalTightCone
+namespace Multiflow.DoubleClique.OptimalTightCone
 open Finset CapacityRays Island
 variable {n m : ℕ} {G : Network n m}
 
@@ -195,4 +195,4 @@ theorem Certificate.stock_spec {c : Fin G.nE → ℕ} {l : Fin G.nE → ℝ} (S 
   · intro e
     simpa [Certificate.pool,represented,List.map_ofFn,Fin.sum_ofFn,Function.comp_def] using S.capacity e
 
-end Karzanov.DoubleClique.OptimalTightCone
+end Multiflow.DoubleClique.OptimalTightCone

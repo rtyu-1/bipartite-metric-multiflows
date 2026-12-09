@@ -4,9 +4,9 @@ import Multiflow.Center.SplitPrices.DoubleCliquePriceThreeLaw
 
 /-! A three-row certificate rules out exterior value minus four at an
 actual one-arm site of a large-side minimum counterexample. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SingleArm JointCheck
 variable {n m : ℕ} {B : CenterCase n m centerOrigin} {v : Fin B.G.nV}
   {D : FourFork B.G B.c v} {s : Terminal n m}
@@ -73,4 +73,4 @@ theorem SingleArm.strict_split_lower (S : SingleArm D s) (hn : 3≤n) (hm : 3≤
   simp only [V,if_pos rfl] at h
   rcases h with ⟨h,_⟩|⟨_,h⟩ <;> omega
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

@@ -3,7 +3,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueBridgeRichRate
 
 /-! The certified branch returned by the batched bridge search spends
 the two recursive shore prices in the order computed by the real graph. -/
-namespace Karzanov.DoubleClique.Island.BridgeMassOrder
+namespace Multiflow.DoubleClique.Island.BridgeMassOrder
 open AlgorithmArithmeticSparse BridgeRepair BridgeSew BridgeRouting BridgePacketRead
 variable {n m : ℕ} {G : Network n m}
 
@@ -22,4 +22,4 @@ theorem ofCut_work (hn : 2≤n) (hm : 2≤m) (c : Fin G.nE→ℕ) (normal : Unit
   Nat.add_le_add (scores_ops c cut.edge cut.side) (BridgeCountCompact.run_work hn hm c normal nd single one conn
     cut.edge cut.ordinary cut.side cut.separates cut.closed recur _ limit tagged rich)
 
-end Karzanov.DoubleClique.Island.BridgeMassOrder
+end Multiflow.DoubleClique.Island.BridgeMassOrder

@@ -4,7 +4,7 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedRootVisits
 /-! Exact multiplicities of large-arity solver invocations from the public
 rounded original-network entries. An observer changes only the work field
 of the classified large solver, including inside the actual padding adapter. -/
-namespace Karzanov.DoubleClique.RoundedRootVisits
+namespace Multiflow.DoubleClique.RoundedRootVisits
 open GeneratorRootBits ClassifiedOriginal Island
 variable {n m : ℕ} {G : Network n m}
 
@@ -66,4 +66,4 @@ run_cmd do
   for decl in #[``euler,``general,``filtered_count,``ordered] do
     unless (←collectAxioms decl).all allowed.contains do throwError "Unexpected axioms in {decl}"
 
-end Karzanov.DoubleClique.RoundedRootVisits
+end Multiflow.DoubleClique.RoundedRootVisits

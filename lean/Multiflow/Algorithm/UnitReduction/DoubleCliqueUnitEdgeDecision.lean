@@ -6,7 +6,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueEdgePriceQuery
 graphs share the same topology and differ only in their four replacement
 capacities. A successful test gives a smaller grid problem; two failures
 force half of each color in *every* optimum of the physical parent graph. -/
-namespace Karzanov.DoubleClique.Island.UnitEdgeDecision
+namespace Multiflow.DoubleClique.Island.UnitEdgeDecision
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -169,4 +169,4 @@ theorem choose_correct (c : Fin G.nE → ℕ) (e : Fin G.nE) (unit : c e = 1)
       exact eu v away
     · simpa only [unit] using corner_ordinary_mass c e ord red blue r
 
-end Karzanov.DoubleClique.Island.UnitEdgeDecision
+end Multiflow.DoubleClique.Island.UnitEdgeDecision

@@ -2,11 +2,11 @@ import Multiflow.Optimization.IntegerArithmetic.DoubleCliqueFastFloorBits
 
 /-! The multiplier search stores the actual origin of each dyadic interval.
 It asks for both estimates and follows the left child on a tie. -/
-namespace Karzanov.DoubleClique.MultiplierSearchExecution
+namespace Multiflow.DoubleClique.MultiplierSearchExecution
 
-open Karzanov.Algorithm.ArithmeticDivision
-open Karzanov.Algorithm.ArithmeticDivision.DyadicCache
-open Karzanov.AlgorithmArithmeticCG (Work Fits)
+open Multiflow.Algorithm.ArithmeticDivision
+open Multiflow.Algorithm.ArithmeticDivision.DyadicCache
+open Multiflow.AlgorithmArithmeticCG (Work Fits)
 open private DyadicCache.ladder DyadicCache.descend from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDyadicBlocks
 open private FastMultiplier.depth FastMultiplier.depth_at FastMultiplier.estimate
   FastMultiplier.cached FastMultiplier.run_eq from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticFastMultiplier
@@ -172,4 +172,4 @@ theorem comparison_bits (a : Fin p → ℕ) (small : ∀i,a i<q) (hq : 2≤q) {H
   exact ⟨FastFloorBits.multiplier_bits a small hq modulus obs.1,
     FastFloorBits.multiplier_bits a small hq modulus obs.2⟩
 
-end Karzanov.DoubleClique.MultiplierSearchExecution
+end Multiflow.DoubleClique.MultiplierSearchExecution

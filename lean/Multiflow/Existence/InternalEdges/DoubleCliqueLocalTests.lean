@@ -1,7 +1,7 @@
 import Multiflow.Model.Duality.DoubleCliqueFreeDuality
 
 /-! Exact linear feasibility tests for real shares on an island network. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -56,4 +56,4 @@ theorem reaches_iff_shareRows (dual : PinnedDuality G)
   simp only [affineAmount, sub_mul, Finset.sum_sub_distrib]
   constructor <;> intro h <;> linarith
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

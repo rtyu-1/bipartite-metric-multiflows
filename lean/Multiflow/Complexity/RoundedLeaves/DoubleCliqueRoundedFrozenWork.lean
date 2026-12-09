@@ -4,7 +4,7 @@ import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedLeafRates
 
 /-! Sum the checked reports of the actual rounded frozen solver, including
 sewing, catalog construction and restoration to original edges. -/
-namespace Karzanov.DoubleClique.Island.RoundedFrozenPhysical
+namespace Multiflow.DoubleClique.Island.RoundedFrozenPhysical
 open CutParity GeneratorAssembly LiveCore Frozen EdgePriceQuery
 open Frozen.PhysicalBlock hiding indexedReport
 open private RoundedFrozenPhysical.indexedReport from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedFrozenPhysical
@@ -178,4 +178,4 @@ theorem read_work (hn : 3≤n) (hm : 3≤m) (base : ℕ) (data : FrozenInput G c
   have units : 1+G.nE≤BridgeMassOrder.score G c+1 := by omega
   exact h.trans ((Nat.mul_le_mul (Nat.mul_le_mul_left _ units) ratePaid).trans_eq (by unfold coefficient;ring))
 
-end Karzanov.DoubleClique.Island.RoundedFrozenPhysical
+end Multiflow.DoubleClique.Island.RoundedFrozenPhysical

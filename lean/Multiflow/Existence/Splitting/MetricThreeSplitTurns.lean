@@ -2,8 +2,8 @@ import Multiflow.Existence.Splitting.SplitLossBound
 
 /-! The fractional matching at four ports for an arbitrary real terminal
 metric of diameter at most one. -/
-namespace Karzanov.MetricThreeSplit
-open Karzanov.SplitLoss (Amount Tests Nonnegative Fits weighted_four_ports)
+namespace Multiflow.MetricThreeSplit
+open Multiflow.SplitLoss (Amount Tests Nonnegative Fits weighted_four_ports)
 noncomputable section
 
 structure Reward (T : Type*) where
@@ -162,8 +162,8 @@ of four equal-capacity arms. The outside costs come from the three child
 metrics; the budget also pays for their six actual shortcuts. -/
 theorem turn_price_bound (f g h : ArmPrices R) (t : Ends T) (x : Amount) (u : ℝ)
     (hn : Nonnegative x) (fit : Fits x u) :
-    Karzanov.SplitLoss.value x (coefficients f g h t) ≤ u * limit f g h :=
+    Multiflow.SplitLoss.value x (coefficients f g h t) ≤ u * limit f g h :=
   weighted_four_ports _ _ _ _ hn fit (tests_of_potentials f g h t)
 
 end
-end Karzanov.MetricThreeSplit
+end Multiflow.MetricThreeSplit

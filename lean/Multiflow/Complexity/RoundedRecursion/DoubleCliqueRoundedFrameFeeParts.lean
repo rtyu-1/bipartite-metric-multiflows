@@ -2,7 +2,7 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedRecursiveFee
 
 /-! Decompose the independently listed prices of a recursive frame without
 discarding duplicate queries or duplicate connected components. -/
-namespace Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+namespace Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits
 
 open OptimizedPricing GeneratorRootBits ScopedFrozenBins ScopedFrozenBins.Rounded
 open private warm boundary binLabel from Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedRecursiveVisits
@@ -52,4 +52,4 @@ theorem listedFee_parts (centers : MixedSharp.Classification) (p : Invocation ro
   unfold boundary componentFeeSum
   simp only [flat_cost,List.map_map,Function.comp_def,cost,e]
 
-end Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+end Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits

@@ -4,9 +4,9 @@ import Multiflow.Center.Configuration.DoubleCliqueArmedSplitShaving
 is maximal at the center. Its four neighbors then carry natural labels.
 At a midpoint between two natural sites the star cost is their average,
 so the pin can instead be placed at the actual terminal root. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.CenterCase
+namespace Multiflow.DoubleClique.Island.CenterCase
 noncomputable section
 open Finset
 open scoped Classical
@@ -94,4 +94,4 @@ theorem root_early_shave_witness (i : Fin 2 × Bool) (s : Terminal n m)
   · rcases slopes with w|w <;> linarith only [op,same,four,w]
 
 end
-end Karzanov.DoubleClique.Island.CenterCase
+end Multiflow.DoubleClique.Island.CenterCase

@@ -2,7 +2,7 @@ import Multiflow.Optimization.SupportReduction.AlgorithmArithmeticCone
 
 /-! Heights on the physical pivot. The inverse update grows at most one
 bit per step even when all numerator entries are explicitly maintained. -/
-namespace Karzanov.Algorithm.ArithmeticCone
+namespace Multiflow.Algorithm.ArithmeticCone
 open Matrix
 variable {p : Nat}
 
@@ -61,4 +61,4 @@ theorem inverse_height (f : Frame p) (w : Direction f) (i : Fin p) (hi : 0<w.W i
     apply le_of_mul_le_mul_left (a:=(f.d:ℤ)) _ lo
     linarith
 
-end Karzanov.Algorithm.ArithmeticCone
+end Multiflow.Algorithm.ArithmeticCone

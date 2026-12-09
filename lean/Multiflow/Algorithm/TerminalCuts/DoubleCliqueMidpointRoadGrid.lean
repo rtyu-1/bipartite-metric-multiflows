@@ -3,7 +3,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueForkTagPhases
 
 /-! Return the measured road histories of the accepted square. The scalar
 and path-construction counters come from one invocation. -/
-namespace Karzanov.DoubleClique.Island.MidpointRoadGrid
+namespace Multiflow.DoubleClique.Island.MidpointRoadGrid
 open AlgorithmArithmeticSparse OptimizedPricing GeneratorAssembly ForkGridPhase TwoSide.SmallPartDriver
 open private scalar squareSmall from Multiflow.Algorithm.TerminalCuts.DoubleCliqueMidpointGridLeaf
 variable {r : ℕ} [NeZero r]
@@ -86,4 +86,4 @@ theorem reserve_le (S : ℕ) : 256*S^2≤ForkTagPhases.rate S := by
   have q : S^2≤PersistentCost.query S := Nat.le_mul_of_pos_right _ (Nat.zero_lt_succ _)
   exact (Nat.mul_le_mul h q).trans_eq (Nat.mul_comm _ _)
 
-end Karzanov.DoubleClique.Island.MidpointRoadGrid
+end Multiflow.DoubleClique.Island.MidpointRoadGrid

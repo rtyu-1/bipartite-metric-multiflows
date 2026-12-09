@@ -4,7 +4,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueLocalRecoveryProper
 /-! The checked row reader preserves the complete edge-price bill of
 each trimmed local segment. On a genuine frozen input only the two ends
 of a traced chain can be terminals. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
 
 open CutParity CutParity.Recovery LocalStocks PortGeometry Sewing
 open private good from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenSewing
@@ -129,4 +129,4 @@ theorem physical_chain_proper {p t : End a} (c : Chain ((physicalInput B D index
   have vanish := List.sum_eq_zero_iff.mp zero _ (List.mem_map.mpr ⟨v,hv,rfl⟩)
   simpa [h] using vanish
 
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

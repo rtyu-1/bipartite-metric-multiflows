@@ -2,7 +2,7 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedFramePayment
 
 /-! A single price, depending on the root only through its logarithm,
 pays the rounded warm scans and connected-component split at every rank. -/
-namespace Karzanov.DoubleClique.Island.RoundedRankedWarm
+namespace Multiflow.DoubleClique.Island.RoundedRankedWarm
 open BridgeTreeCredit
 variable {n m : ℕ}
 
@@ -62,4 +62,4 @@ theorem unitPrice_at (G : Network n m) {S b B : ℕ} (room : 1+G.nV+G.nE≤S)
     dsimp only [x,localPrice]
     ring
 
-end Karzanov.DoubleClique.Island.RoundedRankedWarm
+end Multiflow.DoubleClique.Island.RoundedRankedWarm

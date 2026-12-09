@@ -7,7 +7,7 @@ import Mathlib.Algebra.BigOperators.Fin
 The old edge keeps its identity with capacity zero, so parallel arms and
 alternate routes keep their original IDs. Shares are original integer units;
 quotas store the numerators of half units. -/
-namespace Karzanov.FullEdgeTags
+namespace Multiflow.FullEdgeTags
 open Gamma Minimum Finset
 variable {G : Instance}
 
@@ -285,4 +285,4 @@ theorem enlarged_geodesic (f : Fin G.nV → Label) (pins : NaturalPins G f)
       exact mul_le_mul_of_nonneg_left (hc e) (by norm_num)) HT).2
     (z.1.withData c G.demand,2*z.2) (List.mem_map.mpr ⟨z,mem,rfl⟩) (mul_pos (by norm_num) pos)
 
-end Karzanov.FullEdgeTags
+end Multiflow.FullEdgeTags

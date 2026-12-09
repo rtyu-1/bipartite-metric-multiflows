@@ -3,7 +3,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkFamily
 /-! Number the actually submitted unit occurrences in any order. On this
 table the executable mate search returns the unique physical occurrence
 on the opposite side, including for parallel edges. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
 
 open CutParity CutParity.Recovery LocalStocks PortGeometry
 open private good from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenSewing
@@ -95,4 +95,4 @@ theorem physical_mate (k : Key (G := B.G) (pricedSleeve B.c)) (s : Bool)
     · have newSide : D.sideOf (E v) = !s := by cases hs : D.sideOf (E v) <;> cases s <;> simp_all
       exact (Equiv.eq_symm_apply E).mpr (same_side B D atom sat y (E v) key newSide)
 
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

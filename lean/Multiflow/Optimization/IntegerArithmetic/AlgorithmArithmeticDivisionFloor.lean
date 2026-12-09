@@ -6,7 +6,7 @@ import Mathlib.Tactic.Ring
 /-! Euclidean floor sums count bad multipliers in a binary search interval.
 The recursion uses graph-bounded integer division and never enumerates the
 possibly long interval defining its specification. -/
-namespace Karzanov.Algorithm.ArithmeticDivision
+namespace Multiflow.Algorithm.ArithmeticDivision
 open Finset
 
 def floorTotal (n m a b : Nat) := ∑ i ∈ range n,(a*i+b)/m
@@ -229,4 +229,4 @@ theorem floorSum_bounds {n m a b K : Nat} (hm : 0<m) (hn : n<2^K) (hM : m<2^K)
   have ub : (floorSum n m a b hm).calls≤2*K+1 := by omega
   exact ⟨ub,(run_cost hm hn hM ha hb).trans (Nat.mul_le_mul_left _ ub)⟩
 
-end Karzanov.Algorithm.ArithmeticDivision
+end Multiflow.Algorithm.ArithmeticDivision

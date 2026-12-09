@@ -4,7 +4,7 @@ import Mathlib.Data.Nat.GCD.Basic
 
 /-! An individual cone generator and the physical bounded problem sent to the
 Euler solver. Spare-capacity rays contribute to capacities but not to paths. -/
-namespace Karzanov.DoubleClique.GeneratorCore
+namespace Multiflow.DoubleClique.GeneratorCore
 
 open GeneratorAssembly CapacityRays SimpleQueryCount
 variable {n m : ℕ} {G : Network n m}
@@ -123,4 +123,4 @@ def Piece.solve (g : Piece G l) (adm : Admissible G l) (k : ℕ) (hk : 0 < k)
   ⟨ReserveCore.restore g.den k g.paths a.val,
     ReserveCore.restore_correct (commonDen_pos _) hk (g.optimal adm).1 g.parity (fun _ => rfl) a.property⟩
 
-end Karzanov.DoubleClique.GeneratorCore
+end Multiflow.DoubleClique.GeneratorCore

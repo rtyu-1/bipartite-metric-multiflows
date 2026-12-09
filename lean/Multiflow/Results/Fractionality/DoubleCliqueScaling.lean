@@ -5,7 +5,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 stocks on the doubled network can be halved, preserving optimality against
 every real stock on the original network. -/
 
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -98,4 +98,4 @@ theorem generalBound_of_eulerBound {k : ℕ} (h : EulerBound n m k) :
 theorem quarter_of_euler_half (h : EulerBound n m 2) : GeneralBound n m 4 :=
   generalBound_of_eulerBound h
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

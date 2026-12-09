@@ -7,9 +7,9 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueCleanupScan
 zero records before testing loops or ordinary connectivity. Suppressing a
 loop site or separating ordinary components gives strictly fewer vertices.
 Only the final cleaned component is passed to the supplied solver. -/
-namespace Karzanov.DoubleClique.Island.Cleanup
+namespace Multiflow.DoubleClique.Island.Cleanup
 open NoSleeves CutParity PrunedEdges
-open Karzanov.DegreeFour (Reach)
+open Multiflow.DegreeFour (Reach)
 open private LoopReduction.pinned_effective from Multiflow.Existence.Splitting.DoubleCliqueLoopReduction
 open private CorePartition.closed CorePartition.side_iff CorePartition.partition CorePartition.price
   from Multiflow.Existence.Reductions.DoubleCliqueCoreConnectivity
@@ -142,4 +142,4 @@ noncomputable def unitSolver (hk : 0 < k) (t : Terminal n m)
     ⟨BoundedReduction.readGrid k ans.choose,
       (BoundedReduction.readGrid_spec hk _ ans.choose_spec.2).symm ▸ ans.choose_spec.1⟩
 
-end Karzanov.DoubleClique.Island.Cleanup
+end Multiflow.DoubleClique.Island.Cleanup

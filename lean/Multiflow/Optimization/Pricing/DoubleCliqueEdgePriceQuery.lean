@@ -4,7 +4,7 @@ import Multiflow.Model.Duality.DoubleCliqueOptimalPrice
 algorithm. Capacities and edge IDs belong to the original network. The query
 uses the integer (doubled) pinned cost, whereas `pinnedCost` is half of it. -/
 
-namespace Karzanov.DoubleClique.Island.EdgePriceQuery
+namespace Multiflow.DoubleClique.Island.EdgePriceQuery
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -179,4 +179,4 @@ theorem flow_classification (W : (Fin G.nE → ℕ) → ℕ) (exactW : ExactValu
     have iff := readPrice_positive_iff W exactW c e pos
     omega
 
-end Karzanov.DoubleClique.Island.EdgePriceQuery
+end Multiflow.DoubleClique.Island.EdgePriceQuery

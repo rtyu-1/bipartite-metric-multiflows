@@ -6,7 +6,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueSmallPartComplete
 /-! Consequences of the decisions returned by the actual four-port program:
 solve all frozen components together, lift an integral pooled square, or
 repair a detected ordinary bridge by smaller Eulerian recursive calls. -/
-namespace Karzanov.DoubleClique.Island.WeightedComponent
+namespace Multiflow.DoubleClique.Island.WeightedComponent
 
 open EdgePriceQuery PositiveEdgeStep NoSleeves CutParity
 variable {n m : ℕ} {G : Network n m}
@@ -67,4 +67,4 @@ theorem resolveBridge (hit : run hn hm c normal loopless W = .center)
     (smallEuler m (by omega) (backend m) (checked m)) (smallEuler n (by omega) (backend n) (checked n))
     recur first
 
-end Karzanov.DoubleClique.Island.WeightedComponent
+end Multiflow.DoubleClique.Island.WeightedComponent

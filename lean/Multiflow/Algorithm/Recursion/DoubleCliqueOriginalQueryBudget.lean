@@ -5,7 +5,7 @@ import Multiflow.Optimization.IntegerArithmetic.DoubleCliqueMultiplierWork
 solely by the physical graph and its coordinate dimension. This removes
 the capacity logarithm from every bounded numerical solve, even when the
 original input capacities are arbitrarily large. -/
-namespace Karzanov.DoubleClique.OriginalQueryBudget
+namespace Multiflow.DoubleClique.OriginalQueryBudget
 open OptimizedPricing SparseNewton QueryBudget
 variable {n m : ℕ} {G : Network n m}
 
@@ -101,4 +101,4 @@ theorem original_calls (c : Fin G.nE → ℕ)
   exact (Nat.mul_le_mul_right (multiplierAllowance G) (calls.trans edge)).trans_eq
     (by dsimp [s,multiplierAllowance]; ring)
 
-end Karzanov.DoubleClique.OriginalQueryBudget
+end Multiflow.DoubleClique.OriginalQueryBudget

@@ -2,7 +2,7 @@ import Multiflow.Model.TerminalMetrics.DoubleCliqueThresholdPoint
 
 /-! A chamber of the product of the two unit stars for the same-colour
 objective. Both coordinates may reach one at the same supply vertex. -/
-namespace Karzanov.DoubleClique.HiraiStar
+namespace Multiflow.DoubleClique.HiraiStar
 
 structure Point (n m : ℕ) where
   i : Fin n
@@ -17,4 +17,4 @@ structure Point (n m : ℕ) where
 noncomputable def Point.gap {n m : ℕ} (p q : Point n m) : ℝ :=
   max (Threshold.branchDist p.i q.i p.x q.x) (Threshold.branchDist p.j q.j p.y q.y)
 
-end Karzanov.DoubleClique.HiraiStar
+end Multiflow.DoubleClique.HiraiStar

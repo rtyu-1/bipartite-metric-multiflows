@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenLocalReports
 /-! Compact roots retain the terminal loads and both total degree masses.
 An omitted tight root can only have zero mass, in which case any retained
 root on its side is tight. -/
-namespace Karzanov.DoubleClique.Island.ActiveTerminals.View
+namespace Multiflow.DoubleClique.Island.ActiveTerminals.View
 open Frozen.LocalReports
 open private flags from Multiflow.Optimization.FlowRecovery.DoubleCliqueSaturation
 variable {n m : ℕ} {G : Network n m} (T : View G)
@@ -89,4 +89,4 @@ theorem saturated (c : Fin G.nE→ℕ) (old : Saturates G c) : Saturates T.graph
   have far := full.2 (T.route z.1,z.2) (List.mem_map.mpr ⟨z,mem,rfl⟩) pos
   simpa only [(T.ends _).1,(T.ends _).2,T.distance] using far
 
-end Karzanov.DoubleClique.Island.ActiveTerminals.View
+end Multiflow.DoubleClique.Island.ActiveTerminals.View

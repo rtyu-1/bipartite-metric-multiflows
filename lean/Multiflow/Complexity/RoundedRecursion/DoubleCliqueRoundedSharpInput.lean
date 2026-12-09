@@ -5,7 +5,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueSmallPartCapacity
 /-! Transport scalar and capacity-frame bounds through each original-edge
 view of the sharp small-arity constructor. A transposition preserves physical
 sizes, and adjoining the second pole adds one isolated vertex. -/
-namespace Karzanov.DoubleClique.RoundedSharpInput
+namespace Multiflow.DoubleClique.RoundedSharpInput
 
 variable {n m a b : ℕ} {G : Network n m}
 
@@ -78,4 +78,4 @@ theorem raw_original :
   obtain ⟨count,values⟩ := (read ha hb H d).1 u h z hit
   exact ⟨count,fun x mem => (values x mem).trans r⟩
 
-end Karzanov.DoubleClique.RoundedSharpInput
+end Multiflow.DoubleClique.RoundedSharpInput

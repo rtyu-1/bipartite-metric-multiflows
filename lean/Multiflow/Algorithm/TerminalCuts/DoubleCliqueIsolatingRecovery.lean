@@ -3,7 +3,7 @@ import Multiflow.Results.Unweighted.DoubleCliqueDoubledColorBudgets
 
 /-! Integer same-color paths from the terminal isolating cuts, followed
 by physical superposition and division by two on the original edges. -/
-namespace Karzanov.DoubleClique.Island.IsolatingCuts
+namespace Multiflow.DoubleClique.Island.IsolatingCuts
 open Pooling
 open scoped Classical
 open private flags from Multiflow.Optimization.FlowRecovery.DoubleCliqueSaturation
@@ -91,4 +91,4 @@ theorem half_of_isolating_cuts (dual : PinnedDuality G) (red : EulerBound 2 m 1)
   intro t _
   cases h : terminalBlue t <;> simp [Q,h]
 
-end Karzanov.DoubleClique.Island.IsolatingCuts
+end Multiflow.DoubleClique.Island.IsolatingCuts

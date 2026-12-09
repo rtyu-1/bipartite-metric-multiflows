@@ -3,9 +3,9 @@ import Multiflow.Center.Configuration.DoubleCliqueArmedSplitShavingRoot
 /-! An actual common primal-dual witness at either early wall.
 Positive-price ports are saturated in the same stock in which every
 positive route is geodesic. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.CenterCase
+namespace Multiflow.DoubleClique.Island.CenterCase
 noncomputable section
 open Finset
 open scoped Classical
@@ -105,4 +105,4 @@ theorem one_arm_first_wall (i : Fin 2 × Bool) (s : Terminal n m)
   exact at_wall B D i s g root p (2/7) (Or.inr rfl) (by change (2/7)*D.selectedScore S g = 1; linarith) F feas sat cap
 
 end
-end Karzanov.DoubleClique.Island.CenterCase
+end Multiflow.DoubleClique.Island.CenterCase

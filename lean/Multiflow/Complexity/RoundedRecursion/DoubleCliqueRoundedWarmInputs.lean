@@ -5,7 +5,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueMixedMeasuredFrame
 physical labels they computed. The bounds carry the rounded price charge
 through every visited batch and through the unique split of a bin frame. -/
 
-namespace Karzanov.DoubleClique.Island.RoundedPositiveCalls
+namespace Multiflow.DoubleClique.Island.RoundedPositiveCalls
 open FrozenBatchSelector (TagAt Noncore)
 open FrozenBatchPhase (Boundary setupBudget)
 open PersistentForkLoop ForkTagPhases FrozenEdgeArchive FrozenColorCache OptimizedPricing
@@ -59,15 +59,15 @@ def read (hn : 2≤n) (hm : 2≤m) (o : Output n m)
     have sq := Nat.mul_le_mul_left 12 (Nat.pow_le_pow_left (Nat.add_le_add_right E 1) 2)
     exact (Nat.add_le_add bill sq).trans_eq (Nat.add_comm ..)
 
-end Karzanov.DoubleClique.Island.RoundedPositiveCalls
+end Multiflow.DoubleClique.Island.RoundedPositiveCalls
 
-namespace Karzanov.DoubleClique.Island.ScopedFrozenBins.Rounded
+namespace Multiflow.DoubleClique.Island.ScopedFrozenBins.Rounded
 open CutParity EdgePriceQuery OptimizedPricing ForkGridPhase GeneratorAssembly LiveCore BridgeMassOrder
 open private one from Multiflow.Algorithm.TightEdges.DoubleCliqueScopedFrozenBins
 open private splitWithin noDirect from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedPositiveCalls
 open private one_bill one_init recovered_positive gathered_positive index_ops connectivity_ops withScore from Multiflow.Complexity.Recursion.DoubleCliqueScopedBinEnvelope
 open private gather totals Fold.rows Fold.setupOps Fold.childOps Fold.restoreOps weighted from Multiflow.Complexity.Recursion.DoubleCliqueOrdinaryBinWork
-open private Karzanov.DoubleClique.Island.RoundedPositiveCalls.allowance_mono from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedPositiveCalls
+open private Multiflow.DoubleClique.Island.RoundedPositiveCalls.allowance_mono from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedPositiveCalls
 variable {n m k limit : ℕ} {G : Network n m} {c : Fin G.nE→ℕ} {V : Validity n m} [Hereditary V]
 private theorem split_bill (hn : 0<n) (hm : 0<m) (hk : 0<k) (finish : ConnectedUnder n m k V)
     (P : Bool → ℕ → ℕ → Prop) {D : ℕ} (paid : PaidUnder finish P D) (base : ℕ) (old : FrozenInput G c base)
@@ -100,7 +100,7 @@ private theorem split_bill (hn : 0<n) (hm : 0<m) (hk : 0<k) (finish : ConnectedU
     have live (e) (mem : e∈old.cut) : 0<c e := ((old.correct.1 e).mp mem).2.1
     have share := (MixedTreeCredit.boundary_share B old.cut unique live).trans_eq (MixedTreeCredit.projected_scores B old.cut live).symm
     simpa only [bs,List.filter_map,List.map_map,Function.comp_def,get,cut,T] using share
-  · have priceBound := (RoundedPositiveCalls.labels_cost hn hm c (fun e => (old.normal.1 e).trans (by omega))).trans (Karzanov.DoubleClique.Island.RoundedPositiveCalls.allowance_mono room)
+  · have priceBound := (RoundedPositiveCalls.labels_cost hn hm c (fun e => (old.normal.1 e).trans (by omega))).trans (Multiflow.DoubleClique.Island.RoundedPositiveCalls.allowance_mono room)
     have init := index_ops G c D room
     have part (q : Fin G.nV) : (a q).setupOps≤48*D^2 :=
       (one_init hn hm finish B price.value pin old off bound q short).trans
@@ -248,9 +248,9 @@ theorem run_score_envelope (hn : 0<n) (hm : 0<m) (hk : 0<k) (G : Network n m) (c
   run_under_envelope hn hm hk G c base old (withScore finish) ⟨le_rfl,le_rfl⟩ P D
     (fun H d b x nd conn bounds fits => paid H d b x nd conn bounds.1 bounds.2 fits) room
 
-end Karzanov.DoubleClique.Island.ScopedFrozenBins.Rounded
+end Multiflow.DoubleClique.Island.ScopedFrozenBins.Rounded
 
-namespace Karzanov.DoubleClique.Island.MixedMeasuredFrame.Rounded
+namespace Multiflow.DoubleClique.Island.MixedMeasuredFrame.Rounded
 open GeneratorAssembly AlgorithmArithmeticSparse BridgeMassOrder BridgeTreeCredit
 open PersistentForkLoop FrozenEdgeArchive ForkGridPhase LiveCore ScopedFrozenBins
 variable {n m : ℕ}
@@ -262,4 +262,4 @@ def finish (hn : 0<n) (hm : 0<m) (G : Network n m) (c : Fin G.nE→ℕ)
   (⟨RawPaths.positiveCounts a.val,RawPaths.positiveCounts_optimal a.property,
     fun _ mem => of_decide_eq_true (List.mem_filter.mp mem).2⟩,r.ops+a.val.length)
 
-end Karzanov.DoubleClique.Island.MixedMeasuredFrame.Rounded
+end Multiflow.DoubleClique.Island.MixedMeasuredFrame.Rounded

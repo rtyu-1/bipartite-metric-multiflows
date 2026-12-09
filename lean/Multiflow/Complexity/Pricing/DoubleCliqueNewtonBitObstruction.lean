@@ -4,9 +4,9 @@ import Multiflow.Optimization.Pricing.DoubleCliqueSparseSetup
 /-! The bounded pricing query with zero target and the same iteration count
 and starting point used by the release's exact pricing solver. -/
 
-namespace Karzanov.DoubleClique.ExactNewtonDenominator
+namespace Multiflow.DoubleClique.ExactNewtonDenominator
 
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 open OptimizedPricing.SparseNewton
 open OptimizedPricing.SparseNewton.Barrier
 
@@ -132,4 +132,4 @@ theorem no_polynomial_denominator (C d : ℕ) :
   rw [size]
   omega
 
-end Karzanov.DoubleClique.ExactNewtonDenominator
+end Multiflow.DoubleClique.ExactNewtonDenominator

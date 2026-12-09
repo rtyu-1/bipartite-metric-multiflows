@@ -3,7 +3,7 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueSharpPaddingWork
 /-! Dispatch a small nonempty terminal part to an integral two-pole backend.
 The same graph bound covers both argument orders and the one isolated vertex
 used when the small part is a singleton. -/
-namespace Karzanov.DoubleClique.SharpArityWork
+namespace Multiflow.DoubleClique.SharpArityWork
 open AlgorithmArithmeticSparse (Work)
 open GeneratorChannels SharpPaddingWork
 variable {n m p q k : ℕ}
@@ -70,4 +70,4 @@ def solveSmall (P : Requirement) (lift : Lift @P) {k C : ℕ} (solve : PairSolve
     exact back (exchange G) c e v pos hk
       (row @P lift solve hk hm hn (by omega) D.network c (lift D c ok) N (Nat.le_refl _))
 
-end Karzanov.DoubleClique.SharpArityWork
+end Multiflow.DoubleClique.SharpArityWork

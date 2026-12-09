@@ -3,7 +3,7 @@ import Multiflow.Complexity.Pricing.DoubleCliqueScalarSetupExecution
 
 /-! Trace the seed and candidate reports of each integral two-pole unit
 piece to the size of the graph on which its sparse cone was prepared. -/
-namespace Karzanov.DoubleClique.RoundedTwoPoleUnit
+namespace Multiflow.DoubleClique.RoundedTwoPoleUnit
 open Island Island.RoundedMidpointLeaf OptimizedPricing SparseNewton Barrier
 open RecursiveInputRegisters RecursivePriceScope RecursiveRoundedPriceBits GeneratorRootBits GeneratorChannels
 open InputPolynomial (numdenWidth)
@@ -158,4 +158,4 @@ theorem generator_quiet :
       a.value=b.value → a.ops=b.ops → a=b from fun {a b} x y => by
         cases a; cases b; congr) val ops
 
-end Karzanov.DoubleClique.RoundedTwoPoleUnit
+end Multiflow.DoubleClique.RoundedTwoPoleUnit

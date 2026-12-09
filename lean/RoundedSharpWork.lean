@@ -7,7 +7,7 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedDualOutput
 
 /-! The small denominator and the arithmetic charge are attached to the same
 returned table. The line case rounds the half table produced in this call. -/
-namespace Karzanov.DoubleClique.RoundedSharpWork
+namespace Multiflow.DoubleClique.RoundedSharpWork
 open Island GeneratorAssembly GeneratorChannels SharpArityWork
 open SharpPaddingWork (Output)
 open AlgorithmArithmeticSparse (Work)
@@ -178,4 +178,4 @@ run_cmd do
     unless ax.all (#[``propext, ``Classical.choice, ``Quot.sound].contains) do
       throwError "Unexpected axioms in {decl}: {ax}"
 
-end Karzanov.DoubleClique.RoundedSharpWork
+end Multiflow.DoubleClique.RoundedSharpWork

@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Certificates.AlgorithmFlowPath
 /-! Decompose one commodity of an exact arc LP result, peeling the whole
 bottleneck at once. The recursion counts nonzero arcs, independently of the
 common denominator. Residual circulations need no output path records. -/
-namespace Karzanov.AlgorithmFlow
+namespace Multiflow.AlgorithmFlow
 open ThreeTerminal ThreeTerminal.Paths Finset
 
 variable {V E : Type} [DecidableEq V] [DecidableEq E] [Fintype E] [Fintype V]
@@ -201,4 +201,4 @@ def peel (tail head : E → V) (edges : List E) (allEdges : ∀ e, e ∈ edges)
 termination_by (active c).card
 decreasing_by exact drop
 
-end Karzanov.AlgorithmFlow
+end Multiflow.AlgorithmFlow

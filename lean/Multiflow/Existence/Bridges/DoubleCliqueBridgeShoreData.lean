@@ -5,7 +5,7 @@ import Multiflow.Center.Configuration.DoubleCliqueSaturatedCenterPrice
 /-! A cut shore retains its old terminal routes and the two half-paths
 formerly attached to a tag. All three contributions have a single
 budget in physical edge traversals. -/
-namespace Karzanov.DoubleClique.Island.BridgeSew
+namespace Multiflow.DoubleClique.Island.BridgeSew
 noncomputable section
 open Sewing CornerPackets
 variable {n m : ℕ} {G : Network n m}
@@ -45,4 +45,4 @@ theorem ShoreData.close {c : Fin G.nE → ℕ} {v tag} (S : ShoreData G c v tag)
     linarith [S.reward]
 
 end
-end Karzanov.DoubleClique.Island.BridgeSew
+end Multiflow.DoubleClique.Island.BridgeSew

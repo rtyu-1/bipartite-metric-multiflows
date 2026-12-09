@@ -2,7 +2,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenColorCache
 
 /-! A failed pure-color test at a single exposed label produces a
 permanent grid certificate using only the actual two endpoint labels. -/
-namespace Karzanov.DoubleClique.Island.FrozenBatchSelector
+namespace Multiflow.DoubleClique.Island.FrozenBatchSelector
 open EdgePriceQuery PositiveEdgeStep PositiveSweepWork PositiveTagSelector OptimizedPricing
 open PersistentForkLoop PureTagResume FrozenColorCache
 open private marked colors colors_miss testAt active from Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveTagSelector
@@ -44,4 +44,4 @@ theorem freeze_at (hn : 2≤n) (hm : 2≤m) (o : Output n m) (e : Fin o.graph.nE
   · exact (which F opt).1
   · exact (which F opt).2
 
-end Karzanov.DoubleClique.Island.FrozenBatchSelector
+end Multiflow.DoubleClique.Island.FrozenBatchSelector

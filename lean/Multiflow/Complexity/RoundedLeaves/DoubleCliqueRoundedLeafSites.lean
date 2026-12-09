@@ -6,7 +6,7 @@ import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedCatalogVisits
 /-! The square inputs of an actual connected component. The readers distinguish
 the inherited local price, a mandatory initial label, and the indexed-bank
 shortcut for an exhausted direct peel. -/
-namespace Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+namespace Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits
 open GeneratorRootBits RecursiveInputRegisters OptimizedPricing BridgeMassOrder Frozen LocalReports
 open SelectorPriceVisits (Query)
 open private squareTag from Multiflow.Algorithm.TerminalCuts.DoubleCliqueMidpointSquare
@@ -204,4 +204,4 @@ theorem original_leaf_reads :
   exact ⟨fun q hit => (bound ha hb G c).2 root opened p.history (catalog_input x q hit),
     fun s _ q read => (bound ha hb G c).2 root opened p.history (s.read_input q read)⟩
 
-end Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+end Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits

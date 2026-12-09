@@ -4,8 +4,8 @@ import Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionFloor
 /-! Use truncated reciprocal floor sums in both halves of a dyadic
 multiplier search. Every returned multiplier is nonzero modulo the
 order and has no coordinate in the forbidden tail. -/
-namespace Karzanov.Algorithm.ArithmeticDivision.DyadicSeek
-open Karzanov.AlgorithmArithmeticCG (Work)
+namespace Multiflow.Algorithm.ArithmeticDivision.DyadicSeek
+open Multiflow.AlgorithmArithmeticCG (Work)
 open private all_tails from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionMultiplier
 
 private def addEstimates (lo n q h E : ℕ) (hq : 0<q) : List ℕ → Work ℚ
@@ -91,4 +91,4 @@ theorem multiplier_spec (q : ℕ) (hq : 2≤q) (xs : List ℕ) :
     (room q k hq pow next xs)
   exact ⟨pos,last.trans_lt (by omega),ok⟩
 
-end Karzanov.Algorithm.ArithmeticDivision.DyadicSeek
+end Multiflow.Algorithm.ArithmeticDivision.DyadicSeek

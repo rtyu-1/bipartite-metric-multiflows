@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkReward
 /-! Bound the actual list of parsed rows by the local fragment charges.
 A route obtained by erasing a walk can only use physical edges which
 occurred in that walk. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
 
 open Sewing
 variable {n m a : ℕ} {G : Network n m}
@@ -114,4 +114,4 @@ theorem countedPaths_load (ok : A.valid = true) (e : Fin G.nE) :
   exact Finset.sum_le_sum_of_subset (Finset.subset_univ _)
 
 end Input
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

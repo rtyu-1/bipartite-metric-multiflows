@@ -3,7 +3,7 @@ import Multiflow.Existence.Reassembly.DoubleCliquePhysicalIsland
 
 /-! Cut an original simple route at a four-port vertex. The exterior
 segments retain the physical edge list, in its original order. -/
-namespace Karzanov.DoubleClique.Island.CenterSplit
+namespace Multiflow.DoubleClique.Island.CenterSplit
 variable {n m : ℕ} {G : Network n m}
 
 structure Ports (G : Network n m) where
@@ -89,4 +89,4 @@ theorem decompose (P : Ports G) (all : ∀ f w, G.Joins f P.center w → f ∈ S
           · exact a.leftOutside _ old
         · exact congrArg (e :: ·) a.list_eq
 
-end Karzanov.DoubleClique.Island.CenterSplit
+end Multiflow.DoubleClique.Island.CenterSplit

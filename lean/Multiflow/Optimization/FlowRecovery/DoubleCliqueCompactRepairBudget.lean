@@ -5,7 +5,7 @@ import Multiflow.Algorithm.Certificates.DoubleCliqueStrongSparseFeasibility
 
 /-! Convert all dimensions of sign repair on the tight physical system to
 the original vertex and edge counts. -/
-namespace Karzanov.DoubleClique.CompactRepairBudget
+namespace Multiflow.DoubleClique.CompactRepairBudget
 open CompactTightSystem OptimizedPricing OptimizedPricing.SparseNewton
 open private lanes from Multiflow.Optimization.Rounding.DoubleCliqueGridPricingWork
 open private log_monomial from Multiflow.Optimization.Pricing.DoubleCliqueSparseQueryBudget
@@ -125,4 +125,4 @@ theorem compact_rhs (G : Network n m) (nz : ℕ) (card : nz≤3*colCount G) :
   apply h.trans
   exact (Nat.mul_le_mul_left 16000000000 graph).trans_eq (by ring)
 
-end Karzanov.DoubleClique.CompactRepairBudget
+end Multiflow.DoubleClique.CompactRepairBudget

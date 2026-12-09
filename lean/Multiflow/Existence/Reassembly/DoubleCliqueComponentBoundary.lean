@@ -3,7 +3,7 @@ import Multiflow.Existence.Splitting.DoubleCliqueSleeveRigidity
 
 /-! Index the physical zero components only once. In a connected ordinary
 core with any positive-price unit edge, every component meets such an edge. -/
-namespace Karzanov.DoubleClique.CutParity
+namespace Multiflow.DoubleClique.CutParity
 
 open Island
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ}
@@ -118,4 +118,4 @@ theorem links_of_positive_walk {u v} (xs : PhysicalSteps G) (walk : G.WalksTo u 
     have first : OrdinaryLink G c u z.2 := ⟨z.1,walk.1,edges _ (by simp),start,next⟩
     exact (ih walk.2 next (fun w h => sites w (by simp [h])) (fun e h => edges e (by simp [h]))).head first
 
-end Karzanov.DoubleClique.CutParity
+end Multiflow.DoubleClique.CutParity

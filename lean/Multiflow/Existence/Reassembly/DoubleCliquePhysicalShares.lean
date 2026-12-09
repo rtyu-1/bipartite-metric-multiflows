@@ -3,7 +3,7 @@ import Multiflow.Existence.InternalEdges.DoubleCliqueLocalTests
 
 /-! Local dual tests on the actual split copies of physical boundary edges.
 At half shares the capacities are precisely the doubled integer island data. -/
-namespace Karzanov.DoubleClique.CutParity
+namespace Multiflow.DoubleClique.CutParity
 
 open Island
 
@@ -88,4 +88,4 @@ theorem local_shares_iff (dual : PinnedDuality (localNetwork G U label))
         (shareRows _ (shareSlope G c U label sleeve) slope).mulVec x f :=
   reaches_iff_shareRows dual _ _ _ _ _ (shareCap_nonneg G c U label sleeve x box)
 
-end Karzanov.DoubleClique.CutParity
+end Multiflow.DoubleClique.CutParity

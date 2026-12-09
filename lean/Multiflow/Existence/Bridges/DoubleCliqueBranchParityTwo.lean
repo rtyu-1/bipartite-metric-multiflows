@@ -4,7 +4,7 @@ import Multiflow.Center.Matchings.DoubleCliqueCenterTwoLeaves
 /-! When the only branching sites have different same-color roots, join
 their two single arms through the ordinary graph and rotate all other
 terminal arms locally. The rotations use no ordinary capacity. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open CutParity
@@ -109,4 +109,4 @@ theorem UniqueCenterFailure.two_branch_roots (B : UniqueCenterFailure n m)
   exact ⟨fun eq => z.property.1 (Subtype.ext eq),fun eq => z.property.2 (Subtype.ext eq)⟩
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

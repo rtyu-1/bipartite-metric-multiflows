@@ -4,9 +4,9 @@ import Multiflow.Center.AdjacentVertices.DoubleStarExteriorParity
 
 /-! Split one of the physical stars in all three ways. Moving its exterior
 incidences to the prescribed leaf labels charges each leaf edge once. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.DoubleStarExterior
+namespace Multiflow.DoubleClique.DoubleStarExterior
 open Island Island.ExteriorPrice DoubleStarWitness
 open scoped Classical
 variable {n m a d : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v w : Fin G.nV}
@@ -191,4 +191,4 @@ theorem split_lower_right (sharedLabel : R j=z)
     ((Nat.add_comm ..).trans (boundary_error P sh di ei roots term f z U A R fixed leaves))
 
 end
-end Karzanov.DoubleClique.DoubleStarExterior
+end Multiflow.DoubleClique.DoubleStarExterior

@@ -4,7 +4,7 @@ import Multiflow.Existence.InternalEdges.DoubleCliqueCutDirections
 /-! Actual cut ledgers attached to the individual components of a priced
 obstruction. Tags, support and the signs in their directional equations
 all come from the chosen real port labels. -/
-namespace Karzanov.DoubleClique.Island.LayoutTest
+namespace Multiflow.DoubleClique.Island.LayoutTest
 
 open CutParity PortGeometry SignedRows
 variable {n m : ℕ} {B : LayoutCore n m} {U : Component B.G B.c} {fallback : Terminal n m}
@@ -43,9 +43,9 @@ theorem physical_directions (r : Fin T.p) (b : Fin T.q) (k : Kind)
     (fun e h => tags.1 e (visible e h)) (fun _ => rfl)
     (fun e h => tags.2.1 e (visible e.val h)) (fun e h => tags.2.2 e (visible e.val h)) z
 
-end Karzanov.DoubleClique.Island.LayoutTest
+end Multiflow.DoubleClique.Island.LayoutTest
 
-namespace Karzanov.DoubleClique.Island.LayoutTest
+namespace Multiflow.DoubleClique.Island.LayoutTest
 
 open CutParity PortGeometry SignedRows
 variable {n m : ℕ} {B : LayoutCore n m} {U : Component B.G B.c} {fallback : Terminal n m}
@@ -78,9 +78,9 @@ theorem half_measurements (r : Fin T.p) (b : Fin T.q) (k : Kind) :
   rw [uniform,split] at mass
   exact mass
 
-end Karzanov.DoubleClique.Island.LayoutTest
+end Multiflow.DoubleClique.Island.LayoutTest
 
-namespace Karzanov.DoubleClique.Island.ComponentTest
+namespace Multiflow.DoubleClique.Island.ComponentTest
 
 open CutParity PortGeometry SignedRows
 variable {n m : ℕ} {B : PricedCore n m} {U : Component B.G B.c} {fallback : Terminal n m}
@@ -108,9 +108,9 @@ theorem physical_directions (r : Fin T.p) (b : Fin T.q) (k : Kind)
       dominance (fun j => J.rootMass (T.network.change z) (.inr j)) b = 2 * dot (raw bank false) z :=
   T.toLayout.physical_directions r b k z
 
-end Karzanov.DoubleClique.Island.ComponentTest
+end Multiflow.DoubleClique.Island.ComponentTest
 
-namespace Karzanov.DoubleClique.Island.ComponentTest
+namespace Multiflow.DoubleClique.Island.ComponentTest
 
 open CutParity PortGeometry SignedRows
 variable {n m : ℕ} {B : PricedCore n m} {U : Component B.G B.c} {fallback : Terminal n m}
@@ -126,4 +126,4 @@ theorem half_measurements (r : Fin T.p) (b : Fin T.q) (k : Kind) :
       2 * L.blueMass B.c Subtype.val (fun _ => 1/2) j) :=
   T.toLayout.half_measurements r b k
 
-end Karzanov.DoubleClique.Island.ComponentTest
+end Multiflow.DoubleClique.Island.ComponentTest

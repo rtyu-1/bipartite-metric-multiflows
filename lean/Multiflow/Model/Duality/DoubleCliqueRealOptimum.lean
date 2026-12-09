@@ -7,7 +7,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueTightErasure
 /-! Turn a finite real sewing on the original network into a feasible optimal
 stock of proper simple paths. Splitting at transit terminals preserves the
 optimal value. Ordinary interiors also permit exact endpoint accounting. -/
-namespace Karzanov.DoubleClique.RealSewing
+namespace Multiflow.DoubleClique.RealSewing
 
 open Sewing
 
@@ -354,4 +354,4 @@ theorem positive_edge_by_endpoints (hN : 0 < N)
 end Assembly
 end Family
 
-end Karzanov.DoubleClique.RealSewing
+end Multiflow.DoubleClique.RealSewing

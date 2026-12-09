@@ -4,7 +4,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliquePureTagResumeWork
 /-! Alternating exhaustive fork scans and successful pure tags. The trace
 specifies the selected tag, including the successful Boolean test. Each
 fork phase is computed from its cached scalar and its physical worklist. -/
-namespace Karzanov.DoubleClique.Island.ForkTagPhases
+namespace Multiflow.DoubleClique.Island.ForkTagPhases
 open PersistentForkLoop ForkValueScan PureTagResume ForkPhaseWork
 open EdgePriceQuery OptimizedPricing PersistentCost AlgorithmArithmeticSparse
 open private runWork runWork_spec LocalBound within_split from Multiflow.Complexity.Arithmetic.DoubleCliqueForkPhaseWork
@@ -336,4 +336,4 @@ theorem execute_spec (hn : 0<n) (hm : 0<m) (G : Network n m) (c : Fin G.nE→ℕ
   exact ⟨drive_stop select S s (ForkTagPotential.unit_bound G c unit),p.closed,edits,calls,
     initialized_physical hn hm G c unit p ok first⟩
 
-end Karzanov.DoubleClique.Island.ForkTagPhases
+end Multiflow.DoubleClique.Island.ForkTagPhases

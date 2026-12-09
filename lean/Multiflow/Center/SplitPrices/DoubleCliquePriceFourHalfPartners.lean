@@ -3,9 +3,9 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourPartners
 /-! At a half-loaded four-price port, neither nonsaturated ordinary
 neighbor can be its only partner. Consequently both physical turns are
 present and restrict every potential geodesic on that same stock. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceFour
+namespace Multiflow.DoubleClique.Island.PriceFour
 noncomputable section
 open scoped Classical
 open Finset CenterSplit
@@ -86,4 +86,4 @@ theorem tight_half_partners (B : CenterCase n m centerOrigin) (dual : ∀ H : Ne
   exact bound g (tight_of_weighted_eq adm F feas.1 geod z mem pos)
 
 end
-end Karzanov.DoubleClique.Island.PriceFour
+end Multiflow.DoubleClique.Island.PriceFour

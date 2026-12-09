@@ -4,10 +4,10 @@ import Multiflow.Complexity.Pricing.DoubleCliqueScalarSetupExecution
 /-! The two integer searches in the opening price certificate test squares
 above the root and double their logarithm cursor past the target. The
 source-level control registers include both kinds of unsuccessful test. -/
-namespace Karzanov.DoubleClique.MultiplierControlExecution
+namespace Multiflow.DoubleClique.MultiplierControlExecution
 
 open OptimizedPricing SparseNewton Barrier RecursiveRoundedPriceBits
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 open InputPolynomial (numdenWidth)
 open private rootFrom logFrom logFrom_le logCost from Multiflow.Optimization.Pricing.DoubleCliqueSparseSetup
 open private ScalarSetupExecution.size_of_nat ScalarSetupExecution.product_size from Multiflow.Complexity.Pricing.DoubleCliqueScalarSetupExecution
@@ -143,4 +143,4 @@ theorem outer {hn : 0<n} {hm : 0<m} {c : Fin G.nE → ℕ} {W : ℕ}
   obtain ⟨s,hs,schedule,_⟩ := stages.schedule
   exact fun e h z hz => (bounded _ (schedule d mode a ha) e h z hz).trans (by omega)
 
-end Karzanov.DoubleClique.MultiplierControlExecution
+end Multiflow.DoubleClique.MultiplierControlExecution

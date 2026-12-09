@@ -5,7 +5,7 @@ import Mathlib.Data.Fintype.Card
 visited-vertex guard prunes repeated vertices and discards loops. Parallel edge
 IDs give distinct candidates. This enumeration serves the reference search. -/
 
-namespace Karzanov.AlgorithmReference
+namespace Multiflow.AlgorithmReference
 open AlgorithmCertificate
 variable {G : Instance}
 
@@ -123,4 +123,4 @@ theorem paths_complete (p : Route G) (budget : Fin G.nE → Nat)
   · intro z hz
     exact pos z.1 (by simpa [Route.uses, List.contains_iff_mem] using List.mem_map_of_mem (f := Prod.fst) hz)
 
-end Karzanov.AlgorithmReference
+end Multiflow.AlgorithmReference

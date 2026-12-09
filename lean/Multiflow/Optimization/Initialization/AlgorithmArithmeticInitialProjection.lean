@@ -6,7 +6,7 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 /-! Exact projection of a boxed affine offset away from its direction
 space. The Gram matrix and right-hand side are materialized before the
 exact rational conjugate-gradient solve. -/
-namespace Karzanov.AlgorithmArithmetic.InitialBox.Projection
+namespace Multiflow.AlgorithmArithmetic.InitialBox.Projection
 open Matrix Finset AlgorithmArithmeticCG
 variable {ι : Type} [Fintype ι] {r n : Nat}
 
@@ -147,4 +147,4 @@ theorem projected (W : Vec n → Prop) (d : Vec n) (R : ℚ) (B : Columns (Fin n
     rw [←lifted_apply]
     exact orthogonal C (lifted_independent _ _ full) _ _
 
-end Karzanov.AlgorithmArithmetic.InitialBox.Projection
+end Multiflow.AlgorithmArithmetic.InitialBox.Projection

@@ -3,9 +3,9 @@ import Multiflow.Center.AdjacentVertices.DoubleStarLocalCases
 
 /-! Turn the one-third modifications and split pairings into every local
 extension inequality used by the certificate. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.DoubleStarExterior.Layout
+namespace Multiflow.DoubleClique.DoubleStarExterior.Layout
 open Island DoubleStar
 variable {n m : ℕ} {B : CenterCase n m centerOrigin} {v w : Fin B.G.nV}
 
@@ -41,4 +41,4 @@ theorem two_physical_glue (L : Layout B.G B.c v w 3 3)
   rw [←L.kept_one_two r t t' arms roots sides A B C u v g]
   exact L.keep_lower dual far _ _ _ _
 
-end Karzanov.DoubleClique.DoubleStarExterior.Layout
+end Multiflow.DoubleClique.DoubleStarExterior.Layout

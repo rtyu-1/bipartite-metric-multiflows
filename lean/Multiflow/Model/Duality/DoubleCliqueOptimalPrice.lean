@@ -3,7 +3,7 @@ import Multiflow.Model.Duality.DoubleCliqueFreeDuality
 /-! Cut the supply graph along the union of the positive supports of all
 minimum pinned potentials. The edge length used for sewing is integer
 valued, with one common normalization for all pairs of terminals. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -278,4 +278,4 @@ theorem zero_between_neutral_banks (c : Fin G.nE → ℕ) (dual : PinnedDuality 
   rw [split,cutWalkLength_append,cutWalkLength_append,same] at total
   omega
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

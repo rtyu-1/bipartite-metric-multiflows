@@ -4,7 +4,7 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedSolveWork
 /-! Instrument the large-arity backend inside the original solver. A fee may
 depend on the complete submitted network and capacities. Measured unit work
 increases once for every occurrence, including repeated generator children. -/
-namespace Karzanov.DoubleClique.GeneratorRootBits
+namespace Multiflow.DoubleClique.GeneratorRootBits
 open Island Island.EdgePriceQuery CapacityRays CapacityReduction SparseCapacityReduction GeneratorChannels
 open GeneratorAssembly ClassifiedOriginal RawPaths
 open private unitSolver pieceWith assembleWith from Multiflow.Algorithm.Recursion.DoubleCliqueClassifiedOriginal
@@ -187,4 +187,4 @@ theorem general_meter (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ)
       (RoundedSolveWork.general hn hm (PositiveArity.unit hn hm (@backend)) c).unitOps +
         ((generalCalls hn hm G c).map fee).sum := euler_meter hn hm _ _ (@backend) fee
 
-end Karzanov.DoubleClique.GeneratorRootBits
+end Multiflow.DoubleClique.GeneratorRootBits

@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenPortPrices
 /-! Build the paid-edge mask and the ordinary-component index directly
 from the stored edge pins. Constructing this index never reads the cut
 list, even when an external mathematical instance contains duplicate IDs. -/
-namespace Karzanov.DoubleClique.Island.Frozen.PinIndex
+namespace Multiflow.DoubleClique.Island.Frozen.PinIndex
 open CutParity PositiveSweep EdgePriceQuery OptimizedPricing FrozenComponentIndex
 open private pass kept ordinaryVertices pass_cells label fiber from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenComponentIndex
 open private roots from Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveSweep
@@ -107,4 +107,4 @@ def prepare (B : Instance n m) (hn : 0<n) (hm : 0<m)
   dsimp only [work]
   nlinarith only [init,relabel]
 
-end Karzanov.DoubleClique.Island.Frozen.PinIndex
+end Multiflow.DoubleClique.Island.Frozen.PinIndex

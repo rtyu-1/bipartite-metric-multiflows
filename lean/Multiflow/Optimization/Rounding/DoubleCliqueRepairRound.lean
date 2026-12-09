@@ -6,8 +6,8 @@ import Multiflow.Optimization.FlowRecovery.DoubleCliqueSignProtection
 /-! One executable affine sign-repair step. The outward mesh bounds feed
 the bounded feasibility LP. Exact correction of the equation residual then
 gives the contraction and movement estimates needed by sign protection. -/
-namespace Karzanov.DoubleClique.RepairRound
-open Karzanov.AlgorithmArithmeticSparse (Work)
+namespace Multiflow.DoubleClique.RepairRound
+open Multiflow.AlgorithmArithmeticSparse (Work)
 open SignProtection
 open private clipped from Multiflow.Optimization.Rounding.DoubleCliqueRepairMesh
 variable {E d : ℕ}
@@ -129,4 +129,4 @@ theorem run_work (C : KernelSnap.ZMatrix E d) (M K : ℕ) (one : 1≤M) (small :
   (runWith C (RepairTrial.budget E d) (RepairTrial.trial (KernelSnap.rational C))
     M K one small positive hoff kernel I a hp feasible).property
 
-end Karzanov.DoubleClique.RepairRound
+end Multiflow.DoubleClique.RepairRound

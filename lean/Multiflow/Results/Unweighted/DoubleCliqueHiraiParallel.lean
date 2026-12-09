@@ -5,7 +5,7 @@ import Multiflow.Existence.Reductions.DoubleCliqueNaturalReductionParallel
 each row has the same external endpoint, identify the removed vertex with
 that endpoint. Paths transport in both directions without changing their
 terminal pairs, including paths passing through another terminal. -/
-namespace Karzanov.DoubleClique.HiraiSplit
+namespace Multiflow.DoubleClique.HiraiSplit
 open HiraiPaths Island Sewing
 variable {n m : ℕ} {G : Network n m} {v : Fin G.nV}
 
@@ -156,4 +156,4 @@ theorem reduce_parallel {v : Fin G.nV} (normal : UnitFour G (fun _ => 1))
   obtain ⟨D,u,away,common⟩ := FourFork.exists_common_neighbor normal ordinary (fun e _ => noLoop e) parallel
   exact ⟨D,D.fewer_vertices,fun k => (Parallel.indicator_iff D u away common k).symm⟩
 
-end Karzanov.DoubleClique.HiraiSplit
+end Multiflow.DoubleClique.HiraiSplit

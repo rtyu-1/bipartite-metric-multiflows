@@ -5,7 +5,7 @@ import Multiflow.Optimization.SupportReduction.DoubleCliqueRawPaths
 /-! An optimal half-grid path packing for a line metric gives a signed arc
 numerator. Rounding the odd arcs in opposite directions writes this numerator
 as the sum of two feasible integral arc flows. -/
-namespace Karzanov.DoubleClique.LineFlow
+namespace Multiflow.DoubleClique.LineFlow
 
 open GeneratorAssembly
 open private dot direction signal uphill toArcs place place_terminal arcs_value arcs_feasible
@@ -52,7 +52,7 @@ theorem numerator_half (score : Terminal n m → ℕ) (ps : Counts G) (e : E G) 
       ring
 
 def arcDivergence (G : Network n m) (j : E G → ℤ) (v : V G) :=
-  Karzanov.ThreeTerminal.divergence (fun e => (G.edge e).1) (fun e => (G.edge e).2) j v
+  Multiflow.ThreeTerminal.divergence (fun e => (G.edge e).1) (fun e => (G.edge e).2) j v
 
 theorem conserved_int_iff (j : E G → ℤ) :
     Conserved G (fun e => (j e : ℝ)) ↔
@@ -60,7 +60,7 @@ theorem conserved_int_iff (j : E G → ℤ) :
   have account (v : V G) :
       dot (gradient G (fun u => if u = v then 1 else 0)) (fun e => (j e : ℝ)) =
       -(arcDivergence G j v : ℝ) := by
-    simp only [dot,gradient,arcDivergence,Karzanov.ThreeTerminal.divergence,Int.cast_sum,
+    simp only [dot,gradient,arcDivergence,Multiflow.ThreeTerminal.divergence,Int.cast_sum,
       Int.cast_sub,Int.cast_ite,Int.cast_zero,← Finset.sum_neg_distrib]
     apply Finset.sum_congr rfl
     intro e _
@@ -122,7 +122,7 @@ theorem roundArc_valid {x z : E G → ℤ} {c : E G → ℕ}
   · apply (conserved_int_iff _).2
     intro v hv
     have bal : 2 * arcDivergence G (roundArc x z) v = arcDivergence G x v + arcDivergence G z v := by
-      simp only [arcDivergence,Karzanov.ThreeTerminal.divergence,Finset.mul_sum,← Finset.sum_add_distrib]
+      simp only [arcDivergence,Multiflow.ThreeTerminal.divergence,Finset.mul_sum,← Finset.sum_add_distrib]
       apply Finset.sum_congr rfl
       intro e _
       by_cases hl : (G.edge e).1 = v <;> by_cases hr : (G.edge e).2 = v <;>
@@ -134,4 +134,4 @@ theorem roundArc_valid {x z : E G → ℤ} {c : E G → ℕ}
     change |(roundArc x z e : ℝ)| ≤ (c e : ℝ)
     exact_mod_cast (roundArc_spec odd limits e).2
 
-end Karzanov.DoubleClique.LineFlow
+end Multiflow.DoubleClique.LineFlow

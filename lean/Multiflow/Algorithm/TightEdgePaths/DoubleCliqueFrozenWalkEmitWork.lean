@@ -5,8 +5,8 @@ import Multiflow.Algorithm.Certificates.DoubleCliqueRawParseWork
 /-! Check physical endpoint and interior vertices and erase the accepted
 walk. The bill uses the observed terminal search, interior scan, and
 erasure costs for this particular sequence of physical steps. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
-open Karzanov.AlgorithmArithmeticCG Sewing
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
+open Multiflow.AlgorithmArithmeticCG Sewing
 open private terms root ordinary allOrdinary distinctLabels from Multiflow.Algorithm.Certificates.DoubleCliqueRawParseWork
 open private terminalAt from Multiflow.Optimization.SupportReduction.DoubleCliqueRawPaths
 variable {n m a : ℕ} {G : Network n m}
@@ -127,4 +127,4 @@ def meteredEnd (D : Diagram G a)
   else
     exact ⟨⟨none,1,by dsimp [endLimit];omega⟩,by simp [emitFrom,free]⟩
 
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

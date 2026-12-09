@@ -5,9 +5,9 @@ import Multiflow.Center.SplitPrices.DoubleCliquePriceFourCorners
 
 /-! The original slack-one pin at a four-edge supplies two actual stocks
 on the same four-shortcut graph with the opposite biased capacities. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PhysicalCorner
+namespace Multiflow.DoubleClique.Island.PhysicalCorner
 noncomputable section
 open scoped Classical
 open Finset CenterSplit PriceFour PriceFour.Mixed
@@ -66,4 +66,4 @@ theorem original_bias_stocks (dual : ∀ H : Network n m, PinnedDuality H)
     ((ceiling_iff_saturated fu).mpr su).symm.le.trans topH⟩
 
 end
-end Karzanov.DoubleClique.Island.PhysicalCorner
+end Multiflow.DoubleClique.Island.PhysicalCorner

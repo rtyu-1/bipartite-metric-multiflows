@@ -9,7 +9,7 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueWiringRead
 has one edge per positive capacity unit, incidence switches at ordinary
 vertices and padding loops. Each child path returns one original path
 with the same terminal pair and multiplicity. -/
-namespace Karzanov.DoubleClique.BoundedReduction
+namespace Multiflow.DoubleClique.BoundedReduction
 open GeneratorAssembly GeneratorCore FourValent Island
 open private charge total_charge from Multiflow.Existence.Splitting.DoubleCliqueFourValentTransport
 open private total total_mono load_packetStock value_packetStock from Multiflow.Algorithm.FlowAssembly.DoubleCliqueTagStock
@@ -137,4 +137,4 @@ noncomputable def ofUnitGrid (hk : 0 < k) (solve : ∀ (U : Network n m) (b : Fi
     let ans := solve U b norm
     ⟨readGrid k ans.choose, (readGrid_spec hk _ ans.choose_spec.2).symm ▸ ans.choose_spec.1⟩
 
-end Karzanov.DoubleClique.BoundedReduction
+end Multiflow.DoubleClique.BoundedReduction

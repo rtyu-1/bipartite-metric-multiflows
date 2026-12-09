@@ -3,7 +3,7 @@ import Multiflow.Results.Counterexamples.VanetikCuts
 
 /-! Vanetik's strict augmentation inequality (published Claim 3.2,
 preprint Claim 4.2) on the seven-edge two-clique network. -/
-namespace Karzanov.DoubleClique.Vanetik
+namespace Multiflow.DoubleClique.Vanetik
 
 variable {n m : ℕ}
 
@@ -45,4 +45,4 @@ theorem counterexample :
     flow_pair, beta_one, ?_, no_gain_of_optimal flow_optimal ?_⟩ <;>
     rw [flow_pair, beta_one] <;> norm_num
 
-end Karzanov.DoubleClique.Vanetik
+end Multiflow.DoubleClique.Vanetik

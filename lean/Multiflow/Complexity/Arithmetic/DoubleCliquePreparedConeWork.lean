@@ -2,7 +2,7 @@ import Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueShortConeWork
 
 /-! Charge the positive generators used by the arbitrary-capacity solver:
 the common descent and every materialized original-edge column. -/
-namespace Karzanov.DoubleClique.SparseCapacityReduction
+namespace Multiflow.DoubleClique.SparseCapacityReduction
 
 open GeneratorAssembly CapacityRays CapacityReduction
 open private initial check_initial from Multiflow.Optimization.Pricing.DoubleCliqueSparseGeneral
@@ -64,4 +64,4 @@ theorem initial_positive_cone_work (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) 
       Nat.add_le_add core (read.trans big)
     _ = _ := by ring
 
-end Karzanov.DoubleClique.SparseCapacityReduction
+end Multiflow.DoubleClique.SparseCapacityReduction

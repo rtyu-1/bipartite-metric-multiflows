@@ -6,7 +6,7 @@ import Multiflow.Results.Fractionality.DoubleCliqueScaling
 /-! Project real path weights to the actual doubled island. A sleeve may
 select its copy by commodity color. Every other physical edge can carry
 the two projections in separate copies. -/
-namespace Karzanov.DoubleClique.CutParity.Restriction
+namespace Multiflow.DoubleClique.CutParity.Restriction
 
 open Sewing
 
@@ -169,4 +169,4 @@ theorem feasible_doubled_stock (sleeve : Fin G.nE → Bool) (color : Route G →
   · intro e hv hs b
     simpa [hv,hs] using cap e b
 
-end Karzanov.DoubleClique.CutParity.Restriction
+end Multiflow.DoubleClique.CutParity.Restriction

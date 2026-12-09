@@ -3,7 +3,7 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorRows
 
 /-! Evaluate the three critical capacities against a single original
 optimal stock. Each turn crosses exactly two of the three pairings. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 open CenterSplit ExteriorPrice PriceFour.Mixed
 open private real_shape measure_port from Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourMarginals
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
@@ -80,4 +80,4 @@ theorem loads_of_critical_sum_four (D : FourFork G c v) (one : ∀ e, c e=1)
   · apply fun k => (Finset.sum_eq_sum_iff_of_le (fun i _ => arms i)).mp ?_ k (Finset.mem_univ _)
     linarith only [start,finish,counted,a,b]
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

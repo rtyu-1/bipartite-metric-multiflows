@@ -3,7 +3,7 @@ import Multiflow.Center.Matchings.DoubleCliquePhysicalBankExit
 /-! The real branching system on all chosen bank records. A marked exit
 has one choice for each strictly positive successor record. An unmarked
 exit has just the step to its original terminal. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island Island.PortGeometry
 open scoped Classical
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} (D : LocalStocks G c)
@@ -265,4 +265,4 @@ noncomputable def obstructionBankSystem {k : ℕ} (B : NormalizedObstruction n m
     (obstruction_crossings B hk hn hm dual positive core stocks _ (fun e h => (priced e h).1))
     (obstruction_unmarked_step B hk hn hm dual positive core stocks classes)
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

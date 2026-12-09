@@ -4,7 +4,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliquePureTagValue
 /-! A successful pure tag edit cannot release a failed pairing at any other
 ordinary vertex. The candidate label for the corner test is pinned also
 after a remote split. Its bill can only decrease under the split. -/
-namespace Karzanov.DoubleClique.Island.PureTagForkCache
+namespace Multiflow.DoubleClique.Island.PureTagForkCache
 open EdgePriceQuery ForkValueScan OptimizedPricing
 open private bill_split_le from Multiflow.Complexity.Recursion.DoubleCliquePersistentScan
 
@@ -68,4 +68,4 @@ theorem remote_queryScan_none (hn : 0<n) (hm : 0<m) (Q : FourFork G c v)
   exact (choose_none _ _).mp miss i (remote_release_before hn hm Q e one red blue f priced banks
     r ((UnitEdgeDecision.allowed_iff _ _ _).mp allowed) (of_decide_eq_true paid) far i released)
 
-end Karzanov.DoubleClique.Island.PureTagForkCache
+end Multiflow.DoubleClique.Island.PureTagForkCache

@@ -4,7 +4,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueForkQueries
 /-! Move every physical path on an unchanged shore through a fork on the
 opposite shore. Original slots are embedded at their original IDs. Both
 of the new chord slots have zero load in these paths. -/
-namespace Karzanov.DoubleClique.Island.BridgeForkPackets
+namespace Multiflow.DoubleClique.Island.BridgeForkPackets
 open CornerPackets Sewing BridgeSew ForkValueScan
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE→ℕ} {v : Fin G.nV} (P : FourFork G c v)
 local notation "H" => queryGraph P
@@ -99,4 +99,4 @@ def move {a : Fin G.nE→ℕ} {x t} (L : ShoreData G a x t) : ShoreData H (capac
 def transfer (a : Fin G.nE→ℕ) (x : Fin G.nV) :
     BridgeLargeTag.Transfer G H a x (capacity P a) x := ⟨move P,fun _ => rfl⟩
 
-end Karzanov.DoubleClique.Island.BridgeForkPackets
+end Multiflow.DoubleClique.Island.BridgeForkPackets

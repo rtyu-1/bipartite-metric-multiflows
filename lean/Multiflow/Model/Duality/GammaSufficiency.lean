@@ -2,7 +2,7 @@ import Multiflow.Model.Networks.LooseMinimum
 
 /-! The sufficient half of the published threshold criterion. Finite
 minimization and elementary weak duality recover an attained optimum. -/
-namespace Karzanov.Gamma
+namespace Multiflow.Gamma
 
 /-- If every naturally pinned Γ potential pays at least the requested
 reward, a nonnegative real free packing attains that reward. The fifteen
@@ -26,4 +26,4 @@ theorem minmax_of_criterion (sufficient : CriterionSufficient) : KarzanovMinMax 
 theorem criterion_of_minmax (mm : KarzanovMinMax) : CriterionSufficient :=
   fun G c nn b h => (threshold_iff mm G c nn b).mpr h
 
-end Karzanov.Gamma
+end Multiflow.Gamma

@@ -5,7 +5,7 @@ import Multiflow.Existence.Reassembly.DoubleCliqueRecoveredReward
 /-! The dual feasible shares of a single tagged edge form an interval
 with endpoints in the half-grid. The rows are actual pinned prices of the
 four-tag network and both pure capacities are Eulerian. -/
-namespace Karzanov.DoubleClique.Island.RedShareInterval
+namespace Multiflow.DoubleClique.Island.RedShareInterval
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -202,4 +202,4 @@ theorem legal_tagged_interval (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) (eu :
       simp at traffic
       linarith
 
-end Karzanov.DoubleClique.Island.RedShareInterval
+end Multiflow.DoubleClique.Island.RedShareInterval

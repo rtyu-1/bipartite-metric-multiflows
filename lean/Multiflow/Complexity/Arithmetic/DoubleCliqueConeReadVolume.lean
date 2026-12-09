@@ -5,7 +5,7 @@ import Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorConeSolve
 /-! Total cost of the final physical readback across the positive pieces
 of one cached cone run. The bill counts the actual compressed-edge reader
 and excludes graph preparation, the child solver, and switch readback. -/
-namespace Karzanov.DoubleClique.ConeReadVolume
+namespace Multiflow.DoubleClique.ConeReadVolume
 open GeneratorAssembly GeneratorChannels CapacityRays RawPaths
 variable {n m K p : ℕ} {G : Network n m} {l : Fin G.nE → ℝ}
 variable (g : GeneratorCore.Piece G l) (adm : Admissible G l) (solver : BoundedReduction.UnitSolver n m K)
@@ -128,4 +128,4 @@ theorem coneRead_work (hk : 0<K) :
     (coneRead adm solver r).2 ≤ 64*(K+1)*s^3*(1+Nat.clog 2 s) := by
   exact (coneRead_bounds adm solver r hk).1.trans (total_piece_budget G K)
 
-end Karzanov.DoubleClique.ConeReadVolume
+end Multiflow.DoubleClique.ConeReadVolume

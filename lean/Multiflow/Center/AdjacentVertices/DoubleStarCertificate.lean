@@ -5,7 +5,7 @@ import Mathlib.Tactic.SplitIfs
 /-! A certificate for an exterior-price contradiction. Two previously proved
 upper bounds pay for a meet (twice) and two directed joins. The checker merges
 coincident outputs before rounding an upper bound to the parity of its row. -/
-namespace Karzanov.DoubleClique.DoubleStar.Certificate
+namespace Multiflow.DoubleClique.DoubleStar.Certificate
 
 variable {R T : Type*} [DecidableEq R]
 
@@ -146,4 +146,4 @@ theorem sound (rules : Rules R T) (steps : List (Step T)) (h : R → ℤ) (valid
               · exact ok _ hz
   exact run steps rules.seeds model.seed
 
-end Karzanov.DoubleClique.DoubleStar.Certificate
+end Multiflow.DoubleClique.DoubleStar.Certificate

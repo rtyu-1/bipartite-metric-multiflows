@@ -1,6 +1,6 @@
 import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorPrice
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 noncomputable section
 open scoped Classical
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
@@ -49,4 +49,4 @@ theorem parity (U : Profile D) (even : InnerEuler G c) :
   push_cast
   linarith
 end
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

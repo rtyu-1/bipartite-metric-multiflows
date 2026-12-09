@@ -5,7 +5,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueRawStepWork
 rounds each normalized lower bound outwards. A unit-box feasible correction
 survives this rounding, and a near-feasible trial followed by an exact
 kernel correction controls both movement and the next negative error. -/
-namespace Karzanov.DoubleClique.RepairMesh
+namespace Multiflow.DoubleClique.RepairMesh
 open RawPriceProgress
 open private powers descend descend_spec from Multiflow.Optimization.Pricing.DoubleCliqueRawStepWork
 open private logCost logCost_value logFrom_ops from Multiflow.Optimization.Pricing.DoubleCliqueSparseSetup
@@ -133,4 +133,4 @@ theorem repaired (A : Matrix (Fin E) (Fin d) ℚ) (a v u : Fin d → ℚ) (P : F
     change _ ≤ a i+(K*h)*u i
     linarith
 
-end Karzanov.DoubleClique.RepairMesh
+end Multiflow.DoubleClique.RepairMesh

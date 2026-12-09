@@ -5,10 +5,10 @@ import Multiflow.Existence.Splitting.SplitLossPhysical
 
 /-! A physical path contributes to at most one of the six turns.
 Its exterior segments are charged to the original edges they traverse. -/
-namespace Karzanov.MetricThreeSplit
+namespace Multiflow.MetricThreeSplit
 open DoubleClique DoubleClique.HiraiPaths DoubleClique.Island
 open CenterSplit (Ports Outside decompose)
-open Karzanov.SplitLoss.Physical (left right)
+open Multiflow.SplitLoss.Physical (left right)
 noncomputable section
 open scoped Classical
 variable {n m : ℕ} {G : Network n m} {R : Reward (Terminal n m)}
@@ -100,4 +100,4 @@ theorem invoice_exists (P : Ports G) (R : Reward (Terminal n m))
         linarith only [pay q]
 
 end
-end Karzanov.MetricThreeSplit
+end Multiflow.MetricThreeSplit

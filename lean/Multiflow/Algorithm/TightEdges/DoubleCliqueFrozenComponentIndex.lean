@@ -8,7 +8,7 @@ rows in a family of component reports. The relabel pass sees each uncut
 ordinary edge once. Each pass materializes a vector, so a later lookup cannot
 repeat earlier unions. The cell count covers the initialized and rebuilt
 label vectors. -/
-namespace Karzanov.DoubleClique.Island.FrozenComponentIndex
+namespace Multiflow.DoubleClique.Island.FrozenComponentIndex
 
 open CutParity
 variable {n m v : ℕ} {G : Network n m}
@@ -216,4 +216,4 @@ def Index.rowsEquiv (I : Index G c) (count : Component G c → ℕ) :
     right_inv := fun r => by
       simpa [entries,rs] using List.idxOf_get (List.idxOf_lt_length (mem_rows I count r)) }
 
-end Karzanov.DoubleClique.Island.FrozenComponentIndex
+end Multiflow.DoubleClique.Island.FrozenComponentIndex

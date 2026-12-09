@@ -4,7 +4,7 @@ import Multiflow.Model.TerminalMetrics.DoubleCliqueThresholdPin
 
 /-! Finite pinned duality for the complete bipartite terminal metric,
 with arbitrary nonnegative real capacities on the original network. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 open Threshold
 
 theorem pinned_minmax {n m : ℕ} (G : Network n m) (hn : 0<n) (hm : 0<m) : PinnedDuality G := by
@@ -24,4 +24,4 @@ theorem pinned_minmax {n m : ℕ} (G : Network n m) (hn : 0<n) (hm : 0<m) : Pinn
   have weak := realWeakDuality _ (pinned_admissible f.val f.property) F weights C cap
   exact ⟨F,f,weights,cap,weak.antisymm (cheap.trans_eq optimal.symm)⟩
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

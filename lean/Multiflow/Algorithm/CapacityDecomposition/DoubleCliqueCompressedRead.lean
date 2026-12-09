@@ -6,7 +6,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueLastExit
 /-! Expand a compressed unit route back onto the actual capacitated edges,
 in either direction, preserving its grid and charging its traversals to
 the certified original edge budgets. -/
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 
 open GeneratorAssembly Island
 open private append_walk from Multiflow.Existence.Splitting.DoubleCliqueFourValentWiring
@@ -217,4 +217,4 @@ theorem readCompressed_feasible (pos : 0 < D) {K : ℕ} (rows : Counts (compress
   rw [out]
   exact projectCompressed_stock G D ps parity pos _ fit
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

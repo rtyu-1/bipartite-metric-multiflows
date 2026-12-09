@@ -5,7 +5,7 @@ import Multiflow.Existence.Bridges.DoubleCliqueBridgeShoreRounding
 /-! Two tight gates of one color suffice to pool a rich shore on a
 normalized unique-center input. This also handles three or more tight
 roots. The small solver operates on the original physical edge IDs. -/
-namespace Karzanov.DoubleClique.Island.BridgeRouting
+namespace Multiflow.DoubleClique.Island.BridgeRouting
 noncomputable section
 open LeafMetric
 open scoped Classical
@@ -249,4 +249,4 @@ theorem rich_shore (stock : Fin G.nE → ℕ) (nd : NoSleeves.NoDirect stock) (e
 
 
 end
-end Karzanov.DoubleClique.Island.BridgeRouting
+end Multiflow.DoubleClique.Island.BridgeRouting

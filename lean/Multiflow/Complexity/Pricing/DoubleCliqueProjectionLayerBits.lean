@@ -5,15 +5,15 @@ import Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
 /-! Bit lengths inside each layer of the original Gram–Schmidt routine.
 Both inner products are included, along with every intermediate subtraction
 and multiplication used to write the residual and signed coefficients. -/
-namespace Karzanov.DoubleClique.ProjectionLayerBits
+namespace Multiflow.DoubleClique.ProjectionLayerBits
 
 open CapacityRays RawPriceProgress RawPriceProjection
-open Karzanov.AlgorithmArithmeticCG (Fits ZVec castVec)
-open Karzanov.AlgorithmArithmeticCG.TraceBits
+open Multiflow.AlgorithmArithmeticCG (Fits ZVec castVec)
+open Multiflow.AlgorithmArithmeticCG.TraceBits
 open ProjectionGramBits
 open private dot Decomp Decomp.coeff Decomp.residual Frame Frame.cons Frame.nil applyFrame frame entry entry_spec
   from Multiflow.Complexity.Pricing.DoubleCliqueRawPriceProjection
-open private Karzanov.AlgorithmArithmeticCG.TraceBits.sumFits from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
+open private Multiflow.AlgorithmArithmeticCG.TraceBits.sumFits from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -48,7 +48,7 @@ private theorem dot_bounds {d A : ℕ} (v w : Fin d → ℚ)
     have h := Fits.listSum l (fun i => v i*w i) (A+A) (fun i _ => term i)
     have le := Nat.mul_le_mul_left (A+A+1) hl
     exact h.widen (by unfold layerBits; omega)
-  · exact (Karzanov.AlgorithmArithmeticCG.TraceBits.sumFits _ _ term).widen (by unfold layerBits; omega)
+  · exact (Multiflow.AlgorithmArithmeticCG.TraceBits.sumFits _ _ term).widen (by unfold layerBits; omega)
 
 theorem layer_bounds {rs : List (Ray G)} {r : Ray G} {x : Fin G.nE → ℚ}
     (old : Decomp rs x) (pivot : Decomp rs (column r)) (A : ℕ)
@@ -61,8 +61,8 @@ theorem layer_bounds {rs : List (Ray G)} {r : Ray G} {x : Fin G.nE → ℚ}
   let den := dot w w
   let k := num/den
   let D := (A+A+1)*G.nE
-  have nums : Fits D num := Karzanov.AlgorithmArithmeticCG.TraceBits.sumFits _ _ (fun i => Fits.product (oldA.2 i) (pivotA.2 i))
-  have dens : Fits D den := Karzanov.AlgorithmArithmeticCG.TraceBits.sumFits _ _ (fun i => Fits.product (pivotA.2 i) (pivotA.2 i))
+  have nums : Fits D num := Multiflow.AlgorithmArithmeticCG.TraceBits.sumFits _ _ (fun i => Fits.product (oldA.2 i) (pivotA.2 i))
+  have dens : Fits D den := Multiflow.AlgorithmArithmeticCG.TraceBits.sumFits _ _ (fun i => Fits.product (pivotA.2 i) (pivotA.2 i))
   have quot : Fits (D+D) k := Fits.quotient nums dens
   have entry {v w : ℚ} (hv : Fits A v) (hw : Fits A w) :
       Fits (layerBits G.nE A) (k*w) ∧ Fits (layerBits G.nE A) (v-k*w) := by
@@ -138,4 +138,4 @@ theorem visited_layer_bounds (c : Fin G.nE → ℕ) (H : ℕ) (bounded : RawPric
   have same : castVec u = fun e => (c e : ℚ) := by funext e; simp [castVec,u]
   exact ⟨construction_bounds _ a.independent L hL, same ▸ application_bounds _ a.independent u L hL hu⟩
 
-end Karzanov.DoubleClique.ProjectionLayerBits
+end Multiflow.DoubleClique.ProjectionLayerBits

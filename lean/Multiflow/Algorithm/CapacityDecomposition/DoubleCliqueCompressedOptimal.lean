@@ -4,7 +4,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliquePositiveCounts
 
 /-! Exact transfer of optimality through the two sparse graph reductions.
 The target denominator may differ from the generator's denominator. -/
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 open GeneratorAssembly SparseTurns.SwitchGraph
 
 variable {n m : ℕ} (G : Network n m) (D : ℕ) (ps : Counts G) (parity : Fin G.nE → Fin 2)
@@ -82,4 +82,4 @@ def solveWithRows (adm : Admissible G l) (rows : Counts (ResidualUnit G g))
   let result := solver (FourGraph G g rows) (FourCap G g rows) (four_spec G g adm rows best).1
   exact recoverWithRows G g adm rows fit forward K positive result
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

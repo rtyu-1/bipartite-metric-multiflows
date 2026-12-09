@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TerminalCuts.DoubleCliqueMidpointQuery
 /-! Dispatch a connected component when the positive-edge scan found no cut
 edges. The failed heaviest-pair test forces the center to be the *only*
 minimizing labeling and every real optimum to saturate the terminals. -/
-namespace Karzanov.DoubleClique.Island.CenterDecision
+namespace Multiflow.DoubleClique.Island.CenterDecision
 
 open NoSleeves EdgePriceQuery
 open private constant_of_walk from Multiflow.Existence.Splitting.DoubleCliqueNoSleeves
@@ -79,4 +79,4 @@ theorem dispatch (W : (Fin G.nE → ℕ) → ℕ) (exactW : ExactValue G W)
     exact (tight_at_minimizer c dual opt mem).trans
       (center_cost c nd _ (fun _ => SaturatedCenter.pin_ordinary))
 
-end Karzanov.DoubleClique.Island.CenterDecision
+end Multiflow.DoubleClique.Island.CenterDecision

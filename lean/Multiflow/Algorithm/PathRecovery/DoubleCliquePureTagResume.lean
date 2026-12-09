@@ -4,7 +4,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliquePureTagForkPull
 /-! Resume the physical pairing loop after a successful pure tag. Each
 endpoint gets one queue entry; every previously tested remote vertex
 retains all three failed pairings. -/
-namespace Karzanov.DoubleClique.Island.PureTagResume
+namespace Multiflow.DoubleClique.Island.PureTagResume
 open EdgePriceQuery ForkValueScan PersistentForkLoop PureTagForkCache OptimizedPricing
 variable {n m : ℕ} {G : Network n m}
 
@@ -63,4 +63,4 @@ theorem resume_spec (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ)
   rw [extra] at calls
   exact calls
 
-end Karzanov.DoubleClique.Island.PureTagResume
+end Multiflow.DoubleClique.Island.PureTagResume

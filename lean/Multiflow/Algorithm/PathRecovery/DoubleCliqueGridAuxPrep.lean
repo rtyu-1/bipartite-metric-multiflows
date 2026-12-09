@@ -2,9 +2,9 @@ import Multiflow.Existence.Reassembly.DoubleCliqueLeakProjection
 
 /-! Prepare the signed physical and private-leaf edges once per coordinate.
 The same lookup table supplies the reverse searches and the peeling proofs. -/
-namespace Karzanov.DoubleClique.GridAuxPrep
+namespace Multiflow.DoubleClique.GridAuxPrep
 open LeakDecomposition OptimizedPricing SparseNewton
-open Karzanov.AlgorithmArithmeticSparse (Work)
+open Multiflow.AlgorithmArithmeticSparse (Work)
 variable {n m : ℕ}
 
 private def leaf (G : Network n m) (J : Fin G.nE → ℤ)
@@ -69,4 +69,4 @@ theorem directedSetup_bound (G : Network n m) :
   dsimp [directedSetup,augment]
   nlinarith only [lim,t,Nat.zero_le (G.nV^2),Nat.zero_le (G.nV*G.nE),Nat.zero_le (G.nE^2)]
 
-end Karzanov.DoubleClique.GridAuxPrep
+end Multiflow.DoubleClique.GridAuxPrep

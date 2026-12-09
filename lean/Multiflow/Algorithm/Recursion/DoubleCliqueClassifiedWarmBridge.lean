@@ -7,7 +7,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenPhysicalBudget
 compact ordinary components, and detected bridge shores. Recursing into
 a shore strictly lowers the mass of ordinary physical edges. Finite
 certificate enumeration is unnecessary at every fuel level. -/
-namespace Karzanov.DoubleClique.Island.ClassifiedWarmBridge
+namespace Multiflow.DoubleClique.Island.ClassifiedWarmBridge
 open AlgorithmArithmeticSparse GeneratorAssembly ForkGridPhase LiveCore Frozen
 variable {n m : ℕ}
 
@@ -47,4 +47,4 @@ def solve (hn : 2≤n) (hm : 2≤m) (classify : AlgorithmCorrect.Classified n m)
   let live : (∑ e,c e)≤G.nE := (Finset.sum_le_sum (fun e (_ : e∈Finset.univ) => normal.1 e)).trans_eq (by simp)
   drive hn hm classify (G.nE+1) G c normal (Nat.lt_succ_of_le ((ForkTagPotential.mass_le G c).trans live))
 
-end Karzanov.DoubleClique.Island.ClassifiedWarmBridge
+end Multiflow.DoubleClique.Island.ClassifiedWarmBridge

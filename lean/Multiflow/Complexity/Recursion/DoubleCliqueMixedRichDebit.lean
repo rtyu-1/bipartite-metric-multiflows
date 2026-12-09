@@ -4,7 +4,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueBridgeRichRate
 /-! The two-pole branch pays its square at the active shore size.
 The sparse shore uses the parent's bridge allowance for restoring rows,
 while the large shore can absorb restoration in its own terminal budget. -/
-namespace Karzanov.DoubleClique.Island.MixedTreeCredit
+namespace Multiflow.DoubleClique.Island.MixedTreeCredit
 open BridgeTreeCredit BridgeMassOrder BridgeRepair BridgeRouting
 variable {n m : ℕ} {G : Network n m}
 
@@ -64,4 +64,4 @@ theorem rich_pair (pn : 0<n) (c : Fin G.nE→ℕ) (nd : NoSleeves.NoDirect c)
   change BridgeRichCompact.budget G (bank c cut (!g))≤richFactor b*budget t+640*((t+1)*slots^2) at large
   exact ⟨by nlinarith only [small,price.1],by nlinarith only [large,price.2]⟩
 
-end Karzanov.DoubleClique.Island.MixedTreeCredit
+end Multiflow.DoubleClique.Island.MixedTreeCredit

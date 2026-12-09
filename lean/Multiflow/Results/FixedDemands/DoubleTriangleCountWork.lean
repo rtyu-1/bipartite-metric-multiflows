@@ -4,7 +4,7 @@ import Multiflow.Optimization.Pricing.AlgorithmArithmeticRepack
 A visited step compares its physical edge index. A matching index also
 reads its endpoint and compares the arriving vertex and direction.
 Rows are weighted without expanding their multiplicities. -/
-namespace Karzanov.DoubleTriangleCountWork
+namespace Multiflow.DoubleTriangleCountWork
 
 open AlgorithmFlow AlgorithmArithmetic.Repack
 open private orient from Multiflow.Optimization.Pricing.AlgorithmArithmeticRepack
@@ -137,4 +137,4 @@ theorem table_bound (P : NatStock G) :
   intro i
   simpa [table] using Nat.add_le_add_right (sum_bound _ (cells i)) 2
 
-end Karzanov.DoubleTriangleCountWork
+end Multiflow.DoubleTriangleCountWork

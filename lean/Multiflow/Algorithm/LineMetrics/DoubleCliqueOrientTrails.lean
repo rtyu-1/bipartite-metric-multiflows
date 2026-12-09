@@ -6,7 +6,7 @@ import Mathlib.Tactic.Linarith
 /-! Orient an undirected edge list by removing one maximal trail at a time.
 Only its endpoints can have nonzero divergence, and neither endpoint occurs
 in the residual graph. This gives divergence at most one at every vertex. -/
-namespace Karzanov.DoubleClique.LineFlow
+namespace Multiflow.DoubleClique.LineFlow
 
 variable {V E : Type} [DecidableEq V]
 
@@ -183,4 +183,4 @@ def orientEdges (tail head : E → V) (es : List E) :
   let w := orientEdgesWithWork tail head es
   ⟨w.val,w.property⟩
 
-end Karzanov.DoubleClique.LineFlow
+end Multiflow.DoubleClique.LineFlow

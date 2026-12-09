@@ -3,7 +3,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveTagSelector
 /-! Meter the actual bounded minimizer queries that discover the entire
 frozen cut. Each perturbed capacity vector is prepared once, and all of the
 edges exposed by its minimizing pin are removed together. -/
-namespace Karzanov.DoubleClique.Island.BoundaryPriceWork
+namespace Multiflow.DoubleClique.Island.BoundaryPriceWork
 open OptimizedPricing PositiveSweepWork AlgorithmArithmeticSparse BatchPriceQuery
 open private labelsReport labels_cost allowance_mono from Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveSweepWork
 variable {n m : ℕ} {G : Network n m}
@@ -88,4 +88,4 @@ theorem scan_ops (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) (unit : ∀ i,c i≤
     (U : Finset (Fin G.nE)) {S : ℕ} (room : 1+G.nV+G.nE≤S) :
     (scan hn hm c U).ops≤(scan hn hm c U).value.2*queryBudget S := aux_le hn hm c unit room _ _
 
-end Karzanov.DoubleClique.Island.BoundaryPriceWork
+end Multiflow.DoubleClique.Island.BoundaryPriceWork

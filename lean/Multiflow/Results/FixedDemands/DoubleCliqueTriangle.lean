@@ -5,7 +5,7 @@ import Multiflow.Existence.Reassembly.CrossingBanks
 /-! The (3,3) entry of the free metric problem implies the prescribed
 double-triangle theorem on the original physical edges. The generic
 distance is 2 or 1, while the older Γ development uses 4 or 2. -/
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 namespace Triangle
 
 private def label (b : Bool) (i : Fin 3) : Terminal 3 3 :=
@@ -54,7 +54,7 @@ private theorem same_dist (k : Commodity) :
 
 /-- All internal vertices of a stemmed prescribed route are old vertices,
 so it is a proper terminal path in the free metric model. -/
-private def asMetric {G : Instance} (p : Karzanov.Route (Stems.attach G)) :
+private def asMetric {G : Instance} (p : Multiflow.Route (Stems.attach G)) :
     Route (network (Stems.attach G)) where
   src := label p.commodity.side p.commodity.pair.left
   dst := label p.commodity.side p.commodity.pair.right
@@ -198,4 +198,4 @@ theorem fixed_exact_of_spectrum (lower : FixedTriangleLower) (quarter : GeneralB
   fixedTriangle_exact lower (fun _ feas => quarter_of_spectrum quarter feas)
 
 end Triangle
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

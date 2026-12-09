@@ -4,7 +4,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueMixedRichDebit
 
 /-! Fix all bridge and rich-shore prices at the root. The queue and
 additional leaf constants are parameters, shared by the entire tree. -/
-namespace Karzanov.DoubleClique.Island.MixedTreeCredit
+namespace Multiflow.DoubleClique.Island.MixedTreeCredit
 
 def rootLog (B : ℕ) := (1+Nat.clog 2 B)^4
 
@@ -53,4 +53,4 @@ theorem bridge_queue_rate (C h q extra B : ℕ) :
       (bridgeCoefficient C h q extra+q)*(1+Nat.clog 2 B)^4 := by
   unfold rootLog;ring
 
-end Karzanov.DoubleClique.Island.MixedTreeCredit
+end Multiflow.DoubleClique.Island.MixedTreeCredit

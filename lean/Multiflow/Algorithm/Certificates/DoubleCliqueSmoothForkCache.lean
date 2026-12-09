@@ -4,7 +4,7 @@ import Multiflow.Complexity.Recursion.DoubleCliquePersistentScan
 /-! Suppressing a unit pair preserves all three pairing prices away from
 the two touched tips. Removing loops preserves every cached fork failure
 on networks of ordinary degree at most four. -/
-namespace Karzanov.DoubleClique.Island.SmoothForkCache
+namespace Multiflow.DoubleClique.Island.SmoothForkCache
 open ForkValueScan EdgePriceQuery PairRowsRead PersistentForkLoop
 open private star chords bill_split from Multiflow.Complexity.Recursion.DoubleCliquePersistentScan
 open private extend bills restriction_bound strip_eq strip_degrees strip_pin from Multiflow.Center.TerminalArms.DoubleCliqueTwoArmSmooth
@@ -170,4 +170,4 @@ theorem strip (W : (H : Network n m) → (Fin H.nE→ℕ) → ℕ) (law : ∀ K,
     exact Nat.add_right_cancel (h.trans (bill_split A a).symm)
   exact min_move W law (fun a => ⟨a,(cost a).symm.le⟩) (fun a => ⟨a,(cost a).le⟩)
 
-end Karzanov.DoubleClique.Island.SmoothForkCache
+end Multiflow.DoubleClique.Island.SmoothForkCache

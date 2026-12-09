@@ -3,7 +3,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueMixedRichDebit
 
 /-! A rich shore is charged at its own capacity. Route restoration on
 the smaller shore is divided between the shore and its parent. -/
-namespace Karzanov.DoubleClique.Island.RoundedRichBridge
+namespace Multiflow.DoubleClique.Island.RoundedRichBridge
 
 open BridgeRichCompact (squareScope)
 variable {n m : ℕ}
@@ -50,9 +50,9 @@ theorem budget_le (G : Network n m) (b V : ℕ) (vertices : G.nV+1≤V)
     Nat.zero_le (b*V),Nat.zero_le (b*V^2),Nat.zero_le (b*G.nV)]
 
 
-end Karzanov.DoubleClique.Island.RoundedRichBridge
+end Multiflow.DoubleClique.Island.RoundedRichBridge
 
-namespace Karzanov.DoubleClique.Island.MixedTreeCredit
+namespace Multiflow.DoubleClique.Island.MixedTreeCredit
 open BridgeTreeCredit BridgeMassOrder BridgeRepair BridgeRouting
 open private budget_mono from Multiflow.Complexity.Recursion.DoubleCliqueMixedRichDebit
 variable {n m : ℕ} {G : Network n m}
@@ -98,4 +98,4 @@ theorem rounded_rich_pair (pn : 0<n) (c : Fin G.nE→ℕ) (nd : NoSleeves.NoDire
   change RoundedRichBridge.roundedBudget G (bank c cut (!g))≤roundedRichFactor b*budget t+640*((t+1)*slots^2) at large
   exact ⟨by nlinarith only [small,price.1],by nlinarith only [large,price.2]⟩
 
-end Karzanov.DoubleClique.Island.MixedTreeCredit
+end Multiflow.DoubleClique.Island.MixedTreeCredit

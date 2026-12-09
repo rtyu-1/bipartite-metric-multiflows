@@ -25,7 +25,7 @@ their arithmetic and bit-length bounds. The examples check the statements
 used in the paper. The commands below check the named declarations and the
 axioms of all project theorems imported by this module. -/
 
-namespace Karzanov.PaperClaims
+namespace Multiflow.PaperClaims
 open DoubleClique DoubleClique.AlgorithmFinal DoubleClique.ClassifiedOriginal Asymptotics
 
 /-- Theorem 3.1 and Table 1. The pair of least positive denominators is
@@ -107,58 +107,58 @@ example {ι : Type*} (f : Filter ι) (p q : ι → ℕ) (hp : ∀ i, 0 < p i) (h
       =O[f] (fun i => realRate 11 (3 + (G i).nV + (G i).nE)) :=
   generalStrongReport_isBigO f p q hp hq G c
 
-end Karzanov.PaperClaims
+end Multiflow.PaperClaims
 
 open Lean Elab Command in
 run_cmd do
-  let roots := #[``Karzanov.DoubleClique.exact_spectrum, ``Karzanov.DoubleClique.grid_spectrum,
-    ``Karzanov.DoubleClique.NineEdge.gridOpt_iff, ``Karzanov.DoubleClique.fixed_triangle_exact,
-    ``Karzanov.DoubleClique.Island.DoubleStar.adjacent_star_comparison,
-    ``Karzanov.DoubleClique.RoundedPaperAlgorithm.both,
-    ``Karzanov.DoubleClique.RoundedFixedTriangleExecution.original,
-    ``Karzanov.DoubleClique.SameColourPacking.euler_value_halfIntegral,
-    ``Karzanov.DoubleClique.SameColourPacking.general_value_quarterIntegral,
-    ``Karzanov.DoubleClique.SameColourPacking.general_of_euler,
-    ``Karzanov.DoubleClique.SameColourPacking.denominator_obstructions,
-    ``Karzanov.DoubleClique.SameColourPacking.stem_grid_of_metric,
-    ``Karzanov.DoubleClique.SameColourPacking.half_iff_spectrum,
-    ``Karzanov.DoubleClique.SameColourPacking.propertyP,
-    ``Karzanov.DoubleClique.HiraiGeometry.terminal_distance,
-    ``Karzanov.DoubleClique.HiraiPaths.smoothGrid_of_gridOpt,
-    ``Karzanov.DoubleClique.HiraiPaths.unweighted_spectrum_of_hirai,
-    ``Karzanov.DoubleClique.SameColourPacking.spectrum_iff_unitFourBudgets,
-    ``Karzanov.DoubleClique.HiraiPaths.half_of_terminalCeiling,
-    ``Karzanov.DoubleClique.HiraiExtended.indicatorGrid_of_extended_certificate,
-    ``Karzanov.DoubleClique.Vanetik.counterexample,
-    ``Karzanov.DoubleClique.Vanetik.family_counterexample,
-    ``Karzanov.DoubleClique.Vanetik.terminalAtom_eq_singleton,
-    ``Karzanov.DoubleClique.Vanetik.clutter_conditions,
-    ``Karzanov.DoubleClique.Vanetik.supply_demand_disjoint,
-    ``Karzanov.DoubleClique.Vanetik.connected_to_center,
-    ``Karzanov.DoubleClique.AlgorithmFinal.solveEulerStrong_length,
-    ``Karzanov.DoubleClique.AlgorithmFinal.solveGeneralStrong_length,
-    ``Karzanov.DoubleClique.FixedTriangleDecision.solveWithWork,
-    ``Karzanov.DoubleClique.FixedTriangleDecision.solve_iff,
-    ``Karzanov.DoubleClique.FixedTriangleDecision.solve_cost,
-    ``Karzanov.PaperClaims.fixed_solve_isBigO,
-    ``Karzanov.DoubleClique.fixed_triangle_bounds, ``Karzanov.DoubleClique.Triangle.fixedCheck_iff,
-    ``Karzanov.DoubleClique.Triangle.fixed_feasible_iff_metric_optimum,
-    ``Karzanov.DoubleClique.Triangle.fixed_short_of_metric,
-    ``Karzanov.AlgorithmArithmetic.Repack.bounded_grid_stock,
-    ``Karzanov.DoubleClique.StrongOriginalBackend.solveCertified,
-    ``Karzanov.DoubleClique.StrongOriginalBackend.optimal_work,
-    ``Karzanov.DoubleClique.StrongOriginalBackend.solveCertified_length,
-    ``Karzanov.DoubleClique.StrongBackendDispatch.checked,
-    ``Karzanov.DoubleClique.StrongBackendDispatch.solve_work,
-    ``Karzanov.DoubleClique.AlgorithmFinal.classified,
-    ``Karzanov.DoubleClique.AlgorithmFinal.solveEulerStrong,
-    ``Karzanov.DoubleClique.AlgorithmFinal.solveGeneralStrong,
-    ``Karzanov.DoubleClique.AlgorithmFinal.unitStrongReport_work,
-    ``Karzanov.DoubleClique.AlgorithmFinal.eulerStrongReport,
-    ``Karzanov.PaperClaims.euler_report_spec,
-    ``Karzanov.DoubleClique.AlgorithmFinal.generalStrongReport,
-    ``Karzanov.DoubleClique.AlgorithmFinal.generalStrongReport_spec,
-    ``Karzanov.DoubleClique.AlgorithmFinal.generalStrongReport_isBigO]
+  let roots := #[``Multiflow.DoubleClique.exact_spectrum, ``Multiflow.DoubleClique.grid_spectrum,
+    ``Multiflow.DoubleClique.NineEdge.gridOpt_iff, ``Multiflow.DoubleClique.fixed_triangle_exact,
+    ``Multiflow.DoubleClique.Island.DoubleStar.adjacent_star_comparison,
+    ``Multiflow.DoubleClique.RoundedPaperAlgorithm.both,
+    ``Multiflow.DoubleClique.RoundedFixedTriangleExecution.original,
+    ``Multiflow.DoubleClique.SameColourPacking.euler_value_halfIntegral,
+    ``Multiflow.DoubleClique.SameColourPacking.general_value_quarterIntegral,
+    ``Multiflow.DoubleClique.SameColourPacking.general_of_euler,
+    ``Multiflow.DoubleClique.SameColourPacking.denominator_obstructions,
+    ``Multiflow.DoubleClique.SameColourPacking.stem_grid_of_metric,
+    ``Multiflow.DoubleClique.SameColourPacking.half_iff_spectrum,
+    ``Multiflow.DoubleClique.SameColourPacking.propertyP,
+    ``Multiflow.DoubleClique.HiraiGeometry.terminal_distance,
+    ``Multiflow.DoubleClique.HiraiPaths.smoothGrid_of_gridOpt,
+    ``Multiflow.DoubleClique.HiraiPaths.unweighted_spectrum_of_hirai,
+    ``Multiflow.DoubleClique.SameColourPacking.spectrum_iff_unitFourBudgets,
+    ``Multiflow.DoubleClique.HiraiPaths.half_of_terminalCeiling,
+    ``Multiflow.DoubleClique.HiraiExtended.indicatorGrid_of_extended_certificate,
+    ``Multiflow.DoubleClique.Vanetik.counterexample,
+    ``Multiflow.DoubleClique.Vanetik.family_counterexample,
+    ``Multiflow.DoubleClique.Vanetik.terminalAtom_eq_singleton,
+    ``Multiflow.DoubleClique.Vanetik.clutter_conditions,
+    ``Multiflow.DoubleClique.Vanetik.supply_demand_disjoint,
+    ``Multiflow.DoubleClique.Vanetik.connected_to_center,
+    ``Multiflow.DoubleClique.AlgorithmFinal.solveEulerStrong_length,
+    ``Multiflow.DoubleClique.AlgorithmFinal.solveGeneralStrong_length,
+    ``Multiflow.DoubleClique.FixedTriangleDecision.solveWithWork,
+    ``Multiflow.DoubleClique.FixedTriangleDecision.solve_iff,
+    ``Multiflow.DoubleClique.FixedTriangleDecision.solve_cost,
+    ``Multiflow.PaperClaims.fixed_solve_isBigO,
+    ``Multiflow.DoubleClique.fixed_triangle_bounds, ``Multiflow.DoubleClique.Triangle.fixedCheck_iff,
+    ``Multiflow.DoubleClique.Triangle.fixed_feasible_iff_metric_optimum,
+    ``Multiflow.DoubleClique.Triangle.fixed_short_of_metric,
+    ``Multiflow.AlgorithmArithmetic.Repack.bounded_grid_stock,
+    ``Multiflow.DoubleClique.StrongOriginalBackend.solveCertified,
+    ``Multiflow.DoubleClique.StrongOriginalBackend.optimal_work,
+    ``Multiflow.DoubleClique.StrongOriginalBackend.solveCertified_length,
+    ``Multiflow.DoubleClique.StrongBackendDispatch.checked,
+    ``Multiflow.DoubleClique.StrongBackendDispatch.solve_work,
+    ``Multiflow.DoubleClique.AlgorithmFinal.classified,
+    ``Multiflow.DoubleClique.AlgorithmFinal.solveEulerStrong,
+    ``Multiflow.DoubleClique.AlgorithmFinal.solveGeneralStrong,
+    ``Multiflow.DoubleClique.AlgorithmFinal.unitStrongReport_work,
+    ``Multiflow.DoubleClique.AlgorithmFinal.eulerStrongReport,
+    ``Multiflow.PaperClaims.euler_report_spec,
+    ``Multiflow.DoubleClique.AlgorithmFinal.generalStrongReport,
+    ``Multiflow.DoubleClique.AlgorithmFinal.generalStrongReport_spec,
+    ``Multiflow.DoubleClique.AlgorithmFinal.generalStrongReport_isBigO]
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in roots do
     let dependencies ← collectAxioms name
@@ -172,7 +172,7 @@ run_cmd do
   let env ← getEnv
   let declarations := env.constants.toList.filterMap fun (name, info) =>
     let user := privateToUserName name
-    if (`Karzanov).isPrefixOf user then
+    if (`Multiflow).isPrefixOf user then
       match info with
       | .thmInfo _ => some name
       | .axiomInfo ax => if ax.isUnsafe && user.isInternal then none else some name

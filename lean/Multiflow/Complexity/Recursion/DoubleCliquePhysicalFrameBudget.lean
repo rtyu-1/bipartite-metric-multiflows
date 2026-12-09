@@ -3,7 +3,7 @@ import Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueCapacityStart
 
 /-! Graph-size bound for the actual determinant, Gram solves and signed
 residue initialization of a physical parity frame. -/
-namespace Karzanov.DoubleClique.CapacityRays
+namespace Multiflow.DoubleClique.CapacityRays
 open Algorithm.ArithmeticCone
 open private basisMatrix basis_nonsingular from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueCapacityStart
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {l : Fin G.nE → ℝ}
@@ -61,4 +61,4 @@ theorem basisFrame_work (B : FullBasis G c l) :
     _ ≤ 72*T := by omega
     _ = 72*s^4*L := by dsimp [T]; ring
 
-end Karzanov.DoubleClique.CapacityRays
+end Multiflow.DoubleClique.CapacityRays

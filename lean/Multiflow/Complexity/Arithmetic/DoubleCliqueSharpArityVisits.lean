@@ -3,7 +3,7 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedSharpInput
 
 /-! Locate the single physical two-pole solver submitted by the sharp arity
 driver, and count it by inserting a tick at the backend call. -/
-namespace Karzanov.DoubleClique.SharpArityWork
+namespace Multiflow.DoubleClique.SharpArityWork
 open AlgorithmArithmeticSparse (Work)
 open GeneratorChannels SharpPaddingWork
 open private row back widen from Multiflow.Complexity.Arithmetic.DoubleCliqueSharpArityWork
@@ -95,4 +95,4 @@ theorem solveSmall_tick {a b k C : ℕ} (P : Requirement) (lift : Lift @P) (solv
     apply pull_bump _ _ hk
     exact row_bump @P lift solve keep hk hb ha (by omega) (swapParts G).network c (lift _ _ ok) _ le_rfl
 
-end Karzanov.DoubleClique.SharpArityWork
+end Multiflow.DoubleClique.SharpArityWork

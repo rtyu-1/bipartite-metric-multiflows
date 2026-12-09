@@ -4,9 +4,9 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorBranches
 /-! Exact loss of all three complete splits in an arbitrary unique-center
 obstruction, in terminal-distance units (one is half the reward of a
 monochromatic route). -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 open CenterSplit
 noncomputable section
 open scoped Classical
@@ -48,4 +48,4 @@ theorem CenterCase.every_split_unit_loss (B : CenterCase n m centerOrigin) {x : 
   exact ⟨p,S,opt,mp,eq,by linarith⟩
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

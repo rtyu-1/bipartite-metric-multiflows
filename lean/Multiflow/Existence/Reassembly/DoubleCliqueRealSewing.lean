@@ -5,7 +5,7 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 several physical continuations. Strictly decreasing root distance gives a
 finite probability distribution of tight walks; conservation gives every
 fragment its original real mass. -/
-namespace Karzanov.DoubleClique.RealSewing
+namespace Multiflow.DoubleClique.RealSewing
 
 open Sewing
 
@@ -430,4 +430,4 @@ theorem sewn_family_price (left right : J → I) (weight : J → ℝ) (mass : I 
 
 end Family
 
-end Karzanov.DoubleClique.RealSewing
+end Multiflow.DoubleClique.RealSewing

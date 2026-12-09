@@ -3,7 +3,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueLocalRecoveryPaid
 
 /-! A positive occurrence in any target-attaining stock yields a classified
 physical record, including when its capacities are arbitrary real shares. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery
+namespace Multiflow.DoubleClique.CutParity.Recovery
 
 open Island Island.PortGeometry
 variable {n m k : ℕ} (B : NormalizedObstruction n m k) (hk : 0 < k)
@@ -50,4 +50,4 @@ theorem obstruction_pooled_occurrence (f : Pinned B.G) (hf : f ∈ minimizers B.
   exact classify_pooled_route (dual B.G) core f hf mid
     (obstruction_arm_witness B hk hn hm dual positive core) r pay
 
-end Karzanov.DoubleClique.CutParity.Recovery
+end Multiflow.DoubleClique.CutParity.Recovery

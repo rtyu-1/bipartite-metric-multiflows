@@ -4,7 +4,7 @@ import Multiflow.Existence.Reductions.DoubleCliqueStrictRounding
 
 /-! Build the physical seam data from ordinary finite local LP outputs.
 A local solution only has to meet the constant price with its listed paths. -/
-namespace Karzanov.DoubleClique.Island.Frozen
+namespace Multiflow.DoubleClique.Island.Frozen
 
 open CutParity CutParity.Restriction CutParity.Recovery PortGeometry LocalStocks
 open private rebase_class full_at_real_core from Multiflow.Algorithm.FlowAssembly.DoubleCliqueRoutedStocks
@@ -308,4 +308,4 @@ theorem rigid (nd : NoSleeves.NoDirect B.c) (x : Fin B.G.nE → ℝ)
   obtain ⟨D,sat,cl,_⟩ := transfer B dual T F nn cap top
   exact real_rigid B dual D cl nd x sat
 
-end Karzanov.DoubleClique.Island.Frozen
+end Multiflow.DoubleClique.Island.Frozen

@@ -3,7 +3,7 @@ import Multiflow.Center.Matchings.DoubleCliqueCenterProgressMatchedSplit
 import Multiflow.Center.Configuration.DoubleCliqueCenterTerminalCount
 import Multiflow.Center.Configuration.DoubleCliquePositiveCenterFromScan
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open CutParity
@@ -216,4 +216,4 @@ theorem PositiveCenterResidual.impossible_of_nonempty_parts (B : PositiveCenterR
     (fun H => pinned_minmax H hn hm) v ov
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

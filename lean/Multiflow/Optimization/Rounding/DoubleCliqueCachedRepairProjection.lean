@@ -3,15 +3,15 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedRepairPhase
 /-! Cache the orthogonal projector for a rounded sign-repair phase. A new
 column contributes one rank-one update to the stored matrix, and every
 rounded Newton step subsequently uses that same matrix twice. -/
-namespace Karzanov.DoubleClique.CachedRepairProjection
+namespace Multiflow.DoubleClique.CachedRepairProjection
 
-open Matrix Finset Karzanov.AlgorithmArithmeticCG
-open Karzanov.AlgorithmArithmetic Karzanov.AlgorithmArithmetic.InitialCentral
+open Matrix Finset Multiflow.AlgorithmArithmeticCG
+open Multiflow.AlgorithmArithmetic Multiflow.AlgorithmArithmetic.InitialCentral
 open InitialBox.Projection (Table Columns independent tableProduct coefficients foot normal_eq)
 open private dyadic image from Multiflow.Optimization.Rounding.DoubleCliqueRepairAffineRounding
 open private advanceSparse from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialSparsePhaseOne
 open private swapped from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialPhaseOne
-open Karzanov.AlgorithmArithmeticSparse.Newton.Schedule (rate steps)
+open Multiflow.AlgorithmArithmeticSparse.Newton.Schedule (rate steps)
 
 variable {m r : ℕ}
 
@@ -339,4 +339,4 @@ theorem phase_value (A : SparseNewton.Entries m r) (full : independent (SparseNe
   rw [SparseNewton.extend_matrix]
   exact extended_independent _ full
 
-end Karzanov.DoubleClique.CachedRepairProjection
+end Multiflow.DoubleClique.CachedRepairProjection

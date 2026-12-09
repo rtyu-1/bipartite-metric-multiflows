@@ -2,7 +2,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueMixedTagPartition
 
 /-! Match the two banks independently for each tag color and reconcile
 their route charges with those of the original stock. -/
-namespace Karzanov.DoubleClique.Island.MixedTagLedger
+namespace Multiflow.DoubleClique.Island.MixedTagLedger
 open WeightedPackets
 noncomputable section
 variable {n m : ℕ} {H : Network n m} {T A : Type*}
@@ -87,4 +87,4 @@ theorem reconcile (S : Stock H) (k : ℕ) (nn : ∀ z∈S, 0≤z.2) (grid : OnGr
     linarith only [up t,lp t,vp t]
 
 end
-end Karzanov.DoubleClique.Island.MixedTagLedger
+end Multiflow.DoubleClique.Island.MixedTagLedger

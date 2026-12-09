@@ -2,7 +2,7 @@ import Multiflow.Center.AdjacentVertices.DoubleStarBounds
 
 /-! Separate the tripled local bill into its physical cases. Only a one-arm
 end may be split; unlisted operation codes use the unmodified layout. -/
-namespace Karzanov.DoubleClique.DoubleStar
+namespace Multiflow.DoubleClique.DoubleStar
 open Island
 variable {n m : ℕ}
 
@@ -52,4 +52,4 @@ theorem two_glue (H : List (Site n m) → ℤ)
   · rw [if_neg (by simp)]
     exact keep A B C g u v
 
-end Karzanov.DoubleClique.DoubleStar
+end Multiflow.DoubleClique.DoubleStar

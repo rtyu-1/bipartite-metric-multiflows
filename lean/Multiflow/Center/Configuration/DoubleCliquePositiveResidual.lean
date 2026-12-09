@@ -4,7 +4,7 @@ import Multiflow.Existence.Reductions.DoubleCliqueNaturalReductionParallel
 /-! The existence proof reaches the center by assuming a minimal counterexample.
 The algorithm reaches it by testing splits and looking for a bridge. Both
 arguments use the same network, center potential and saturated flow. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 open NoSleeves
 
 /-- How the graph in the central case was obtained. -/
@@ -89,4 +89,4 @@ theorem parallelScan {origin : CenterOrigin} (B : CenterCase n m origin) (hk : 0
   | scanned => exact B.noParallel v ord
 
 end CenterCase
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

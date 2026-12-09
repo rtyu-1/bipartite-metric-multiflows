@@ -5,7 +5,7 @@ import Multiflow.Existence.InternalEdges.DoubleCliqueForcedShares
 /-! Mark edge traversals by the terminal reached through a bank. Continuation
 at an actual sleeve preserves its root, so marking commutes with every finite
 real branching and with terminal-to-terminal assembly. -/
-namespace Karzanov.DoubleClique.RealSewing
+namespace Multiflow.DoubleClique.RealSewing
 variable {n m : ℕ} {G : Network n m} {I J : Type} {A : I → Type} [∀ i, Fintype (A i)]
   (S : System G I A)
 
@@ -112,9 +112,9 @@ theorem Assembly.marked_edge_marginals (mark : Terminal n m → Bool) (hN : 0 < 
         (expected S (edgeBill S e) (P.left j) + expected S (edgeBill S e) (P.right j))) * _) = _
       simp [m0,l0,r0,l] at *
 
-end Karzanov.DoubleClique.RealSewing
+end Multiflow.DoubleClique.RealSewing
 
-namespace Karzanov.DoubleClique.RealSewing
+namespace Multiflow.DoubleClique.RealSewing
 open Island
 variable {n m : ℕ} {G : Network n m}
 
@@ -172,4 +172,4 @@ theorem Assembly.red_sleeve (c : Fin G.nE → ℕ) (dual : PinnedDuality G)
   exact P.marked_edge_marginals S (fun s => !terminalBlue s) hN adm proper e (price ▸ pos)
     (mixed_free c dual (P.optimal hN c adm cap full).1 ord core pos)
 
-end Karzanov.DoubleClique.RealSewing
+end Multiflow.DoubleClique.RealSewing

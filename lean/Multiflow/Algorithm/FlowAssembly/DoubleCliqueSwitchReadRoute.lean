@@ -6,7 +6,7 @@ import Multiflow.Existence.Splitting.DoubleCliqueFourValentTransport
 /-! Only ordinary vertices are expanded into switches. Thus a path never
 acquires an interior terminal when switch edges are contracted. Erasing
 closed excursions gives one original route with the same endpoints. -/
-namespace Karzanov.DoubleClique.FourValent
+namespace Multiflow.DoubleClique.FourValent
 
 open GeneratorAssembly
 open private dropLast_sublist from Multiflow.Existence.Reassembly.DoubleCliqueSewnRoutes
@@ -107,4 +107,4 @@ theorem switch_terminal_fibers (G : Network n m) (he : InnerEuler G (fun _ => 1)
     obtain ⟨o,i⟩ := y
     exact ((of_decide_eq_true o.property) s h).elim
 
-end Karzanov.DoubleClique.FourValent
+end Multiflow.DoubleClique.FourValent

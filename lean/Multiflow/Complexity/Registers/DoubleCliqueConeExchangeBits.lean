@@ -6,16 +6,16 @@ import Multiflow.Complexity.Pricing.DoubleCliqueInitialPoolBits
 and dividing exactly by the current determinant. The determinant cancels
 before bounding the next matrix. A new column can therefore grow by at most
 the dimension; the dyadic trace bounds the number of such exchanges. -/
-namespace Karzanov.DoubleClique.ConeExchangeBits
-open CapacityRays CapacityDecompositionBits Matrix Karzanov.Algorithm.ArithmeticCone
-open Karzanov.AlgorithmArithmeticCG (Fits)
+namespace Multiflow.DoubleClique.ConeExchangeBits
+open CapacityRays CapacityDecompositionBits Matrix Multiflow.Algorithm.ArithmeticCone
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open private reduced_le from Multiflow.Complexity.Registers.DoubleCliquePathBitSize
 open private initial check_initial from Multiflow.Optimization.Pricing.DoubleCliqueSparseGeneral
 open private descend from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueShortConeRun
 open private visit_invariant modulus_le from Multiflow.Complexity.Registers.DoubleCliqueCapacityDecompositionBits
 open private short_coord removedNumer from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticShortResidues
 open private order_eq from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionOrder
-open Karzanov.Algorithm.ArithmeticDivision
+open Multiflow.Algorithm.ArithmeticDivision
 open private price_eq from Multiflow.Algorithm.UnitReduction.DoubleCliqueCapacityReduction
 variable {p n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {l : Fin G.nE → ℝ}
 
@@ -310,4 +310,4 @@ theorem general_rationals (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) :
   rw [StrongSparseSpectrum.doubledTable_eq,pow_succ,Nat.mul_comm _ 2]
   exact Nat.mul_le_mul_left _ ((Finset.le_sup (Finset.mem_univ e)).trans (Nat.lt_size_self _).le)
 
-end Karzanov.DoubleClique.ConeExchangeBits
+end Multiflow.DoubleClique.ConeExchangeBits

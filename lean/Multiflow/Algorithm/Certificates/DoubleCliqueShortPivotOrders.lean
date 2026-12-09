@@ -6,7 +6,7 @@ import Mathlib.Data.ZMod.QuotientGroup
 The first representative in a basis is reduced by one gcd. After a ray
 exchange, recompute the order of the removed column and recover the next
 relative order by an exact division of covolumes. All later orders survive. -/
-namespace Karzanov.Algorithm.ArithmeticCone.ShortPivotOrders
+namespace Multiflow.Algorithm.ArithmeticCone.ShortPivotOrders
 open Matrix ShortResidues ShortLattice ArithmeticDivision
 open private order_eq from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionOrder
 variable {m : ℕ}
@@ -166,4 +166,4 @@ theorem replacement_work (D K : ℕ) (i : Fin m) (W : Fin m → ℕ) (old : ℕ)
   apply (Nat.add_le_add_right (Nat.add_le_add (Nat.add_le_add next read) div) 2).trans_eq
   ring
 
-end Karzanov.Algorithm.ArithmeticCone.ShortPivotOrders
+end Multiflow.Algorithm.ArithmeticCone.ShortPivotOrders

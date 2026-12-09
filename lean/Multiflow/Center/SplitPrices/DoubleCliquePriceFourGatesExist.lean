@@ -1,9 +1,9 @@
 import Multiflow.Center.SplitPrices.DoubleCliquePriceFourPairedGates
 import Multiflow.Center.Matchings.DoubleCliqueCenterTopologySubcubic
 
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceFour
+namespace Multiflow.DoubleClique.Island.PriceFour
 open scoped Classical
 open private incident neighbor_unique from Multiflow.Existence.Reductions.DoubleCliqueNaturalReductionParallel
 
@@ -39,4 +39,4 @@ theorem exists_paired_gates {n m : ℕ} (B : CenterCase n m centerOrigin) (dual 
   obtain ⟨P,_⟩ := pairedGates_of_selected B dual e oe f slack four chosen ord away inc
   exact ⟨P⟩
 
-end Karzanov.DoubleClique.Island.PriceFour
+end Multiflow.DoubleClique.Island.PriceFour

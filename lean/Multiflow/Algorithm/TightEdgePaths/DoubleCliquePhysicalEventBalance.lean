@@ -3,7 +3,7 @@ import Multiflow.Center.Matchings.DoubleCliquePhysicalEventTraffic
 /-! Group the all-sleeve transport by the destination bank record. The
 numerical column law follows before choosing the realization of a center
 as a seam, neutral island or terminal attachment. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks.SleeveMatching
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks.SleeveMatching
 open Island
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {D : LocalStocks G c}
   {sleeve : Fin G.nE → Bool} {x : Fin G.nE → ℝ}
@@ -97,4 +97,4 @@ theorem bank_rows (send receive : D.MarkedEnd sleeve → Option I) (i : I) :
   simp_rw [M.between_reverse send receive]
   exact M.bank_columns receive send i
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks.SleeveMatching
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks.SleeveMatching

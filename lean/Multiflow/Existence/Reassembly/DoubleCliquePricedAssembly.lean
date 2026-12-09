@@ -5,7 +5,7 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueRoutedStocks
 /-! Instantiate the physical assembly on the priced obstruction itself.
 Its branch data, middle walks and entrance balance are determined by the
 actual classified stock records and the single physical matching. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery
+namespace Multiflow.DoubleClique.CutParity.Recovery
 open Island Island.PortGeometry RealSewing LocalStocks
 variable {n m : ℕ} (B : PricedFailure n m)
 
@@ -40,4 +40,4 @@ theorem marked_complete : D.MaskComplete (marked B) := by
   rw [marked_eq_priced]
   exact D.priced_complete
 
-end Karzanov.DoubleClique.CutParity.Recovery
+end Multiflow.DoubleClique.CutParity.Recovery

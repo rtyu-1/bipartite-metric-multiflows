@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Certificates.AlgorithmBaseSolver
 /-! The structural recursion asks the five-terminal solver for prescribed
 integer paths only when a demand vanishes. An optimizer of the original
 five-terminal weighted free-flow problem supplies this narrower interface. -/
-namespace Karzanov.AlgorithmBase
+namespace Multiflow.AlgorithmBase
 
 inductive ZeroAnswer (G : Instance) where
   | feasible (paths : NatStock G) (real : G.FractionallyFeasible)
@@ -28,4 +28,4 @@ def Oracle.toZeroSolver (O : Oracle) : ZeroSolver where
 
 instance : Coe Oracle ZeroSolver := ⟨Oracle.toZeroSolver⟩
 
-end Karzanov.AlgorithmBase
+end Multiflow.AlgorithmBase

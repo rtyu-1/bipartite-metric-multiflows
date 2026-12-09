@@ -3,7 +3,7 @@ import Multiflow.Existence.Reassembly.DoubleCliquePortGeometryFees
 
 /-! A tight constant row at real capacities certifies each positive local
 route. Its first and last physical stubs pay the two terminal fees. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery
+namespace Multiflow.DoubleClique.CutParity.Recovery
 
 open Island Island.PortGeometry
 open private weightedLength interchange value_le_weighted tight_of_weighted_eq from Multiflow.Model.Duality.DoubleCliquePrice
@@ -64,4 +64,4 @@ theorem local_route_pays (U : Finset (Fin G.nV)) (label : Fin G.nE → Bool → 
       2 * (dist r.src r.dst : ℝ) := by linarith
   exact_mod_cast bound
 
-end Karzanov.DoubleClique.CutParity.Recovery
+end Multiflow.DoubleClique.CutParity.Recovery

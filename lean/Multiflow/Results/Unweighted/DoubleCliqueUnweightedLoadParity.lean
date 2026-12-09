@@ -3,7 +3,7 @@ import Multiflow.Model.Duality.DoubleCliquePrice
 
 /-! An integer packing defines integral capacities by its actual edge loads.
 At vertices that are not path endpoints the used degree is even. -/
-namespace Karzanov.DoubleClique.SameColourPacking
+namespace Multiflow.DoubleClique.SameColourPacking
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -89,4 +89,4 @@ theorem innerEuler_natEdgeLoad (F : List (Path G × ℕ)) :
   intro v outside
   exact even_degree_natEdgeLoad F v (fun a _ => ⟨(outside a.1.src).symm, (outside a.1.dst).symm⟩)
 
-end Karzanov.DoubleClique.SameColourPacking
+end Multiflow.DoubleClique.SameColourPacking

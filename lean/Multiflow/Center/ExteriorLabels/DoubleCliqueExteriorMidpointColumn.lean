@@ -2,7 +2,7 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorBarrier
 
 /-! Endpoint costs for three canonical midpoint nominations. All distances
 are in doubled units. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 
 variable {n m : ℕ}
 
@@ -41,4 +41,4 @@ theorem midpoint_columns {s : Terminal n m} (x : Fin 3 → Site n m)
   have h12 := two 1 2 (by decide)
   fin_cases j <;> simp [Fin.sum_univ_three,barrier] <;> omega
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

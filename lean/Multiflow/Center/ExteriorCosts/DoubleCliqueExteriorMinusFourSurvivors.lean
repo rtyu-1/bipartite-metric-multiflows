@@ -1,8 +1,8 @@
 import Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorCenterElimination
 
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SingleArm
 open private star_cyclic from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorFourChord
 variable {n m : ℕ} {B : CenterCase n m centerOrigin} {v : Fin B.G.nV} {D : FourFork B.G B.c v} {s : Terminal n m}
@@ -51,4 +51,4 @@ theorem SingleArm.minus_four_survivors (S : SingleArm D s) (dual : ∀ H : Netwo
     norm_num at stop
   · exact Or.inr mid
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

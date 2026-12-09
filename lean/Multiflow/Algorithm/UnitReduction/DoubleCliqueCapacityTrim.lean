@@ -8,7 +8,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 All comparisons and subtractions are on nonnegative numerators over one
 positive denominator. The algorithm visits the supplied routes without
 enumerating unit copies or searching for new routes. -/
-namespace Karzanov.DoubleClique.CapacityTrim
+namespace Multiflow.DoubleClique.CapacityTrim
 open RawPaths GeneratorAssembly
 variable {n m : ℕ} {G : Network n m}
 
@@ -255,4 +255,4 @@ theorem trim_counted (budget : Fin G.nE → ℕ) (ps : Counts G) :
   simp only [trimCounted,trim,same,len,true_and]
   simpa only [List.length_finRange,span] using Nat.add_le_add_right cost ps.length
 
-end Karzanov.DoubleClique.CapacityTrim
+end Multiflow.DoubleClique.CapacityTrim

@@ -5,7 +5,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliquePairArchive
 /-! Count the recorded slots that subsequently lose capacity. A real
 four-arm split retires at most four, a two-arm suppression at most two,
 and neither a successful pure tag nor loop stripping kills a frozen unit. -/
-namespace Karzanov.DoubleClique.Island.FrozenEdgeArchive.Archive
+namespace Multiflow.DoubleClique.Island.FrozenEdgeArchive.Archive
 open FrozenColorCache ForkValueScan EdgePriceQuery PairRowsRead
 open private strip_eq from Multiflow.Center.TerminalArms.DoubleCliqueTwoArmSmooth
 variable {n m r : ℕ} {G H : Network n m} {c : Fin G.nE→ℕ} {d : Fin H.nE→ℕ}
@@ -174,4 +174,4 @@ theorem credit {a : Archive G c} {b : Archive H d} {batches tags forks pairs pha
   have finish := dead_live b
   omega
 
-end Karzanov.DoubleClique.Island.FrozenEdgeArchive.Archive
+end Multiflow.DoubleClique.Island.FrozenEdgeArchive.Archive

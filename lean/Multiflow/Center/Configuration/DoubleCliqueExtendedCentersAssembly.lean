@@ -2,7 +2,7 @@ import Multiflow.Center.Configuration.DoubleCliqueExtendedCentersSlots
 
 /-! Assemble all positive physical center events on their actual banks.
 The numerical bill sums over the unfiltered set of possible centers. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island Island.PortGeometry Sewing RealSewing
 open scoped Classical
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} (D : LocalStocks G c)
@@ -101,5 +101,5 @@ theorem physicalAssembly_red (scale : 0 < cutScale G c)
     (D.extendedShare M classify) (fun i a => (D.extendedShare_positive M classify i a).le)
     (D.extendedShare_sum M classify crossings) l i (mark (D.extendedRoot i))
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 

@@ -5,10 +5,10 @@ import Mathlib.Algebra.BigOperators.Fin
 scaling its magnitude, and descending through the shared dyadic thresholds.
 A rejected threshold performs a comparison; an accepted threshold also changes
 the rational residual and adds the threshold to the integer answer. -/
-namespace Karzanov.DoubleClique.GridQuantizationExecution
+namespace Multiflow.DoubleClique.GridQuantizationExecution
 
 open OptimizedPricing SparseNewton RowDual
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open private RawStepWork.powers RawStepWork.powers_val RawStepWork.descend
   from Multiflow.Optimization.Pricing.DoubleCliqueRawStepWork
 open private GridQuantWork.cell GridQuantWork.cell_spec GridQuantWork.width_spec GridQuantWork.tab_get
@@ -304,4 +304,4 @@ theorem original :
   rw [Nat.add_mul, Nat.two_mul]
   omega
 
-end Karzanov.DoubleClique.GridQuantizationExecution
+end Multiflow.DoubleClique.GridQuantizationExecution

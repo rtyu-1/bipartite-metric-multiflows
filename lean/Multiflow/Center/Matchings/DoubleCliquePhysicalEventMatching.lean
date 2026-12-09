@@ -2,7 +2,7 @@ import Multiflow.Center.Matchings.DoubleCliquePhysicalEvents
 
 /-! Simultaneously match all indexed original sleeve events, with a single
 matrix conserving the mass of every actual endpoint in both directions. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} (D : LocalStocks G c)
   (sleeve : Fin G.nE → Bool) (x : Fin G.nE → ℝ)
@@ -84,4 +84,4 @@ theorem SleeveMatching.physical (M : D.SleeveMatching sleeve x good)
     exact separate sleeve good a.1
   exact ⟨keys,u.opposite v disjoint keys⟩
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

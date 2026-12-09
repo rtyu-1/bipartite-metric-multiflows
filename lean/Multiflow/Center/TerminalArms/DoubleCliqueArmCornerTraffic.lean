@@ -4,9 +4,9 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourDestinations
 
 /-! Restoring an exterior minimizer against the actual loads of a saturated
 stock gives a star inequality with equality information on original routes. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 noncomputable section
 open SingleArm CenterSplit Finset
 open private weightedLength interchange value_le_weighted tight_of_weighted_eq from Multiflow.Model.Duality.DoubleCliquePrice
@@ -252,4 +252,4 @@ theorem SingleArm.two_corner_root_pairs (S : SingleArm D s) (dual : PinnedDualit
   rintro l (rfl|rfl) <;> assumption
 
 end
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

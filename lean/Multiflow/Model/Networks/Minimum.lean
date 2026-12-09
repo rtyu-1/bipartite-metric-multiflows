@@ -5,7 +5,7 @@ import Mathlib.Data.Prod.Lex
 /-! The common well-founded order for the enlarged, saturated, bounded-degree
 class. The no-admissible-split lemma applies to the original integer split
 and lifts actual path stocks. -/
-namespace Karzanov.Minimum
+namespace Multiflow.Minimum
 open UnitSplit
 
 def ordinary (G : Instance) (v : Fin G.nV) : Bool :=
@@ -84,4 +84,4 @@ theorem no_feasible_split (G : Instance) (v : Fin G.nV) (port : Fin 4 → Fin G.
       rw [show ordinaryCapacity H (ordinary G) = ordinaryCapacity O (ordinary G) from eq]
       exact Prod.Lex.right _ (Prod.Lex.left _ _ snd)
   exact smaller H lower ⟨nd, di, je, feasible, nh⟩
-end Karzanov.Minimum
+end Multiflow.Minimum

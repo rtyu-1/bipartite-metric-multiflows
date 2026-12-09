@@ -1,7 +1,7 @@
 import Multiflow.Complexity.Registers.DoubleCliqueStreamingPivotExecution
 import Multiflow.Complexity.Registers.DoubleCliqueStreamInputRegisters
 
-namespace Karzanov.DoubleClique.StreamingPivotExecution
+namespace Multiflow.DoubleClique.StreamingPivotExecution
 
 open CapacityRays RawPriceProgress SupportPivot ProjectionArithmeticExecution
 open private Position Position.inside Position.outside locate from Multiflow.Optimization.SupportReduction.DoubleCliqueSupportPivot
@@ -246,4 +246,4 @@ theorem original :
   intro nn
   exact complete _ width.2.2.2.2 room hs graph width.2.2.2.1 nn
 
-end Karzanov.DoubleClique.StreamingPivotExecution
+end Multiflow.DoubleClique.StreamingPivotExecution

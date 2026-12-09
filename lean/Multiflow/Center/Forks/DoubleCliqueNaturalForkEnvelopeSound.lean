@@ -2,7 +2,7 @@ import Multiflow.Center.Forks.DoubleCliqueNaturalForkUnitEnvelope
 
 /-! Convert the port counts for three ordered links into a distance
 bound on each terminal route through the first left root. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 variable {w : Fin 3 → UnitPattern} {P Q : Fin 4}
 
 private def fare (w : Fin 3 → UnitPattern) (i : Fin 4) (a : Terminal 3 8) :=
@@ -109,4 +109,4 @@ theorem UnitEnvelope.certificate (cover : UnitEnvelope w P Q) :
   simp only [Finset.sum_add_distrib,siteDist_symm _ (natural b)]
   simpa only [fare,unitToll,Nat.add_assoc] using bound
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

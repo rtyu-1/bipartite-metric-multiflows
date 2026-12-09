@@ -7,7 +7,7 @@ import Multiflow.Model.Networks.Wrapper
 /-! The external numerical primitive solves the ordinary rational arc LP.
 Both alternatives carry checkable data. All graph recursion and path
 reconstruction are outside this interface. -/
-namespace Karzanov.Algorithm
+namespace Multiflow.Algorithm
 
 inductive LPAnswer (G : Instance) where
   | point (primal : AlgorithmFlow.ArcPoint G)
@@ -75,4 +75,4 @@ def Fits (G : Instance) (F : NatStock G) : Prop :=
 
 abbrev Solution (G : Instance) := {F : NatStock G // Fits G F}
 
-end Karzanov.Algorithm
+end Multiflow.Algorithm

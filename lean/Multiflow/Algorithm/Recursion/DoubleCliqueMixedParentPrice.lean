@@ -4,7 +4,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeChildTerminals
 /-! The six scalar probes and all orchestration at a physical bridge
 fit one parent price. Only a logarithm of the original root size is
 kept uniform down the tree. -/
-namespace Karzanov.DoubleClique.Island.MixedTreeCredit
+namespace Multiflow.DoubleClique.Island.MixedTreeCredit
 open BridgeTreeCredit BridgeMassOrder
 variable {n m : ℕ} {G : Network n m}
 
@@ -80,4 +80,4 @@ theorem overhead_price (c : Fin G.nE→ℕ) (C root : ℕ) (within : score G c�
   change S^2*(S.sqrt+1)*(1+Nat.clog 2 S)^4≤d^3*L*localPrice b at measure
   nlinarith only [one,SS,assembly,measure,lower]
 
-end Karzanov.DoubleClique.Island.MixedTreeCredit
+end Multiflow.DoubleClique.Island.MixedTreeCredit

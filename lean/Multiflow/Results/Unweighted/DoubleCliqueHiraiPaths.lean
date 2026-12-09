@@ -3,7 +3,7 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueWiringReadCuts
 
 /-! Compare all simple terminal paths with the paths whose interiors avoid terminals.
 Both path tables use the original graph's physical edge identifiers. -/
-namespace Karzanov.DoubleClique.HiraiPaths
+namespace Multiflow.DoubleClique.HiraiPaths
 variable {n m : ℕ} {G : Network n m}
 
 structure Path (G : Network n m) where
@@ -179,4 +179,4 @@ theorem smoothEuler_of_eulerBound (hn : 0<n) (hm : 0<m) {k : ℕ} (h : EulerBoun
     (G : Network n m) (c : Fin G.nE → ℕ) (eu : InnerEuler G c) : SmoothGrid G c k :=
   smoothGrid_of_gridOpt hn hm (h G c eu)
 
-end Karzanov.DoubleClique.HiraiPaths
+end Multiflow.DoubleClique.HiraiPaths

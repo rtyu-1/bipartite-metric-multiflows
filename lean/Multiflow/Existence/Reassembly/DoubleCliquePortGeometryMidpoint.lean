@@ -2,7 +2,7 @@ import Multiflow.Existence.Reassembly.DoubleCliquePortGeometry
 
 /-! A midpoint coordinate restricts every visiting path of either color
 to one fixed owner and fixes the two banks on the physical ports. -/
-namespace Karzanov.DoubleClique.Island.PortGeometry
+namespace Multiflow.DoubleClique.Island.PortGeometry
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -123,4 +123,4 @@ theorem cross_visit_pure (c : Fin G.nE → ℕ) {u : Fin G.nV} {a : Fin n} {d : 
     obtain ⟨rfl,rfl⟩ := (cross_midpoint_iff i a j d).mp eq
     rfl
 
-end Karzanov.DoubleClique.Island.PortGeometry
+end Multiflow.DoubleClique.Island.PortGeometry

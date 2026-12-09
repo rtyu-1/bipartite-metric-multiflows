@@ -4,7 +4,7 @@ import Multiflow.Center.Configuration.DoubleCliqueArmedSplitUnit
 /-! A signed four-port price for a long port at an actual root.
 Every path traversing that port has the root as its far endpoint.
 The signs occur only on the port with a known exact load. -/
-namespace Karzanov.DoubleClique.Island.CenterSplit.Rooted
+namespace Multiflow.DoubleClique.Island.CenterSplit.Rooted
 noncomputable section
 open scoped Classical
 open SplitMetric
@@ -160,4 +160,4 @@ theorem route_bound (P : Ports G) (inj : Function.Injective P.edge)
     linarith only [head,tail,factor]
 
 end
-end Karzanov.DoubleClique.Island.CenterSplit.Rooted
+end Multiflow.DoubleClique.Island.CenterSplit.Rooted

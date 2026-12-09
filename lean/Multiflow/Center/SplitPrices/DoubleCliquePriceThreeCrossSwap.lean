@@ -2,7 +2,7 @@ import Multiflow.Center.Matchings.DoubleCliquePhysicalCornerStocks
 
 /-! Two crossed physical routes with opposite-color endpoints pay for
 the two new cross-color rewards after exchanging their exterior arms. -/
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 noncomputable section
 open scoped Classical
 open CenterSplit SplitMetric PriceFour.Mixed
@@ -80,4 +80,4 @@ theorem matched_path (D : FourFork G c v) (one : ∀e,c e=1) (g : Pinned G) (p :
   simpa [turns,zero 0 3 no03,zero 2 1 no21,add_assoc] using bound
 
 end
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

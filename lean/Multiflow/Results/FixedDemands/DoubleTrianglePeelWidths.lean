@@ -2,10 +2,10 @@ import Multiflow.Results.FixedDemands.DoubleTrianglePeelWork
 import Mathlib.Data.Nat.Size
 
 /-! Numerical reads and writes in whole-bottleneck physical-arc decomposition. -/
-namespace Karzanov.DoubleTrianglePeelWidths
+namespace Multiflow.DoubleTrianglePeelWidths
 open AlgorithmFlow AlgorithmFlow.PhysicalPeel ThreeTerminal ThreeTerminal.Paths
 open private cacheArcs cacheArcs_eq arcs_length peelTable roundBudget scanBudget single Single Single.value Single.ops Single.bound
-  grow first first_spec pool pool_bound Karzanov.AlgorithmFlow.PhysicalPeel.search
+  grow first first_spec pool pool_bound Multiflow.AlgorithmFlow.PhysicalPeel.search
   from Multiflow.Results.FixedDemands.DoubleTrianglePeelWork
 open private rows from Multiflow.Algorithm.Certificates.AlgorithmFlow
 variable {G : Instance}
@@ -111,7 +111,7 @@ structure SearchCounters (G : Instance) : Prop where
     (grow (tail G) (head G) d s t (arcs G) (all_arcs G) S sink sub tree).val.ops ≤
       (2*G.nE+2)*scanBudget (2*G.nE)
   search : ∀ (d : Arc G→ℕ) (s t : Fin G.nV),
-    (Karzanov.AlgorithmFlow.PhysicalPeel.search (tail G) (head G) d s t (arcs G) (all_arcs G)).val.ops ≤
+    (Multiflow.AlgorithmFlow.PhysicalPeel.search (tail G) (head G) d s t (arcs G) (all_arcs G)).val.ops ≤
       (2*G.nE+1)*scanBudget (2*G.nE)
   peel : ∀ (d : Arc G→ℕ) (s t : Fin G.nV) (st : s≠t) (r : ℕ) (law : _),
     (peelTable (tail G) (head G) (arcs G) (all_arcs G)
@@ -135,7 +135,7 @@ theorem searchCounters (G : Instance) : SearchCounters G := by
     rw [arcs_length] at card
     omega
   · intro d s t
-    simpa only [arcs_length] using (Karzanov.AlgorithmFlow.PhysicalPeel.search (tail G) (head G) d s t (arcs G) (all_arcs G)).property
+    simpa only [arcs_length] using (Multiflow.AlgorithmFlow.PhysicalPeel.search (tail G) (head G) d s t (arcs G) (all_arcs G)).property
   · intro d s t st r law
     apply (peelTable (tail G) (head G) (arcs G) (all_arcs G) _ (cacheArcs G) (cacheArcs_eq G)
       s t st d r law).property.trans
@@ -164,7 +164,7 @@ theorem grow_operands (G : Instance) (t : Fin G.nV) (S : Finset (Fin G.nV))
 theorem round_operands (G : Instance) (d : Arc G→ℕ) (s t : Fin G.nV)
     (p : Simple (tail G) (head G) d s t) :
     (active d).card≤2*G.nE ∧ p.edges.length≤2*G.nE ∧
-    (Karzanov.AlgorithmFlow.PhysicalPeel.search (tail G) (head G) d s t (arcs G) (all_arcs G)).val.ops+
+    (Multiflow.AlgorithmFlow.PhysicalPeel.search (tail G) (head G) d s t (arcs G) (all_arcs G)).val.ops+
       16*((arcs G).length+1)*(p.edges.length+1)+10 ≤ roundBudget (2*G.nE) := by
   have card : Fintype.card (Arc G)=2*G.nE := by simp [Arc,Nat.mul_comm]
   have size := (List.Nodup.length_le_card (List.Nodup.of_map (head G) (List.nodup_cons.mp p.simple).2)).trans_eq card
@@ -182,4 +182,4 @@ theorem writer_fold (P : ArcPoint G) (ws : List ℕ)
   rw [total,←eq,List.sum_append] at paid
   omega
 
-end Karzanov.DoubleTrianglePeelWidths
+end Multiflow.DoubleTrianglePeelWidths

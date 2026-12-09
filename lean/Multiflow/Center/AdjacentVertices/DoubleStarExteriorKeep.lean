@@ -3,9 +3,9 @@ import Multiflow.Center.Configuration.DoubleCliqueNoPriceFour
 
 /-! The unmodified two-star extension and each permitted one-third
 capacity extension, charged on the physical graph before gluing. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.DoubleStarExterior
+namespace Multiflow.DoubleClique.DoubleStarExterior
 
 open Island Island.EdgePriceQuery
 open scoped Classical
@@ -120,4 +120,4 @@ theorem keep_lower {B : CenterCase n m centerOrigin} {v w : Fin B.G.nV} (L : Lay
   linarith only [identity,short,base]
 
 end Layout
-end Karzanov.DoubleClique.DoubleStarExterior
+end Multiflow.DoubleClique.DoubleStarExterior

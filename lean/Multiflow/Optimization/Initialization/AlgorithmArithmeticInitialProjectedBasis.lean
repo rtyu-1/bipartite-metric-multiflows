@@ -4,7 +4,7 @@ import Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialGenericAf
 direction space. Eliminating the projected matrix in coefficient space
 identifies both a basis of its kernel and the complementary pivot columns,
 without assuming that the coordinate projection preserves rank. -/
-namespace Karzanov.AlgorithmArithmetic.InitialBox.Physical.ProjectedBasis
+namespace Multiflow.AlgorithmArithmetic.InitialBox.Physical.ProjectedBasis
 open Matrix Finset Projection
 variable {n k r p : Nat}
 
@@ -136,4 +136,4 @@ theorem Result.rank_le (B : Columns (Fin n) r) (keep : Fin k ↪ Fin n) (out : R
   refine le_min (Projection.rank_le out.independent) ?_
   simpa only [Fintype.card_fin] using Fintype.card_le_of_injective out.selected out.selected.injective
 
-end Karzanov.AlgorithmArithmetic.InitialBox.Physical.ProjectedBasis
+end Multiflow.AlgorithmArithmetic.InitialBox.Physical.ProjectedBasis

@@ -4,7 +4,7 @@ import Multiflow.Model.Networks.Model
 commodity in a feasible stock has the same edge incidences, one may pool the
 stock by commodity without changing any edge load. -/
 
-namespace Karzanov
+namespace Multiflow
 namespace Reductions
 
 variable {G : Instance}
@@ -217,4 +217,4 @@ theorem halfIntegral_of_supplyForest (G : Instance) (forest : SupplyForest G)
   exact Bool.eq_iff_iff.mpr (by rw [uses_iff p, uses_iff q, hp])
 
 end Reductions
-end Karzanov
+end Multiflow

@@ -6,7 +6,7 @@ import Mathlib.Algebra.Order.Ring.Pow
 /-! Rational short-step prices. Each block at least doubles the growing
 parameter, or at least halves the decreasing parameter. Both phases run
 the same physical sparse Newton solve and maintain the squared decrement. -/
-namespace Karzanov.AlgorithmArithmeticSparse.Newton.Schedule
+namespace Multiflow.AlgorithmArithmeticSparse.Newton.Schedule
 
 def block (k : Nat) := 100*(k.sqrt+1)
 def rate (k : Nat) : ℚ := 1/(block k : ℚ)
@@ -186,4 +186,4 @@ theorem pricePhase_ops (G : Instance) (c : Fin G.nE → ℚ) (x : Vec (dimension
     (pricePhase G c x t₀).ops ≤ (100*(k.sqrt+1)*Nat.clog 2 ⌈32*(k:ℚ)/t₀⌉₊)*
       (2*dimension G+6400*(1+G.nV+G.nE)^2) := run_ops G _ _ _
 
-end Karzanov.AlgorithmArithmeticSparse.Newton.Schedule
+end Multiflow.AlgorithmArithmeticSparse.Newton.Schedule

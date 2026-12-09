@@ -4,7 +4,7 @@ import Multiflow.Existence.Reassembly.DoubleCliqueComponentBoundary
 /-! Compute the components of the graph cut by the positive-edge sweep on
 physical edge IDs. The equality with the components used for sewing is
 proved on the cleaned graph, where all edges are live. -/
-namespace Karzanov.DoubleClique.Island.CutSearch
+namespace Multiflow.DoubleClique.Island.CutSearch
 open CutParity
 variable {n m : ℕ}
 
@@ -157,4 +157,4 @@ theorem stays_on_side (G : Network n m) (cut : List (Fin G.nE)) (base : Fin G.nV
     exact (Finset.mem_filter.mp (sub actual)).2
   · simp only [component,if_neg (show ¬ ∀ t, base ≠ G.terminal t from ord),Finset.not_mem_empty,iff_self] at reached
 
-end Karzanov.DoubleClique.Island.CutSearch
+end Multiflow.DoubleClique.Island.CutSearch

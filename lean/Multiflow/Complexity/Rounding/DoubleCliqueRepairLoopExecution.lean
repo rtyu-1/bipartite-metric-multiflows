@@ -5,11 +5,11 @@ import Multiflow.Complexity.Rounding.DoubleCliqueRepairExecutionWrites
 uses the point stored by the preceding reset, makes a sparse Newton step,
 and immediately resets both displacements. The counters and the register
 bound therefore apply to the same sequence of points. -/
-namespace Karzanov.DoubleClique.RepairLoopExecution
+namespace Multiflow.DoubleClique.RepairLoopExecution
 
-open Karzanov.AlgorithmArithmetic.InitialCentral
-open Karzanov.AlgorithmArithmetic.InitialBox.Projection (Table)
-open Karzanov.AlgorithmArithmeticSparse.Newton.Schedule (rate steps)
+open Multiflow.AlgorithmArithmetic.InitialCentral
+open Multiflow.AlgorithmArithmetic.InitialBox.Projection (Table)
+open Multiflow.AlgorithmArithmeticSparse.Newton.Schedule (rate steps)
 open RepairComparisonGrid (Grid runWith)
 open RepairNewtonBits CompactTightSystem
 open private advanceSparse from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialSparsePhaseOne
@@ -147,4 +147,4 @@ theorem original :
   rw [Nat.add_mul,Nat.mul_assoc,Nat.one_mul]
   omega
 
-end Karzanov.DoubleClique.RepairLoopExecution
+end Multiflow.DoubleClique.RepairLoopExecution

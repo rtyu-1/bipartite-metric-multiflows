@@ -2,7 +2,7 @@ import Multiflow.Center.Matchings.DoubleCliquePhysicalEventMatching
 
 /-! Transport on the native stock-end indices. Each end receives exactly
 its own mass regardless of which orientation the rooted assembly chooses. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {D : LocalStocks G c}
   {sleeve : Fin G.nE → Bool} {x : Fin G.nE → ℝ}
@@ -125,4 +125,4 @@ theorem raw_perCopy (sat : D.Saturated sleeve x) (k : Key (G := G) sleeve) :
   exact D.side_mass sleeve x good sat k false
 
 end SleeveMatching
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

@@ -3,7 +3,7 @@ import Multiflow.Existence.InternalEdges.DoubleCliqueCutParity
 
 /-! Parity of extended potentials and the integral forward SPUP coefficient
 when the newly positive link has two legs. -/
-namespace Karzanov.DoubleClique.CutParity
+namespace Multiflow.DoubleClique.CutParity
 variable {n m : ℕ} {G : Network n m}
 
 /-- Integer physical edge lengths whose parities encode a cut of ordinary
@@ -38,9 +38,9 @@ theorem even_price_of_cut (c : Fin G.nE → ℕ) (eu : InnerEuler G c)
   rw [hk]
   omega
 
-end Karzanov.DoubleClique.CutParity
+end Multiflow.DoubleClique.CutParity
 
-namespace Karzanov.DoubleClique.HiraiExtended
+namespace Multiflow.DoubleClique.HiraiExtended
 open private adjacent reaches_origin from Multiflow.Results.Unweighted.DoubleCliqueHiraiExtended
 open private HiraiRegions.adjacent from Multiflow.Results.Unweighted.DoubleCliqueHiraiRegions
 open private HiraiGeometry.incident from Multiflow.Results.Unweighted.DoubleCliqueHiraiGeometry
@@ -123,4 +123,4 @@ theorem critical_short_link (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) (eu : I
     have cast : (y:ℝ) = x+1 := by exact_mod_cast eq
     linarith
 
-end Karzanov.DoubleClique.HiraiExtended
+end Multiflow.DoubleClique.HiraiExtended

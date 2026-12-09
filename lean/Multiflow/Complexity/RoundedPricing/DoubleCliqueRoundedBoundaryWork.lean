@@ -3,7 +3,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueLiveCoreRates
 
 /-! The final scan of ordinary edges prices the successive sets left
 after each batch. The measured bill uses the number of probes actually run. -/
-namespace Karzanov.DoubleClique.Island.RoundedLiveCore
+namespace Multiflow.DoubleClique.Island.RoundedLiveCore
 open OptimizedPricing AlgorithmArithmeticSparse BatchPriceQuery LiveCore
 open private label aux boundary from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedLiveCore
 open private tab_eq from Multiflow.Complexity.Arithmetic.DoubleCliqueBoundaryPriceWork
@@ -63,4 +63,4 @@ theorem boundaryCost_at {S : ℕ} (T : View G c) (hn : 0<n) (hm : 0<m) (unit : �
   change owners.ops+14*(T.graph.nE+1)^2+run.ops≤15*(S+1)^2+run.value.2*RoundedPositiveCalls.visitBudget n m S
   exact Nat.add_le_add (shown.trans (by nlinarith)) fees
 
-end Karzanov.DoubleClique.Island.RoundedLiveCore
+end Multiflow.DoubleClique.Island.RoundedLiveCore

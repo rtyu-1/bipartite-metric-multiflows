@@ -3,7 +3,7 @@ import Multiflow.Model.Duality.MinimumGammaBlockers
 
 /-! Lift the actual per-route full-edge cut to an arbitrary finite real
 stock. All capacity estimates are on the same physical edge identities. -/
-namespace Karzanov.FullEdgeTags
+namespace Multiflow.FullEdgeTags
 open Gamma
 variable {G H : Instance}
 
@@ -240,4 +240,4 @@ theorem forward_of_universally_full (mm : KarzanovMinMax) (e : Fin G.nE)
     key_lt _ _ pos ho ht,D,E,N,tagged_fractional _ _ F _ pin diff tight nn hq hc
       (fun s => by rw [sizes,share]) reps⟩
 
-end Karzanov.FullEdgeTags
+end Multiflow.FullEdgeTags

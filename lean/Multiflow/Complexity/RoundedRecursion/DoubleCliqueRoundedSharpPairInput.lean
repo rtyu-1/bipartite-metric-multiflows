@@ -3,7 +3,7 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedTwoPoleRegisters
 
 /-! Original-input bit widths for both the outer sharp scalar and each seed
 or pairing candidate of its normalized integral two-pole generator. -/
-namespace Karzanov.DoubleClique.RoundedSharpInput
+namespace Multiflow.DoubleClique.RoundedSharpInput
 open Island OptimizedPricing GeneratorChannels GeneratorRootBits
 variable {r : ℕ} [NeZero r]
 
@@ -69,4 +69,4 @@ theorem twoPole_original :
   exact (localBounds H d g adm q hit).mono
     (widen B j D (Nat.le_add_left ..) (by dsimp [k]; omega) dpos fits)
 
-end Karzanov.DoubleClique.RoundedSharpInput
+end Multiflow.DoubleClique.RoundedSharpInput

@@ -2,7 +2,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueClassifiedOriginal
 import Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueConeOutputRows
 
 /-! Original-input costs incurred before and after the actual recursive unit solves. -/
-namespace Karzanov.DoubleClique.ClassifiedOriginal
+namespace Multiflow.DoubleClique.ClassifiedOriginal
 open Island CapacityRays GeneratorChannels CapacityReduction SparseCapacityReduction RawPaths
 open GeneratorAssembly hiding assemble
 open private bounded_rows copied_positive from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueConeOutputRows
@@ -205,4 +205,4 @@ theorem general_work (hn : 2≤n) (hm : 2≤m) (classify : AlgorithmCorrect.Clas
     r.toCharges.ops ≤ r.unitOps+overheadBudget G+G.nE :=
   generalWith_work (by omega) (by omega) (ClassifiedWarmBridge.solve hn hm classify) G c
 
-end Karzanov.DoubleClique.ClassifiedOriginal
+end Multiflow.DoubleClique.ClassifiedOriginal

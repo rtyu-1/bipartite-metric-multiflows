@@ -3,7 +3,7 @@ import Multiflow.Existence.Reassembly.DoubleCliquePhysicalIsland
 
 /-! Compute the physical root masses at arbitrary sleeve shares, including
 their directional change on every individual copy of an original edge. -/
-namespace Karzanov.DoubleClique.CutParity
+namespace Multiflow.DoubleClique.CutParity
 
 open Finset Island
 variable {n m p q : ℕ} (G : Network n m) (c : Fin G.nE → ℕ) (U : Finset (Fin G.nV))
@@ -116,4 +116,4 @@ theorem physical_blue_mass (fixed : ∀ e, 0 < stub G c U e → sleeve e = false
   | false => simp [s]
   | true => by_cases eq : blue e = i <;> simp [s,r e hp s,b e hp s,eq,mul_assoc]
 
-end Karzanov.DoubleClique.CutParity
+end Multiflow.DoubleClique.CutParity

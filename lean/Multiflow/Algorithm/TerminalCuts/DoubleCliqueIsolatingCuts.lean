@@ -4,7 +4,7 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueTagTransport
 /-! Two nested cuts around each root of a fixed color bound every
 pinned potential from below. Only the two endpoint root labels can pay
 on each layer of a physical edge. -/
-namespace Karzanov.DoubleClique.Island.IsolatingCuts
+namespace Multiflow.DoubleClique.Island.IsolatingCuts
 open scoped Classical
 variable {n m : ℕ} {G : Network n m}
 
@@ -109,4 +109,4 @@ theorem stock_of_cuts (dual : PinnedDuality G) (b : Bool) (d : Fin G.nE → ℕ)
     exact_mod_cast count
   linarith
 
-end Karzanov.DoubleClique.Island.IsolatingCuts
+end Multiflow.DoubleClique.Island.IsolatingCuts

@@ -5,9 +5,9 @@ import Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
 /-! Read the physical minimizing label and exact stationary row multipliers
 from the same rounded Newton endpoint. -/
 
-namespace Karzanov.DoubleClique.OptimizedPricing.RoundedPriceCertificate
+namespace Multiflow.DoubleClique.OptimizedPricing.RoundedPriceCertificate
 
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 open SparseNewton SparseNewton.Barrier SparseValue Island Island.EdgePriceQuery
 open private objective_budget from Multiflow.Optimization.Pricing.DoubleCliqueBoundedQuery
 open private finalScale weights weights_get from Multiflow.Optimization.Pricing.DoubleCliqueBoundedMultipliers
@@ -154,12 +154,12 @@ theorem solve_spec (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) :
     rw [cancel,add_comm,←sub_lt_iff_lt_add',lt_div_iff₀ pos]
     nlinarith only [large,gap,mul_le_mul_of_nonneg_right b pos.le,Nat.cast_nonneg (α:=ℚ) r]
 
-open Karzanov.AlgorithmArithmeticCG (Fits)
-open private Karzanov.AlgorithmArithmeticCG.TraceBits.from_sizes from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
-open private Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier.Schedule.factor_magnitudes
+open Multiflow.AlgorithmArithmeticCG (Fits)
+open private Multiflow.AlgorithmArithmeticCG.TraceBits.from_sizes from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
+open private Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier.Schedule.factor_magnitudes
   from Multiflow.Complexity.Rounding.DoubleCliqueScheduleBitSize
-open private Karzanov.DoubleClique.OptimizedPricing.SparseNewton.signedUnitFits
-  Karzanov.DoubleClique.OptimizedPricing.SparseNewton.slackFits from Multiflow.Complexity.Pricing.DoubleCliqueLinearBitSize
+open private Multiflow.DoubleClique.OptimizedPricing.SparseNewton.signedUnitFits
+  Multiflow.DoubleClique.OptimizedPricing.SparseNewton.slackFits from Multiflow.Complexity.Pricing.DoubleCliqueLinearBitSize
 
 private theorem naturalFits (s : ℕ) : Fits s.size (s : ℚ) := by
   constructor
@@ -176,7 +176,7 @@ private theorem finalScale_fits (G : Network n m) (B : ℕ) :
   let R := (rows G).length
   let f := Newton.Schedule.factor .grow R
   let P := (Newton.Schedule.block R + 1).size
-  have fm := Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier.Schedule.factor_magnitudes .grow R
+  have fm := Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier.Schedule.factor_magnitudes .grow R
   have fFits : Fits P f := by
     constructor
     · rw [← Int.natCast_natAbs]
@@ -230,11 +230,11 @@ private theorem readInputFits (c : Fin G.nE → ℕ) :
     (show (dim G).size ≤ readInputBits G B L by unfold readInputBits; omega)),?_,?_⟩
   · intro j
     have z := all (RoundedSchedule.pricingSteps G B) le_rfl j
-    exact (Karzanov.AlgorithmArithmeticCG.TraceBits.from_sizes ((le_max_left _ _).trans z) ((le_max_right _ _).trans z)).widen
+    exact (Multiflow.AlgorithmArithmeticCG.TraceBits.from_sizes ((le_max_left _ _).trans z) ((le_max_right _ _).trans z)).widen
       (show RoundedSchedule.callPositionBits G B L ≤ readInputBits G B L by unfold readInputBits; omega)
   · intro j
     have z := objective_height c j
-    have pb := Karzanov.AlgorithmArithmeticCG.TraceBits.from_sizes ((le_max_left _ _).trans z) ((le_max_right _ _).trans z)
+    have pb := Multiflow.AlgorithmArithmeticCG.TraceBits.from_sizes ((le_max_left _ _).trans z) ((le_max_right _ _).trans z)
     simpa only [Newton.scale,Vector.getElem_ofFn] using
       (Fits.product (finalScale_fits G B) pb).widen
         (show scaleBits G B + L ≤ readInputBits G B L by unfold readInputBits; omega)
@@ -264,14 +264,14 @@ theorem mass_fits (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) (j : RowIndex G) 
   have inside : interior G x := (last_state G p B (objective_budget c _ (BoundedQuery.le_upper c))).2.1
   have dir (i : Fin (dim G)) : Fits K (direction G x q).value[i.val] := by
     have b := direction_bit_size_of_input G x q inside H hdim hx hq i
-    exact Karzanov.AlgorithmArithmeticCG.TraceBits.from_sizes b.1 b.2
+    exact Multiflow.AlgorithmArithmeticCG.TraceBits.from_sizes b.1 b.2
   have mem : r ∈ rows G := List.getElem_mem j.isLt
   have width := row_width G r mem
-  have sb := Karzanov.DoubleClique.OptimizedPricing.SparseNewton.slackFits G x H hx r mem
+  have sb := Multiflow.DoubleClique.OptimizedPricing.SparseNewton.slackFits G x H hx r mem
   have dots : Fits (3*(K+1)) (rowDot r.terms (direction G x q).value) := by
     have b := Fits.listSum r.terms (fun e => scalar e.2 * (direction G x q).value[e.1.val]) K (by
       intro e _
-      simpa using Fits.product (Karzanov.DoubleClique.OptimizedPricing.SparseNewton.signedUnitFits e.2) (dir e.1))
+      simpa using Fits.product (Multiflow.DoubleClique.OptimizedPricing.SparseNewton.signedUnitFits e.2) (dir e.1))
     exact b.widen (by simpa [Nat.mul_comm] using Nat.mul_le_mul_left (K+1) width)
   have b1 : Fits 0 (1:ℚ) := by norm_num [Fits]
   have b2 : Fits 1 (2:ℚ) := by norm_num [Fits]
@@ -283,4 +283,4 @@ theorem mass_fits (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) (j : RowIndex G) 
   simpa only [multiplier,relative,sub_eq_add_neg, t,r] using
     (mass.widen (show _ ≤ massBits G B L by dsimp [massBits,H,K]; omega))
 
-end Karzanov.DoubleClique.OptimizedPricing.RoundedPriceCertificate
+end Multiflow.DoubleClique.OptimizedPricing.RoundedPriceCertificate

@@ -11,7 +11,7 @@ tail slots using Hall's marriage theorem, and sum the unit signs on each
 original edge. Applying this twice yields a three-terminal packing in edge
 flow form. -/
 
-namespace Karzanov.ThreeTerminal
+namespace Multiflow.ThreeTerminal
 open Finset
 
 /-- Hall's theorem chooses a tail at one actual end of each unit edge, using
@@ -255,4 +255,4 @@ theorem triangleEdgePacking {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V
     (by rw [sum_sub_distrib, ta, tb, sub_self]) (fun v => (degrees v).2) (fun X => (sums X).2)
   exact integralSingleAndFan tail head cap a b plus minus hp hm dp dm
 
-end Karzanov.ThreeTerminal
+end Multiflow.ThreeTerminal

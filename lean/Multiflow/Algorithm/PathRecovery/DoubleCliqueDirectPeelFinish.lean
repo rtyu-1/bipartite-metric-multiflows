@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenForkClosure
 /-! Remove all terminal-terminal edges before invoking a frozen leaf. Transfer
 the stored physical cut with a Boolean lookup table and restore the residual
 paths and the removed direct paths on the original edge IDs. -/
-namespace Karzanov.DoubleClique.Island.LiveCore
+namespace Multiflow.DoubleClique.Island.LiveCore
 open GeneratorAssembly OptimizedPricing ForkGridPhase
 open private endpoint₁ endpoint₂ color_eq from Multiflow.Algorithm.TightEdges.DoubleCliqueLiveCoreFrozen
 variable {n m k : ℕ} {G : Network n m} {c : Fin G.nE→ℕ}
@@ -111,4 +111,4 @@ def withNoDirect (hn : 0<n) (hm : 0<m) (hk : 0<k) (finish : NoDirectFinish n m k
     a.recover hn hm hk (T.recover hn hm (finish T.graph T.capacity (base-2*a.gain) child
       (T.retainedNoDirect a.noDirect)))
 
-end Karzanov.DoubleClique.Island.LiveCore
+end Multiflow.DoubleClique.Island.LiveCore

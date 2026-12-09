@@ -4,11 +4,11 @@ import Multiflow.Complexity.Registers.DoubleCliquePathBitSize
 
 /-! Arithmetic of the measured score scan on the compact rounded rows. The
 observed program records the operands and results at each recursive call. -/
-namespace Karzanov.DoubleClique.TriangleScoreWidths
+namespace Multiflow.DoubleClique.TriangleScoreWidths
 open GeneratorAssembly InputPolynomial
-open Karzanov.AlgorithmArithmeticSparse (Work)
-open private Karzanov.DoubleClique.FixedTriangleDecision.score
-  Karzanov.DoubleClique.FixedTriangleDecision.score_spec from FixedTriangleDecision
+open Multiflow.AlgorithmArithmeticSparse (Work)
+open private Multiflow.DoubleClique.FixedTriangleDecision.score
+  Multiflow.DoubleClique.FixedTriangleDecision.score_spec from FixedTriangleDecision
 variable {n m : ℕ} {H : Network n m}
 
 def observed : Counts H → Work ℕ × List ℕ
@@ -21,12 +21,12 @@ def observed : Counts H → Work ℕ × List ℕ
     let ops := tail.1.ops+6
     (⟨total,ops⟩, d :: w :: term :: tail.1.value :: total :: tail.1.ops :: 6 :: ops :: tail.2)
 
-theorem erase (rows : Counts H) : (observed rows).1 = Karzanov.DoubleClique.FixedTriangleDecision.score rows := by
+theorem erase (rows : Counts H) : (observed rows).1 = Multiflow.DoubleClique.FixedTriangleDecision.score rows := by
   induction rows with
   | nil => rfl
   | cons entry rest ih =>
     rcases entry with ⟨p,w⟩
-    simp only [observed,Karzanov.DoubleClique.FixedTriangleDecision.score]
+    simp only [observed,Multiflow.DoubleClique.FixedTriangleDecision.score]
     rw [ih]
 
 private theorem bits_le (x : ℕ) : x.size≤x := Nat.size_le.mpr Nat.lt_two_pow_self
@@ -69,7 +69,7 @@ theorem scan {c : Fin H.nE→ℕ} {k : ℕ} (hk : 0<k) (grid : k≤4)
       have tailSub : tail.Sublist rows := (List.sublist_cons_self (p,w) tail).trans sub
       have total := (PathBitSize.partial_reward_bits hk grid feasible sub).1
       change (d*w + RawPaths.rewardUnits tail).size ≤ _ at total
-      have rep := (Karzanov.DoubleClique.FixedTriangleDecision.score_spec tail)
+      have rep := (Multiflow.DoubleClique.FixedTriangleDecision.score_spec tail)
       have val : run.1.value=RawPaths.rewardUnits tail :=
         (congrArg Work.value (erase tail)).trans rep.1
       have ctr : run.1.ops=6*tail.length := (congrArg Work.ops (erase tail)).trans rep.2
@@ -144,8 +144,8 @@ theorem quota (G : Instance) {k : ℕ} (grid : k≤4) :
 
 theorem doubled_score {c : Fin H.nE→ℕ} {k : ℕ} (hk : 0<k) (grid : k≤4)
     (rows : Counts H) (feasible : Feasible H c (interpret k rows)) :
-    (2*(Karzanov.DoubleClique.FixedTriangleDecision.score rows).value).size≤(input H c)^2+4 := by
-  rw [(Karzanov.DoubleClique.FixedTriangleDecision.score_spec rows).1]
+    (2*(Multiflow.DoubleClique.FixedTriangleDecision.score rows).value).size≤(input H c)^2+4 := by
+  rw [(Multiflow.DoubleClique.FixedTriangleDecision.score_spec rows).1]
   have h := (PathBitSize.partial_reward_bits hk grid feasible (List.Sublist.refl rows)).1
   have hb := h.trans (Nat.add_le_add_right (capacity_total c) 3)
   apply Nat.size_le.mpr
@@ -154,4 +154,4 @@ theorem doubled_score {c : Fin H.nE→ℕ} {k : ℕ} (hk : 0<k) (grid : k≤4)
   have := Nat.size_le.mp hb
   omega
 
-end Karzanov.DoubleClique.TriangleScoreWidths
+end Multiflow.DoubleClique.TriangleScoreWidths

@@ -7,7 +7,7 @@ Internal atoms have exactly two ends, and an occupied seam is a symmetric,
 fixed-point-free pairing. Erasing the current atom decreases the remaining
 set. The pairing invariants prove that an open traversal never returns to
 an already visited atom. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
 
 open Sewing
 variable {n m a : ℕ} {G : Network n m}
@@ -151,4 +151,4 @@ def Chain.route {p t : End a} (c : Chain D p t) (s d : Terminal n m)
     {r : Route G // r.src = s ∧ r.dst = d ∧ r.steps.Sublist c.walk.steps} :=
   eraseRoute ne c.walk.steps (source ▸ dest ▸ c.walk.validSteps) proper
 
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

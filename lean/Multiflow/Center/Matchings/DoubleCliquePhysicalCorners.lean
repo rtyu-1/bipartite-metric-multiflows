@@ -4,9 +4,9 @@ import Multiflow.Center.Configuration.DoubleCliqueArmedSplitUnit
 /-! The biased corner and the four-half-shortcut comparison on one indexed
 network. The old complete split uses the two surviving fork chords. The
 other two chords are added on the same survivor vertices. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PhysicalCorner
+namespace Multiflow.DoubleClique.Island.PhysicalCorner
 noncomputable section
 open scoped Classical
 open Finset
@@ -150,4 +150,4 @@ theorem CenterCase.physical_biased_corner (B : CenterCase n m centerOrigin) {x :
   exact ⟨g,ξ,minim,label ▸ dist',same.trans hξ,hξ,sink.symm.trans fixed,far,full.trans tight.symm,gap⟩
 
 end
-end Karzanov.DoubleClique.Island.PhysicalCorner
+end Multiflow.DoubleClique.Island.PhysicalCorner

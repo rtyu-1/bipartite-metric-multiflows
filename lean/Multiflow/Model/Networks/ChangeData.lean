@@ -1,7 +1,7 @@
 import Multiflow.Model.Networks.Network
 
 /-! Transport actual path stocks when only the integer capacities and quotas change. -/
-namespace Karzanov
+namespace Multiflow
 
 def Instance.withData (G : Instance) (c : Fin G.nE → Nat) (d : Commodity → Nat) : Instance :=
   { G with capacity := c, demand := d }
@@ -71,4 +71,4 @@ theorem Instance.jointEuler_withData_iff (hC : ∀ e, c e % 2 = G.capacity e % 2
   constructor <;> intro h v <;>
     have := h v <;> have := sup v <;> have := dem v <;> omega
 
-end Karzanov
+end Multiflow

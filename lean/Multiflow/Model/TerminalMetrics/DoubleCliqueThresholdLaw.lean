@@ -4,7 +4,7 @@ import Mathlib.Data.Finset.Max
 
 /-! The finite threshold distribution gives each grid point the length
 of the interval between it and its predecessor, starting at zero. -/
-namespace Karzanov.DoubleClique.Threshold
+namespace Multiflow.DoubleClique.Threshold
 
 /-- A finite probability distribution whose cumulative mass at each
 threshold is that threshold itself. -/
@@ -68,4 +68,4 @@ theorem Law.exists_of_grid {grid : Finset ℝ} (one : (1:ℝ)∈grid)
       (fun t _ => (if_pos (bounds _ t.property).2).symm)
     _ = 1 := cdf 1 one
 
-end Karzanov.DoubleClique.Threshold
+end Multiflow.DoubleClique.Threshold

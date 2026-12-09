@@ -5,7 +5,7 @@ import Batteries.Tactic.OpenPrivate
 edges from a saturable instance retains a real saturated stock, and any
 residual grid saturation restores to a grid saturation of the original.
 The ordinary degrees, ordinary capacity and number of vertices are unchanged. -/
-namespace Karzanov.DoubleClique.Island.SaturatedCenter
+namespace Multiflow.DoubleClique.Island.SaturatedCenter
 noncomputable section
 open scoped Classical
 open private flag flag_sum from Multiflow.Existence.Splitting.DoubleCliqueNoSleeves
@@ -209,5 +209,5 @@ theorem strict_minimum_without_direct (C : CenterFailure n m) (dual : ∀ H : Ne
   exact ⟨s,B,one,nd,(pin_minimum F valid sat).1⟩
 
 end
-end Karzanov.DoubleClique.Island.SaturatedCenter
+end Multiflow.DoubleClique.Island.SaturatedCenter
 

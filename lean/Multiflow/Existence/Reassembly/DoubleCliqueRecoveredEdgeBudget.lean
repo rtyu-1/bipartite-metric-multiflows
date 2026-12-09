@@ -2,7 +2,7 @@ import Multiflow.Center.Matchings.DoubleCliquePhysicalEventMatching
 
 /-! The physical edge budget seen from one zero component, counting
 original records at their undoubled mass and both copies of an edge. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 
 open Island
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} (D : LocalStocks G c)
@@ -55,4 +55,4 @@ theorem recovered_boundary_full (sat : D.Saturated sleeve x) (U : Component G c)
   rw [D.copyUse_eq,D.copyUse_eq,full,full,← add_div,D.capacities,if_pos live]
   ring
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

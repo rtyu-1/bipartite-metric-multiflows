@@ -7,7 +7,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueWeightedSpectrumSolver
 /-! Use the sparse reduction for two large terminal parts and the specialized
 small-part construction for the other arities. A unit-grid existence proof is
 used only for termination of the certificate search. -/
-namespace Karzanov.DoubleClique.StrongSparseSpectrum
+namespace Multiflow.DoubleClique.StrongSparseSpectrum
 open GeneratorAssembly AlgorithmCorrect SmallPartCapacity WeightedSpectrumSolver Island
 open private initial check_initial from Multiflow.Optimization.Pricing.DoubleCliqueSparseGeneral
 variable {n m : ℕ}
@@ -89,4 +89,4 @@ def general (hn : 0<n) (hm : 0<m) (centers : LargeCenters) (G : Network n m)
     (c : Fin G.nE → ℕ) : Output G c (denominators n m).2 :=
   generalWith hn hm (halfOfCenters centers) G c
 
-end Karzanov.DoubleClique.StrongSparseSpectrum
+end Multiflow.DoubleClique.StrongSparseSpectrum

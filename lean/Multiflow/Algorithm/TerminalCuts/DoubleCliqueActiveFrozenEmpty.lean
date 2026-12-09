@@ -4,7 +4,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeClassifiedEmpty
 /-! An empty-cut component can discard isolated terminal names before
 its midpoint, bridge and canonical tests. Edge indices and capacities
 stay fixed. No scalar query is repeated by the transport. -/
-namespace Karzanov.DoubleClique.Island.ActiveTerminals.View
+namespace Multiflow.DoubleClique.Island.ActiveTerminals.View
 open OptimizedPricing LiveCore ForkValueScan CutParity
 open private physicalFork left right from Multiflow.Algorithm.UnitReduction.DoubleCliqueActiveForkQueue
 open private base_eq from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkGridPhase
@@ -97,4 +97,4 @@ def emptyInput (pn : 0<n) (pm : 0<m) (hr : 2≤T.red) (hb : 2≤T.blue) {price :
     refine ⟨fun e => ⟨by simp,fun ⟨o,p,h⟩ => (noHit e o p h).elim⟩,fun _ _ _ h => by simp at h,
       F,best,(fun _ h => by simp at h),slack⟩
 
-end Karzanov.DoubleClique.Island.ActiveTerminals.View
+end Multiflow.DoubleClique.Island.ActiveTerminals.View

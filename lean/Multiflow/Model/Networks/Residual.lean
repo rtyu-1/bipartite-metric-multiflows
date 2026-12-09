@@ -7,7 +7,7 @@ import Mathlib.Tactic.Linarith
 even integral reservations, so parity follows edge by edge, including loops.
 For a feasible stock of length h the residual capacities are at most 2h+1 and
 each residual demand at most 2h. Any half-integral residual stock lifts. -/
-namespace Karzanov
+namespace Multiflow
 namespace Residual
 variable {G : Instance}
 
@@ -156,4 +156,4 @@ theorem bounded_residual (G : Instance) (F : RealStock G)
       omega
 
 end Residual
-end Karzanov
+end Multiflow

@@ -4,10 +4,10 @@ import Multiflow.Complexity.Registers.DoubleCliqueEliminationInputBounds
 /-! Both exact adjugate routines solve one dense rational system for each
 column. Record the live CG steps, each row product and sum, and the final
 determinant scaling whose numerator is written into the cofactor table. -/
-namespace Karzanov.DoubleClique.DenseColumnExecution
+namespace Multiflow.DoubleClique.DenseColumnExecution
 
 open Matrix InputPolynomial GramInputRegisters
-open Karzanov.AlgorithmArithmeticCG Karzanov.AlgorithmArithmetic
+open Multiflow.AlgorithmArithmeticCG Multiflow.AlgorithmArithmetic
 open private CGWrites.allWrites CGWrites.all_length CGWrites.reads from Multiflow.Complexity.Pricing.DoubleCliqueCGWrites
 open private fits_length from Multiflow.Complexity.Registers.DoubleCliqueInputPolynomial
 open private RecursiveInputRegisters.dot_fit RecursiveInputRegisters.step_fit from Multiflow.Complexity.Registers.DoubleCliqueRecursiveInputRegisters
@@ -295,4 +295,4 @@ theorem original :
   exact ⟨C,k,fun hn hm G c t mode =>
     ⟨(all hn hm G c t mode).1,fun even => ((all hn hm G c t mode).2.2 even).1⟩⟩
 
-end Karzanov.DoubleClique.DenseColumnExecution
+end Multiflow.DoubleClique.DenseColumnExecution

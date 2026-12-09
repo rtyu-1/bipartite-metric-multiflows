@@ -4,10 +4,10 @@ import Multiflow.Optimization.Rounding.DoubleCliqueGridReweight
 The common multiplier is tested first. On failure the per-row scan stops at
 the first rejected row. Each operation carries its inputs, including failed
 comparisons. Erasing the record gives the production result and its charge. -/
-namespace Karzanov.DoubleClique.GridAttemptExecution
+namespace Multiflow.DoubleClique.GridAttemptExecution
 
 open GeneratorAssembly
-open Karzanov.AlgorithmArithmeticCG (Work)
+open Multiflow.AlgorithmArithmeticCG (Work)
 open private GridReweight.scale multiple boundedRows parsed from Multiflow.Optimization.Rounding.DoubleCliqueGridReweight
 
 variable {n m : ℕ} {G : Network n m}
@@ -231,4 +231,4 @@ theorem events_within {d k K : ℕ} (ps : Counts G) (grid : 0<k) (positive : 0<K
     change Within W (events d k ps)
     simpa only [events,h] using within_append front back
 
-end Karzanov.DoubleClique.GridAttemptExecution
+end Multiflow.DoubleClique.GridAttemptExecution

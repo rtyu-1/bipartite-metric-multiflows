@@ -4,7 +4,7 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueZeroComponents
 /-! The bridge-shore routine pins an ordinary gate to a natural root by
 redirecting its incident physical edges to the corresponding terminal. The
 value on this contracted graph is the exact constrained pinned minimum. -/
-namespace Karzanov.DoubleClique.Island.GateQuery
+namespace Multiflow.DoubleClique.Island.GateQuery
 open EdgePriceQuery
 variable {n m : ℕ} {G : Network n m}
 
@@ -95,4 +95,4 @@ theorem mem_tightRoots (c : Fin G.nE → ℕ) (gate : Fin G.nV) (ord : CutParity
   simp only [tightRoots, List.mem_filter, mem, true_and, beq_iff_eq]
   exact tight_iff c gate t ord (oracle G) (oracle (contract G gate t)) (correct _) (correct _)
 
-end Karzanov.DoubleClique.Island.GateQuery
+end Multiflow.DoubleClique.Island.GateQuery

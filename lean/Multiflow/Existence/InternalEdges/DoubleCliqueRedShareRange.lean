@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueMixedTagLift
 import Multiflow.Algorithm.UnitReduction.DoubleCliqueUnitEdgeDecision
 
 /-! The range of red traffic in optimal stocks on the original physical edge. -/
-namespace Karzanov.DoubleClique.Island.RedShareInterval
+namespace Multiflow.DoubleClique.Island.RedShareInterval
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -89,4 +89,4 @@ theorem half_of_no_pure_cut (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) (eu : I
   UnitEdgeDecision.half_of_failed_tests c e unit eu red blue f hf priced bank
     (pinned_minmax G hn hm) (pinned_minmax _ hn hm) fail F opt
 
-end Karzanov.DoubleClique.Island.RedShareInterval
+end Multiflow.DoubleClique.Island.RedShareInterval

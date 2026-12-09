@@ -3,7 +3,7 @@ import Multiflow.Existence.Reassembly.DoubleCliqueComponentBoundary
 
 /-! A physical edge can leave at most two distinct ordinary islands.
 Count the actual filtered lists used to generate per-island candidates. -/
-namespace Karzanov.DoubleClique.Island.Frozen.PortBudget
+namespace Multiflow.DoubleClique.Island.Frozen.PortBudget
 open CutParity
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ}
 
@@ -50,4 +50,4 @@ theorem total_edges (I : FrozenComponentIndex.Index G c) :
     exact h.trans (Nat.add_le_add (once I _) (once I _))
   simpa [Nat.mul_comm] using Finset.sum_le_sum (s:=Finset.univ) (fun e _ => per e)
 
-end Karzanov.DoubleClique.Island.Frozen.PortBudget
+end Multiflow.DoubleClique.Island.Frozen.PortBudget

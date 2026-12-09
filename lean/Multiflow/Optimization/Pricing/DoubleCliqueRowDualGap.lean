@@ -4,9 +4,9 @@ import Batteries.Tactic.OpenPrivate
 /-! What the dual multipliers of the binary-coordinate LP pay for on the
 physical graph. Row names preserve multiplicity, including the two rows
 of a loop and distinct parallel edges. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual
+namespace Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual
 
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 open Barrier (RowIndex row multiplier dualValue)
 open Island EdgePriceQuery
 variable {n m : ℕ} {G : Network n m}
@@ -178,16 +178,16 @@ theorem mass_le_gap (G : Network n m) {x : Vec (dim G)} (inside : Barrier.interi
   | true =>
     simpa [h,mul_comm] using mul_le_mul_of_nonneg_right (margin j h) (nonneg j)
 
-open private Karzanov.DoubleClique.OptimizedPricing.SparseValue.cone
-  Karzanov.DoubleClique.OptimizedPricing.SparseValue.names
-  Karzanov.DoubleClique.OptimizedPricing.SparseValue.extend from Multiflow.Optimization.Pricing.DoubleCliqueSparseValue
+open private Multiflow.DoubleClique.OptimizedPricing.SparseValue.cone
+  Multiflow.DoubleClique.OptimizedPricing.SparseValue.names
+  Multiflow.DoubleClique.OptimizedPricing.SparseValue.extend from Multiflow.Optimization.Pricing.DoubleCliqueSparseValue
 
 private theorem comparison_band (hn : 0 < n) (f : Pinned G) (i : Coordinate n m) (v : Fin G.nV) :
     3 ≤ (SparseValue.comparison hn f)[(index G (.inr (i,v))).val] ∧
     (SparseValue.comparison hn f)[(index G (.inr (i,v))).val] ≤ 7 := by
-  obtain ⟨t,_,val⟩ := Finset.exists_mem_eq_inf' (Karzanov.DoubleClique.OptimizedPricing.SparseValue.names hn)
-    (Karzanov.DoubleClique.OptimizedPricing.SparseValue.cone i (f.val v))
-  change Karzanov.DoubleClique.OptimizedPricing.SparseValue.extend hn i (f.val v) = Karzanov.DoubleClique.OptimizedPricing.SparseValue.cone i (f.val v) t at val
+  obtain ⟨t,_,val⟩ := Finset.exists_mem_eq_inf' (Multiflow.DoubleClique.OptimizedPricing.SparseValue.names hn)
+    (Multiflow.DoubleClique.OptimizedPricing.SparseValue.cone i (f.val v))
+  change Multiflow.DoubleClique.OptimizedPricing.SparseValue.extend hn i (f.val v) = Multiflow.DoubleClique.OptimizedPricing.SparseValue.cone i (f.val v) t at val
   have b := terminalValue_bound i t
   have lo : (-1 : ℚ) ≤ terminalValue i t := by exact_mod_cast b.1
   have hi : (terminalValue i t : ℚ) ≤ 1 := by exact_mod_cast b.2
@@ -196,9 +196,9 @@ private theorem comparison_band (hn : 0 < n) (f : Pinned G) (i : Coordinate n m)
   have dd : (siteDist (natural t) (f.val v) : ℚ) ≤ 4 := by exact_mod_cast diam _ _
   have nn := Nat.cast_nonneg (α:=ℚ) (siteDist (natural t) (f.val v))
   have slot : (SparseValue.comparison hn f)[(index G (.inr (i,v))).val] =
-      4 + Karzanov.DoubleClique.OptimizedPricing.SparseValue.extend hn i (f.val v) := by simp [SparseValue.comparison,encode]
+      4 + Multiflow.DoubleClique.OptimizedPricing.SparseValue.extend hn i (f.val v) := by simp [SparseValue.comparison,encode]
   rw [slot,val]
-  unfold Karzanov.DoubleClique.OptimizedPricing.SparseValue.cone
+  unfold Multiflow.DoubleClique.OptimizedPricing.SparseValue.cone
   constructor <;> linarith only [lo,hi,dd,nn]
 
 private theorem box_margin (hn : 0 < n) (f : Pinned G) (a : Kind G)
@@ -243,4 +243,4 @@ theorem artificial_mass (G : Network n m) (hn : 0 < n) (f : Pinned G)
     intro i _; ring
   simpa only [q,div_one,scale,SparseValue.pairing_cost,SparseValue.comparison_cost] using cap
 
-end Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual
+end Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual

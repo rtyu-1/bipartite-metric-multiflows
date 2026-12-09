@@ -3,9 +3,9 @@ import Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairTrial
 
 /-! Dimension and coefficient-height bounds for the sign-repair precision
 and the number of symmetric Phase I Newton iterations. -/
-namespace Karzanov.DoubleClique.RepairSchedule
-open Karzanov.AlgorithmArithmetic
-open Karzanov.AlgorithmArithmeticSparse.Newton
+namespace Multiflow.DoubleClique.RepairSchedule
+open Multiflow.AlgorithmArithmetic
+open Multiflow.AlgorithmArithmeticSparse.Newton
 open InitialCentral
 open private tol from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairTrial
 open private cofactorBound from Multiflow.Optimization.SupportReduction.DoubleCliqueKernelSnap
@@ -235,4 +235,4 @@ theorem mesh_log (E d M : ℕ) :
   change lg (2*Q+1) ≤ 402*t
   omega
 
-end Karzanov.DoubleClique.RepairSchedule
+end Multiflow.DoubleClique.RepairSchedule

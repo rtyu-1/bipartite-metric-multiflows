@@ -5,9 +5,9 @@ import Multiflow.Center.Configuration.DoubleCliqueCenterSplitPrice
 /-! A quarter-tight star cannot occur at a minimal center obstruction.
 The matched natural labels bound the two shortcut costs for every test
 potential on the physical split. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open Finset
@@ -129,4 +129,4 @@ theorem CenterCase.unarmed_two_sevenths (B : CenterCase n m centerOrigin)
   linarith
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

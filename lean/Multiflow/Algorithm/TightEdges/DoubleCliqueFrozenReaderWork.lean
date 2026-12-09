@@ -5,7 +5,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenFragmentWork
 
 /-! Cache each physical seam search once, join the local rows with those
 stored continuations and decode the actual emitted original edge lists. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
 open CutParity GeneratorAssembly
 open private terminalAt from Multiflow.Optimization.SupportReduction.DoubleCliqueRawPaths
 open private terms from Multiflow.Algorithm.Certificates.DoubleCliqueRawParseWork
@@ -236,9 +236,9 @@ theorem readMetered_walkOps (A : Input G a) (ok : A.valid=true) (rows : a≤2*G.
     subst C;exact readCached_walkOps A _ rows mass
   exact run _ (cacheInput_eq A) _
 
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace
 
-namespace Karzanov.DoubleClique.Island.Frozen
+namespace Multiflow.DoubleClique.Island.Frozen
 open WalkTrace
 open private packetReport from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenTranscript
 open private acceptedIndex from Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkOptimal
@@ -290,4 +290,4 @@ theorem readerFragmentFees (B : Instance n m) (dual : PinnedDuality B.G) {fallba
   have size := expanded_rows_capacity B p.D (acceptedIndex B T reports accepted) p.atoms p.sat nd
   simpa only [B.one,Finset.sum_const,Finset.card_univ,Fintype.card_fin,smul_eq_mul,mul_one] using size
 
-end Karzanov.DoubleClique.Island.Frozen
+end Multiflow.DoubleClique.Island.Frozen

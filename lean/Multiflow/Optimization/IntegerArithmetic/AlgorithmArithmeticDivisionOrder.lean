@@ -3,7 +3,7 @@ import Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionGCD
 /-! Derivation of the exact cyclic order from a denominator and an arbitrary
 nonzero residue column. Neither a coprimality witness nor a preselected
 multiplier is required by the executable routine. -/
-namespace Karzanov.Algorithm.ArithmeticDivision
+namespace Multiflow.Algorithm.ArithmeticDivision
 
 structure OrderData where
   scale : Nat
@@ -124,4 +124,4 @@ theorem raw_column_shrink {d : Nat} (hd : 0<d) (as : List Nat) (small : ∀a∈a
   obtain ⟨pos,lt,_⟩ := goodMultiplier_correct _ s.slopes q2
   exact ⟨pos,lt,sh⟩
 
-end Karzanov.Algorithm.ArithmeticDivision
+end Multiflow.Algorithm.ArithmeticDivision

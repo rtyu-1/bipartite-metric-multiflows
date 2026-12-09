@@ -2,9 +2,9 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalCornerNominations
 
 /-! The two distinct nominations hold simultaneously as explicit
 midpoint labels of tight pins on one four-shortcut capacity vector. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PhysicalCorner
+namespace Multiflow.DoubleClique.Island.PhysicalCorner
 noncomputable section
 open scoped Classical
 open private actual_arm from Multiflow.Center.Matchings.DoubleCliquePhysicalCornerPair
@@ -79,4 +79,4 @@ theorem original_centered_nominations (B : CenterCase n m centerOrigin) (dual : 
     cases j <;> assumption
 
 end
-end Karzanov.DoubleClique.Island.PhysicalCorner
+end Multiflow.DoubleClique.Island.PhysicalCorner

@@ -5,7 +5,7 @@ import Mathlib.LinearAlgebra.Span.Defs
 /-! A bounded query in the search for the original supporting prices. A heavy
 path or doubled slack column has zero integer excess at every original
 optimal labeling, and its positive projection escapes the old tight span. -/
-namespace Karzanov.DoubleClique.RawPriceProgress
+namespace Multiflow.DoubleClique.RawPriceProgress
 open CapacityRays Island Island.EdgePriceQuery
 variable {n m : ℕ} {G : Network n m}
 
@@ -591,4 +591,4 @@ theorem zero_projection_minimizes (c : Fin G.nE → ℕ) (old : Pool G)
   have eq : bill c f = bill c g := by exact_mod_cast sub_eq_zero.mp oldZero
   exact (minimum_iff _ _).mpr fun k => eq ▸ (minimum_iff _ _).mp hf k
 
-end Karzanov.DoubleClique.RawPriceProgress
+end Multiflow.DoubleClique.RawPriceProgress

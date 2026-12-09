@@ -6,7 +6,7 @@ import Multiflow.Model.TerminalMetrics.DoubleCliqueSplitMetric
 
 /-! Express the six shortcut prices of the three actual children in the
 same port numbering as the four-port inequality. -/
-namespace Karzanov.DoubleClique.Island.CenterSplit
+namespace Multiflow.DoubleClique.Island.CenterSplit
 noncomputable section
 open scoped Classical
 open Finset
@@ -119,4 +119,4 @@ theorem limit_eq (g : Pinned (D.permuted (Equiv.refl _)).network)
   simp only [siteDist_symm,add_assoc]
 
 end
-end Karzanov.DoubleClique.Island.CenterSplit
+end Multiflow.DoubleClique.Island.CenterSplit

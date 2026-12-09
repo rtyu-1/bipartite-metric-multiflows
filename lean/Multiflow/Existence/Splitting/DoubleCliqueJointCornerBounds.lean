@@ -4,9 +4,9 @@ import Multiflow.Center.SplitPrices.DoubleCliquePriceFourCorners
 /-! Joint interpolation at both ends of one price-four edge. The two
 prefix bounds share the same length-four geodesic, even if the positive
 paths witnessing the four individual turns are different. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceFour
+namespace Multiflow.DoubleClique.Island.PriceFour
 noncomputable section
 open scoped Classical
 open Finset ShavingRegion
@@ -160,4 +160,4 @@ theorem joint_half_of_prefixes (dual : PinnedDuality B.G) (e : Fin B.G.nE) (oe :
   all_goals unfold δ interpolate a c' paired atEdge; simp only [if_true,one_mul]; split_ifs <;> norm_num
 
 end
-end Karzanov.DoubleClique.Island.PriceFour
+end Multiflow.DoubleClique.Island.PriceFour

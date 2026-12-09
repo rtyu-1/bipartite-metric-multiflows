@@ -5,7 +5,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueLabeledCut
 /-! Choose one actual labeled test network for every physical component
 of the same priced obstruction. The common half profile has witnesses
 on all these networks, including strict slack on internal nonloops. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 open CutParity CutParity.Restriction PortGeometry SignedRows
 variable {n m : ℕ}
@@ -102,4 +102,4 @@ theorem simultaneous_component_tests (hn : 2 ≤ n) (hm : 2 ≤ m)
   let T := fun U => Classical.choice (componentTest_exists B hn hm dual U fallback)
   exact ⟨T,fun U => (T U).half_routes⟩
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

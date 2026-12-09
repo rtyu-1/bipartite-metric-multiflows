@@ -6,7 +6,7 @@ import Multiflow.Existence.Reassembly.DoubleCliqueRecoveredReward
 /-! Reconcile the two saturated tag arms of a corner surgery at the level
 of actual path copies. Each restored pair incurs one old sleeve traversal
 and loses at most two units of terminal reward. -/
-namespace Karzanov.DoubleClique.CornerPackets
+namespace Multiflow.DoubleClique.CornerPackets
 
 open Sewing
 variable {n m : ℕ} {G H : Network n m}
@@ -387,5 +387,5 @@ theorem gridOpt_of_corner_stock {k : ℕ} (hk : 0 < k) (c : Fin G.nE → ℕ) (e
 
 end Physical
 
-end Karzanov.DoubleClique.CornerPackets
+end Multiflow.DoubleClique.CornerPackets
 

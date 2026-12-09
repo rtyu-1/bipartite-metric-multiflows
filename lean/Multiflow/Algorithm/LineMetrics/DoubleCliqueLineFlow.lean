@@ -7,7 +7,7 @@ Fix an arbitrary reference orientation of the physical edges. A signed edge
 flow is conserved off the terminals and lies between -capacity and capacity.
 The two conventional inputs below are integer optimality of this arc LP
 and decomposition of an integer flow into terminal paths and cycles. -/
-namespace Karzanov.DoubleClique.LineFlow
+namespace Multiflow.DoubleClique.LineFlow
 
 variable {n m : ℕ} {G : Network n m}
 abbrev V (G : Network n m) := Fin G.nV
@@ -300,4 +300,4 @@ theorem one_two_of_optimal_arcs
     _ = endpointSum p (realStock L) := balances p
     _ ≤ value (realStock L) := endpoint_le p metric _ nn
 
-end Karzanov.DoubleClique.LineFlow
+end Multiflow.DoubleClique.LineFlow

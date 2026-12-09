@@ -3,9 +3,9 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourPartners
 
 /-! Both free ports at an interior point of the natural-end interpolation
 carry positive traffic from the same price-three edge. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 noncomputable section
 open scoped Classical
 open CenterSplit PriceFour
@@ -44,4 +44,4 @@ theorem interior_partners (B : CenterCase n m centerOrigin) (dual : ∀ H : Netw
   · exact hit
 
 end
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

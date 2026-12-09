@@ -4,8 +4,8 @@ import Multiflow.Complexity.Registers.DoubleCliqueRecursiveRegisterScope
 unsuccessful fork trial, with one vertex-and-edge envelope for the entire
 generator root. The graph arguments are the ones physically supplied to
 each rounded report. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.RecursivePriceScope
-open Karzanov.AlgorithmArithmeticSparse Island SparseNewton RecursiveRoundedPriceBits
+namespace Multiflow.DoubleClique.OptimizedPricing.RecursivePriceScope
+open Multiflow.AlgorithmArithmeticSparse Island SparseNewton RecursiveRoundedPriceBits
 variable {n m a b : ℕ} {G : Network n m}
 
 structure Price (S : ℕ) (H : Network n m) (hn : 0<n) (hm : 0<m) (z : Fin H.nE→ℕ) : Prop where
@@ -21,12 +21,12 @@ theorem Price.encoding {S : ℕ} {H : Network n m} {hn : 0<n} {hm : 0<m} {z : Fi
 /-- Apply the common CG register bound to the Newton call seen in this
 particular probe. Its label may depend on all preceding fork choices. -/
 abbrev Price.cg {S : ℕ} {H : Network n m} {hn : 0<n} {hm : 0<m} {z : Fin H.nE→ℕ}
-    (price : Price S H hn hm z) {x q : Karzanov.AlgorithmArithmeticSparse.Vec (dim H)}
+    (price : Price S H hn hm z) {x q : Multiflow.AlgorithmArithmeticSparse.Vec (dim H)}
     (call : NewtonCall H z x q) (k : ℕ) (hk : k+1≤dim H) :=
   cg_registers_of_report price.space hn hm z price.report call k hk
 
 abbrev Price.sparse {S : ℕ} {H : Network n m} {hn : 0<n} {hm : 0<m} {z : Fin H.nE→ℕ}
-    (price : Price S H hn hm z) {x q : Karzanov.AlgorithmArithmeticSparse.Vec (dim H)}
+    (price : Price S H hn hm z) {x q : Multiflow.AlgorithmArithmeticSparse.Vec (dim H)}
     (call : NewtonCall H z x q) (k : ℕ) (hk : k≤dim H)
     (r : Constraint (dim H)) (hr : r∈rows H) (u t : ℕ) (j : Fin (dim H)) :=
   sparse_root_registers_of_report price.space hn hm z price.report call k hk r hr u t j
@@ -115,4 +115,4 @@ theorem square_prices {N r : ℕ} (Q : Network 2 r) (height : physical Q≤befor
     fun vs rows st => ⟨simple_road_space Q c height st,unit_query _ _ _ _ (fun _ => le_rfl)⟩,
     fun vs rows st => ⟨normalized_road_space Q c eu unit height st,unit_query _ _ _ _ (fun _ => le_rfl)⟩⟩
 
-end Karzanov.DoubleClique.OptimizedPricing.RecursivePriceScope
+end Multiflow.DoubleClique.OptimizedPricing.RecursivePriceScope

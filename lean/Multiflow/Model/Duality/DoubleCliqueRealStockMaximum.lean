@@ -8,7 +8,7 @@ import Mathlib.Topology.Algebra.Order.Field
 /-! The real multiflow objective attains a maximum at every nonnegative
 real capacity vector. Indexing by simple physical routes gives a compact
 feasible set, including networks with no terminal paths. -/
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 noncomputable section
 open Finset
 variable {n m : ℕ} {G : Network n m}
@@ -97,4 +97,4 @@ theorem real_stock_maximum (C : Fin G.nE → ℝ) (nonneg : ∀ e, 0≤C e) :
     exact (cost reward H).trans_le (win.trans_eq (invoice reward).symm)
 
 end
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

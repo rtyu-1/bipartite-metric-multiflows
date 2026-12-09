@@ -5,7 +5,7 @@ import Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorNameSupport
 /-! Transport local corner tests by injective changes of terminal names.
 Only the names occurring in the tested row and its distinguished roots
 need to be preserved. Both orientations of the bipartition are included. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice.CornerCheck
+namespace Multiflow.DoubleClique.Island.ExteriorPrice.CornerCheck
 open SingleArm JointCheck SitePrice
 open private swapRoots swapRoots_dist from Multiflow.Model.Duality.DoubleCliquePinnedPadding
 open private flip_meet flip_join from Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorThreeRows
@@ -205,4 +205,4 @@ theorem transfer_four
     | (exact left _ _ _ _ same tu U)
     | (apply (maps LabelMap.swap _ _ _ _ _).mp; exact left _ _ _ _ same tu _)
 
-end Karzanov.DoubleClique.Island.ExteriorPrice.CornerCheck
+end Multiflow.DoubleClique.Island.ExteriorPrice.CornerCheck

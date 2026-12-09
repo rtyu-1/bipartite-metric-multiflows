@@ -2,7 +2,7 @@ import Multiflow.Existence.Splitting.DoubleCliqueNaturalReductionFork
 
 /-! A feasible stock can be carried into an edge subdivision at the
 same or higher objective, by restricting the subdivided dual potential. -/
-namespace Karzanov.DoubleClique.Island.Subdivision
+namespace Multiflow.DoubleClique.Island.Subdivision
 variable {n m : ℕ} (G : Network n m) (e : Fin G.nE)
 
 private def restrict (f : Pinned (network G e)) : Pinned G :=
@@ -47,9 +47,9 @@ theorem real_subdivide (c : Fin G.nE → ℕ) (dual : PinnedDuality (network G e
     (pinned_admissible _ (restrict G e g).property) valid
   exact ⟨S,⟨nn,cap⟩,(bound.trans (cost_restrict G e c g)).trans_eq pay.symm⟩
 
-end Karzanov.DoubleClique.Island.Subdivision
+end Multiflow.DoubleClique.Island.Subdivision
 
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
 
 /-- A lower bound for every potential on the full split gives Hirai's
@@ -67,4 +67,4 @@ theorem single_of_child_prices (D : FourFork G c v) (dual : ∀ H : Network n m,
   exact (weakDuality (pinned_admissible _ f.property) opt.1).trans
     (((lower p).trans_eq price.symm).trans (qv.trans sv))
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

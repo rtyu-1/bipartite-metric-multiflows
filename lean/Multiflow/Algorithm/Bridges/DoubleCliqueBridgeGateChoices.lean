@@ -3,7 +3,7 @@ import Multiflow.Existence.Bridges.DoubleCliqueBridgeShoreSewing
 /-! A noncenter label cannot be tight at both ends of an ordinary
 bridge. At an independently unrounded shore no color can have two
 distinct tight natural labels. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open private pasted edge_account from Multiflow.Existence.Bridges.DoubleCliqueBridgeShoreSewing
@@ -121,4 +121,4 @@ theorem UniqueCenterFailure.bridge_sparse_shore (red : EulerBound 2 m 1) (blue :
   · exact ⟨v,by simp,ua,sparse w v join.symm ow ov sep.symm ua⟩
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

@@ -4,10 +4,10 @@ import Multiflow.Complexity.Registers.DoubleCliqueInputPolynomial
 
 /-! Coordinates sent to sign repair are computed on a bounded integer grid.
 Here the queries are the ones recorded by the original-capacity solver. -/
-namespace Karzanov.DoubleClique.RepairInputRegisters
-open Karzanov.AlgorithmArithmetic.InitialCentral
-open Karzanov.AlgorithmArithmeticCG (Fits)
-open Karzanov.AlgorithmArithmeticSparse.Newton.Schedule (rate steps)
+namespace Multiflow.DoubleClique.RepairInputRegisters
+open Multiflow.AlgorithmArithmetic.InitialCentral
+open Multiflow.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticSparse.Newton.Schedule (rate steps)
 open RepairNewtonBits RepairExecutionWork CompactTightSystem
 variable {n m : ℕ} {G : Network n m}
 
@@ -217,4 +217,4 @@ theorem both :
     unfold InputPolynomial.input
     omega
 
-end Karzanov.DoubleClique.RepairInputRegisters
+end Multiflow.DoubleClique.RepairInputRegisters

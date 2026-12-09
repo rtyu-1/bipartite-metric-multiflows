@@ -4,7 +4,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeArmSupport
 /-! On two sparse shores, returned arm endpoints identify every tight
 root in the tag color. The physical schedule needs only singleton tests
 on those endpoints and on its proposed tags, on either shore. -/
-namespace Karzanov.DoubleClique.Island.BridgeBilateral
+namespace Multiflow.DoubleClique.Island.BridgeBilateral
 
 open AlgorithmArithmeticSparse BridgeRouting BridgeSew BridgePacketRead BridgeCountSchedule BridgeSparseProbe
 open private sameColor far_symm from Multiflow.Algorithm.Bridges.DoubleCliqueBridgeSchedule
@@ -85,4 +85,4 @@ def run (hn : 2≤n) (hm : 2≤m) (sp : Sparse P) (sq : Sparse Q)
           ⟨linkLeft L R.value rfl eq,a.ops+R.ops⟩
       else finish hn hm sq checkP checkQ mono left right L (covers _ L) eq
 
-end Karzanov.DoubleClique.Island.BridgeBilateral
+end Multiflow.DoubleClique.Island.BridgeBilateral

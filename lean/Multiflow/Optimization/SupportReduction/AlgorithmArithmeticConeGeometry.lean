@@ -5,7 +5,7 @@ import Mathlib.Tactic.Ring
 
 /-! Pivot selection and containment for a simplicial cone. The only
 operations involving the target coordinates are ordered field operations. -/
-namespace Karzanov.Algorithm.ArithmeticCone
+namespace Multiflow.Algorithm.ArithmeticCone
 open Matrix
 variable {p : Nat}
 
@@ -63,4 +63,4 @@ theorem pivot_determinant (A : Mat p) (W : Fin p → Nat) (i : Fin p) (d : Nat)
     simpa only [Pi.smul_apply,smul_eq_mul,mul_comm (A k _)] using definition k
   rw [eqn,Matrix.det_updateCol_sum,smul_eq_mul]
 
-end Karzanov.Algorithm.ArithmeticCone
+end Multiflow.Algorithm.ArithmeticCone

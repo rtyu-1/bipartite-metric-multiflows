@@ -6,9 +6,9 @@ import Multiflow.Existence.Splitting.DoubleCliquePositiveObstruction
 /-! A lexicographically minimal obstruction is connected through its positive
 ordinary edges. Two disconnected pieces share only pinned terminals, so their
 dual potentials and their grid stocks can be pasted independently. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 open CutParity (Ordinary)
-open Karzanov.DegreeFour (Reach)
+open Multiflow.DegreeFour (Reach)
 noncomputable section
 open scoped Classical
 variable {n m k : ℕ} {G : Network n m} {c : Fin G.nE → ℕ}
@@ -215,5 +215,5 @@ theorem connected_positive_obstruction_of_failure (fail : ¬ EulerBound n m k) (
   exact ⟨R.pruned,R.pruned_one,nd',fun _ _ => R.pruned.ordinary_walk hk t dual nd'⟩
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island
 

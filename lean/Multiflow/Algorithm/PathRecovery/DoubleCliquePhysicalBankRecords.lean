@@ -4,7 +4,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueLocalRecoveryClass
 /-! The incoming and outgoing event of a root-facing local stock entry are
 determined by the orientation of its selected segment class. This gives
 the column and row equations for every bank incident to an ordinary sleeve. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} (D : LocalStocks G c)
 
@@ -102,4 +102,4 @@ theorem physical_row (r : D.Record) {flip blue : Bool} {s : Terminal n m}
     exact ⟨fun h => Subtype.ext h,fun h => congrArg Subtype.val h⟩
   simp [SleeveMatching.received,test]
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

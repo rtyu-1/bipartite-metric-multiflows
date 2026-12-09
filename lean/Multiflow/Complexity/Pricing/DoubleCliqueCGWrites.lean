@@ -3,9 +3,9 @@ import Multiflow.Complexity.Pricing.DoubleCliqueHessianWrites
 /-! Ordered scalar results of an actual conjugate-gradient solve. For a
 comparison the entry is the tested residual norm. A zero norm terminates
 the trace immediately, just as it terminates the production loop. -/
-namespace Karzanov.DoubleClique.CGWrites
+namespace Multiflow.DoubleClique.CGWrites
 
-open Karzanov.AlgorithmArithmeticCG
+open Multiflow.AlgorithmArithmeticCG
 open OptimizedPricing OptimizedPricing.SparseNewton GeneratorRootBits RecursiveInputRegisters
 open private active from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
 open private dot_fit step_fit from Multiflow.Complexity.Registers.DoubleCliqueRecursiveInputRegisters
@@ -188,4 +188,4 @@ theorem at_recursive_call {c : Fin G.nE → ℕ} {x q : AlgorithmArithmeticSpars
     · exact HessianWrites.newton_read call (by omega : i≤dim G) h
     · exact .step call i hi ⟨live,h⟩
 
-end Karzanov.DoubleClique.CGWrites
+end Multiflow.DoubleClique.CGWrites

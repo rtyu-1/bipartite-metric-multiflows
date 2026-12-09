@@ -4,7 +4,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueOriginalUnitRate
 fallback keep the physical paths and the charges of the same computation.
 The cost bound separates the recursive unit calls, independently of which
 certified pricing and recovery algorithm supplied the initial paths. -/
-namespace Karzanov.DoubleClique.GridFinishWork
+namespace Multiflow.DoubleClique.GridFinishWork
 
 open Island Island.EdgePriceQuery CapacityReduction SparseCapacityReduction
 open ClassifiedOriginal GeneratorChannels
@@ -147,4 +147,4 @@ theorem unit_work (solve : UnitMethod n m) {C e : ℕ} (bound : UnitBound solve 
   · exact Nat.zero_le _
   · apply assembleWith_unit_work solve bound
 
-end Karzanov.DoubleClique.GridFinishWork
+end Multiflow.DoubleClique.GridFinishWork

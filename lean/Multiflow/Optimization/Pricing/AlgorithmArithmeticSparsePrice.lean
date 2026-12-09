@@ -6,7 +6,7 @@ import Mathlib.Tactic.Positivity
 
 /-! The compact length LP for the fixed fifteen terminal pairs. Each
 physical length and each pair potential occupies a distinct dense coordinate. -/
-namespace Karzanov.AlgorithmArithmeticSparse
+namespace Multiflow.AlgorithmArithmeticSparse
 open AlgorithmPrice
 
 def pairTable : Vector (Fin 6 × Fin 6) 15 := #v[(0,1),(0,2),(0,3),(0,4),(0,5),
@@ -140,4 +140,4 @@ theorem pricing_ops (G : Instance) (x p : Vec (dimension G)) :
   rw [constraints_count,entries_count]
   unfold dimension;omega
 
-end Karzanov.AlgorithmArithmeticSparse
+end Multiflow.AlgorithmArithmeticSparse

@@ -6,9 +6,9 @@ import Multiflow.Complexity.Registers.DoubleCliquePolynomialWidths
 answer back through the same changes. The modulus at every change is bounded
 by the initial determinant. This gives one original-input polynomial for the
 target updates, the scan for a pivot, the multiplier search, and the lifts. -/
-namespace Karzanov.DoubleClique.ConeInputRegisters
-open CapacityRays CapacityDecompositionBits Karzanov.Algorithm.ArithmeticCone
-open Karzanov.AlgorithmArithmeticCG (Fits)
+namespace Multiflow.DoubleClique.ConeInputRegisters
+open CapacityRays CapacityDecompositionBits Multiflow.Algorithm.ArithmeticCone
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open private initial check_initial from Multiflow.Optimization.Pricing.DoubleCliqueSparseGeneral
 open private descend from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueShortConeRun
 open private Bounded const add mul mono from Multiflow.Complexity.Registers.DoubleCliquePolynomialWidths
@@ -80,7 +80,7 @@ private theorem numeric :
   have size : Bounded s (fun N => N) := ⟨1,1,by simp [s]⟩
   change Bounded s (fun N => width N (1+N) (N*(1+N))+1)
   unfold width FastFloorBits.width FastFloorBits.blockBits FastFloorBits.runBits
-    FastFloorBits.affineBits Karzanov.Algorithm.ArithmeticDivision.FastMultiplier.precision
+    FastFloorBits.affineBits Multiflow.Algorithm.ArithmeticDivision.FastMultiplier.precision
   repeat' first
     | with_reducible assumption
     | with_reducible apply const
@@ -90,7 +90,7 @@ private theorem numeric :
 private theorem width_mono {p p' B B' H H' : ℕ} (hp : p≤p') (hb : B≤B') (hh : H≤H') :
     width p B H ≤ width p' B' H' := by
   unfold width FastFloorBits.width FastFloorBits.blockBits FastFloorBits.runBits
-    FastFloorBits.affineBits Karzanov.Algorithm.ArithmeticDivision.FastMultiplier.precision
+    FastFloorBits.affineBits Multiflow.Algorithm.ArithmeticDivision.FastMultiplier.precision
   gcongr
 
 /-- A value of a pivot reached from the frame built from this input's
@@ -138,4 +138,4 @@ theorem original_pivots :
   have eq : 1+N = 2+G.nV+G.nE+(Finset.univ.sup c).size := by dsimp [N]; omega
   exact (len.trans (Nat.add_le_add_right h 1)).trans ((bound N).trans_eq (by rw [eq]))
 
-end Karzanov.DoubleClique.ConeInputRegisters
+end Multiflow.DoubleClique.ConeInputRegisters

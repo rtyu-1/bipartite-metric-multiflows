@@ -6,7 +6,7 @@ import Multiflow.Center.Configuration.DoubleCliqueCenterDecision
 midpoint test has exactly the singleton center required by the bridge
 constructor. Its archived information suffices to dispatch the actual
 detected bridge without repeating fork, tag or midpoint probes. -/
-namespace Karzanov.DoubleClique.Island.BridgeArchiveLeaf
+namespace Multiflow.DoubleClique.Island.BridgeArchiveLeaf
 
 open AlgorithmArithmeticSparse GeneratorAssembly OptimizedPricing LiveCore CutParity NoSleeves
 open private append_walk from Multiflow.Algorithm.FlowAssembly.DoubleCliqueTagCut
@@ -63,4 +63,4 @@ def run (hn : 2≤n) (hm : 2≤m) (base : ℕ) (data : FrozenInput G c base)
     (BridgeMassOrder.ofCut hn hm c data.normal nd (unique (by omega) (by omega) base data nd connected empty miss)
       data.one connected cut recur).value
 
-end Karzanov.DoubleClique.Island.BridgeArchiveLeaf
+end Multiflow.DoubleClique.Island.BridgeArchiveLeaf

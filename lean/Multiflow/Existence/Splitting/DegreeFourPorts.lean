@@ -8,7 +8,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-! Port indices for routing through a degree-four replacement. The two ends
 of a loop give distinct ports. -/
-namespace Karzanov.DegreeFour
+namespace Multiflow.DegreeFour
 
 def portEndpoint (G : Instance) (h : Fin G.nE × Bool) : Fin G.nV :=
   if h.2 then (G.edge h.1).2 else (G.edge h.1).1
@@ -43,4 +43,4 @@ def portEquiv (G : Instance) (unit : ∀ e, G.capacity e = 1)
   let num := ((Numbering.fin G.nE).prod Numbering.bool).subtype (fun h => portEndpoint G h = v)
   num.cardinal.trans (finCongr (by rw [port_card G unit]; have := ordinary_even G he v hv; omega))
 
-end Karzanov.DegreeFour
+end Multiflow.DegreeFour

@@ -2,7 +2,7 @@ import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedMidpointLeaf
 import Multiflow.Optimization.Pricing.DoubleCliqueIndexedSquare
 
 /-! Read and solve the indexed unit-capacity square input on a rich bridge shore. -/
-namespace Karzanov.DoubleClique.Island.RoundedIndexedSquare
+namespace Multiflow.DoubleClique.Island.RoundedIndexedSquare
 
 open AlgorithmArithmeticSparse GeneratorAssembly OptimizedPricing ForkGridPhase
 open private snapshot snapshot_eq from Multiflow.Optimization.Pricing.DoubleCliqueIndexedSquare
@@ -52,4 +52,4 @@ private def indexedSquare (Q : Network 2 r) (eu : InnerEuler Q (fun _ => 1)) (fe
 
 end Square
 
-end Karzanov.DoubleClique.Island.RoundedIndexedSquare
+end Multiflow.DoubleClique.Island.RoundedIndexedSquare

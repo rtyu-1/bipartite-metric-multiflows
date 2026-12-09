@@ -3,9 +3,9 @@ import Multiflow.Center.SplitPrices.DoubleCliquePriceThreeInitialShave
 /-! The terminal arm paired against a one-third ordinary leg cannot
 lead to another root of the same class, even at this low load. A
 one-fifth shave on its ordinary partner makes the paired deficit strict. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 noncomputable section
 open scoped Classical
 open Finset CenterSplit SplitMetric CenterSplit.Rooted PriceFour
@@ -112,4 +112,4 @@ theorem unowned_arm_opposite (dual : ∀ H : Network n m, PinnedDuality H) (D : 
   cases s <;> cases r <;> simp_all [dist]
 
 end
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

@@ -3,7 +3,7 @@ import Multiflow.Complexity.Pricing.DoubleCliqueBasisProjectionExecution
 /-! The dependent insertion uses two distinct passes: positive coordinates
 are filtered first, then the stable argmin recomputes both keys at each
 comparison. Only the retained coordinates are updated. -/
-namespace Karzanov.DoubleClique.StreamingPivotExecution
+namespace Multiflow.DoubleClique.StreamingPivotExecution
 
 open CapacityRays RawPriceProgress SupportPivot ProjectionArithmeticExecution
 open private Position Position.inside Position.outside Packed.basis locate ratioMin pivot extend from Multiflow.Optimization.SupportReduction.DoubleCliqueSupportPivot
@@ -327,4 +327,4 @@ theorem charge (rows : Pool G) (nn : ∀ z∈rows,0≤z.2) :
     simp only [run,solve,ProjectionArithmeticExecution.work_append,value]
     exact (Nat.add_le_add old stage).trans (by omega)
 
-end Karzanov.DoubleClique.StreamingPivotExecution
+end Multiflow.DoubleClique.StreamingPivotExecution

@@ -2,10 +2,10 @@ import Multiflow.Complexity.Pricing.DoubleCliqueExactNewtonDenominator
 
 /-! A physical network for the scalar obstruction: one edge between opposite
 terminals, the other four terminals and arbitrarily many isolated vertices. -/
-namespace Karzanov.DoubleClique.ExactNewtonDenominator
+namespace Multiflow.DoubleClique.ExactNewtonDenominator
 
 open OptimizedPricing OptimizedPricing.SparseNewton OptimizedPricing.SparseNewton.Barrier
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 
 private def terminalIndex (extra : ℕ) (t : Terminal 3 3) : Fin (6+extra) :=
   (finSumFinEquiv t).castAdd extra
@@ -216,4 +216,4 @@ theorem edge_geometry (extra : ℕ) (x : Vec (dim (witnessGraph extra)))
   rw [test,hh] at cs
   exact ⟨lo,hi,(div_le_iff₀ pos).mpr (by simpa [mul_comm] using cs)⟩
 
-end Karzanov.DoubleClique.ExactNewtonDenominator
+end Multiflow.DoubleClique.ExactNewtonDenominator

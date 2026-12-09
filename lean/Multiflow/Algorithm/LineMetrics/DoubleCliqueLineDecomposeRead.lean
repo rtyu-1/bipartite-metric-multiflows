@@ -6,7 +6,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueSparseSetup
 /-! Read a signed integral transshipment as multiplicities on physical terminal
 routes. Terminal imbalances are free: each extraction removes the entire minimum
 edge flow on a path. Thus at least one physical edge disappears every round. -/
-namespace Karzanov.DoubleClique.LineFlow
+namespace Multiflow.DoubleClique.LineFlow
 
 open ThreeTerminal ThreeTerminal.Paths AlgorithmFlow GeneratorAssembly RawPaths
 open private surplus_path div_total divergence_price endpoints_of_nil from Multiflow.Algorithm.LineMetrics.DoubleCliqueLineDecomposition
@@ -355,4 +355,4 @@ theorem decomposeCounts_length (G : Network n m) (j : E G → ℤ)
     simpa using Nat.mul_le_mul_left G.nE (show 1 ≤ G.nV by omega)
   · simp [Nat.eq_zero_of_not_pos e]
 
-end Karzanov.DoubleClique.LineFlow
+end Multiflow.DoubleClique.LineFlow

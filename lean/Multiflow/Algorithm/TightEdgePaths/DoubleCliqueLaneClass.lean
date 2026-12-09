@@ -2,7 +2,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueSparseSetup
 
 /-! Assign each oriented terminal pair a signed bit coordinate that realizes
 its distance. This fixes the score for a whole class of routes. -/
-namespace Karzanov.DoubleClique.LaneClass
+namespace Multiflow.DoubleClique.LaneClass
 open OptimizedPricing SparseNewton
 variable {n m : ℕ}
 
@@ -48,4 +48,4 @@ theorem choose_score (s t : Terminal n m) : score (choose s t) t - score (choose
       (fun i => decide (score i t - score i s = dist s t)) = some c from h)
     simpa [choose,h] using of_decide_eq_true ok
 
-end Karzanov.DoubleClique.LaneClass
+end Multiflow.DoubleClique.LaneClass

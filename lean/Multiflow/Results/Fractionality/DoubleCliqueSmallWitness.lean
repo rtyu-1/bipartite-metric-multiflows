@@ -10,7 +10,7 @@ leaves. In a tree each such pair has a unique path. The bridge LP includes
 both nonlocal cross pairs, even though they vanish at every optimum.
 -/
 
-namespace Karzanov.DoubleClique.SmallWitness
+namespace Multiflow.DoubleClique.SmallWitness
 
 /-- The three paths of the unit three-leaf star, with all leaves in one part. -/
 structure Star where
@@ -124,4 +124,4 @@ theorem Bridge.even_denominator {f : Bridge} {k t : ℕ} (hf : f.Feasible)
   rw [Bridge.unique_at_optimum hf h] at hgrid
   exact two_dvd_of_half_numerator hgrid
 
-end Karzanov.DoubleClique.SmallWitness
+end Multiflow.DoubleClique.SmallWitness

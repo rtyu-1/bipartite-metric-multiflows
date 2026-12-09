@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkWork
 /-! Bound expanded local rows and the measured open-chain traversal in
 terms of the number of edges of the normalized parent. Each unit record
 pays at least one unit in the all-ones edge metric through its two arms. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
 open CutParity CutParity.Recovery LocalStocks PortGeometry
 open private good complete from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenSewing
 open private record_fee_sum from Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkDual
@@ -52,4 +52,4 @@ theorem physical_visits_le :
   have visits := (physicalInput B D index).runAllCounted_visits
   omega
 
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

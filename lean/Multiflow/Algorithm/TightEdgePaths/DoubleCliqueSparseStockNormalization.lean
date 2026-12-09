@@ -5,7 +5,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueSparseLaneGenerator
 /-! Coalesce every positive path numerator into its signed class, physical
 edge, and orientation. The resulting unit-graph normalizer has a bounded
 number of turn rows regardless of the common denominator. -/
-namespace Karzanov.DoubleClique.StockLanes
+namespace Multiflow.DoubleClique.StockLanes
 
 open SparseTurns SparseTurns.SwitchGraph GeneratorAssembly RawPaths
 
@@ -335,4 +335,4 @@ def solveRational {K : ℕ} (rs : List (Route G × ℚ)) (euler : InnerEuler G (
   obtain ⟨ok,val⟩ := recoverCompact_optimal G ps D (GeneratorCore.commonDen_pos rs) euler init a.val a.property
   exact ⟨recoverCompact G ps a.val,ok,val.trans (congrArg value same)⟩
 
-end Karzanov.DoubleClique.StockLanes
+end Multiflow.DoubleClique.StockLanes

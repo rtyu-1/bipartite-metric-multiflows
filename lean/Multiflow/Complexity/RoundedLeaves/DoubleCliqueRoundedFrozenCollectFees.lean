@@ -2,7 +2,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenPhysicalBlocks
 
 /-! Materializing the same checked rows with different operation counts
 preserves all physical sewing data. The extra cost is the sum in catalog order. -/
-namespace Karzanov.DoubleClique.Island.Frozen.PhysicalBlock
+namespace Multiflow.DoubleClique.Island.Frozen.PhysicalBlock
 open AlgorithmArithmeticSparse CutParity
 variable {n m : ℕ}
 
@@ -23,4 +23,4 @@ theorem collectWithSetup_fee (B : Instance n m) (hn : 0<n) (hm : 0<m) (fallback 
   rw [change]
   simp only [collectWithSetup,Vector.getElem_ofFn,Fin.eta,Finset.sum_add_distrib,true_and,and_self]
 
-end Karzanov.DoubleClique.Island.Frozen.PhysicalBlock
+end Multiflow.DoubleClique.Island.Frozen.PhysicalBlock

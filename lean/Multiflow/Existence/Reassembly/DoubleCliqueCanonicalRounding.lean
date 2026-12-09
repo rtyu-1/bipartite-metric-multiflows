@@ -1,6 +1,6 @@
 import Multiflow.Existence.Reassembly.DoubleCliqueCanonicalLayout
 
-namespace Karzanov.DoubleClique.CanonicalCuts.Layout
+namespace Multiflow.DoubleClique.CanonicalCuts.Layout
 open Island
 open scoped Classical
 variable {n m : ℕ} {G : Network n m} {A B E : Type*}
@@ -46,4 +46,4 @@ theorem gridOpt (dual : PinnedDuality G) (red : EulerBound 2 m 1) (blue : EulerB
   IsolatingCuts.half_of_isolating_cuts dual red blue _ L.budget
     (fun e => (L.shared e).le) L.euler L.isolating
 
-end Karzanov.DoubleClique.CanonicalCuts.Layout
+end Multiflow.DoubleClique.CanonicalCuts.Layout

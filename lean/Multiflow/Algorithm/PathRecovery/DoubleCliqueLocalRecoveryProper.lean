@@ -3,7 +3,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueLocalRecoveryAccounting
 
 /-! Interior vertices of sewn journeys are ordinary. Count both ends of
 every traversal incident to a true terminal, including terminal loops. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery
+namespace Multiflow.DoubleClique.CutParity.Recovery
 open Sewing
 variable {n m : ℕ} {G : Network n m}
 
@@ -68,9 +68,9 @@ theorem CoreWalk.fee_zero {base : Fin G.nV} {u v : ↥(zeroComponent G c base)}
   simp [toOutside,Walk.price,P.core.fee_zero,fee_join P.last.joins,
     mark_ordinary (zeroComponent_ordinary G c P.last.gate.property)]
 
-end Karzanov.DoubleClique.CutParity.Recovery
+end Multiflow.DoubleClique.CutParity.Recovery
 
-namespace Karzanov.DoubleClique.RealSewing
+namespace Multiflow.DoubleClique.RealSewing
 open Sewing CutParity CutParity.Recovery
 open private root_equation branch leaf extend joinWalk from Multiflow.Existence.Reassembly.DoubleCliqueRealSewing
 open private bank journey from Multiflow.Model.Duality.DoubleCliqueRealOptimum
@@ -118,9 +118,9 @@ theorem Assembly.proper_of_banks (h : OneTerminalPerBranch S)
   obtain ⟨y,hy,rfl⟩ := List.mem_map.mp hq
   simp [journey,joinWalk,center,toRoot_one_terminal S h _ _ hx,toRoot_one_terminal S h _ _ hy]
 
-end Karzanov.DoubleClique.RealSewing
+end Multiflow.DoubleClique.RealSewing
 
-namespace Karzanov.DoubleClique.CutParity.Recovery
+namespace Multiflow.DoubleClique.CutParity.Recovery
 open Sewing
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {I : Type} {A : I → Type}
   [∀ i, Fintype (A i)] (base : I → Fin G.nV) (seg : (i : I) → Segment G (zeroComponent G c (base i)))
@@ -139,4 +139,4 @@ theorem physical_banks_one_terminal (link : ∀ i, A i → PortMatch base seg ro
     have endeq := ((seg i).last.opposite (seg j).first disjoint same).1
     simp [PortMatch.toStep,endeq,mark_ordinary (zeroComponent_ordinary G c (seg j).first.gate.property)]
 
-end Karzanov.DoubleClique.CutParity.Recovery
+end Multiflow.DoubleClique.CutParity.Recovery

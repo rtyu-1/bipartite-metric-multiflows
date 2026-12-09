@@ -3,7 +3,7 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedRichBridge
 
 /-! Work of the indexed two-pole solve on a rich bridge shore. Bounding ordinary
 vertex degrees before normalization keeps the physical input size linear. -/
-namespace Karzanov.DoubleClique.Island.RoundedLeafWork
+namespace Multiflow.DoubleClique.Island.RoundedLeafWork
 
 open OptimizedPricing
 open private RoundedPositiveCalls.allowance_mono from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedPositiveCalls
@@ -68,9 +68,9 @@ theorem indexed_work [NeZero r] (Q : Network 2 r) (eu : InnerEuler Q (fun _ => 1
     change rate s+(RoundedPositiveCalls.allowance 2 r (1+H.nV+H.nE)+RoundedRoadWork.roadBudget H)≤_
     nlinarith only [initH,tail]
 
-end Karzanov.DoubleClique.Island.RoundedLeafWork
+end Multiflow.DoubleClique.Island.RoundedLeafWork
 
-namespace Karzanov.DoubleClique.Island.RoundedRichBridge
+namespace Multiflow.DoubleClique.Island.RoundedRichBridge
 
 open AlgorithmArithmeticSparse GeneratorAssembly OptimizedPricing BridgePacketRead
 open private localSquare twoPole twoPole_units pooled from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedRichBridge
@@ -172,4 +172,4 @@ theorem ofIntervals_work (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) (s t : Termi
     | inl b => simp [dist] at apart
     | inr b => exact pooled_work hn (fun z => Pooling.ownerTag a z.swap) c four (by omega)
 
-end Karzanov.DoubleClique.Island.RoundedRichBridge
+end Multiflow.DoubleClique.Island.RoundedRichBridge

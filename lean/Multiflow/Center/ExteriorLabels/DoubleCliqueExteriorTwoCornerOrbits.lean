@@ -2,7 +2,7 @@ import Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorTwoCornerRelabel
 
 /-! Order the freely permutable root names by first occurrence in the
 three tested labels. The two distinguished left roots stay fixed. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice.JointCheck
+namespace Multiflow.DoubleClique.Island.ExteriorPrice.JointCheck
 open CornerCheck SitePrice
 
 private def leftHit (i : Fin 5) : Site 5 3 → Bool
@@ -62,4 +62,4 @@ theorem orderedCorner_cover (U : Triple 5 3) : ∃ V : Triple 5 3, OrderedCorner
   have c : e.term (.inl 1) = .inl 1 := congrArg Sum.inl fix.2
   exact ⟨V,⟨ls.1,ls.2,rs⟩,by simpa only [s,c,V] using mapped_corner_check e (.inl 0) (.inl 1) U⟩
 
-end Karzanov.DoubleClique.Island.ExteriorPrice.JointCheck
+end Multiflow.DoubleClique.Island.ExteriorPrice.JointCheck

@@ -6,18 +6,18 @@ rounded sign-repair phase. The fixed mesh bounds positions independently of
 their previous encoding; the scalar parameter contributes only one factor
 per step. -/
 
-namespace Karzanov.DoubleClique.RepairNewtonBits
+namespace Multiflow.DoubleClique.RepairNewtonBits
 
-open Karzanov.AlgorithmArithmetic.InitialCentral
-open Karzanov.AlgorithmArithmetic.InitialCentral.SparseNewton
-open Karzanov.AlgorithmArithmetic.InitialBox.Projection (independent)
-open Karzanov.AlgorithmArithmeticCG (Fits coordinates)
-open Karzanov.AlgorithmArithmeticSparse.Newton.Schedule (rate block steps)
+open Multiflow.AlgorithmArithmetic.InitialCentral
+open Multiflow.AlgorithmArithmetic.InitialCentral.SparseNewton
+open Multiflow.AlgorithmArithmetic.InitialBox.Projection (independent)
+open Multiflow.AlgorithmArithmeticCG (Fits coordinates)
+open Multiflow.AlgorithmArithmeticSparse.Newton.Schedule (rate block steps)
 open RoundedRepairPhase (pointAt point_parameter point_invariants)
 open private step_eq parameter_small advance_from_anchor from Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedRepairPhase
-open private Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.swapped
-  Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.swapped_near
-  Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.extended_independent
+open private Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.swapped
+  Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.swapped_near
+  Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.extended_independent
   from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialPhaseOne
 
 variable {m r : ℕ}
@@ -93,9 +93,9 @@ theorem pointAt_advance_trace (A : Entries m r) (full : independent (matrix A))
     full (point_invariants A full base near anchor mu ratio j live.le).2
 
 
-open private Karzanov.DoubleClique.RepairTrial.b Karzanov.DoubleClique.RepairTrial.base
-  Karzanov.DoubleClique.RepairTrial.ord Karzanov.DoubleClique.RepairTrial.independent
-  Karzanov.DoubleClique.RepairTrial.base_l1 from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairTrial
+open private Multiflow.DoubleClique.RepairTrial.b Multiflow.DoubleClique.RepairTrial.base
+  Multiflow.DoubleClique.RepairTrial.ord Multiflow.DoubleClique.RepairTrial.independent
+  Multiflow.DoubleClique.RepairTrial.base_l1 from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairTrial
 open private clipped from Multiflow.Optimization.Rounding.DoubleCliqueRepairMesh
 
 /-- The table constructed by the sign-repair caller stores integer numerators
@@ -129,13 +129,13 @@ private theorem signBase_bits {d E : ℕ} (q : Fin d → ℚ) {P : ℕ} (hq : �
   intro i
   have one := (show Fits 0 (1:ℚ) by norm_num [Fits]).widen (Nat.zero_le P)
   have zero := (show Fits 0 (0:ℚ) by norm_num [Fits]).widen (Nat.zero_le P)
-  obtain ⟨v,rfl⟩ := (Karzanov.DoubleClique.RepairTrial.ord E d).surjective i
-  simp only [RepairWithAuxiliary.base,Karzanov.DoubleClique.RepairTrial.b,Equiv.symm_apply_apply]
+  obtain ⟨v,rfl⟩ := (Multiflow.DoubleClique.RepairTrial.ord E d).surjective i
+  simp only [RepairWithAuxiliary.base,Multiflow.DoubleClique.RepairTrial.b,Equiv.symm_apply_apply]
   rcases v with j|j|j|j|j|j <;> first | exact one | exact hq j | exact zero
 
 abbrev signCells {E d : ℕ} (A : Entries E d) := extendEntries (RepairTrial.inequalities A)
 abbrev signAnchor {d : ℕ} (E : ℕ) (q : Fin d → ℚ) :=
-  Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.swapped (RepairWithAuxiliary.base E q) 16
+  Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.swapped (RepairWithAuxiliary.base E q) 16
 
 abbrev signRatio (E d Q : ℕ) : ℚ :=
   (4/9)/PhaseOne.tolerance (RepairTrial.count E d) 16 (RepairWithAuxiliary.tolerance E d Q)
@@ -184,13 +184,13 @@ theorem compact_sign_newton_trace {n k : ℕ} {G : Network n k} (hn : 0<n) (f : 
   have heights (i) := (signQuery_bits Q pos s I a i).2
   have linear : independent (matrix A) := by
     rw [show matrix A = _ from RepairTrial.inequalities_matrix cells]
-    exact Karzanov.DoubleClique.RepairTrial.independent _
+    exact Multiflow.DoubleClique.RepairTrial.independent _
   have full : independent (matrix (extendEntries A)) := by
-    rw [extend_matrix]; exact Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.extended_independent _ linear
-  have nz : 0 < Karzanov.AlgorithmArithmetic.InitialBox.l1 p :=
-    lt_of_lt_of_le (by norm_num) (Karzanov.DoubleClique.RepairTrial.base_l1 (E:=E) q box).1
+    rw [extend_matrix]; exact Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.extended_independent _ linear
+  have nz : 0 < Multiflow.AlgorithmArithmetic.InitialBox.l1 p :=
+    lt_of_lt_of_le (by norm_num) (Multiflow.DoubleClique.RepairTrial.base_l1 (E:=E) q box).1
   exact pointAt_advance_trace (extendEntries A) full (signAnchor E q)
-    (Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne.swapped_near p 16 (by norm_num) nz)
+    (Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne.swapped_near p 16 (by norm_num) nz)
     (RepairRounding.swapped_box p 16 (by norm_num) nz) rfl 1 _
     (compact_phase_entries hn f) (signAnchor_fits E q _ heights) (signRatio E d Q) j live
 
@@ -219,4 +219,4 @@ theorem compact_sign_parameters (E d M : ℕ) :
   change 12+3*_+2*Nat.clog 2 ⌈signRatio E d Q⌉₊ ≤ 12+3*_+840*S*T
   nlinarith only [L]
 
-end Karzanov.DoubleClique.RepairNewtonBits
+end Multiflow.DoubleClique.RepairNewtonBits

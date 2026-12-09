@@ -2,7 +2,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueScopedWarm
 
 /-! Local arithmetic of a complete mass-bounded warm frame, excluding
 only its explicitly returned frozen callback payload. -/
-namespace Karzanov.DoubleClique.Island.ScopedWarm
+namespace Multiflow.DoubleClique.Island.ScopedWarm
 open GeneratorAssembly OptimizedPricing ForkPhaseWork
 open private F from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkGridPhase
 open private scalar_le from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkPhaseSchedule
@@ -87,4 +87,4 @@ theorem run_payload (hn : 2≤n) (hm : 2≤m) (hk : 0<k) (G : Network n m) (c : 
     P (run hn hm hk G c four finish).2.1.payload :=
   (run hn hm hk G c four finish).2.1.checked P (fun H d b input small dim => accept H d b input small (dim.trans fits))
 
-end Karzanov.DoubleClique.Island.ScopedWarm
+end Multiflow.DoubleClique.Island.ScopedWarm

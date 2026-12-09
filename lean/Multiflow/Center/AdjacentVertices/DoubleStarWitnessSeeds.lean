@@ -3,9 +3,9 @@ import Multiflow.Center.AdjacentVertices.DoubleStarBounds
 
 /-! Translate physical split witnesses to the input rows of the finite
 two-star certificate, including both choices of the outer port order. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.DoubleStarWitness
+namespace Multiflow.DoubleClique.DoubleStarWitness
 open Island Island.ExteriorPrice DoubleStarExterior
 
 variable {n m : ℕ} {B : CenterCase n m centerOrigin} {v w : Fin B.G.nV} {D : FourFork B.G B.c v}
@@ -123,4 +123,4 @@ theorem one_two_seeds (S : SingleArm D s) (A : NaturalArmWitnesses S) (hn : 0<n)
   obtain ⟨xy,a,ax,ay,all⟩ := one_two_seeds_all S A hn hm x y tx ty other J
   exact ⟨xy,a,ax,ay,all flip false⟩
 
-end Karzanov.DoubleClique.DoubleStarWitness
+end Multiflow.DoubleClique.DoubleStarWitness

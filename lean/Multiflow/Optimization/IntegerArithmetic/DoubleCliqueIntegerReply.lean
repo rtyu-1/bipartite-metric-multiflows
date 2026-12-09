@@ -5,7 +5,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueRawPriceLoop
 proper, numbered routes of the original graph. The programs operate on their
 nonnegative integer multiplicities. Overload and objective hypotheses are
 proof inputs, so they are not recomputed during assembly. -/
-namespace Karzanov.DoubleClique.IntegerReply
+namespace Multiflow.DoubleClique.IntegerReply
 open GeneratorAssembly RawPaths Island Island.EdgePriceQuery
 variable {n m : ℕ} {G : Network n m}
 
@@ -225,4 +225,4 @@ theorem fromAxes_cost {ι : Type*} [Fintype ι] {k : ℕ} (idx : Fin k ≃ ι)
     _ = G.nE+k+(G.nE*(G.nV+2)+2)*records axes := by ring
     _ ≤ _ := by gcongr
 
-end Karzanov.DoubleClique.IntegerReply
+end Multiflow.DoubleClique.IntegerReply

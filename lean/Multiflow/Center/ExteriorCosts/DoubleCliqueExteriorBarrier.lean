@@ -2,7 +2,7 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorPropagation
 
 /-! Two distinct canonical barriers cannot nominate the same opposite-color
 terminal. This removes the repeated-opposite pattern on arbitrary root sets. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SingleArm SitePrice
 variable {n m : ℕ}
 
@@ -74,4 +74,4 @@ theorem Table.distinct_opposite {s t : Terminal n m} {W : Fin 3 → Row n m} {F 
   change 2 * F M + _ + _ ≤ _ at joint
   omega
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

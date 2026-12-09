@@ -5,7 +5,7 @@ import Multiflow.Results.Unweighted.DoubleCliqueUnweightedLoadParity
 /-! For two separate integral edge budgets, each colour has an ordinary
 free multiflow problem. If both budgets on the doubled graph are Eulerian
 at their nonterminals, reoptimizing the colours gives a half-grid packing. -/
-namespace Karzanov.DoubleClique.SameColourPacking
+namespace Multiflow.DoubleClique.SameColourPacking
 
 variable {n m r : ℕ} {G : Network n m}
 
@@ -262,4 +262,4 @@ theorem half_iff_colour_budgets (hn : 0 < n) (hm : 0 < m) (c : Fin G.nE → ℕ)
   · rintro ⟨red, blue, budget, re, be, keep⟩
     exact half_of_colour_budgets hn hm budget re be keep
 
-end Karzanov.DoubleClique.SameColourPacking
+end Multiflow.DoubleClique.SameColourPacking

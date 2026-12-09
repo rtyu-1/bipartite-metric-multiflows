@@ -4,7 +4,7 @@ import Mathlib.Algebra.Order.Field.Basic
 /-! The short primal-dual Newton move used inside the initial boxed LP.
 Orthogonality comes from the zero primal row displacement and a dual row-space
 displacement. All updates and all certificates below are rational. -/
-namespace Karzanov.AlgorithmArithmetic.InitialCentral
+namespace Multiflow.AlgorithmArithmetic.InitialCentral
 open Finset
 variable {m : Nat}
 
@@ -103,4 +103,4 @@ theorem newton_step (x s dx ds : Fin m → ℚ) (μ h : ℚ) (mp : 0<μ) (short 
   rw [←mul_sum]
   nlinarith only [mul_le_mul_of_nonneg_left error mp.le]
 
-end Karzanov.AlgorithmArithmetic.InitialCentral
+end Multiflow.AlgorithmArithmetic.InitialCentral

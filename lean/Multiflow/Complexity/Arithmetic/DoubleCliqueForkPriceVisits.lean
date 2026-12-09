@@ -3,9 +3,9 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedRunBounds
 /-! Record the price queries issued by the warm fork scan. The list stops at
 the first accepted pairing, even if more vertices are still pending. A trial
 identifies the physical vertex, the fork read there and its tested pairing. -/
-namespace Karzanov.DoubleClique.ForkPriceVisits
+namespace Multiflow.DoubleClique.ForkPriceVisits
 
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 open Island Island.ForkValueScan Island.PersistentForkLoop Island.ForkPhaseWork
 open GeneratorRootBits RecursiveInputRegisters
 open private testWork probeWork scanWork from Multiflow.Complexity.Arithmetic.DoubleCliqueForkPhaseWork
@@ -154,4 +154,4 @@ theorem original_scans :
   intro n m hn hm G c
   exact of_stages (all hn hm G c)
 
-end Karzanov.DoubleClique.ForkPriceVisits
+end Multiflow.DoubleClique.ForkPriceVisits

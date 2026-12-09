@@ -1,7 +1,7 @@
 import Std
 
 /-! Finite undirected supply multigraphs with the six commodities of two triangles. -/
-namespace Karzanov
+namespace Multiflow
 
 inductive Pair where
   | p01 | p02 | p12
@@ -117,4 +117,4 @@ def Instance.HalfIntegrallyFeasible (G : Instance) : Prop :=
   ∃ F : NatStock G, (∀ k, F.amount k = 2 * G.demand k) ∧
     ∀ e, F.load e ≤ 2 * G.capacity e
 
-end Karzanov
+end Multiflow

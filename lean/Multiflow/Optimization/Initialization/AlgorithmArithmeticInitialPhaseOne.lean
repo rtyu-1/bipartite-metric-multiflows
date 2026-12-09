@@ -5,7 +5,7 @@ import Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialStart
 three-block short-step system with its primal and dual roles interchanged, so the
 input basis of directions can be used directly. A bounded feasible point embeds
 with middle block zero and thus bounds the final artificial mass by the gap. -/
-namespace Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne
+namespace Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne
 open Finset Matrix AlgorithmArithmeticCG
 open InitialBox (l1 mass negative AuxiliaryAnswer)
 open InitialBox.Projection (Columns independent)
@@ -320,4 +320,4 @@ def solve (B : Columns (Fin n) r) (full : independent B) (p : Fin n → ℚ) (K 
     AuxiliaryAnswer B p δ :=
   (solveWithWork B full p K δ large tol bounded _ (iterate_ops B full p K δ)).value
 
-end Karzanov.AlgorithmArithmetic.InitialCentral.PhaseOne
+end Multiflow.AlgorithmArithmetic.InitialCentral.PhaseOne

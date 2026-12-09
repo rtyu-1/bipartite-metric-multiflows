@@ -4,10 +4,10 @@ import RoundedSharpWork
 /-! The prescribed six-demand solver uses one rounded sharp-grid solve on the
 active vertices of the augmented graph. It uses the same rows for the quota
 test and, on success, for the routing returned on the original physical edges. -/
-namespace Karzanov.DoubleClique.RoundedFixedTriangle
+namespace Multiflow.DoubleClique.RoundedFixedTriangle
 
 open Island GeneratorAssembly GeneratorChannels
-open Karzanov.AlgorithmArithmeticSparse (Work)
+open Multiflow.AlgorithmArithmeticSparse (Work)
 open FixedTriangleDecision (Mode Routing recoverPrepBudget)
 open private FixedTriangleDecision.capacities FixedTriangleDecision.capacities_eq
   FixedTriangleDecision.grid_pos FixedTriangleDecision.score FixedTriangleDecision.score_spec
@@ -248,4 +248,4 @@ theorem solve_cost (G : Instance) (mode : Mode G) :
     (solveWithWork G mode).ops≤coefficient*SharpArityWork.rate (3*G.nE+27) :=
   (solveWithWork G mode).paid.trans (budget_rate G.nE)
 
-end Karzanov.DoubleClique.RoundedFixedTriangle
+end Multiflow.DoubleClique.RoundedFixedTriangle

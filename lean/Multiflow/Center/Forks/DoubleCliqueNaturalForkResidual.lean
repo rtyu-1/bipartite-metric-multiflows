@@ -2,7 +2,7 @@ import Multiflow.Center.Forks.DoubleCliqueNaturalForkPositive
 import Multiflow.Center.Forks.DoubleCliqueNaturalForkLocked
 
 /-! Residual shape of an unsplittable naturally labeled four-fork. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 open CenterSplit
 open private color_of_leg from Multiflow.Center.Forks.DoubleCliqueNaturalForkColors
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
@@ -53,4 +53,4 @@ theorem residual_of_no_split (D : FourFork G c v) (one : ∀ e, c e=1)
   · exact (unsplit (singleSplittableFork_of_positive D one dual f minim s here
       (fun i => priced i (fun eq => zero ⟨i,eq⟩)))).elim
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

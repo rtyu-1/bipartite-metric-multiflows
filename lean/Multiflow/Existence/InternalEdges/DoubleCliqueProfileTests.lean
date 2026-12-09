@@ -3,7 +3,7 @@ import Multiflow.Existence.InternalEdges.DoubleCliqueCutRank
 
 /-! One finite test system for simultaneous real path feasibility on
 different island networks, with just the live sleeve coordinates. -/
-namespace Karzanov.DoubleClique.Island.SignedRows
+namespace Multiflow.DoubleClique.Island.SignedRows
 
 open Finset
 
@@ -75,4 +75,4 @@ theorem active (N : I → TestNetwork E) (z : E → ℝ)
 
 end TestNetwork
 
-end Karzanov.DoubleClique.Island.SignedRows
+end Multiflow.DoubleClique.Island.SignedRows

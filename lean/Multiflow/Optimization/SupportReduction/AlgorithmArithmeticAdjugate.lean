@@ -3,7 +3,7 @@ import Mathlib.LinearAlgebra.Matrix.Adjugate
 
 /-! The signed adjugate satisfies the integer certificate checked by the
 residue pass. The determinant sign occurs only in the proof of existence. -/
-namespace Karzanov.AlgorithmArithmetic.Residue
+namespace Multiflow.AlgorithmArithmetic.Residue
 open AlgorithmFlow Matrix
 variable {G : Instance} {P : ArcPoint G}
 
@@ -21,4 +21,4 @@ theorem Basis.hasStoredAdjugate (b : Basis P) (h : P.denominator=b.matrix.det.na
 def StoredAdjugate.numerators {b : Basis P} (a : StoredAdjugate b) : NumeratorMap P :=
   b.numeratorMap a.entries a.correct
 
-end Karzanov.AlgorithmArithmetic.Residue
+end Multiflow.AlgorithmArithmetic.Residue

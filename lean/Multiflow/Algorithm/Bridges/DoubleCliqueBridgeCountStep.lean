@@ -5,7 +5,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueBridgeCountSchedule
 /-! Single-bridge dispatch on original path counts. Both gate lists are
 built once, and a child is called only at the nontight tag requested by
 the sparse-shore schedule. A rich shore uses an independent two-pole solve. -/
-namespace Karzanov.DoubleClique.Island.BridgeCountStep
+namespace Multiflow.DoubleClique.Island.BridgeCountStep
 
 open AlgorithmArithmeticSparse OptimizedPricing BridgeRouting BridgeSew BridgeRepair GateQuery EdgePriceQuery BridgePacketRead
 variable {n m : ℕ} {G : Network n m}
@@ -123,4 +123,4 @@ def run (first : Bool) : Work (Table G stock) := by
   exact ⟨result.value,a.ops+b.ops+result.ops⟩
 
 end Physical
-end Karzanov.DoubleClique.Island.BridgeCountStep
+end Multiflow.DoubleClique.Island.BridgeCountStep

@@ -7,7 +7,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueStrongSparseSpectrum
 classification. Each generator is solved once by the terminating mixed
 bridge driver. The original LP, sparse reduction, path reads, and writes
 return their observed costs beside the same certificate. -/
-namespace Karzanov.DoubleClique.ClassifiedOriginal
+namespace Multiflow.DoubleClique.ClassifiedOriginal
 open Island CapacityRays GeneratorChannels GeneratorAssembly CapacityReduction SparseCapacityReduction
 open private initial check_initial from Multiflow.Optimization.Pricing.DoubleCliqueSparseGeneral
 open private admissible from Multiflow.Algorithm.UnitReduction.DoubleCliqueSparseCapacityReduction
@@ -95,4 +95,4 @@ def general (hn : 2≤n) (hm : 2≤m) (classify : AlgorithmCorrect.Classified n 
     (G : Network n m) (c : Fin G.nE→ℕ) : Report G c 4 :=
   generalWith (ClassifiedWarmBridge.solve hn hm classify) G c
 
-end Karzanov.DoubleClique.ClassifiedOriginal
+end Multiflow.DoubleClique.ClassifiedOriginal

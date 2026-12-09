@@ -4,9 +4,9 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenSiteCandidates
 /-! A frozen physical vertex is classified by inspecting only its
 candidate red roots. The actual rounded optimizer on the augmented graph
 provides both the midpoint coordinates and their optimality witness. -/
-namespace Karzanov.DoubleClique.Island.RoundedSiteQuery
+namespace Multiflow.DoubleClique.Island.RoundedSiteQuery
 open OptimizedPricing EdgePriceQuery LabelQuery AnchorQuery
-open Karzanov.AlgorithmArithmeticSparse (Work)
+open Multiflow.AlgorithmArithmeticSparse (Work)
 open FrozenSiteQuery (Result)
 open private bill_one from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenSiteQuery
 variable {n m : ℕ} {G : Network n m}
@@ -164,4 +164,4 @@ theorem among_work (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) (unit : ∀ e,c 
   dsimp only
   split <;> exact result
 
-end Karzanov.DoubleClique.Island.RoundedSiteQuery
+end Multiflow.DoubleClique.Island.RoundedSiteQuery

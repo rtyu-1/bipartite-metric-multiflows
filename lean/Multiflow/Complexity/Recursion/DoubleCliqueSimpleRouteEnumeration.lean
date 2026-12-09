@@ -2,7 +2,7 @@ import Multiflow.Optimization.SupportReduction.DoubleCliqueRawPaths
 
 /-! Enumerate simple paths by following physical edge IDs. A visited vertex
 cannot be revisited and each traversal spends one unit of vertex fuel. -/
-namespace Karzanov.DoubleClique.SimpleRouteEnumeration
+namespace Multiflow.DoubleClique.SimpleRouteEnumeration
 open RawPaths
 open private nextVertex nextVertex_walk from Multiflow.Optimization.SupportReduction.DoubleCliqueRawPaths
 variable {n m : ℕ} (G : Network n m)
@@ -144,4 +144,4 @@ theorem routes_length : (routes G).length ≤ (n+m)*(G.nE+1)^G.nV := by
       simpa only [List.length_map] using walks_length G G.nV s [s]
     _ = _ := by simp [starts]
 
-end Karzanov.DoubleClique.SimpleRouteEnumeration
+end Multiflow.DoubleClique.SimpleRouteEnumeration

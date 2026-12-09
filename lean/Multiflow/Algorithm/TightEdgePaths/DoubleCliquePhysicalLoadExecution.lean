@@ -3,7 +3,7 @@ import Mathlib.Data.Nat.Size
 
 /-! The integer part of a measured-basis slack row reads each route until
 the first matching physical edge, then adds its units to the suffix load. -/
-namespace Karzanov.DoubleClique.PhysicalLoadExecution
+namespace Multiflow.DoubleClique.PhysicalLoadExecution
 
 open RawPaths CapacityRays GeneratorAssembly
 open private RawPriceProjection.scan RawPriceProjection.scan_spec from Multiflow.Complexity.Pricing.DoubleCliqueRawPriceProjection
@@ -99,4 +99,4 @@ theorem registers (e : Fin G.nE) (ps : Counts G) (W : ℕ) (ids : ∀ i : Fin G.
         · simpa only [loadUnits,List.map_cons,List.sum_cons] using total
   exact all _ (.refl _)
 
-end Karzanov.DoubleClique.PhysicalLoadExecution
+end Multiflow.DoubleClique.PhysicalLoadExecution

@@ -5,7 +5,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueLiveCoreRates
 /-! A single archive and local fork queue survive the entire physical
 reduction, including loop and degree-two cleanup. A terminal archive
 supplies the exact credits for every later warm phase. -/
-namespace Karzanov.DoubleClique.Island.WarmArchiveGrid
+namespace Multiflow.DoubleClique.Island.WarmArchiveGrid
 open GeneratorAssembly EdgePriceQuery OptimizedPricing PersistentForkLoop
 open FrozenEdgeArchive FrozenBatchPhase FrozenBatchSelector ForkGridPhase ForkValueScan
 open private sizes from Multiflow.Complexity.Recursion.DoubleCliqueLiveCoreRates
@@ -161,4 +161,4 @@ def solve (hn : 2≤n) (hm : 2≤m) (hk : 0<k) (finish : LiveCore.Finish n m k) 
     (base : ℕ) (cost : ∀ J,Optimal G c J → (base:ℝ)=2*value J) :=
   solveClosed hn hm hk (fun H d b input _ => finish H d b input) G c unit eu four base cost
 
-end Karzanov.DoubleClique.Island.WarmArchiveGrid
+end Multiflow.DoubleClique.Island.WarmArchiveGrid

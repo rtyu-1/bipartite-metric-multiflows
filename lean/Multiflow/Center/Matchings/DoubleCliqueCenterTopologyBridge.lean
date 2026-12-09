@@ -3,9 +3,9 @@ import Multiflow.Center.Matchings.DoubleCliqueSaturatedCenterShaving
 /-! A whole ordinary bridge can be left unused in a real saturated
 stock of a unique-center minimum. True terminals may occur on either
 side of the cut; only ordinary edges constrain the partition. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 open CutParity (Ordinary)
 noncomputable section
 open scoped Classical
@@ -173,4 +173,4 @@ theorem CenterCase.empty_bridge (dual : PinnedDuality B.G) (e : Fin B.G.nE)
   exact ⟨F,opt.1,sat,empty⟩
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

@@ -6,7 +6,7 @@ import Multiflow.Existence.Splitting.DoubleCliqueLoopRelabel
 /-! Build the physical network of each frozen island from the computed
 component table, a site query and shared maximizing edge pins. Changed
 inactive copies are loops; moving those loops preserves the path checker. -/
-namespace Karzanov.DoubleClique.Island.Frozen
+namespace Multiflow.DoubleClique.Island.Frozen
 open CutParity CutParity.Recovery PortGeometry GeneratorAssembly EdgePriceQuery
 variable {n m : Nat} {B : Instance n m} {fallback : Terminal n m} {U : Component B.G B.c}
 
@@ -377,4 +377,4 @@ def collect (B : Instance n m) (hn : 0<n) (hm : 0<m) (fallback : Terminal n m)
   collectPrepared B hn hm fallback blocks (fun U => localSolve U (blocks U)) nd
 
 end PhysicalBlock
-end Karzanov.DoubleClique.Island.Frozen
+end Multiflow.DoubleClique.Island.Frozen

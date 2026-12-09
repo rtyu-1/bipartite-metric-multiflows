@@ -5,7 +5,7 @@ import Multiflow.Algorithm.Certificates.DoubleCliqueReserveCore
 /-! A true terminal is a source of a lane from a proper route exactly when it
 is the first endpoint of the route. Grouping by the signed coordinate therefore
 charges outgoing terminal lane mass to the original route records. -/
-namespace Karzanov.DoubleClique.StockLaneOrigins
+namespace Multiflow.DoubleClique.StockLaneOrigins
 open StockLanes GeneratorAssembly RawPaths SparseTurns SparseTurns.SwitchGraph
 open private emit step key_mem from Multiflow.Algorithm.TightEdgePaths.DoubleCliqueStockLanes
 variable {n m : ℕ} (G : Network n m)
@@ -141,4 +141,4 @@ theorem tails_small (D : ℕ) (pos : 0<D) (ps : Counts G) (a : Route G × ℕ)
   obtain ⟨z,_,rfl⟩ := List.mem_map.mp mem
   exact (Nat.mod_lt _ pos).le
 
-end Karzanov.DoubleClique.StockLaneOrigins
+end Multiflow.DoubleClique.StockLaneOrigins

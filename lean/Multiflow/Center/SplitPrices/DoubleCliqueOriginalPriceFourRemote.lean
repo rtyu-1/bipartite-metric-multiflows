@@ -3,9 +3,9 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFour
 /-! If the same original slack-one potential has two ordinary edges of
 price four, shaving either leaves the other fully occupied in its own
 root pair, with neither endpoint admitting the physical arm to its pin. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceFour
+namespace Multiflow.DoubleClique.Island.PriceFour
 noncomputable section
 open Finset
 open scoped Classical
@@ -79,4 +79,4 @@ theorem remote_pair (B : CenterCase n m centerOrigin) (dual : ∀ H : Network n 
   exact ⟨W,s,t,pair,l,r,full,noS,noT,fun z mem pos used => W.root_pair_routes j j4 l r mem pos used⟩
 
 end
-end Karzanov.DoubleClique.Island.PriceFour
+end Multiflow.DoubleClique.Island.PriceFour

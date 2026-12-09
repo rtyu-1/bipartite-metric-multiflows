@@ -2,7 +2,7 @@ import Multiflow.Model.Duality.DoubleCliquePotentials
 
 /-! Uncrossing two site potentials on a physical edge for arbitrary part sizes.
 All distances are the doubled distances of the site graph. -/
-namespace Karzanov.DoubleClique.Island.SitePrice
+namespace Multiflow.DoubleClique.Island.SitePrice
 variable {n m : ℕ}
 
 /-- Meet in the order rooted at the center. -/
@@ -62,4 +62,4 @@ theorem edge_inequality (p q r t : Site n m) :
       siteDist (join r p) (join t q) ≤ 2 * (siteDist p q + siteDist r t) := by
   cases p <;> cases q <;> cases r <;> cases t <;>
     separate_coordinates
-end Karzanov.DoubleClique.Island.SitePrice
+end Multiflow.DoubleClique.Island.SitePrice

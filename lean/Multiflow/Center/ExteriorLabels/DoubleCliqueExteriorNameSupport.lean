@@ -1,6 +1,6 @@
 import Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorRenaming
 
-namespace Karzanov.DoubleClique.Island.SitePrice
+namespace Multiflow.DoubleClique.Island.SitePrice
 
 /-- Prescribe the images of two distinct names in a permutation. -/
 private theorem perm_pair {α : Type*} [DecidableEq α] (p q i j : α) (pq : p≠q) (ij : i≠j) :
@@ -34,4 +34,4 @@ theorem four_cover {n : ℕ} (h4 : 4≤n) (x₀ x₁ x₂ x₃ : Fin n) (ne : x�
   exact ⟨π.toEmbedding.trans g,(congrArg g zero).trans hu,(congrArg g one).trans hv,
     range x₂ (by simp [src]),range x₃ (by simp [src])⟩
 
-end Karzanov.DoubleClique.Island.SitePrice
+end Multiflow.DoubleClique.Island.SitePrice

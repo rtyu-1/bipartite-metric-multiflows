@@ -1,8 +1,8 @@
 import Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorTwoTails
 
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SingleArm
 open private three_at_two from Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorThreeOwner
 open private chord_cyclic star_cyclic from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorFourChord
@@ -55,4 +55,4 @@ theorem SingleArm.minus_four_shape (S : SingleArm D s) (dual : ∀ H : Network n
   cases s <;> cases h : W i i <;> simp_all [natural,siteDist,leftPrice,rightPrice,dist] <;>
     split at two <;> simp_all
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

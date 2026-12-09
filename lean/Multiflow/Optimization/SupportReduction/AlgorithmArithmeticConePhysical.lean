@@ -3,7 +3,7 @@ import Multiflow.Complexity.Arithmetic.AlgorithmArithmeticConeSize
 /-! Transport the unimodular cone and its computed column certificates
 from lattice coordinates through the integral map to physical data rows.
 The target weights remain field elements and are never expanded. -/
-namespace Karzanov.Algorithm.ArithmeticCone
+namespace Multiflow.Algorithm.ArithmeticCone
 open Matrix
 variable {p d : Nat}
 
@@ -51,4 +51,4 @@ theorem Output.physical_multiplicity {f : Frame p} {x : Coords p} (out : Output 
     ∃ n : Nat, (out.physicalRays E)[i.val].multiplicity=(n:ℚ) := by
   simpa [physicalRays] using out.integral v lattice i
 
-end Karzanov.Algorithm.ArithmeticCone
+end Multiflow.Algorithm.ArithmeticCone

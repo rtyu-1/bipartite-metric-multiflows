@@ -4,7 +4,7 @@ import Batteries.Tactic.OpenPrivate
 /-! Read a walk backwards. The first time a vertex is reached, save its
 simple suffix to the destination. On later visits reuse the saved suffix.
 Lists share their tails, and an indexed table remembers the visited vertices. -/
-namespace Karzanov.DoubleClique.Sewing
+namespace Multiflow.DoubleClique.Sewing
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -139,4 +139,4 @@ def lastExitRoute {s t : Terminal n m} (ne : s ≠ t) (xs : Steps G)
     fun v hv => proper v ((dropLast_sublist (r.property.2.2.map Prod.snd)).subset hv)⟩,
     rfl,rfl,r.property.2.2⟩
 
-end Karzanov.DoubleClique.Sewing
+end Multiflow.DoubleClique.Sewing

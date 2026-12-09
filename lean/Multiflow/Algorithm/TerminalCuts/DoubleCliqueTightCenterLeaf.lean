@@ -3,7 +3,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenUnitBudget
 /-! A saturated graph with one tight terminal on either bank admits an
 integral optimal stock. Test both facts using the cached scalar and physical
 degrees, solve the selected pooled unit network, and emit half-grid counts. -/
-namespace Karzanov.DoubleClique.Island.TightCenterLeaf
+namespace Multiflow.DoubleClique.Island.TightCenterLeaf
 open GeneratorAssembly OptimizedPricing Frozen.LocalReports ForkGridPhase AlgorithmArithmeticSparse
 open private unitRed unitBlue from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenUnitReports
 open private red_bound from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenUnitBudget
@@ -143,4 +143,4 @@ def orElse (hn : 0<n) (hm : 0<m) (c : Fin G.nE→ℕ) (unit : ∀e,c e≤1)
     (fallback : Unit → Answer G c 2) : Answer G c 2 :=
   (attempt hn hm c unit eu base existsOpt cost).answer.elim (fun _ => fallback ()) (fun hit _ => hit) ()
 
-end Karzanov.DoubleClique.Island.TightCenterLeaf
+end Multiflow.DoubleClique.Island.TightCenterLeaf

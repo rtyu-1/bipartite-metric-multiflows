@@ -2,7 +2,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenTranscript
 
 /-! Locate the uniquely matched atom directly in an accepted serialized
 local report. Both input and output use ordinary natural-number indices. -/
-namespace Karzanov.DoubleClique.Island.Frozen
+namespace Multiflow.DoubleClique.Island.Frozen
 
 open CutParity CutParity.Recovery LocalStocks PortGeometry GeneratorAssembly
 open private good from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenSewing
@@ -136,4 +136,4 @@ theorem submitted_mate (dual : PinnedDuality B.G) (k : Key (G := B.G) (pricedSle
   let mate := D.atomMates (good := good B) facts.1 facts.2.1 ⟨k,a⟩
   exact physicalLookup B D facts.1 facts.2.1 k true mate.2
 
-end Karzanov.DoubleClique.Island.Frozen
+end Multiflow.DoubleClique.Island.Frozen

@@ -5,7 +5,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenIndexedReports
 
 /-! On a normalized connected nontrivial frozen cut, compute all local
 reports and sew them into half-unit rows on the original physical graph. -/
-namespace Karzanov.DoubleClique.Island.Frozen.PhysicalBlock
+namespace Multiflow.DoubleClique.Island.Frozen.PhysicalBlock
 open CutParity GeneratorAssembly
 variable {n m : Nat} {B : Instance n m} {U : Component B.G B.c} {fallback : Terminal n m}
 
@@ -112,4 +112,4 @@ def solve (B : Instance n m) (normal : UnitFour B.G B.c) (connected : Connected 
     {ps : Counts B.G // Optimal B.G B.c (interpret 2 ps)} :=
   (measured B normal connected nonempty hn hm nd).paths
 
-end Karzanov.DoubleClique.Island.Frozen.PhysicalBlock
+end Multiflow.DoubleClique.Island.Frozen.PhysicalBlock

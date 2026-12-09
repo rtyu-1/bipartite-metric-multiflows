@@ -5,7 +5,7 @@ import Multiflow.Center.Forks.DoubleCliqueNaturalForkUnitTransport
 
 /-! Rooted unit-link tolls exclude every physical three-link obstruction
 and give the distinct-neighbor natural-fork splitting theorem. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 variable {n m : ℕ}
 
 private theorem unit_shapes (q : Fin 3 → Fin 2 → Site 3 8)
@@ -61,4 +61,4 @@ theorem distinctNaturalForkInput_of_duality (dual : ∀ G : Network n m, PinnedD
     DistinctNaturalForkInput n m :=
   distinctNaturalForkInput_of_no_link_obstruction dual (no_natural_link_obstruction n m)
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

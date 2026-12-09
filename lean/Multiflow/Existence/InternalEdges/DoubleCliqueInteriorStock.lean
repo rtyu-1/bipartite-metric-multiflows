@@ -4,7 +4,7 @@ import Multiflow.Results.Fractionality.DoubleCliqueScaling
 proof the selected edges are those with zero length in all optimal potentials.
 The witness that any one of these edges can be left slack may initially
 depend on the edge. -/
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -63,4 +63,4 @@ theorem exists_optimal_simultaneously_slack (c : Fin G.nE → ℕ)
     · linarith [hF.1.2 j]
     · linarith [strict j hj, hH.1.2 j]
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

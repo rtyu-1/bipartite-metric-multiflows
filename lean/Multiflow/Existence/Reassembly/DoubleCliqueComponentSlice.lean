@@ -3,7 +3,7 @@ import Multiflow.Existence.Reductions.DoubleCliqueNormalizedObstruction
 
 /-! A vertex-induced piece retains all true terminals and its original physical
 edge indices. Every discarded index is a zero-capacity loop on a true terminal. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 open Sewing
 noncomputable section
 variable {n m k : ℕ} {G : Network n m}
@@ -144,5 +144,5 @@ theorem grid_mask (hk : 0 < k) (c : Fin G.nE → ℕ) (dual : PinnedDuality S.ne
 
 end ComponentSlice
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island
 

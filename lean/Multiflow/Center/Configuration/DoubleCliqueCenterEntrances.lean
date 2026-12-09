@@ -3,7 +3,7 @@ import Multiflow.Existence.Reassembly.DoubleCliquePhysicalNeutral
 
 /-! All possible middle records of the physical assembly, with weights
 computed on the same original stock-end transportation matrix. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island Island.PortGeometry
 open scoped Classical
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} (D : LocalStocks G c)
@@ -139,4 +139,4 @@ theorem centerWeight_nonneg (z : D.CenterSlot classify) : 0 ≤ D.centerWeight M
   · simp only [centerWeight,localCenterWeight]
     split <;> first | exact div_nonneg (mul_nonneg (D.contact_nonneg M classify _ _) (D.contact_nonneg M classify _ _)) (D.core_mass classify (by assumption)).le | exact le_rfl
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

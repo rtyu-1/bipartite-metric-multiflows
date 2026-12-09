@@ -3,7 +3,7 @@ import Multiflow.Center.Configuration.DoubleCliquePositiveResidual
 /-! In the connected, sleeveless branch the original minimum obstruction
 itself reaches the terminal ceiling. Its unique minimizing potential is
 the all-center pin. No passage to a different central network is needed. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 open CutParity CutParity.Restriction NoSleeves
 
@@ -98,4 +98,4 @@ theorem half_failure_iff_unique_center (hn : 3 ≤ n) (hm : 3 ≤ m)
     · obtain ⟨B⟩ := h
       exact B.bad (eulerBound_iff_unitFour.mp bound B.G B.c B.normal)
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

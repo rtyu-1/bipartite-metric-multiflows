@@ -8,7 +8,7 @@ import Mathlib.Tactic.Linarith
 with the system matrix is supplied along with its arithmetic cost. The bill
 counts rational additions, subtractions, multiplications, divisions and
 comparisons; indexing and loop control over finite graph indices are free. -/
-namespace Karzanov.AlgorithmArithmeticCG
+namespace Multiflow.AlgorithmArithmeticCG
 
 abbrev Vec (d : Nat) := Vector ℚ d
 abbrev Space (d : Nat) := Fin d → ℚ
@@ -125,4 +125,4 @@ theorem solve_within {d C} (h : Product d) (cost : ∀ v,(h v).ops≤C) (u : Vec
     (solve h u).ops ≤ 2*d + d*(C+10*d+3) :=
   Nat.add_le_add (dot_ops u u).le (iterate_within h cost _ _)
 
-end Karzanov.AlgorithmArithmeticCG
+end Multiflow.AlgorithmArithmeticCG

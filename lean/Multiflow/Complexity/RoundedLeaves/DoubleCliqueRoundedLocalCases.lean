@@ -2,7 +2,7 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedMixedDriver
 
 /-! Equations for midpoint and bridge branches of the connected
 empty-cut solver. The bridge reuses its measured callback receipt. -/
-namespace Karzanov.DoubleClique.Island.RoundedMixed
+namespace Multiflow.DoubleClique.Island.RoundedMixed
 open AlgorithmArithmeticSparse OptimizedPricing GeneratorAssembly LiveCore BridgeMassOrder
 open RoundedMidpointLeaf
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE→ℕ}
@@ -32,4 +32,4 @@ theorem local_fee_of_midpoint_miss (no : (select hn hm price (G:=G) (c:=c)).valu
   dsimp only [localRowsWithCalls,select] at *
   rw [dif_neg (Bool.eq_false_iff.mp no),dif_neg (Bool.eq_false_iff.mp no)]
 
-end Karzanov.DoubleClique.Island.RoundedMixed
+end Multiflow.DoubleClique.Island.RoundedMixed

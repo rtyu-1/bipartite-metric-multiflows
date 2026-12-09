@@ -2,7 +2,7 @@ import Multiflow.Model.TerminalMetrics.DoubleCliqueThresholdPin
 
 /-! Executable common-threshold rounding. Each vertex supplies at most two
 positive rational candidates. Each candidate is scored once on physical edges. -/
-namespace Karzanov.DoubleClique.Threshold
+namespace Multiflow.DoubleClique.Threshold
 open Island
 
 structure RatPoint (n m : ℕ) where
@@ -220,4 +220,4 @@ theorem search_spec (G : Network n m) (P : Fin G.nV → RatPoint n m) (c : Fin G
     rw [half_score]
     exact (div_le_div_of_nonneg_right (by exact_mod_cast h) (by norm_num)).trans bound
 
-end Karzanov.DoubleClique.Threshold
+end Multiflow.DoubleClique.Threshold

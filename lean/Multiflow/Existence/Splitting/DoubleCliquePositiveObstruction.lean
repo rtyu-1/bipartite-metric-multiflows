@@ -3,7 +3,7 @@ import Multiflow.Existence.Reductions.DoubleCliqueNormalizedObstruction
 /-! Remove zero-capacity edges even after selecting the lexicographic
 minimum. Strict slack tests on physical interior edges can therefore use
 strictly positive capacities. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 variable {n m k : ℕ}
 
@@ -43,4 +43,4 @@ theorem positive_obstruction_of_failure (fail : ¬ EulerBound n m k) :
   obtain ⟨B⟩ := normalized_obstruction_of_failure fail
   exact ⟨B.pruned,B.pruned_one⟩
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

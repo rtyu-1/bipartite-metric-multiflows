@@ -2,7 +2,7 @@ import Multiflow.Existence.Splitting.DoubleCliqueNoSleeves
 
 /-! Direct terminal-to-terminal edges form an independent integral stock.
 Their contribution is the same offset for every pinned potential. -/
-namespace Karzanov.DoubleClique.NoSleeves
+namespace Multiflow.DoubleClique.NoSleeves
 
 open Island
 variable {n m : ℕ} (G : Network n m) (c : Fin G.nE → ℕ)
@@ -138,4 +138,4 @@ theorem residual_gridOpt {k : ℕ} (dual : PinnedDuality G) (h : GridOpt G (resi
   · intro z hz
     exact (List.mem_append.mp hz).elim (hg z) (grid k z)
 
-end Karzanov.DoubleClique.NoSleeves
+end Multiflow.DoubleClique.NoSleeves

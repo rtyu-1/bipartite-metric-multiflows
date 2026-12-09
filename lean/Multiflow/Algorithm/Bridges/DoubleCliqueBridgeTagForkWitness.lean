@@ -4,7 +4,7 @@ import Multiflow.Optimization.Rounding.DoubleCliqueGridEncoding
 
 /-! Interpret an accepted tagged-shore fork in the forked parent, keeping
 the original gate and selecting the same two half-paths from its tag. -/
-namespace Karzanov.DoubleClique.Island.BridgeTagForkWitness
+namespace Multiflow.DoubleClique.Island.BridgeTagForkWitness
 open GeneratorAssembly EdgePriceQuery ForkValueScan OptimizedPricing BridgeSew
 open BridgeTagForkPrice (tagged pull splitSupply)
 open private optimal_value from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkValueScan
@@ -70,6 +70,6 @@ theorem full_of_hit (hn : 0<n) (hm : 0<m) (grid : EulerBound n m 2)
   have value : value F=terminalCeiling H d := by linarith only [target,valueEq,cost,ceil]
   let ps := RawPaths.stockCounts 2 F
   have eq : interpret 2 ps=F := RawPaths.interpret_stockCounts (by decide) F gr
-  exact ⟨⟨ps,eq.symm ▸ opt.1,(congrArg (fun S => Karzanov.DoubleClique.value S) eq).trans value⟩⟩
+  exact ⟨⟨ps,eq.symm ▸ opt.1,(congrArg (fun S => Multiflow.DoubleClique.value S) eq).trans value⟩⟩
 
-end Karzanov.DoubleClique.Island.BridgeTagForkWitness
+end Multiflow.DoubleClique.Island.BridgeTagForkWitness

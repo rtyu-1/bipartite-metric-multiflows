@@ -2,7 +2,7 @@ import Multiflow.Existence.Reassembly.Stems
 
 /-! Lift a complete split of four unit ports through their original center.
 Expansion may revisit the center; erase cycles before counting path loads. -/
-namespace Karzanov.UnitSplit
+namespace Multiflow.UnitSplit
 
 private theorem append_walk {G : Instance} {u w v : Fin G.nV} {a b}
     (ha : G.WalksTo u a w) (hb : G.WalksTo w b v) : G.WalksTo u (a ++ b) v := by
@@ -280,4 +280,4 @@ theorem decreases_induction_key (G : Instance) (v : Fin G.nV) (port : Fin 4 → 
   have := two_fewer_capacity_units G v port
   omega
 
-end Karzanov.UnitSplit
+end Multiflow.UnitSplit

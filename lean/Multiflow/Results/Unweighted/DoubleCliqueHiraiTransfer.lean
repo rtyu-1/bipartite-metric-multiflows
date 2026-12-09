@@ -3,7 +3,7 @@ import Multiflow.Results.Unweighted.DoubleCliqueUnweightedPacking
 
 /-! The even-denominator fractionality implication of Hirai's Theorem 7.5(1),
 specialized to two cliques. The literature input remains an explicit hypothesis. -/
-namespace Karzanov.DoubleClique.HiraiPaths
+namespace Multiflow.DoubleClique.HiraiPaths
 variable {n m : ℕ} {G : Network n m}
 
 def commodity (s t : Terminal n m) : ℕ := if dist s t = 2 then 1 else 0
@@ -146,4 +146,4 @@ theorem unweighted_spectrum_of_weighted_half (transfer : Hirai75Even) (hn : 3 �
     (smoothEuler_of_eulerBound (by omega) (by omega) half)
   exact fun G c eu => gridMaximum_of_indicator (indicator G c eu)
 
-end Karzanov.DoubleClique.HiraiPaths
+end Multiflow.DoubleClique.HiraiPaths

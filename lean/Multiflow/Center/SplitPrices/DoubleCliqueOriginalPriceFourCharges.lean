@@ -3,7 +3,7 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourMatching
 /-! Split a saturated route stock against arbitrary signed charges on the
 four legs. Exterior charges are the actual metric lengths of the child
 pin. Only the four explicitly displayed terms may have either sign. -/
-namespace Karzanov.DoubleClique.Island.CenterSplit
+namespace Multiflow.DoubleClique.Island.CenterSplit
 noncomputable section
 open scoped Classical
 open Finset SplitMetric Rooted
@@ -74,4 +74,4 @@ theorem shortcut_total (D : FourFork G c v) (p : Pinned (D.permuted (Equiv.refl 
   simpa only [add_assoc] using cost
 
 end
-end Karzanov.DoubleClique.Island.CenterSplit
+end Multiflow.DoubleClique.Island.CenterSplit

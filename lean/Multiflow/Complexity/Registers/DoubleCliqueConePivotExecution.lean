@@ -5,11 +5,11 @@ import Multiflow.Complexity.Registers.DoubleCliqueInputPolynomial
 integer weight for zero. A positive weight also triggers division; a
 previous candidate triggers a comparison, even if the new candidate loses.
 The same trace yields the selected index, exact work and register bounds. -/
-namespace Karzanov.DoubleClique.ConePivotExecution
+namespace Multiflow.DoubleClique.ConePivotExecution
 
-open Karzanov.Algorithm.ArithmeticCone hiding descend
+open Multiflow.Algorithm.ArithmeticCone hiding descend
 open CapacityRays CapacityDecompositionBits
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open private descend from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueShortConeRun
 open private weightedPiece from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueGeneratorConeRun
 open private cast_fits modulus_le from Multiflow.Complexity.Registers.DoubleCliqueCapacityDecompositionBits
@@ -279,4 +279,4 @@ theorem original_readout (hn : 0<n) (hm : 0<m) (G : Network n m) (c d : Fin G.nE
   change (weightedPiece S S.run rfl i).isSome = decide (0<S.run.b i)
   by_cases positive : 0<S.run.b i <;> simp [weightedPiece,positive]
 
-end Karzanov.DoubleClique.ConePivotExecution
+end Multiflow.DoubleClique.ConePivotExecution

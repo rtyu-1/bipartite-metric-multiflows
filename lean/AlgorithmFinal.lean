@@ -8,7 +8,7 @@ that an optimal flow leaves unused.
 
 The constructors below return flows on the original network. -/
 
-namespace Karzanov.DoubleClique.AlgorithmFinal
+namespace Multiflow.DoubleClique.AlgorithmFinal
 open Island GeneratorAssembly AlgorithmCorrect
 variable {n m : ℕ}
 
@@ -75,4 +75,4 @@ theorem center_bridge_complete {G : Network n m} (hn : 3≤n) (hm : 3≤m)
 #print axioms solveGeneral
 #print axioms solveEulerChecked
 #print axioms solveGeneralChecked
-end Karzanov.DoubleClique.AlgorithmFinal
+end Multiflow.DoubleClique.AlgorithmFinal

@@ -6,7 +6,7 @@ import Multiflow.Optimization.Rounding.DoubleCliqueGridReweightWork
 and otherwise prepare the capacity cone and solve its actual positive
 generators. The reported total covers these measured phases and the inverse
 color/fork reads. Other leaf and normalization costs are separate. -/
-namespace Karzanov.DoubleClique.OriginalSharpPhases
+namespace Multiflow.DoubleClique.OriginalSharpPhases
 open GeneratorAssembly GeneratorChannels Island SparseCapacityReduction CapacityReduction
 open private initial check_initial from Multiflow.Optimization.Pricing.DoubleCliqueSparseGeneral
 open private admissible from Multiflow.Algorithm.UnitReduction.DoubleCliqueSparseCapacityReduction
@@ -132,4 +132,4 @@ theorem run_work (hn : 2≤n) (hm : 2≤m) (hk : 0<k) (leaf : SharpUnitMethod.Me
   · change cert.ops+check.ops≤_; omega
   · change cert.ops+check.ops+P.ops+t.scanOps+t.readOps+t.originalReadOps+t.finishOps+t.outputOps+t.switchOps≤_; omega
 
-end Karzanov.DoubleClique.OriginalSharpPhases
+end Multiflow.DoubleClique.OriginalSharpPhases

@@ -3,7 +3,7 @@ import Multiflow.Complexity.Arithmetic.AlgorithmArithmeticConeMagnitude
 /-! Uniform arithmetic budget for the measured cone descent. It charges
 the integer direction search, generator products and divisions, inverse
 numerators, and the entire updated residue table. -/
-namespace Karzanov.Algorithm.ArithmeticCone
+namespace Multiflow.Algorithm.ArithmeticCone
 open Matrix ArithmeticDivision
 variable {p : Nat}
 
@@ -117,4 +117,4 @@ theorem Output.work_bound (f : Frame p) (target : Coords p) (out : Output f targ
     (Nat.add_le_add_left (Nat.mul_le_mul_right h rounds) A) (Nat.add_le_add_left rounds K)
   exact cost.trans (Nat.add_le_add_left (Nat.mul_le_mul_right _ rounds) 1)
 
-end Karzanov.Algorithm.ArithmeticCone
+end Multiflow.Algorithm.ArithmeticCone

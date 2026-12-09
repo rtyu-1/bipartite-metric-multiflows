@@ -4,7 +4,7 @@ import Multiflow.Optimization.SupportReduction.DoubleCliqueBasisAnswer
 
 /-! Read integer numerators of a feasible compact tight system as a
 checked path packing on the original network. -/
-namespace Karzanov.DoubleClique.CompactTightRead
+namespace Multiflow.DoubleClique.CompactTightRead
 open Finset CompactTightSystem Island Island.EdgePriceQuery GeneratorAssembly
 open private incidence ordinary from Multiflow.Optimization.SupportReduction.DoubleCliqueCompactTightSystem
 variable {n m : ℕ} {G : Network n m}
@@ -225,4 +225,4 @@ theorem answer_check {hn : 0<n} {f : Pinned G} {c : E G → ℕ} {D : ℕ}
     (answer h).check c = true :=
   BasisAnswer.ofCounts_check c f D (recover h).rows pos (recovered h pos).1 (recovered h pos).2
 
-end Karzanov.DoubleClique.CompactTightRead
+end Multiflow.DoubleClique.CompactTightRead

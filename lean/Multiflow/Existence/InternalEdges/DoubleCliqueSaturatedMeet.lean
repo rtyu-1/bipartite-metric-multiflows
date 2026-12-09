@@ -2,7 +2,7 @@ import Multiflow.Existence.Splitting.DoubleCliqueShavingInterpolation
 
 /-! Complementary slackness for two pins and their meet on the same
 saturated stock under simultaneous real capacity reductions. -/
-namespace Karzanov.DoubleClique.Island.ShavingRegion
+namespace Multiflow.DoubleClique.Island.ShavingRegion
 open SitePrice
 open private value_le_weighted weightedLength interchange tight_of_weighted_eq from Multiflow.Model.Duality.DoubleCliquePrice
 open private zero_price_of_slack from Multiflow.Existence.InternalEdges.DoubleCliqueTightIsland
@@ -34,4 +34,4 @@ theorem saturated_meet (G : Network n m) (c : Fin G.nE → ℕ) (δ : Fin G.nE �
     exact Finset.sum_le_sum (fun e _ => mul_le_mul_of_nonneg_left (caps e) (adm.1 e))
   refine ⟨paid,tight_of_weighted_eq adm F valid.1 weighted,fun e pos => (caps e).eq_of_not_lt ?_⟩
   exact fun less => pos.ne' (zero_price_of_slack _ adm F valid.1 cap caps eq less)
-end Karzanov.DoubleClique.Island.ShavingRegion
+end Multiflow.DoubleClique.Island.ShavingRegion

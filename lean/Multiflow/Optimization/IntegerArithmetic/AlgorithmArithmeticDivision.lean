@@ -6,7 +6,7 @@ model. Each addition, subtraction and comparison on an operand costs one.
 Counters and proof fields are instrumentation; the division algorithm reads
 neither bits nor a logarithm of an operand. The positive-divisor procedure
 doubles the divisor, then recovers one quotient digit on each return. -/
-namespace Karzanov.Algorithm.ArithmeticDivision
+namespace Multiflow.Algorithm.ArithmeticDivision
 
 structure Result (α : Type) where
   quot : α
@@ -98,4 +98,4 @@ theorem natural_work_of_lt_pow (a b k : Nat) (bound : a < 2^k) :
 
 theorem natural_work (a b : Nat) : (natural a b).work ≤ 2+6*(Nat.log 2 a+1) :=
   natural_work_of_lt_pow _ _ _ (Nat.lt_pow_succ_log_self (by decide) _)
-end Karzanov.Algorithm.ArithmeticDivision
+end Multiflow.Algorithm.ArithmeticDivision

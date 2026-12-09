@@ -7,7 +7,7 @@ are their three parents, and 9 is the center. Columns 0–5 are same-part
 pairs, 6–8 are local cross pairs, and 9–14 are nonlocal cross pairs.
 The cut argument applies to every physical path stock, including repeated
 records and either orientation. -/
-namespace Karzanov.DoubleClique.NineEdge
+namespace Multiflow.DoubleClique.NineEdge
 
 set_option synthInstance.maxSize 2048
 set_option maxRecDepth 8192
@@ -402,4 +402,4 @@ theorem euler_lower (k : ℕ) (h : EulerBound 3 3 k) : 2 ∣ k := by
   obtain ⟨z,hz⟩ := hd
   exact ⟨z, by omega⟩
 
-end Karzanov.DoubleClique.NineEdge
+end Multiflow.DoubleClique.NineEdge

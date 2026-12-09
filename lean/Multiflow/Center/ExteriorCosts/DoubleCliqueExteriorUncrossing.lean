@@ -3,7 +3,7 @@ import Multiflow.Model.TerminalMetrics.DoubleCliqueSiteUncrossing
 
 /-! The minimum exterior cost satisfies the same meet and directional
 join inequality as the physical edge price, for arbitrary bank sizes. -/
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 noncomputable section
 open scoped Classical
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV} (D : FourFork G c v)
@@ -64,4 +64,4 @@ theorem submodular (U V : Profile D) :
   linarith
 
 end
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

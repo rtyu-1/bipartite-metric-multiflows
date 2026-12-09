@@ -1,7 +1,7 @@
 import Multiflow.Center.Matchings.DoubleCliqueSaturatedCenterShaving
 
 /-! Prices of the four physical arms under uniform real capacity reduction. -/
-namespace Karzanov.DoubleClique.Island.FourFork
+namespace Multiflow.DoubleClique.Island.FourFork
 open Finset
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
   (D : FourFork G c v)
@@ -102,4 +102,4 @@ theorem recover_naturals (f : Pinned G) (full : D.starScore (D.atSite f .center)
   | right b => exact ⟨.inr b,rfl⟩
 
 end
-end Karzanov.DoubleClique.Island.FourFork
+end Multiflow.DoubleClique.Island.FourFork

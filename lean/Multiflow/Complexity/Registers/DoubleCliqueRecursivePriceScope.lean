@@ -10,9 +10,9 @@ piece. The bridge recursion can replace that graph many times. The bridge
 score bounds each new frame separately. Within a frame the fork potential
 also counts inactive edge identifiers, so even unsuccessful trial graphs
 fit in the same physical space. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.RecursivePriceScope
+namespace Multiflow.DoubleClique.OptimizedPricing.RecursivePriceScope
 
-open Karzanov.AlgorithmArithmeticSparse Island GeneratorChannels
+open Multiflow.AlgorithmArithmeticSparse Island GeneratorChannels
 open SparseNewton SparseNewton.Barrier RecursiveRoundedPriceBits
 open private size_fits from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkTagPhases
 open private sizes from Multiflow.Complexity.Recursion.DoubleCliqueLiveCoreRates
@@ -233,4 +233,4 @@ theorem query {S : ℕ} (space : physical G≤S) (hn : 0<n) (hm : 0<m) (c : Fin 
   obtain ⟨_,d,e⟩ := size_bounds G
   exact ⟨small_query G hn hm c cap,state_le space,d.trans (lift_le space),e.trans (Nat.mul_le_mul_left _ (lift_le space))⟩
 
-end Karzanov.DoubleClique.OptimizedPricing.RecursivePriceScope
+end Multiflow.DoubleClique.OptimizedPricing.RecursivePriceScope

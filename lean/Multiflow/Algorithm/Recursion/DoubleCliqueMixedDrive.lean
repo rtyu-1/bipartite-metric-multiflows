@@ -5,7 +5,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueMixedFrozenConnected
 /-! The closed recursive driver uses the sewn frozen walk on a nonempty
 cut. On an empty cut it follows the actual midpoint, bridge or center
 branch, carrying the certified gate frontier into its large shore. -/
-namespace Karzanov.DoubleClique.Island.MixedSharp
+namespace Multiflow.DoubleClique.Island.MixedSharp
 open CutParity GeneratorAssembly AlgorithmArithmeticSparse LiveCore
 open BridgeMassOrder BridgeTreeCredit MixedTreeCredit BridgeGateQueue MixedExecutionRate
 
@@ -43,4 +43,4 @@ def drive {n m : ℕ} (centers : Classification) (root fuel : ℕ) (hn : 3≤n) 
     (MixedExecutionRate.four (root+1)) (fun size bound => MixedExecutionRate.scale size (by omega))
     fuel hn hm G c normal seed b rank top short width
 
-end Karzanov.DoubleClique.Island.MixedSharp
+end Multiflow.DoubleClique.Island.MixedSharp

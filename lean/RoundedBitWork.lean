@@ -5,7 +5,7 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedSolveWork
 /-! The concrete public rounded solver returns the paths in the measured
 original-input computation on both grids. The charge below covers the
 components listed by `RoundedSolveWork.Receipt.recorded`. -/
-namespace Karzanov.DoubleClique.RoundedBitWork
+namespace Multiflow.DoubleClique.RoundedBitWork
 
 open GeneratorChannels
 variable {n m : ℕ} {G : Network n m}
@@ -52,4 +52,4 @@ run_cmd do
     unless axioms.all (#[``propext, ``Classical.choice, ``Quot.sound].contains) do
       throwError "Unexpected axioms in {decl}: {axioms}"
 
-end Karzanov.DoubleClique.RoundedBitWork
+end Multiflow.DoubleClique.RoundedBitWork

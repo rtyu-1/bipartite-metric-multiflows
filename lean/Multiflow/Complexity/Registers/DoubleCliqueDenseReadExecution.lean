@@ -3,11 +3,11 @@ import Multiflow.Complexity.Pricing.DoubleCliqueCGWrites
 
 /-! Scalar operations in dense Gram formation, the right-hand side, and
 the early-terminating CG solve used by the independent-column reader. -/
-namespace Karzanov.DoubleClique.DenseReadExecution
+namespace Multiflow.DoubleClique.DenseReadExecution
 
-open Karzanov.AlgorithmArithmeticCG
-open Karzanov.AlgorithmArithmetic.InitialBox.Projection
-open private Karzanov.AlgorithmArithmetic.InitialBox.Projection.gram from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialProjection
+open Multiflow.AlgorithmArithmeticCG
+open Multiflow.AlgorithmArithmetic.InitialBox.Projection
+open private Multiflow.AlgorithmArithmetic.InitialBox.Projection.gram from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialProjection
 open private CGWrites.dotWrites CGWrites.stepWrites CGWrites.allWrites CGWrites.updates CGWrites.loop
   CGWrites.reads CGWrites.all_length from Multiflow.Complexity.Pricing.DoubleCliqueCGWrites
 open private RecursiveInputRegisters.dot_fit RecursiveInputRegisters.step_fit from Multiflow.Complexity.Registers.DoubleCliqueRecursiveInputRegisters
@@ -215,4 +215,4 @@ theorem coefficients_registers (C : KernelSnap.ZMatrix E d) (y : Fin E→ℚ) (L
           (fun xs len => (mat k (by omega) i xs len).2) _ (List.length_finRange.le)
       · exact (InputPolynomial.fits_length (RecursiveInputRegisters.step_fit (steps k hk live) scalar)).trans stepRoom
 
-end Karzanov.DoubleClique.DenseReadExecution
+end Multiflow.DoubleClique.DenseReadExecution

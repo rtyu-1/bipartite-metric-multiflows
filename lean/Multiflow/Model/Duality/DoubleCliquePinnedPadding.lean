@@ -4,7 +4,7 @@ import Multiflow.Model.TerminalMetrics.DoubleCliquePadding
 /-! Pinned finite-potential duality descends when isolated terminals are
 removed. Folding labels can shorten dual edges, but the projected stock
 has the same value, so real weak duality forces equality in the cost. -/
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 open Island
 
 namespace Padding
@@ -102,4 +102,4 @@ theorem pinnedDuality_mono (hn : 0 < n) (hm : 0 < m) (hp : n ≤ p) (hq : m ≤ 
   exact pinnedDuality_swap G (pinnedDuality_left_mono hm hq right _)
 
 end Island
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

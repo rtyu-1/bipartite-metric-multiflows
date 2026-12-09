@@ -3,7 +3,7 @@ import Multiflow.Existence.Reassembly.DoubleCliquePhysicalShares
 
 /-! Exact real marginals of reconstructed stock ends for the two colors of
 each original sleeve, retaining the factor two of the doubled local graph. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery
+namespace Multiflow.DoubleClique.CutParity.Recovery
 open private copyOf shareCap_eval from Multiflow.Existence.Reassembly.DoubleCliquePhysicalShares
 variable {n m p q p' q' : ℕ} {G : Network n m} {U V : Finset (Fin G.nV)}
   {label : Fin G.nE → Bool → Terminal p q} {label' : Fin G.nE → Bool → Terminal p' q'}
@@ -77,4 +77,4 @@ theorem coupled_share (c : Fin G.nE → ℕ) (sleeve : Fin G.nE → Bool) (x : F
   rw [← Finset.sum_div,left]
   ring
 
-end Karzanov.DoubleClique.CutParity.Recovery
+end Multiflow.DoubleClique.CutParity.Recovery

@@ -5,9 +5,9 @@ import Multiflow.Existence.Reductions.DoubleCliqueNaturalReductionParallel
 more arms at the same site have pairwise distinct roots of one color.
 The center perturbation uses the two remaining physical arms without
 any assumption on the types of their other endpoints. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open private incident neighbor_unique from Multiflow.Existence.Reductions.DoubleCliqueNaturalReductionParallel
@@ -82,4 +82,4 @@ theorem CenterCase.distinct_same_color_arms (dual : ∀ H : Network n m, PinnedD
   · exact neighbor_unique (D.joined _) (y ▸ b)
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

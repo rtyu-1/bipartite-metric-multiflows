@@ -4,7 +4,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeMassOrder
 /-! A permissive large tag can be certified before its solution is known.
 When the small shore is rich, its saturated untagged table handles distinct
 large endpoints, and an unchanged small tagged packet handles equal endpoints. -/
-namespace Karzanov.DoubleClique.Island.BridgeRichPermit
+namespace Multiflow.DoubleClique.Island.BridgeRichPermit
 
 open AlgorithmArithmeticSparse GeneratorAssembly ForkValueScan OptimizedPricing BridgeSew BridgeRouting
 open BridgeSparseProbe BridgePacketRead BridgePacketTransfer
@@ -158,4 +158,4 @@ def full_of_center (hn : 0<n) (hm : 0<m) (a : Fin G.nE→ℕ) (nd : NoSleeves.No
   ⟨table.val,table.property.1,(tight_at_minimizer a (pinned_minmax G hn hm) table.property center).trans
     (NoSleeves.center_cost a nd (SaturatedCenter.pin G) (fun _ => SaturatedCenter.pin_ordinary))⟩
 
-end Karzanov.DoubleClique.Island.BridgeRichPermit
+end Multiflow.DoubleClique.Island.BridgeRichPermit

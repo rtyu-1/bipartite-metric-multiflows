@@ -4,12 +4,12 @@ import Multiflow.Complexity.Rounding.DoubleCliqueRepairStateBits
 /-! Minimum-ratio pivots performed when the compact solution is reduced
 to an independent support. Rewriting the step with the attained ratio
 shows that the old common denominator occurs only once. -/
-namespace Karzanov.DoubleClique.SupportPivotBits
+namespace Multiflow.DoubleClique.SupportPivotBits
 
-open Karzanov.AlgorithmArithmetic.InitialBox
-open Karzanov.AlgorithmArithmetic.InitialBox.Physical
-open Karzanov.AlgorithmArithmetic.InitialBox.Physical.SupportElimination
-open Karzanov.AlgorithmArithmeticCG (Fits coordinates)
+open Multiflow.AlgorithmArithmetic.InitialBox
+open Multiflow.AlgorithmArithmetic.InitialBox.Physical
+open Multiflow.AlgorithmArithmetic.InitialBox.Physical.SupportElimination
+open Multiflow.AlgorithmArithmeticCG (Fits coordinates)
 open RepairStateBits (Bound)
 open SupportReduction (ratioWork)
 open private augmented nonzeroRow from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialDependence
@@ -169,7 +169,7 @@ theorem visited_stored (C : KernelSnap.ZMatrix E n) (unit : ∀ i j, |C i j|≤1
 /-- The result of the metered recursive driver is one of the bounded
 prefixes, after exactly the pivot count stored in the actual output. -/
 theorem result_visited (C : KernelSnap.ZMatrix E n) (b : Fin E → ℕ) (cap : ℕ)
-    (find : (x : Vec n) → Karzanov.AlgorithmArithmeticCG.BoundedWork (Option (Vec n)) cap)
+    (find : (x : Vec n) → Multiflow.AlgorithmArithmeticCG.BoundedWork (Option (Vec n)) cap)
     (agree : ∀ x,(find x).value = (sys C b).find x) (x₀ : Vec n) (t : ℕ) (x : Vec n)
     (hx : (sys C b).feasible x) (nn : ∀ i,0≤x i) (visit : Visits C b x₀ t x) :
     let r := (SupportReduction.reduceWithWork (sys C b) cap find agree x hx nn).value
@@ -216,4 +216,4 @@ theorem ratio_operands (C : KernelSnap.ZMatrix E n) (unit : ∀ i j, |C i j|≤1
   refine ⟨u.widen (by omega),negu.widen (by omega),prod.widen (by omega),negprod.widen (by omega),?_⟩
   simpa only [sub_eq_add_neg] using sub.widen (b:=2*(H+2*L)+1) (by omega)
 
-end Karzanov.DoubleClique.SupportPivotBits
+end Multiflow.DoubleClique.SupportPivotBits

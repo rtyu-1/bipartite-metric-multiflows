@@ -3,7 +3,7 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueCornerReadWork
 
 /-! Final compact frozen pricing, isolated-vertex/edge preparation and
 physical row recovery at the same outer size bound as the warm phase. -/
-namespace Karzanov.DoubleClique.Island.LiveCore
+namespace Multiflow.DoubleClique.Island.LiveCore
 open ForkValueScan FrozenBatchPhase PersistentForkLoop OptimizedPricing PositiveTagSelector GeneratorAssembly
 open private ordinaryList from Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveSweepWork
 open private rows_le edge_cap from Multiflow.Complexity.Arithmetic.DoubleCliqueCornerReadWork
@@ -159,4 +159,4 @@ theorem regularMeter_bounds (hn : 2≤n) (hm : 2≤m) (hk : 0<k) (finish : Finis
   regularMeterClosed_bounds hn hm hk (fun H d b input _ => finish H d b input)
     (fun H d b input _ => positive H d b input) o unit eu base cost closed archive shape noloop room
 
-end Karzanov.DoubleClique.Island.LiveCore
+end Multiflow.DoubleClique.Island.LiveCore

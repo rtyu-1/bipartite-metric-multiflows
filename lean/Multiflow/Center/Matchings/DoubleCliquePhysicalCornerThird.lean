@@ -5,9 +5,9 @@ import Multiflow.Center.Matchings.DoubleCliquePhysicalCornerRestrict
 support the one-third biased corner. The centered pin would have one or
 two units of doubled shortcut price at weight 1/3, with an integral
 doubled exterior price. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PhysicalCorner
+namespace Multiflow.DoubleClique.Island.PhysicalCorner
 noncomputable section
 open scoped Classical
 open private exterior old_price from Multiflow.Center.Matchings.DoubleCliquePhysicalCorners
@@ -98,4 +98,4 @@ theorem no_third_corner (B : CenterCase n m centerOrigin) (dual : ∀ H : Networ
     omega
 
 end
-end Karzanov.DoubleClique.Island.PhysicalCorner
+end Multiflow.DoubleClique.Island.PhysicalCorner

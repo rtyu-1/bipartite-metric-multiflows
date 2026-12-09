@@ -4,7 +4,7 @@ import Mathlib.Data.Matrix.Mul
 /-! Recover the exact linear numerator formulas from a physical arc/slack
 basis. The certificate uses integer equalities; the numerical residue pass
 only needs the signed adjugate's stored rows. -/
-namespace Karzanov.AlgorithmArithmetic.Residue
+namespace Multiflow.AlgorithmArithmetic.Residue
 open AlgorithmFlow AlgorithmCertificate.LP Matrix
 variable {G : Instance} {P : ArcPoint G}
 
@@ -63,4 +63,4 @@ def Basis.numeratorMap (b : Basis P) (adj : Matrix (Fin b.rank) (Fin b.rank) ℤ
       change (P.denominator:ℤ)*b.scaled i=(P.denominator:ℤ)*(∑ j,adj i j*(b.row j).rhs) at atI
       exact ((mul_left_cancel₀ (by exact_mod_cast P.positive.ne') atI)).symm
 
-end Karzanov.AlgorithmArithmetic.Residue
+end Multiflow.AlgorithmArithmetic.Residue

@@ -4,7 +4,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueStrongBackendDispatch
 
 /-! Original-capacity entry point using the capacity-independent fractional
 backend and the sparse positive-generator reduction. -/
-namespace Karzanov.DoubleClique.SparseCapacityReduction
+namespace Multiflow.DoubleClique.SparseCapacityReduction
 open GeneratorAssembly CapacityReduction
 variable {n m k : ℕ} (G : Network n m) (c : Fin G.nE → ℕ)
 
@@ -34,4 +34,4 @@ theorem general_initial_work :
       161000000000000000000*s^4*(s.sqrt+1)*(1+Nat.clog 2 s)^6+16 :=
   StrongBackendDispatch.solve_work G _
 
-end Karzanov.DoubleClique.SparseCapacityReduction
+end Multiflow.DoubleClique.SparseCapacityReduction

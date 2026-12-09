@@ -5,7 +5,7 @@ import Batteries.Tactic.OpenPrivate
 /-! Lossless splitting at an ordinary vertex in the terminal-saturated model.
 Actual grid stocks descend by expanding physical walks. The terminal ceiling
 is unchanged because splitting retains every true terminal and its degree. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 open Sewing CornerPackets
 variable {n m r k : ℕ} {G H : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
 
@@ -111,5 +111,5 @@ theorem MinimalCenterFailure.no_single_fork (B : MinimalCenterFailure n m supply
   obtain ⟨D,S,hs,lossless⟩ := naturalFork_of_single dual f hf one
   exact (not_le_of_gt (B.fork_gap D.asRows f S hs)) lossless
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island
 

@@ -7,7 +7,7 @@ import Multiflow.Optimization.IntegerArithmetic.DoubleCliqueIntegerReply
 
 /-! Reserve a fixed part of the bounded LP's additive gap for rounding
 coordinate arc flows to a single graph-sized integer denominator. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.GridPricing
+namespace Multiflow.DoubleClique.OptimizedPricing.GridPricing
 open SparseNewton RowDual Barrier Island Island.EdgePriceQuery GeneratorAssembly RawPaths
 
 variable {n m : ℕ} {G : Network n m}
@@ -205,4 +205,4 @@ theorem original_spec (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) :
     RawPriceProjection.solve_calls c (PhysicalPricing.allowance G) (fun b _ => reply hn hm b),
     RawPriceProjection.solve_projection_work c (PhysicalPricing.allowance G) (fun b _ => reply hn hm b)⟩
 
-end Karzanov.DoubleClique.OptimizedPricing.GridPricing
+end Multiflow.DoubleClique.OptimizedPricing.GridPricing

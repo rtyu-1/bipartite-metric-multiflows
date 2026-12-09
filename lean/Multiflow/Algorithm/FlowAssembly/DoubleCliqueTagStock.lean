@@ -3,7 +3,7 @@ import Multiflow.Existence.Splitting.DoubleCliqueSleeveRigidity
 /-! Push an original path stock through physical route packets obtained by
 cutting one sleeve and attaching the four tags. Each piece retains its
 original weight and uses the actual tagged-network physical edge indices. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 variable {n m : ℕ} {G H : Network n m}
 
@@ -170,4 +170,4 @@ theorem tagStock_of_packets (c : Fin G.nE → ℕ) (e : Fin G.nE) (unit : c e = 
         exact_mod_cast (bounds z hz pos).reward)
     simpa [total_gain,one] using bound
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

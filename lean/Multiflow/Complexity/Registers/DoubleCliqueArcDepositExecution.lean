@@ -5,10 +5,10 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedRunBounds
 its mass by its physical orientation, then adds the signed mass to one cell.
 Box rows make no rational write. A loop still performs both operations with
 orientation zero. -/
-namespace Karzanov.DoubleClique.ArcDepositExecution
+namespace Multiflow.DoubleClique.ArcDepositExecution
 
 open OptimizedPricing SparseNewton RowDual Barrier
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open private RowDual.orientation RowDual.entry RowDual.deposit RowDual.deposit_get
   RowDual.accumulate RowDual.weightedNames RowDual.weightedNames_eq from Multiflow.Optimization.Rounding.DoubleCliqueRowArcs
 open private fits_length from Multiflow.Complexity.Registers.DoubleCliqueInputPolynomial
@@ -178,4 +178,4 @@ theorem outer_write {hn : 0<n} {hm : 0<m} {c : Fin G.nE → ℕ} {W : ℕ}
     simp only [List.mem_cons,List.not_mem_nil,or_false] at hit
     rcases hit with rfl|rfl <;> simp [Event.registers])
 
-end Karzanov.DoubleClique.ArcDepositExecution
+end Multiflow.DoubleClique.ArcDepositExecution

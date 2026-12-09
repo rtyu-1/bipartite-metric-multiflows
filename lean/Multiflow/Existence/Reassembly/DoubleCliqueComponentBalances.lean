@@ -3,7 +3,7 @@ import Multiflow.Optimization.SupportReduction.DoubleCliqueRankRounding
 
 /-! Extract the actual balance rows at the half point of a chosen
 component without assuming rank or a generator for its price equations. -/
-namespace Karzanov.DoubleClique.Island.LayoutTest
+namespace Multiflow.DoubleClique.Island.LayoutTest
 
 open Finset SignedRows CutParity CutParity.Restriction PortGeometry
 variable {n m : ℕ} {B : LayoutCore n m} {U : Component B.G B.c} {fallback : Terminal n m}
@@ -127,9 +127,9 @@ theorem generators_of_layout (hn : 0 < n) (hm : 0 < m) :
       obtain ⟨r,b',k,hk,gen⟩ := t.center_generators hs 0 0
       exact ⟨r,b',k,fun _ => hk,gen⟩
 
-end Karzanov.DoubleClique.Island.LayoutTest
+end Multiflow.DoubleClique.Island.LayoutTest
 
-namespace Karzanov.DoubleClique.Island.ComponentTest
+namespace Multiflow.DoubleClique.Island.ComponentTest
 
 open Finset SignedRows CutParity CutParity.Restriction PortGeometry
 variable {n m : ℕ} {B : PricedCore n m} {U : Component B.G B.c} {fallback : Terminal n m}
@@ -166,4 +166,4 @@ theorem generators_of_layout (hn : 0 < n) (hm : 0 < m) :
       T.Generates r b k :=
   T.toLayout.generators_of_layout hn hm
 
-end Karzanov.DoubleClique.Island.ComponentTest
+end Multiflow.DoubleClique.Island.ComponentTest

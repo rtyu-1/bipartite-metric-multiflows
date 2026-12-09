@@ -4,9 +4,9 @@ import Multiflow.Model.Duality.DoubleCliqueWeightedUncrossing
 /-! A local diameter-three bound on original slack-two potentials permits
 shaving two thirds of a physical ordinary edge. On this same perturbed
 graph every tight potential gives the edge price zero or three. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 noncomputable section
 open scoped Classical
 open Finset SitePrice
@@ -121,4 +121,4 @@ theorem meet_price (e : Fin B.G.nE) (ord : IsOrdinaryEdge B.G e) (bound : LocalB
     (tight_of_three B e f hf pf) (tight_of_three B e g hg pg)).1
 
 end
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

@@ -2,9 +2,9 @@ import Multiflow.Complexity.Rounding.DoubleCliqueRepairComparisonGridBits
 import Multiflow.Complexity.Registers.DoubleCliquePolynomialWidths
 
 /-! A common envelope for the register bounds of one physical sign phase. -/
-namespace Karzanov.DoubleClique.RepairInputRegisters
-open Karzanov.AlgorithmArithmetic.InitialCentral
-open Karzanov.AlgorithmArithmeticSparse.Newton.Schedule (steps)
+namespace Multiflow.DoubleClique.RepairInputRegisters
+open Multiflow.AlgorithmArithmetic.InitialCentral
+open Multiflow.AlgorithmArithmeticSparse.Newton.Schedule (steps)
 open RepairNewtonBits
 
 /-- The arithmetic widths used by the sparse Newton trace and by the
@@ -12,22 +12,22 @@ two projected coordinate resets. The last bound includes the running
 dot products of the cached projection table. -/
 def widths (M r len H k B : ℕ) : List ℕ :=
   let L := systemBits M r len H
-  let P := Karzanov.AlgorithmArithmeticCG.TraceBits.searchBits r r L
+  let P := Multiflow.AlgorithmArithmeticCG.TraceBits.searchBits r r L
   let F := scanBits r len H P
-  let U := Karzanov.AlgorithmArithmeticCG.TraceBits.solutionBits r r L
+  let U := Multiflow.AlgorithmArithmeticCG.TraceBits.solutionBits r r L
   let Z := readoutBits M r len H
   let cell := RepairComparisonGridBits.cellBits M k (Z+B+1)
   let table := CachedRepairProjectionBits.entryBits M r (2*len)
   [H,preparationBits H,scanBits M len H (preparationBits H),(3*L+1)*(r+1),U,
-   Karzanov.AlgorithmArithmeticCG.TraceBits.residualBits r r L,
-   P,Karzanov.AlgorithmArithmeticCG.TraceBits.normBits r r L,
-   Karzanov.AlgorithmArithmeticCG.TraceBits.traceBits r r L,
+   Multiflow.AlgorithmArithmeticCG.TraceBits.residualBits r r L,
+   P,Multiflow.AlgorithmArithmeticCG.TraceBits.normBits r r L,
+   Multiflow.AlgorithmArithmeticCG.TraceBits.traceBits r r L,
    F,2*H+F,scanBits M len H (2*H+F),scanBits r len H U,Z,
    B,table,cell,table+cell,(table+cell+1)*M]
 
 open private Bounded const add mul pow mono bits sqrt clog cg_solution cg_trace coefficients phase
   from Multiflow.Complexity.Registers.DoubleCliquePolynomialWidths
-open Karzanov.AlgorithmArithmeticCG
+open Multiflow.AlgorithmArithmeticCG
 local macro "close_bound" : tactic => `(tactic|
   repeat' first
     | with_reducible assumption
@@ -144,4 +144,4 @@ theorem shape_bound :
   exact ⟨A,j,fun e t z => all (e,t,z)⟩
 
 
-end Karzanov.DoubleClique.RepairInputRegisters
+end Multiflow.DoubleClique.RepairInputRegisters

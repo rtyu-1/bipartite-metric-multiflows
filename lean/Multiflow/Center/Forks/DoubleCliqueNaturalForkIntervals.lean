@@ -2,7 +2,7 @@ import Multiflow.Center.Forks.DoubleCliqueNaturalForkCritical
 
 /-! The two possible directed terminal-interval types on a unit
 restoring link at a naturally labeled fork. -/
-namespace Karzanov.DoubleClique.Island.NaturalFork
+namespace Multiflow.DoubleClique.Island.NaturalFork
 open SitePrice (meet)
 variable {n m : ℕ}
 
@@ -109,4 +109,4 @@ theorem unit_interval_cases (s : Terminal n m) (x y : Site n m) (hx : InLink s x
     exact Or.inr (Or.inr ⟨u,v,ne,ux,vy,xmid,ymid,fun a b =>
       midpoint_orientation s u v a b x y ux vy hx hy xmid ymid apart⟩)
 
-end Karzanov.DoubleClique.Island.NaturalFork
+end Multiflow.DoubleClique.Island.NaturalFork

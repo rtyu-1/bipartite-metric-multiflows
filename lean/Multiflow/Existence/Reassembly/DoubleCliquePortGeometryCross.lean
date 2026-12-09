@@ -2,7 +2,7 @@ import Multiflow.Existence.Reassembly.DoubleCliquePortGeometryVisits
 
 /-! Mixed-color visits use two actual owner arms of a single pure midpoint
 component in a normalized core. -/
-namespace Karzanov.DoubleClique.Island.PortGeometry
+namespace Multiflow.DoubleClique.Island.PortGeometry
 
 open CutParity.Restriction
 variable {n m : ℕ} {G : Network n m}
@@ -92,4 +92,4 @@ theorem arms_of_parsed_cross (c : Fin G.nE → ℕ) (dual : PinnedDuality G)
   have tEq := true_root_of_lt r.dst t (c := c) (by omega)
   exact ⟨sEq ▸ hs,tEq ▸ ht⟩
 
-end Karzanov.DoubleClique.Island.PortGeometry
+end Multiflow.DoubleClique.Island.PortGeometry

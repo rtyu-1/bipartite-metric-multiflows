@@ -7,7 +7,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeFastStep
 /-! Execute one classified physical cut, giving every larger tagged call its
 actual transfer permit. Small tagged calls and independent rich solves use
 separate continuations. The returned ledger belongs to these very calls. -/
-namespace Karzanov.DoubleClique.Island.BridgeWarmStep
+namespace Multiflow.DoubleClique.Island.BridgeWarmStep
 open AlgorithmArithmeticSparse OptimizedPricing BridgeRouting BridgeSew BridgeRepair GateQuery EdgePriceQuery BridgePacketRead
 open BridgeSparseProbe (Tight Read Probe Sparse)
 open BridgeFastStep (childRead scalarPrice assemblyPrice)
@@ -243,4 +243,4 @@ def measured (hn : 2≤n) (hm : 2≤m) (stock : Fin G.nE→ℕ) (nd : NoSleeves.
         Nat.add_le_add (rich_bound limit covered _ _ _ hs) (rich_bound limit covered _ _ _ hb)
       exact (price first res).trans (by omega)
 
-end Karzanov.DoubleClique.Island.BridgeWarmStep
+end Multiflow.DoubleClique.Island.BridgeWarmStep

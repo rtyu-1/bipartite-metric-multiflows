@@ -4,11 +4,11 @@ import Multiflow.Complexity.Registers.DoubleCliqueInputPolynomial
 support, including the terminal support where the search returns none.
 Record the inputs and results in execution order, using the same callback
 and the same pivot as the encoder. -/
-namespace Karzanov.DoubleClique.SupportExecution
+namespace Multiflow.DoubleClique.SupportExecution
 
-open Karzanov.AlgorithmArithmetic.InitialBox
-open Karzanov.AlgorithmArithmetic.InitialBox.Physical
-open Karzanov.AlgorithmArithmeticCG (BoundedWork)
+open Multiflow.AlgorithmArithmetic.InitialBox
+open Multiflow.AlgorithmArithmetic.InitialBox.Physical
+open Multiflow.AlgorithmArithmeticCG (BoundedWork)
 open private unpackAnd from Multiflow.Complexity.Rounding.DoubleCliqueCompactRecoveryBits
 open private sys rows from Multiflow.Optimization.SupportReduction.DoubleCliqueCompactBasisWeights
 
@@ -283,4 +283,4 @@ theorem physical_call_bits :
   obtain ⟨half,quarter,price⟩ := poly hg hh G c
   exact ⟨physical_registers hg hh c _ half,physical_registers hg hh _ _ quarter,price⟩
 
-end Karzanov.DoubleClique.SupportExecution
+end Multiflow.DoubleClique.SupportExecution

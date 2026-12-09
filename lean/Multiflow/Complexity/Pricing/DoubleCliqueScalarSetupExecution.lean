@@ -3,9 +3,9 @@ import Multiflow.Complexity.Pricing.DoubleCliquePricingRunWrites
 /-! Operands constructed before a scalar price solve starts and while it
 selects its two iteration counts. A partial maximum covers every comparison
 in the finite supremum, independently of the traversal order. -/
-namespace Karzanov.DoubleClique.ScalarSetupExecution
+namespace Multiflow.DoubleClique.ScalarSetupExecution
 
-open Karzanov.AlgorithmArithmeticSparse OptimizedPricing SparseNewton Barrier
+open Multiflow.AlgorithmArithmeticSparse OptimizedPricing SparseNewton Barrier
 open RoundedSchedule (coolingSteps pricingSteps)
 open InputPolynomial (numdenWidth)
 open GeneratorRootBits RecursiveInputRegisters
@@ -313,4 +313,4 @@ theorem original :
     exact ⟨⟨2*W,(by omega : 2*W≤3*W+12).trans room,recursive (stages hn hm G c) root initial history probe⟩,
       ⟨3*W+12,room,recursive_mesh (stages hn hm G c) root initial history probe⟩⟩
 
-end Karzanov.DoubleClique.ScalarSetupExecution
+end Multiflow.DoubleClique.ScalarSetupExecution

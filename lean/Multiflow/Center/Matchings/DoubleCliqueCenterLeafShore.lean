@@ -5,9 +5,9 @@ import Multiflow.Center.Matchings.DoubleCliqueCenterTopologyLeafColor
 
 /-! All true arms off a three-arm leaf have the opposite color,
 including those arbitrarily far from the leaf in the ordinary graph. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open LeafMetric
@@ -155,4 +155,4 @@ theorem CenterCase.pendant_exterior_color (B : CenterCase n m centerOrigin)
   linarith
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

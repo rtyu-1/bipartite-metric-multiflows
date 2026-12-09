@@ -3,7 +3,7 @@ import Multiflow.Existence.InternalEdges.DoubleCliqueTightIsland
 /-! Active physical neutral-island rows reduce to at most one dominance
 balance per color. Direction vectors retain the individual physical stubs. -/
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 variable {n m k : ℕ}
 
@@ -252,4 +252,4 @@ theorem pure_rows_of_sleeve_balance (I : LocalIsland G) (red blue : E → Fin G.
 
 end LocalIsland
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

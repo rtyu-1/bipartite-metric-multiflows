@@ -4,7 +4,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueSparseSetup
 /-! An additive-gap certificate on the actual boxed sparse LP suffices for
 the exact doubled free-flow value and a minimizing physical labeling. The
 comparison points below are used only in the proof, not in the value query. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.SparseValue
+namespace Multiflow.DoubleClique.OptimizedPricing.SparseValue
 open Island EdgePriceQuery AlgorithmArithmeticSparse SparseNewton
 variable {n m : ℕ} {G : Network n m}
 
@@ -159,4 +159,4 @@ theorem read_centered (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ)
   rw [pairing_cost, pairing_cost] at gap
   linarith
 
-end Karzanov.DoubleClique.OptimizedPricing.SparseValue
+end Multiflow.DoubleClique.OptimizedPricing.SparseValue

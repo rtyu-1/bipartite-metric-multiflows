@@ -1,7 +1,7 @@
 import Multiflow.Algorithm.FlowAssembly.DoubleCliqueTagRewards
 
 /-! Choosing the four physical tags from a positive sleeve's labels. -/
-namespace Karzanov.DoubleClique.Island.TagRewards
+namespace Multiflow.DoubleClique.Island.TagRewards
 
 variable {n m : ℕ}
 
@@ -69,4 +69,4 @@ theorem tags_of_positive_sleeve {G : Network n m} (c : Fin G.nE → ℕ)
   unfold lengthOf
   positivity
 
-end Karzanov.DoubleClique.Island.TagRewards
+end Multiflow.DoubleClique.Island.TagRewards

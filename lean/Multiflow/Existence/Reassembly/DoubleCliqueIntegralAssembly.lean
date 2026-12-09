@@ -2,7 +2,7 @@ import Multiflow.Model.Duality.DoubleCliqueRealOptimum
 
 /-! The real sewing construction preserves any path-weight grid when
 every physical transfer follows its chosen mate with probability one. -/
-namespace Karzanov.DoubleClique.RealSewing
+namespace Multiflow.DoubleClique.RealSewing
 
 open Sewing
 open private root_equation branch leaf extend from Multiflow.Existence.Reassembly.DoubleCliqueRealSewing
@@ -68,4 +68,4 @@ theorem gridOpt_of_unit_branches {k : ℕ} (hN : 0 < N) (c : Fin G.nE → ℕ)
   ⟨_,(P.optimal hN c adm cap full).1,P.onGrid_of_unit_branches det grid⟩
 
 end Assembly
-end Karzanov.DoubleClique.RealSewing
+end Multiflow.DoubleClique.RealSewing

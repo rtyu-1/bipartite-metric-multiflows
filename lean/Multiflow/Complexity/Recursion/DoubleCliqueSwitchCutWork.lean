@@ -2,7 +2,7 @@ import Multiflow.Algorithm.TerminalCuts.DoubleCliqueCachedTerminalCuts
 
 /-! The cached terminal cutter returns the same sequence of physical paths
 as the original first-terminal splitter. -/
-namespace Karzanov.DoubleClique.Sewing
+namespace Multiflow.DoubleClique.Sewing
 open OptimizedPricing.SparseNewton.Prepared
 open private cachedFirst from Multiflow.Algorithm.LineMetrics.DoubleCliqueLineDecomposeRead
 open private FirstTerminal firstTerminal finish_mem from Multiflow.Algorithm.FlowAssembly.DoubleCliqueWiringReadCuts
@@ -60,4 +60,4 @@ theorem cutWithWork_eq (roots : Vector (Option (Terminal n m)) G.nV) (cached : r
 termination_by xs.length
 decreasing_by rw [eq];simp;omega
 
-end Karzanov.DoubleClique.Sewing
+end Multiflow.DoubleClique.Sewing

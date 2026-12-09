@@ -5,7 +5,7 @@ import Multiflow.Results.Fractionality.DoubleCliqueScaling
 
 /-! Unweighted path packing on two disjoint cliques. Simple paths may
 pass through further terminals, as required by the unweighted problem. -/
-namespace Karzanov.DoubleClique.SameColourPacking
+namespace Multiflow.DoubleClique.SameColourPacking
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -94,7 +94,7 @@ theorem general_of_euler {k : ℕ} (h : Euler n m k) : General n m (2*k) := by
 
 open private Triangle.asMetric Triangle.same_dist Triangle.walk_iff from Multiflow.Results.FixedDemands.DoubleCliqueTriangle
 
-private def prescribedPath {G : Instance} (p : Karzanov.Route (Stems.attach G)) :
+private def prescribedPath {G : Instance} (p : Multiflow.Route (Stems.attach G)) :
     Path (Triangle.network (Stems.attach G)) :=
   let r := Triangle.asMetric p
   ⟨r.src,r.dst,r.distinct,Triangle.same_dist p.commodity,r.steps,r.walksTo,r.simple⟩
@@ -127,7 +127,7 @@ private theorem candidate_of_quotas {G : Instance} {k : ℕ} (P : RealStock (Ste
     exact grid b hb
 
 private theorem canonical {G : Instance} (p : Path (Triangle.network G)) :
-    ∃ r : Karzanov.Route G, ∀ e, r.uses e = true → p.uses e = true := by
+    ∃ r : Multiflow.Route G, ∀ e, r.uses e = true → p.uses e = true := by
   rcases p with ⟨s,t,ne,same,xs,walk,nd⟩
   have hw := (Triangle.walk_iff G xs _ _).mp walk
   cases s with
@@ -341,4 +341,4 @@ theorem half_iff_spectrum (hn : 3 ≤ n) (hm : 3 ≤ m) :
   · intro spec
     exact (spec 2 (by decide)).1.2 (dvd_refl 2)
 
-end Karzanov.DoubleClique.SameColourPacking
+end Multiflow.DoubleClique.SameColourPacking

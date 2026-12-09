@@ -5,7 +5,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueSparseInitialWork
 /-! All pivots of the sparse capacity cone, starting from the parsed exact
 physical optimum on the original graph. The starting determinant bound
 comes from the measured frame, including the actual parity chart. -/
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 open GeneratorAssembly Algorithm.ArithmeticCone
 variable {n m : ℕ} {G : Network n m}
 
@@ -116,4 +116,4 @@ theorem initial_cone_work (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) (even : I
   ring
 
 end SparseCapacityReduction
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

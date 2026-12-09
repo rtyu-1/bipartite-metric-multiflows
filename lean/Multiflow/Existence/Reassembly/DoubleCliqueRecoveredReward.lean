@@ -4,7 +4,7 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueTagRewards
 
 /-! Determine the terminal reward after pairing two tagged paths across
 the restored physical sleeve, including midpoint labels sharing one owner. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -191,5 +191,5 @@ theorem recovered_family_reward {I : Type*} [Fintype I] {H : Network n m}
   apply congrArg (· * w i)
   exact_mod_cast pairs i
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island
 

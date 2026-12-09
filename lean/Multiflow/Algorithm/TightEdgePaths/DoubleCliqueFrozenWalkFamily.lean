@@ -2,7 +2,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkReader
 
 /-! Reversing an open fragment chain visits its other end. Use the order on
 submitted row numbers and end bits to emit that chain in one orientation. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
 
 variable {n m a : ℕ} {G : Network n m} {D : Diagram G a}
 
@@ -113,4 +113,4 @@ theorem all_rows_valid {rows : List RawPaths.Record} (ok : A.runAll = some rows)
       simpa [run,valid,free] using sel
 
 end Input
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

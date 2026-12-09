@@ -3,9 +3,9 @@ import Multiflow.Center.SplitPrices.DoubleCliquePriceThreeCornerWitness
 /-! On an inner Eulerian unit network the cost of the exact third corner
 is a multiple of one twelfth. Moving its two shoulder capacities by
 one ninety-sixth changes every pin cost by at most one forty-eighth. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceThree
+namespace Multiflow.DoubleClique.Island.PriceThree
 noncomputable section
 open scoped Classical
 open Finset CenterSplit PriceFour
@@ -107,4 +107,4 @@ theorem no_near_third_stock (dual : ∀ H : Network n m, PinnedDuality H)
   exact no_original_third_stock B dual D f slack pair arm sb zero1 zero3 K kv ks ke kp kq
 
 end
-end Karzanov.DoubleClique.Island.PriceThree
+end Multiflow.DoubleClique.Island.PriceThree

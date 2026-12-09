@@ -2,7 +2,7 @@ import Multiflow.Results.Fractionality.DoubleCliqueSpectrum
 import Multiflow.Results.Fractionality.DoubleCliqueSmallStar
 import Multiflow.Results.Fractionality.DoubleCliqueSmallBridge
 
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 
 /-- The small lower bounds are discharged by the physical three-leaf star
 and five-edge bridge. The only inputs are the three upper bounds. -/
@@ -14,4 +14,4 @@ theorem spectrum_of_upper_bounds
     (fun h => (by decide : ¬ (2 : ℕ) ∣ 1) (SmallStar.general_lower h))
     (fun h => (by decide : ¬ (2 : ℕ) ∣ 1) (SmallBridge.general_lower h)) hn hm
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

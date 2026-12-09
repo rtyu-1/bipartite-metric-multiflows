@@ -4,9 +4,9 @@ import Multiflow.Optimization.Rounding.DoubleCliqueRepairRound
 
 /-! Bounds on the actual sparse repair call and one entire repair round,
 in terms of the row, column, and nonzero counts of the equation matrix. -/
-namespace Karzanov.DoubleClique.RepairSchedule
-open Karzanov.AlgorithmArithmetic
-open Karzanov.AlgorithmArithmeticSparse.Newton
+namespace Multiflow.DoubleClique.RepairSchedule
+open Multiflow.AlgorithmArithmetic
+open Multiflow.AlgorithmArithmeticSparse.Newton
 open InitialCentral
 open private tol from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairTrial
 
@@ -119,4 +119,4 @@ theorem sparse_round (E d nz M : ℕ) :
   rw [Nat.mul_assoc] at wbound
   omega
 
-end Karzanov.DoubleClique.RepairSchedule
+end Multiflow.DoubleClique.RepairSchedule

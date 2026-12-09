@@ -8,7 +8,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 /-! Gordan's alternative for finitely many real rows. Projecting the
 origin onto their convex hull either supplies a strictly positive
 direction or expresses zero as a convex combination of the rows. -/
-namespace Karzanov.LinearProgramming
+namespace Multiflow.LinearProgramming
 open Finset
 variable {I J : Type*} [Fintype I] [Fintype J]
 
@@ -82,4 +82,4 @@ theorem finite_strict_alternative (A : I → J → ℝ)
   change x j=0
   exact (sq_eq_zero_iff).mp ((small.trans nonpos).antisymm (sq_nonneg _))
 
-end Karzanov.LinearProgramming
+end Multiflow.LinearProgramming

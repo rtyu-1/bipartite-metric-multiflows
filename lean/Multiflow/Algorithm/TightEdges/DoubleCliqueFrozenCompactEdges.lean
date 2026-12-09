@@ -6,7 +6,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenUnitBudget
 unit capacity is an edge filter with an original-ID lookup. Its terminal
 degrees are unchanged, and the sum of all copied edge tables in the physical
 catalog is at most four times the original edge count. -/
-namespace Karzanov.DoubleClique.Island.Frozen.CompactEdges
+namespace Multiflow.DoubleClique.Island.Frozen.CompactEdges
 
 open CutParity LocalReports
 open private sum_copies from Multiflow.Existence.InternalEdges.DoubleCliqueCutParity
@@ -157,4 +157,4 @@ theorem sum_scalar {r S : Nat} (s cost : Fin r → Nat) (pos : ∀i,0<s i) (tota
   rw [←Finset.sum_mul,←Finset.mul_sum] at sum
   exact sum.trans (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ total))
 
-end Karzanov.DoubleClique.Island.Frozen.CompactEdges
+end Multiflow.DoubleClique.Island.Frozen.CompactEdges

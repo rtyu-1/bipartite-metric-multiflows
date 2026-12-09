@@ -4,7 +4,7 @@ import Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticFastRawDirect
 /-! Create a shrinking direction for an integer frame from stored
 residues. The multiplier search, order reduction and all output
 coordinates are charged to the same returned direction. -/
-namespace Karzanov.Algorithm.ArithmeticCone
+namespace Multiflow.Algorithm.ArithmeticCone
 open ArithmeticDivision
 variable {p : ℕ}
 
@@ -58,4 +58,4 @@ theorem Frame.fastDirection_work (f : Frame p) (large : 1<f.d) (K : ℕ) (bits :
       p*p+20200*(p+1)*(K+1)*(1+Nat.clog 2 (3*FastMultiplier.precision p K))^2+2*p :=
   (f.fastDirection large).budget K bits
 
-end Karzanov.Algorithm.ArithmeticCone
+end Multiflow.Algorithm.ArithmeticCone

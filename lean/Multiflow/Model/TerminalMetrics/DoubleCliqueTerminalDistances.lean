@@ -5,7 +5,7 @@ import Mathlib.Algebra.Order.BigOperators.Group.List
 /-! Physical distances capped at two. Walks may repeat vertices or pass
 through other terminals. Splitting and erasing them preserves the lower
 bound certified by an admissible length on proper routes. -/
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 noncomputable section
 variable {n m : ℕ} {G : Network n m} {l : Fin G.nE → ℝ}
 
@@ -93,4 +93,4 @@ theorem exists_terminal_distances (hl : Admissible G l) :
   linarith only [cross i j (G.edge e).1,edge j e _ _ h]
 
 end
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

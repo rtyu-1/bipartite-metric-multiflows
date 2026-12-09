@@ -5,7 +5,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenIncidentCatalog
 labels. This determines the cut mask and the active port name, even if
 different price solvers select different minimizing labels. Build the
 physical catalog from the rounded labels themselves. -/
-namespace Karzanov.DoubleClique.Island.RoundedFrozenCatalog
+namespace Multiflow.DoubleClique.Island.RoundedFrozenCatalog
 
 open EdgePriceQuery OptimizedPricing CutParity CutParity.Restriction CutParity.Recovery PortGeometry
 open Frozen Frozen.PortPrices Frozen.IncidentSites Frozen.PhysicalBlock
@@ -240,4 +240,4 @@ def prepare (B : Frozen.Instance n m) (hn : 0<n) (hm : 0<m)
     simpa only [pins,prices,Vector.getElem_ofFn,Fin.eta] using RoundedPositiveCalls.labels_minimize (G:=B.G) hn hm (probe B.c e)
   fromPins B hn hm conn live fallback pins source (∑ i : Fin B.G.nE, prices[i.val].ops) fee
 
-end Karzanov.DoubleClique.Island.RoundedFrozenCatalog
+end Multiflow.DoubleClique.Island.RoundedFrozenCatalog

@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueWarmSurveyBounds
 
 /-! Warm and contracted-bank pricing inside an actual mixed frame, with one
 common bound in the encoding size of the original input. -/
-namespace Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+namespace Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits
 open GeneratorRootBits RecursiveInputRegisters OptimizedPricing BridgeMassOrder
 open private classified from Multiflow.Algorithm.Recursion.DoubleCliqueWarmSurveyBounds
 open private continuation from Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedFrameVisits
@@ -57,4 +57,4 @@ theorem original :
     exact (all ha hb G c).2 root firstCall p.history
       (.activeBank x.data (x.price.trans (endpoint (@centers) p).cheaper) cut.edge cut.side g _ t)
 
-end Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+end Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits

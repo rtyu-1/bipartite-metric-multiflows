@@ -3,7 +3,7 @@ import Std
 /-! Decoding the root distances in the auxiliary value query of the free
 double-clique algorithm. Digits are ordered from the largest place down.
 The leading coefficient is the unperturbed objective. -/
-namespace Karzanov.DoubleClique.LabelQuery
+namespace Multiflow.DoubleClique.LabelQuery
 
 abbrev Digit := Fin 5
 
@@ -149,4 +149,4 @@ theorem readValue_minimum {α : Type} (cost : α → Nat) (digits : α → List 
   rw [readValue_augmented _ bound]
   exact ⟨rfl, rfl, minimum_cost cost digits best width minimum⟩
 
-end Karzanov.DoubleClique.LabelQuery
+end Multiflow.DoubleClique.LabelQuery

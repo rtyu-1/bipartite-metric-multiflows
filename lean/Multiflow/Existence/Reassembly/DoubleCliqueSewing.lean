@@ -7,7 +7,7 @@ Following the root-facing end either reaches a terminal or crosses a positive
 sleeve to the next unit. No path simplicity or acyclicity of these links is
 assumed. Distances and edge prices use doubled integer metric units. -/
 
-namespace Karzanov.DoubleClique.Sewing
+namespace Multiflow.DoubleClique.Sewing
 
 variable {n m : Nat} {G : Network n m}
 
@@ -153,4 +153,4 @@ def sew {L : Nat} {a b : I} (join : Middle S L a b) :
     simp only [Walk.price_append, Walk.price_reverse, hl, hr]
     omega
 
-end Karzanov.DoubleClique.Sewing
+end Multiflow.DoubleClique.Sewing

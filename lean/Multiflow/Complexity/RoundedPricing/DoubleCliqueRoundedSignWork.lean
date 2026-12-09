@@ -2,12 +2,12 @@ import Multiflow.Complexity.Rounding.DoubleCliqueRepairExecutionWork
 import Multiflow.Complexity.Rounding.DoubleCliqueSignDriveErasure
 
 /-! Meter the rounded auxiliary answer at the sign-repair call site. -/
-namespace Karzanov.DoubleClique.RoundedSignWork
+namespace Multiflow.DoubleClique.RoundedSignWork
 open Matrix KernelSnap SignProtection
-open Karzanov.AlgorithmArithmetic InitialCentral
+open Multiflow.AlgorithmArithmetic InitialCentral
 open AlgorithmArithmeticCG (BoundedWork coordinates)
 open InitialBox (mass l1)
-open private Karzanov.DoubleClique.RepairWithAuxiliary.sparseTrial from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairWithAuxiliary
+open private Multiflow.DoubleClique.RepairWithAuxiliary.sparseTrial from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairWithAuxiliary
 variable {E d : ℕ}
 
 def perPhase (E d nz M : ℕ) :=
@@ -81,9 +81,9 @@ private theorem integer_cast_point {A B : Matrix (Fin E) (Fin d) ℚ} {q : Vec d
 private theorem integerTrial_point (C : ZMatrix E d) (cells : SparseNewton.Entries E d)
     (same : rational C=SparseNewton.matrix cells) (M : ℕ) (q : Vec d) (Q : ℕ) (pos hr hf) :
     (integerTrial C cells same M q Q pos hr hf).val.point =
-      (Karzanov.DoubleClique.RepairWithAuxiliary.sparseTrial C cells same
+      (Multiflow.DoubleClique.RepairWithAuxiliary.sparseTrial C cells same
         (RepairComparisonGrid.repairAuxiliary cells) q Q pos hr hf).point := by
-  unfold integerTrial Karzanov.DoubleClique.RepairWithAuxiliary.sparseTrial
+  unfold integerTrial Multiflow.DoubleClique.RepairWithAuxiliary.sparseTrial
   rw [integer_cast_point same,trial_cast_point same]
   dsimp only [trial]
   rw [RepairExecutionWork.auxiliaryWork_value]
@@ -122,7 +122,7 @@ private theorem round_bound (E d : ℕ) (cells : SparseNewton.Entries E d) (M : 
     RepairSchedule.precision E d (M+1) from rfl,if_true] at base ⊢
   omega
 
-open private Karzanov.DoubleClique.StrongFeasibility.timedReader from Multiflow.Algorithm.Certificates.DoubleCliqueStrongSparseFeasibility
+open private Multiflow.DoubleClique.StrongFeasibility.timedReader from Multiflow.Algorithm.Certificates.DoubleCliqueStrongSparseFeasibility
 
 private def allowance (E d nz M : ℕ) :=
   StrongFeasibility.correctionBudget E d nz M + perPhase E d nz (M+1)
@@ -153,11 +153,11 @@ private def driveAt (C : ZMatrix E d) (cells : SparseNewton.Entries E d)
   let p := Work.solveWithLimits (rational C) K (fun _ => (H:ℚ)) (Nat.cast_nonneg _)
     (by change (1:ℚ)+(d:ℚ)*(H:ℚ)≤(K:ℚ); exact_mod_cast rebase)
     (fun _ => StrongFeasibility.readBudget E d) (fun _ => allowance E d cells.length M)
-    (fun I => Karzanov.DoubleClique.StrongFeasibility.timedReader C I B bounded) x query
+    (fun I => Multiflow.DoubleClique.StrongFeasibility.timedReader C I B bounded) x query
   refine ⟨p,?_⟩
   dsimp only [p]
   rw [Work.solveWithLimits_value]
-  dsimp only [query,Karzanov.DoubleClique.StrongFeasibility.timedReader]
+  dsimp only [query,Multiflow.DoubleClique.StrongFeasibility.timedReader]
   simp only [round_value]
   subst K
   rfl
@@ -232,5 +232,5 @@ theorem physical (G : Network n m) (hn : 0<n) (f : Island.Pinned G) :
   change StrongFeasibility.sparseRhsBudget E d cells.length 1 + d*perPhase E d cells.length 2 ≤ _
   exact (Nat.add_le_add lift fee).trans_eq (by ring)
 
-end Karzanov.DoubleClique.RoundedSignWork
+end Multiflow.DoubleClique.RoundedSignWork
 

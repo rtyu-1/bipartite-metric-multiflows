@@ -3,7 +3,7 @@ import Mathlib.Data.List.Chain
 import Mathlib.Data.List.Nodup
 
 /-! The six counts of adjacent-star patterns in the proof of Lemma C.6. -/
-namespace Karzanov.DoubleClique.DoubleStarPatterns
+namespace Multiflow.DoubleClique.DoubleStarPatterns
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -47,4 +47,4 @@ theorem representative_spec {k : List Int} (hk : k∈representatives) :
   have H := List.all_eq_true.mp canonical_checked k hk
   simpa [Bool.and_eq_true,and_assoc] using H
 
-end Karzanov.DoubleClique.DoubleStarPatterns
+end Multiflow.DoubleClique.DoubleStarPatterns

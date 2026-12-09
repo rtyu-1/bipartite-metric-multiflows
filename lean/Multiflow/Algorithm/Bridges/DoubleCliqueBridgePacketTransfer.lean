@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgePacketRead
 /-! A saturated pair of shore packets can be evaluated on any graph
 carrying those physical paths and edge budgets. All geometric data used
 to find the tag can stay on the original graph. -/
-namespace Karzanov.DoubleClique.Island.BridgePacketTransfer
+namespace Multiflow.DoubleClique.Island.BridgePacketTransfer
 open CornerPackets Sewing BridgeSew BridgeRouting BridgePacketRead GeneratorAssembly
 open private cross from Multiflow.Algorithm.Bridges.DoubleCliqueBridgePacketRead
 open private toll from Multiflow.Center.Matchings.DoubleCliqueCenterRepairSwitch
@@ -101,4 +101,4 @@ def link {c a b : Fin G.nE→ℕ} {v w : Fin G.nV} {l r : Terminal n m}
     simp only [List.map_append,List.sum_append,Nat.cast_add]
     linarith [L.reward,R.reward]
 
-end Karzanov.DoubleClique.Island.BridgePacketTransfer
+end Multiflow.DoubleClique.Island.BridgePacketTransfer

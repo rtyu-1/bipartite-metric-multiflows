@@ -10,12 +10,12 @@ the largest scaled coefficient. This gives a uniform bit bound for the pivot sca
 and update, the return to the original path and slack columns, and the subsequent
 reserve and recombination calculations. -/
 
-namespace Karzanov.DoubleClique.CapacityDecompositionBits
+namespace Multiflow.DoubleClique.CapacityDecompositionBits
 
 open CapacityRays GeneratorAssembly GeneratorCore
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open Finset
-open Karzanov.Algorithm.ArithmeticCone
+open Multiflow.Algorithm.ArithmeticCone
 open private uses_some_edge from Multiflow.Complexity.Registers.DoubleCliquePathBitSize
 
 variable {n m p : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {l : Fin G.nE → ℝ}
@@ -317,4 +317,4 @@ theorem partial_recombination (S : Start G c l p) (I : Finset (Fin p)) (e : Fin 
   exact (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ I)
     (fun _ _ _ => Nat.zero_le _)).trans total.le
 
-end Karzanov.DoubleClique.CapacityDecompositionBits
+end Multiflow.DoubleClique.CapacityDecompositionBits

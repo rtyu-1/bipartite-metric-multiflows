@@ -7,7 +7,7 @@ import Multiflow.Center.Configuration.DoubleCliqueArmedCenter
 The three complete splits have total real loss at most four. Their optima
 are terminal partition costs with the same parity as the parent, so at
 least one split preserves the optimum. -/
-namespace Karzanov.DoubleClique.Island.TwoSide
+namespace Multiflow.DoubleClique.Island.TwoSide
 
 open CenterSplit
 
@@ -128,4 +128,4 @@ theorem eulerBound_of_pinned_duality {r : ℕ}
   exact B.smaller _ _ (P.unitFour B.normal)
     ((lt_or_eq_of_le P.ordinaryMass_le).imp id (fun eq => ⟨eq,P.fewer_vertices⟩))
 
-end Karzanov.DoubleClique.Island.TwoSide
+end Multiflow.DoubleClique.Island.TwoSide

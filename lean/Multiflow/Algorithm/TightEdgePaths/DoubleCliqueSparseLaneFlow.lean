@@ -3,7 +3,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueSparseLaneStock
 
 /-! Adjoin the actual oriented external lanes to the class flows inside a sparse
 switch. Only true terminal imbalances survive the ordinary-site matching. -/
-namespace Karzanov.DoubleClique.SparseTurns.SwitchGraph
+namespace Multiflow.DoubleClique.SparseTurns.SwitchGraph
 
 open LineFlow
 open private number entrance terminal from Multiflow.Optimization.Pricing.DoubleCliqueOptimizedSize
@@ -369,4 +369,4 @@ theorem padded_optimal_of_lanes (site : κ → Fin G.nV)
   exact ⟨P,⟨feas,fun R hr => (bound R hr).trans up⟩,onGrid D grid,le_antisymm (bound P feas) up⟩
 
 end Recovery
-end Karzanov.DoubleClique.SparseTurns.SwitchGraph
+end Multiflow.DoubleClique.SparseTurns.SwitchGraph

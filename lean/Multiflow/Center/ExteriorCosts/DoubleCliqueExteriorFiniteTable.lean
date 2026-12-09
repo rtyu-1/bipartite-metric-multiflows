@@ -3,9 +3,9 @@ import Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorRenaming
 /-! The finite table assumptions are consequences of an actual star and its
 three physical split minimizers. Pullback restricts its exterior function
 to rows on the small root sets; extra labels require no extrapolation. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SitePrice SingleArm CenterSplit
 variable {n m a b : ℕ}
 
@@ -101,4 +101,4 @@ theorem SingleArm.finite_table (S : SingleArm D s) (dual : ∀ H : Network n m, 
   obtain ⟨k,l,hk,hl,f,g',s',W',z',own,seed,center⟩ := three_rows_support s W z
   exact ⟨k,l,hk,hl,f,g',s',W',z',own,seed,center,T.restrict f g' s' W' own seed⟩
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

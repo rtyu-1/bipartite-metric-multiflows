@@ -3,7 +3,7 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorClosure
 /-! Injective changes of root names preserve the numerical exterior bounds.
 A single pair of injections covers the root, all three witness rows and one
 specified trial center. -/
-namespace Karzanov.DoubleClique.Island.SitePrice
+namespace Multiflow.DoubleClique.Island.SitePrice
 variable {n m : ℕ}
 
 def relabel {a b : ℕ} (f : Fin n ↪ Fin a) (g : Fin m ↪ Fin b) : Site n m → Site a b
@@ -25,9 +25,9 @@ def renameTerminal {a b : ℕ} (f : Fin n ↪ Fin a) (g : Fin m ↪ Fin b) : Ter
 @[simp] theorem natural_relabel {a b : ℕ} (f : Fin n ↪ Fin a) (g : Fin m ↪ Fin b) (s : Terminal n m) :
     natural (renameTerminal f g s) = relabel f g (natural s) := by cases s <;> rfl
 
-end Karzanov.DoubleClique.Island.SitePrice
+end Multiflow.DoubleClique.Island.SitePrice
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice.SingleArm
+namespace Multiflow.DoubleClique.Island.ExteriorPrice.SingleArm
 open SitePrice
 variable {n m a b : ℕ} (f : Fin n ↪ Fin a) (g : Fin m ↪ Fin b)
 
@@ -103,4 +103,4 @@ theorem three_rows_support (s : Terminal n m) (W : Fin 3 → Row n m) (z : Site 
   obtain ⟨w,hw⟩ := pick z (by simp [xs])
   exact ⟨L.card,R.card,small _,small _,emb L,emb R,root,W',w,hr,fun i => funext (nod i),hw⟩
 
-end Karzanov.DoubleClique.Island.ExteriorPrice.SingleArm
+end Multiflow.DoubleClique.Island.ExteriorPrice.SingleArm

@@ -1,7 +1,7 @@
 import Multiflow.Optimization.SupportReduction.DoubleCliqueRawPaths
 
 /-! Suppress zero-multiplicity records before writing physical paths. -/
-namespace Karzanov.DoubleClique.RawPaths
+namespace Multiflow.DoubleClique.RawPaths
 
 open GeneratorAssembly
 variable {n m : ℕ} {G : Network n m}
@@ -42,4 +42,4 @@ theorem parse_positiveCounts (ps : Counts G) :
     parse G ((positiveCounts ps).map render) = some (positiveCounts ps) :=
   parse_of_render _ (fun _ h => of_decide_eq_true (List.mem_filter.mp h).2)
 
-end Karzanov.DoubleClique.RawPaths
+end Multiflow.DoubleClique.RawPaths

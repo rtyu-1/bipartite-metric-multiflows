@@ -5,7 +5,7 @@ import Multiflow.Optimization.Pricing.AlgorithmArithmeticRepack
 and last edge have private stem indices. Every other edge and arrival
 vertex has its original index. The reader returns those indices and the
 number of index comparisons it made. -/
-namespace Karzanov.DoubleTriangleRouteRead
+namespace Multiflow.DoubleTriangleRouteRead
 
 open Stems
 open private oldStep projectStock project_amount project_load project_commodity from Multiflow.Existence.Reassembly.Stems
@@ -121,4 +121,4 @@ theorem stock_spec (F : NatStock (attach G)) :
       simp only [stock,(route_spec p).2,List.length_cons,Nat.mul_succ]
       omega
 
-end Karzanov.DoubleTriangleRouteRead
+end Multiflow.DoubleTriangleRouteRead

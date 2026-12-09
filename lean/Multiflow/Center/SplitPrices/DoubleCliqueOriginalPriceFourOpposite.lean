@@ -3,9 +3,9 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourCharges
 /-! Two full price-four legs at one ordinary vertex would give a
 lossless physical split. This applies to physical true arms as well as
 ordinary edges. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceFour
+namespace Multiflow.DoubleClique.Island.PriceFour
 noncomputable section
 open scoped Classical
 open Finset CenterSplit SplitMetric CenterSplit.Rooted
@@ -220,4 +220,4 @@ theorem mixed_gate (B : CenterCase n m centerOrigin) (dual : ∀ H : Network n m
   exact ⟨s,t,h,root,arm,mixed,hi,unique,others⟩
 
 end
-end Karzanov.DoubleClique.Island.PriceFour
+end Multiflow.DoubleClique.Island.PriceFour

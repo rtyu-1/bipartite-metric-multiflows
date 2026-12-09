@@ -3,7 +3,7 @@ import Multiflow.Optimization.IntegerArithmetic.DoubleCliqueShortConeStep
 /-! Complete descending cone refinement with short quotient representatives.
 The returned frame, target coefficients and nonnegative initial-ray
 coordinates share the computed run. Work is summed across its actual pivots. -/
-namespace Karzanov.Algorithm.ArithmeticCone.ShortCone
+namespace Multiflow.Algorithm.ArithmeticCone.ShortCone
 open Matrix ShortResidues ShortPool
 variable {p : ℕ}
 
@@ -133,4 +133,4 @@ theorem Result.integral {f : Frame p} {x : Coords p} (out : Result f x)
   have nz : 0≤z := by exact_mod_cast (show 0≤(z:ℚ) from value.symm ▸ out.nonnegative i)
   exact ⟨z.toNat,by rw [←value,←Int.cast_natCast,Int.toNat_of_nonneg nz]⟩
 
-end Karzanov.Algorithm.ArithmeticCone.ShortCone
+end Multiflow.Algorithm.ArithmeticCone.ShortCone

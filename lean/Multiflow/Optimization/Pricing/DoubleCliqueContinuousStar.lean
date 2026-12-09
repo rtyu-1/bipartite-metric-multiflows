@@ -3,7 +3,7 @@ import Multiflow.Model.TerminalMetrics.DoubleCliqueThresholdPoint
 /-! Heights above a nearest terminal in each bank give a point in the
 product of two stars. Each star distance is bounded by the physical
 edge length, including when its two endpoints select different branches. -/
-namespace Karzanov.DoubleClique.Threshold
+namespace Multiflow.DoubleClique.Threshold
 variable {n m : ℕ} {G : Network n m}
 
 private theorem nearest {k : ℕ} (pos : 0<k) (D : Fin k → ℝ) : ∃ i, ∀ j, D i ≤ D j := by
@@ -127,4 +127,4 @@ theorem continuous_pins_of_distances (hn : 0<n) (hm : 0<m) (l : Fin G.nE → ℝ
   exact ⟨distancePoint d nonneg vertex i j,
     distancePoint_spec l nn d nonneg own lip vertex edge i j leastA leastB⟩
 
-end Karzanov.DoubleClique.Threshold
+end Multiflow.DoubleClique.Threshold

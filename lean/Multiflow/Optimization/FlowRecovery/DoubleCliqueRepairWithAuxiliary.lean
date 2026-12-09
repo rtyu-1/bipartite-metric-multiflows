@@ -5,9 +5,9 @@ explicit affine system. Its caller needs the affine identity and the bound on
 negative mass. This module consumes those two properties from a sparse Phase I
 solver, then projects back to the exact equality system and protects signs
 until it has a nonnegative solution for the original right-hand side. -/
-namespace Karzanov.DoubleClique.RepairWithAuxiliary
+namespace Multiflow.DoubleClique.RepairWithAuxiliary
 
-open Matrix Finset Karzanov.AlgorithmArithmetic
+open Matrix Finset Multiflow.AlgorithmArithmetic
 open InitialBox (AuxiliaryAnswer mass l1)
 open InitialCentral SignProtection
 open private Row A b tol ord slack eval_row base_l1 from Multiflow.Optimization.FlowRecovery.DoubleCliqueRepairTrial
@@ -258,4 +258,4 @@ theorem solveRhs_spec (C : ZMatrix E d) (cells : SparseNewton.Entries E d)
     (solveRhs C cells same M small b feasible oracle).nonnegative,
     (solveRhs C cells same M small b feasible oracle).rounds_le⟩
 
-end Karzanov.DoubleClique.RepairWithAuxiliary
+end Multiflow.DoubleClique.RepairWithAuxiliary

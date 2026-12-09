@@ -10,9 +10,9 @@ distinguished labels in the repository's convention are s = 1, c = 2,
 and b = 5. The graph supplies the inequalities in `Exterior`; the finite
 contradiction is proved here for *every* function satisfying them.
 -/
-namespace Karzanov.LevelZero
+namespace Multiflow.LevelZero
 
-open Karzanov.Gamma (Label dist meet join)
+open Multiflow.Gamma (Label dist meet join)
 
 structure Pins where
   fst : Label
@@ -291,4 +291,4 @@ theorem excludes_aab_sites {V : Type} (kind : V → Profile) (live : V → V →
   exact no_live_aaa_or_aab e.price e.exterior e.neighbor e.x e.y
     e.first e.second e.third e.transported
 
-end Karzanov.LevelZero
+end Multiflow.LevelZero

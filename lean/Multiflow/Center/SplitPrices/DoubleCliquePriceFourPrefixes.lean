@@ -5,7 +5,7 @@ import Multiflow.Existence.Reassembly.DoubleCliquePortGeometryArm
 /-! On a route geodesic for two pins, a four-edge for the first pin
 fixes the true endpoints in traversal order. The second pin splits the
 four units into its actual physical prefix, edge and suffix charges. -/
-namespace Karzanov.DoubleClique.Island.PriceFour
+namespace Multiflow.DoubleClique.Island.PriceFour
 noncomputable section
 open scoped Classical
 open private twice_prices from Multiflow.Existence.InternalEdges.DoubleCliqueCutRoutes
@@ -157,4 +157,4 @@ theorem stock_prefix_prices (f g : Pinned G) (F : Stock G) (e : Fin G.nE) (u w :
   exact ⟨fun inc => h.1 j ne inc hj,fun inc => h.2 j ne inc hj⟩
 
 end
-end Karzanov.DoubleClique.Island.PriceFour
+end Multiflow.DoubleClique.Island.PriceFour

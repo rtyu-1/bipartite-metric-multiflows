@@ -4,7 +4,7 @@ import Multiflow.Model.Duality.RationalFourierMotzkinMax
 /-! A concrete rational solver for the cover matrix. Eliminating the original
 coordinates leaves one objective coordinate to maximize. Witnesses lift
 through the eliminated rows in reverse order. -/
-namespace Karzanov.DoubleClique.ConstantCover
+namespace Multiflow.DoubleClique.ConstantCover
 open Island Island.EdgePriceQuery Island.BatchPriceQuery AlgorithmArithmeticSparse
 open RationalFourierMotzkin
 
@@ -79,4 +79,4 @@ theorem solveCover_correct (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ)
       ∀ e ∈ U, (e ∈ support c U ↔ ∃ f ∈ fs, 0 < edgeLength f e) :=
   runMatrix_correct solveMatrix hn hm c U live
 
-end Karzanov.DoubleClique.ConstantCover
+end Multiflow.DoubleClique.ConstantCover

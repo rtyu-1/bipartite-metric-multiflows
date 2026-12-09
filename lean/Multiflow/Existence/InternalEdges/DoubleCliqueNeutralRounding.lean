@@ -3,7 +3,7 @@ import Multiflow.Center.TerminalArms.DoubleCliqueDominantArms
 
 /-! Integral rounding at a saturated neutral island by pooling one color.
 All statements use the original edge identifiers of its supply network. -/
-namespace Karzanov.DoubleClique.Pooling
+namespace Multiflow.DoubleClique.Pooling
 
 variable {n m p q : ℕ} {G : Network n m}
 
@@ -151,4 +151,4 @@ theorem integral_saturation_of_dominant_red (two : EulerBound 2 m 1)
   intro x hx pos i j hs ht
   exact dominant_red_incident valid sat a balance x hx pos hs ht
 
-end Karzanov.DoubleClique.Pooling
+end Multiflow.DoubleClique.Pooling

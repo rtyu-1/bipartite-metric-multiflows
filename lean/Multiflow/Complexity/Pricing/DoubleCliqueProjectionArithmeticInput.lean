@@ -1,10 +1,10 @@
 import Multiflow.Complexity.Pricing.DoubleCliqueProjectionArithmeticExecution
 import Multiflow.Complexity.Pricing.DoubleCliqueProjectionInputBits
 
-namespace Karzanov.DoubleClique.ProjectionArithmeticExecution
+namespace Multiflow.DoubleClique.ProjectionArithmeticExecution
 
 open CapacityRays ProjectionSearchBits ProjectionInputBits RawPriceProjection
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open private ProjectionInputBits.build_widen ProjectionInputBits.apply_widen from Multiflow.Complexity.Pricing.DoubleCliqueProjectionInputBits
 open private InputPolynomial.fits_length from Multiflow.Complexity.Registers.DoubleCliqueInputPolynomial
 open private RawProjectionBits.natFits from Multiflow.Complexity.Pricing.DoubleCliqueProjectionRoundBits
@@ -61,4 +61,4 @@ theorem original :
     _ ≤ W+W+S^(k+1) := by omega
     _ = _ := by unfold W; ring
 
-end Karzanov.DoubleClique.ProjectionArithmeticExecution
+end Multiflow.DoubleClique.ProjectionArithmeticExecution

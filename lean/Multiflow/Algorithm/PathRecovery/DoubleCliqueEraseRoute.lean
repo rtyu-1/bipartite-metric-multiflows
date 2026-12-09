@@ -3,7 +3,7 @@ import Multiflow.Existence.Reassembly.DoubleCliqueSewnRoutes
 /-! Loop erasure for physical reconstruction.  A fork expansion may revisit an
 ordinary vertex.  Scan the steps from the destination: when a vertex already
 occurs in the retained suffix, drop the closed excursion up to that occurrence. -/
-namespace Karzanov.DoubleClique.Sewing
+namespace Multiflow.DoubleClique.Sewing
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -47,4 +47,4 @@ def eraseRoute {s t : Terminal n m} (ne : s ≠ t) (xs : List (Fin G.nE × Fin G
     fun v hv => proper v ((dropLast_sublist (r.property.2.2.map Prod.snd)).subset hv)⟩,
     rfl, rfl, r.property.2.2⟩
 
-end Karzanov.DoubleClique.Sewing
+end Multiflow.DoubleClique.Sewing

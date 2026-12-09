@@ -7,7 +7,7 @@ import Mathlib.Data.List.FinRange
 
 /-! Half-integer quotas with integer terminal degrees. Supply capacities stay
 at the original scale throughout. -/
-namespace Karzanov
+namespace Multiflow
 namespace Enlarged
 
 /-- In these definitions `G.demand k` stores twice the desired quota. -/
@@ -239,4 +239,4 @@ theorem existence_iff : Existence ↔ DoubleTriangleExistence ∧
       omega
 
 end Enlarged
-end Karzanov
+end Multiflow

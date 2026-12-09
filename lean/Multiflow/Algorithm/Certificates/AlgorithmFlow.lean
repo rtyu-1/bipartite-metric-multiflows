@@ -4,7 +4,7 @@ import Mathlib.Data.Fintype.Prod
 
 /-! Sparse path output of the six-commodity directed-arc LP on the original
 multigraph. Rational LP coordinates have one positive common denominator. -/
-namespace Karzanov.AlgorithmFlow
+namespace Multiflow.AlgorithmFlow
 open ThreeTerminal ThreeTerminal.Paths
 variable (G : Instance)
 
@@ -168,4 +168,4 @@ theorem stock_length (P : ArcPoint G) : (stock G P).length ≤ 12*G.nE := by
   have h6 := h ⟨true,.p12⟩
   omega
 
-end Karzanov.AlgorithmFlow
+end Multiflow.AlgorithmFlow

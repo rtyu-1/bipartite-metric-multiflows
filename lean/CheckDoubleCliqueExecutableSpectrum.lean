@@ -5,7 +5,7 @@ import Mathlib.Logic.Equiv.Fin.Basic
 terminal-size dispatch. All vertices are terminals and the physical edge
 table is empty. -/
 namespace ExecutableSpectrumCheck
-open Karzanov.DoubleClique
+open Multiflow.DoubleClique
 
 private def empty (n m : ℕ) : Network n m where
   nV := n+m

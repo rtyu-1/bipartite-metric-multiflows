@@ -4,7 +4,7 @@ import Multiflow.Optimization.SupportReduction.AlgorithmArithmeticBasicAnswer
 /-! Each kind of numerical result submitted by an initial LP solver can
 be decoded into the Model I constructor interface. The feasible branch
 computes its own arc numerators; both branches check the original graph. -/
-namespace Karzanov.AlgorithmArithmetic.InitialBox.Physical
+namespace Multiflow.AlgorithmArithmetic.InitialBox.Physical
 open AlgorithmCertificate AlgorithmCertificate.LP AlgorithmArithmetic.ModelI
 variable {G : Instance}
 
@@ -33,4 +33,4 @@ theorem Candidate.separator_accepted (y : Row G → ℚ) :
   dsimp only
   split <;> simp_all
 
-end Karzanov.AlgorithmArithmetic.InitialBox.Physical
+end Multiflow.AlgorithmArithmetic.InitialBox.Physical

@@ -3,7 +3,7 @@ import Multiflow.Existence.Reassembly.DoubleCliquePortGeometryVisits
 
 /-! Interpret the boundary-price identity as the actual constant-site row
 of a doubled zero component with physical stubs. -/
-namespace Karzanov.DoubleClique.CutParity.Restriction
+namespace Multiflow.DoubleClique.CutParity.Restriction
 
 open Island
 
@@ -140,4 +140,4 @@ theorem zeroComponent_stock (c : Fin G.nE → ℕ) (dual : PinnedDuality G)
   have zero := zero_of_internal_edge G c x e ha hb
   exact ⟨Bool.eq_false_iff.mpr (fun h => (split_pos e h).ne' zero),slack e (positive e) zero⟩
 
-end Karzanov.DoubleClique.CutParity.Restriction
+end Multiflow.DoubleClique.CutParity.Restriction

@@ -3,9 +3,9 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourPorts
 /-! A saturated stock cannot use a fixed port pair in lockstep at a
 minimal four-star. Cutting every positive route across that matching
 would price the corresponding genuine child at least at the ceiling. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.CenterSplit.Locked
+namespace Multiflow.DoubleClique.Island.CenterSplit.Locked
 noncomputable section
 open scoped Classical
 open Finset SplitMetric
@@ -123,4 +123,4 @@ theorem no_fixed_pair (B : CenterCase n m centerOrigin) {x : Fin B.G.nV} (D : Fo
   linarith
 
 end
-end Karzanov.DoubleClique.Island.CenterSplit.Locked
+end Multiflow.DoubleClique.Island.CenterSplit.Locked

@@ -4,7 +4,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeBatchSearch
 /-! Choose the retry shore by its actual ordinary mass. The two tagged
 children partition the ordinary capacity other than the removed bridge;
 their sizes are independent of which terminal the schedule requests. -/
-namespace Karzanov.DoubleClique.Island.BridgeMassOrder
+namespace Multiflow.DoubleClique.Island.BridgeMassOrder
 
 open AlgorithmArithmeticSparse OptimizedPricing.SparseNewton.Prepared
 open BridgeRepair BridgeSew BridgeRouting BridgePacketRead
@@ -213,4 +213,4 @@ def ofHit (hn : 2≤n) (hm : 2≤m) (c : Fin G.nE → ℕ) (normal : UnitFour G 
   exact ofCut hn hm c normal nd single one conn
     ⟨e,side,ord,by simpa only [same] using sep,by simpa only [same] using closed⟩ recur
 
-end Karzanov.DoubleClique.Island.BridgeMassOrder
+end Multiflow.DoubleClique.Island.BridgeMassOrder

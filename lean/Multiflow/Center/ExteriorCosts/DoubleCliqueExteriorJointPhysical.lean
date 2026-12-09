@@ -1,9 +1,9 @@
 import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorJointBounds
 import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorNoFour
 
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice.JointCheck
+namespace Multiflow.DoubleClique.Island.ExteriorPrice.JointCheck
 open SingleArm SitePrice
 open private local_slack from Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorClosure
 open private three_at_two from Multiflow.Center.ExteriorLabels.DoubleCliqueExteriorThreeOwner
@@ -91,4 +91,4 @@ theorem low_sound (S : SingleArm D s) (dual : ∀ H : Network n m, PinnedDuality
   simp only [low,max_le_iff]
   exact ⟨⟨test_sound S dual law _ _ _,test_sound S dual law _ _ _⟩,test_sound S dual law _ _ _,test_sound S dual law _ _ _⟩
 
-end Karzanov.DoubleClique.Island.ExteriorPrice.JointCheck
+end Multiflow.DoubleClique.Island.ExteriorPrice.JointCheck

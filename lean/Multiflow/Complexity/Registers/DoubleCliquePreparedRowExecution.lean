@@ -5,10 +5,10 @@ import Multiflow.Optimization.Pricing.DoubleCliqueSparseSetup
 /-! Rational constants and subtractions actually used to materialize the
 oriented sparse rows. The two orientations are both present, including
 when their endpoint slots coincide. -/
-namespace Karzanov.DoubleClique.PreparedRowExecution
+namespace Multiflow.DoubleClique.PreparedRowExecution
 open OptimizedPricing SparseNewton Prepared
-open Karzanov.AlgorithmArithmeticSparse
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open InputPolynomial (numdenWidth)
 open private arc from Multiflow.Optimization.Pricing.DoubleCliqueSparseSetup
 open private fits_length from Multiflow.Complexity.Registers.DoubleCliqueInputPolynomial
@@ -130,4 +130,4 @@ theorem offset_value (G : Network n m) (i : Coordinate n m) (v : Fin G.nV) :
     simp only [slot,offset,fixedAt,if_true]
     rw [←pin,start_pin]
 
-end Karzanov.DoubleClique.PreparedRowExecution
+end Multiflow.DoubleClique.PreparedRowExecution

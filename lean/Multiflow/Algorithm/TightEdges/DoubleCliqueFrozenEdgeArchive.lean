@@ -3,7 +3,7 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueForkColorPersistence
 /-! Stable physical numbers of permanently retired slots. Dead old slots
 remain recorded when an edit appends edges. The potential counts each
 retired physical ID once and needs no deletion correction. -/
-namespace Karzanov.DoubleClique.Island.FrozenEdgeArchive
+namespace Multiflow.DoubleClique.Island.FrozenEdgeArchive
 open FrozenColorCache ForkValueScan EdgePriceQuery
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE→ℕ}
 
@@ -96,4 +96,4 @@ theorem add_card (a : Archive G c) (newly : Finset (Fin G.nE))
   rw [add_ids,Finset.card_union_of_disjoint disj,Finset.card_image_of_injective _ Fin.val_injective]
 
 end Archive
-end Karzanov.DoubleClique.Island.FrozenEdgeArchive
+end Multiflow.DoubleClique.Island.FrozenEdgeArchive

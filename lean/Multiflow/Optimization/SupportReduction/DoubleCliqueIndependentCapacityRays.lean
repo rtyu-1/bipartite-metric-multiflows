@@ -4,7 +4,7 @@ import Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialRowMinor
 /-! Thin the path-incidence/doubled-slack representation to linearly
 independent columns. There is one row per physical edge and no rows for
 terminal quotas in the free weighted problem. -/
-namespace Karzanov.DoubleClique.CapacityRays
+namespace Multiflow.DoubleClique.CapacityRays
 open AlgorithmArithmetic.InitialBox AlgorithmArithmetic.InitialBox.Physical
 open Matrix Finset GeneratorAssembly
 
@@ -110,4 +110,4 @@ def compress (c : Fin G.nE → ℕ) (den : ℕ) (ps : Counts G) (l : Fin G.nE �
       lt_of_le_of_ne (nn (index i)) fun h => (pos i).ne' (out.included _ h.symm)
     independent := (independent_on rows out.point out.independent).comp _ (s.orderIsoOfFin rfl).injective }
 
-end Karzanov.DoubleClique.CapacityRays
+end Multiflow.DoubleClique.CapacityRays

@@ -3,7 +3,7 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedSolveWork
 
 /-! Prepare each positive generator once, solve its live unit residual on the
 integral grid, and join the resulting counts at their original multiplicities. -/
-namespace Karzanov.DoubleClique.RoundedTwoPole
+namespace Multiflow.DoubleClique.RoundedTwoPole
 open Island CapacityRays GeneratorChannels GeneratorAssembly CapacityReduction SparseCapacityReduction RawPaths
 open AlgorithmArithmeticSparse (Work)
 open private readCompressedCounts_eq from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueCompressedRead
@@ -173,4 +173,4 @@ private theorem amount {S : Start G c l q} (run : ConeRun S) (adm : Admissible G
   simp only [coneCoefficient,Nat.add_mul]
   omega
 
-end Karzanov.DoubleClique.RoundedTwoPole
+end Multiflow.DoubleClique.RoundedTwoPole

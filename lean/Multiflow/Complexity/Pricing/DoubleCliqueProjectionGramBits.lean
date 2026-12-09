@@ -7,9 +7,9 @@ rationals have the same possible denominator: the Gram determinant of the
 original columns. A path column is zero or one, and a slack column is twice
 a unit vector. The size bound therefore depends on the edge count and on
 the bit length of the target, independently of earlier projection steps. -/
-namespace Karzanov.DoubleClique.ProjectionGramBits
+namespace Multiflow.DoubleClique.ProjectionGramBits
 
-open Karzanov.AlgorithmArithmeticCG CapacityRays RawPriceProgress Matrix Submodule
+open Multiflow.AlgorithmArithmeticCG CapacityRays RawPriceProgress Matrix Submodule
 open RawPriceProjection
 open private Decomp dot expand Frame frame applyFrame from Multiflow.Complexity.Pricing.DoubleCliqueRawPriceProjection
 open private of_rep from Multiflow.Complexity.Pricing.DoubleCliqueLinearBitSize
@@ -187,4 +187,4 @@ theorem pivot_fits (rs : List (Ray G))
   subst x
   exact decomp_fits rs li u L bound p
 
-end Karzanov.DoubleClique.ProjectionGramBits
+end Multiflow.DoubleClique.ProjectionGramBits

@@ -5,7 +5,7 @@ import Multiflow.Center.Matchings.DoubleCliqueCenterLeafShore
 /-! A three-arm leaf forces disjoint physical supports for the two
 colors. Saturating each support after doubling its capacities gives a
 half-integral optimum of the original network. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 open CutParity
 open scoped Classical
 variable {n m : ℕ} {G : Network n m}
@@ -59,4 +59,4 @@ theorem UniqueCenterFailure.no_three_arm_leaf (B : UniqueCenterFailure n m)
   obtain ⟨F,valid,sat⟩ := B.saturated
   exact B.bad (gate.gridOpt D.ordinary red blue B.c F valid sat)
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

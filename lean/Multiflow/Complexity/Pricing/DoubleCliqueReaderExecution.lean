@@ -4,12 +4,12 @@ import Multiflow.Complexity.Rounding.DoubleCliqueSupportSearchExecution
 /-! Independent-column selection and dense Gram correction on the original
 integer matrix. The selected slots and the values returned by the Gram
 solve are themselves used to form the reported vector. -/
-namespace Karzanov.DoubleClique.ReaderExecution
+namespace Multiflow.DoubleClique.ReaderExecution
 
 open Matrix KernelSnap DenseReadExecution InputPolynomial DenseColumnExecution
-open Karzanov.AlgorithmArithmetic.InitialBox.Physical
-open Karzanov.AlgorithmArithmetic.InitialBox.Physical.ProjectedBasis
-open Karzanov.AlgorithmArithmeticCG (Fits coordinates)
+open Multiflow.AlgorithmArithmetic.InitialBox.Physical
+open Multiflow.AlgorithmArithmetic.InitialBox.Physical.ProjectedBasis
+open Multiflow.AlgorithmArithmeticCG (Fits coordinates)
 open private SignReader.extract SignReader.protectedColumns from Multiflow.Complexity.Rounding.DoubleCliqueSignReader
 open private expand from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialProjectedBasis
 open private SignedAnchorInput.solve from Multiflow.Complexity.Rounding.DoubleCliqueSignedAnchorInput
@@ -183,4 +183,4 @@ theorem extract_registers (C : ZMatrix E d) (unit : ∀ e j, |C e j|≤1) (y : F
   · rw [select_value] at read
     exact picked_registers C y L W regs _ read
 
-end Karzanov.DoubleClique.ReaderExecution
+end Multiflow.DoubleClique.ReaderExecution

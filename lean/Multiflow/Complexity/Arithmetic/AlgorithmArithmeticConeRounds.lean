@@ -2,7 +2,7 @@ import Mathlib.Data.Nat.Log
 import Mathlib.Tactic.Linarith
 
 /-! Number of determinant changes for the Model II refinement. -/
-namespace Karzanov.Algorithm.ArithmeticCone
+namespace Multiflow.Algorithm.ArithmeticCone
 
 /-- Only genuine pivots contribute to the trace length. The final value
 can be used as the end of any prefix. -/
@@ -59,4 +59,4 @@ theorem Trace.rounds {p d n : Nat} (t : Trace (4*p) d 1 n) (hp : 0 < p) :
     n ≤ 4*p*Nat.clog 2 d :=
   t.dyadic (by omega) (by decide) _ (Nat.le_pow_clog (by decide) d)
 
-end Karzanov.Algorithm.ArithmeticCone
+end Multiflow.Algorithm.ArithmeticCone

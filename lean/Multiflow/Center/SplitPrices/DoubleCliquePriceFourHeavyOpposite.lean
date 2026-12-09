@@ -5,9 +5,9 @@ import Multiflow.Center.SplitPrices.DoubleCliquePriceFourDonor
 edge in an original pin of cost one above the ceiling has the opposite
 color to the endpoint label. The donor stock only has to put more than
 half a unit on the ordinary edge. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceFour
+namespace Multiflow.DoubleClique.Island.PriceFour
 noncomputable section
 open scoped Classical
 open CenterSplit
@@ -67,4 +67,4 @@ theorem opposite_arms (dual : ∀ H : Network n m, PinnedDuality H) (e : Fin B.G
       (r.trans right) nr F valid sat heavy geo⟩
 
 end
-end Karzanov.DoubleClique.Island.PriceFour
+end Multiflow.DoubleClique.Island.PriceFour

@@ -1,7 +1,7 @@
 import Multiflow.Algorithm.Recursion.DoubleCliqueStrongBackendDispatch
 
 /-! Bound the actual certificate path count passed to the capacity cone. -/
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 open CompactTightSystem Island Island.EdgePriceQuery
 open private positive from Multiflow.Optimization.SupportReduction.DoubleCliqueBasisAnswer
 variable {n m : ℕ} {G : Network n m}
@@ -33,4 +33,4 @@ theorem StrongBackendDispatch.positive_length (hn : 0<n) (hm : 0<m) (c : E G →
   rw [StrongBackendDispatch.positive G hn hm c]
   exact StrongOriginalBackend.solveCertified_length hn hm c
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

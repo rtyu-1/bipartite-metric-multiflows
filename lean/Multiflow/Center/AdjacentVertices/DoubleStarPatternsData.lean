@@ -2,7 +2,7 @@ import Multiflow.Center.TerminalArms.DoubleCliqueNaturalArmPattern
 
 /-! The ordered representatives of the adjacent-star profiles in Lemma C.6.
 Positive integers denote red roots and negative integers denote blue roots. -/
-namespace Karzanov.DoubleClique.DoubleStarPatterns
+namespace Multiflow.DoubleClique.DoubleStarPatterns
 
 def page0 : List (List Int) := [
   [1, 2, -1, -2, -3, -4, -5],
@@ -411,4 +411,4 @@ def page18 : List (List Int) := [
 def representatives : List (List Int) :=
   page0 ++ page1 ++ page2 ++ page3 ++ page4 ++ page5 ++ page6 ++ page7 ++ page8 ++ page9 ++ page10 ++ page11 ++ page12 ++ page13 ++ page14 ++ page15 ++ page16 ++ page17 ++ page18
 
-end Karzanov.DoubleClique.DoubleStarPatterns
+end Multiflow.DoubleClique.DoubleStarPatterns

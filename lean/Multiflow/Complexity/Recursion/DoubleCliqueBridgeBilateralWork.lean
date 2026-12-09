@@ -3,7 +3,7 @@ import Multiflow.Complexity.Recursion.DoubleCliqueBridgeProbeWork
 
 /-! Count scalar probes and recursive calls along every branch of the
 adaptive schedule using the two returned arm endpoints. -/
-namespace Karzanov.DoubleClique.Island.BridgeBilateral
+namespace Multiflow.DoubleClique.Island.BridgeBilateral
 
 open AlgorithmArithmeticSparse BridgeRouting BridgeSew BridgePacketRead BridgeSparseProbe
 open private Covers absentColor finish retry from Multiflow.Algorithm.Bridges.DoubleCliqueBridgeBilateral
@@ -64,4 +64,4 @@ theorem run_ops : (run hn hm sp sq checkP checkQ mono left right covers).ops ≤
   · exact (Nat.add_le_add hp (Nat.add_le_add (la _ _)
       (finish_ops hn hm sq checkP checkQ mono left right a b p q lp rq la rb _ _ _))).trans (by omega)
 
-end Karzanov.DoubleClique.Island.BridgeBilateral
+end Multiflow.DoubleClique.Island.BridgeBilateral

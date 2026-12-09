@@ -3,9 +3,9 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourLocked
 /-! Every fully used port at a four-valent obstruction has two distinct
 partners with strictly positive physical traffic. Applied to a fully
 used price-four port, both of these partner legs have zero price. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceFour
+namespace Multiflow.DoubleClique.Island.PriceFour
 noncomputable section
 open scoped Classical
 open Finset CenterSplit
@@ -161,4 +161,4 @@ theorem active_zero_partners (B : CenterCase n m centerOrigin) (dual : ∀ H : N
   active_zero_partners_above_half B dual D f F feas sat geo i four (by rw [full]; norm_num)
 
 end
-end Karzanov.DoubleClique.Island.PriceFour
+end Multiflow.DoubleClique.Island.PriceFour

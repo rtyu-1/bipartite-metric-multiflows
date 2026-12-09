@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueGlobalBillSlots
 
 /-! Identify the original assembled walks' fees with the physical
 copy-indexed charges of every individual center and bank. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+namespace Multiflow.DoubleClique.CutParity.Recovery.LocalStocks
 open Island RealSewing Sewing
 open scoped Classical
 open private CoreWalk.positive_edge_free from Multiflow.Algorithm.PathRecovery.DoubleCliqueLocalRecoveryAssembly
@@ -165,4 +165,4 @@ theorem slotBill_red (e : Fin G.nE) (ord : IsOrdinaryEdge G e) (priced : 0 < cut
     · rw [D.slotCost_red M classify crossings dual original e ord priced z pos]
   · simp only [D.fragmentCost_red classify e ord priced]
 
-end Karzanov.DoubleClique.CutParity.Recovery.LocalStocks
+end Multiflow.DoubleClique.CutParity.Recovery.LocalStocks

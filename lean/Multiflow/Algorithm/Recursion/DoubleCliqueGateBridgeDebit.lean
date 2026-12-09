@@ -4,7 +4,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeGateCall
 
 /-! Execute one physical bridge using the old score, the two computed
 child scores, and recursive continuations with their actual queue caps. -/
-namespace Karzanov.DoubleClique.Island.MixedTreeCredit
+namespace Multiflow.DoubleClique.Island.MixedTreeCredit
 open AlgorithmArithmeticSparse BridgeTreeCredit BridgeMassOrder BridgeRepair BridgeRouting BridgePacketRead
 variable {n m : ℕ} {G : Network n m}
 
@@ -108,4 +108,4 @@ def solveCutRows (hn : 3≤n) (hm : 3≤m) (grid : EulerBound n m 2) (c : Fin G.
   solveCutRowsDeferred hn hm grid c normal nd single one conn cut closed (fun _ => K) (fun _ => Q) root
     ceiling room richConstant bridgeConstant next
 
-end Karzanov.DoubleClique.Island.MixedTreeCredit
+end Multiflow.DoubleClique.Island.MixedTreeCredit

@@ -4,9 +4,9 @@ import Multiflow.Center.Matchings.DoubleCliqueCenterTopologySubcubic
 
 /-! Three freely specifiable labels at a physical star with a single true arm.
 All three child witnesses use one integer function on these rows. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open CutParity CenterSplit
 variable {n m : ℕ} {B : CenterCase n m centerOrigin} {v : Fin B.G.nV}
 variable {D : FourFork B.G B.c v} {s : Terminal n m}
@@ -122,4 +122,4 @@ theorem uncross (U V : Row n m) :
   exact_mod_cast h
 
 end SingleArm
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

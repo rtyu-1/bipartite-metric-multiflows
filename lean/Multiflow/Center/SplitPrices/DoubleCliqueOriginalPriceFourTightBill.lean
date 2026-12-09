@@ -4,9 +4,9 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalPriceFourHalfTurns
 positive original path for every minimizing child pin. Its exterior
 budget is attained as well, so any old slack edge, including the shaved
 donor, has zero exterior price under that same actual pin. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceFour.Mixed
+namespace Multiflow.DoubleClique.Island.PriceFour.Mixed
 noncomputable section
 open scoped Classical
 open Finset CenterSplit SplitMetric
@@ -107,4 +107,4 @@ theorem tight_bill (B : CenterCase n m centerOrigin) {v : Fin B.G.nV} (D : FourF
     (fun z mem pos => turn_bill D B.one f _ s r t center far arm rs st z.1 (geo z mem pos) (sat.2 z mem pos) (table.routing z mem pos))
 
 end
-end Karzanov.DoubleClique.Island.PriceFour.Mixed
+end Multiflow.DoubleClique.Island.PriceFour.Mixed

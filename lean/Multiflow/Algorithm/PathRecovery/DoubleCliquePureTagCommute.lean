@@ -3,7 +3,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliquePureTagForkCache
 /-! For a remote ordinary fork, both orders of a pure tag edit and a pairing
 have the same cost on every pinned label. The arithmetic comparison uses
 only the original edge, its two tags, and the four legs of the fork. -/
-namespace Karzanov.DoubleClique.Island.PureTagForkCache
+namespace Multiflow.DoubleClique.Island.PureTagForkCache
 open EdgePriceQuery ForkValueScan OptimizedPricing
 open private star chords bill_split from Multiflow.Complexity.Recursion.DoubleCliquePersistentScan
 open private bill_tag from Multiflow.Algorithm.PathRecovery.DoubleCliquePureTagForkCache
@@ -60,4 +60,4 @@ theorem remote_value_commute (hn : 0<n) (hm : 0<m) (Q : FourFork G c v) (e : Fin
   exact le_antisymm (lo.trans_eq (remote_bill_commute Q e one red blue r far i g))
     (hi.trans_eq (remote_bill_commute Q e one red blue r far i f).symm)
 
-end Karzanov.DoubleClique.Island.PureTagForkCache
+end Multiflow.DoubleClique.Island.PureTagForkCache

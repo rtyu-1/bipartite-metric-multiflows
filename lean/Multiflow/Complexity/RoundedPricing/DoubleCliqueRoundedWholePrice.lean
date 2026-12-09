@@ -5,7 +5,7 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedObservedFinish
 /-! The scalar observer runs inside each real warm, boundary, open-bin and
 physical leaf call. Smaller bridge frames receive the same observer through
 the recursive continuation. -/
-namespace Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+namespace Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits
 
 open AlgorithmArithmeticSparse OptimizedPricing GeneratorRootBits BridgeMassOrder ScopedFrozenBins
 open ScopedFrozenBins.Rounded PersistentForkLoop FrozenEdgeArchive
@@ -85,4 +85,4 @@ theorem whole_price :
   intro a b ha hb G c r used centers
   exact solve_bad_zero (@centers) r (all ha hb G c r used) _ (pricedFrame_exact (@centers) _)
 
-end Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+end Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits

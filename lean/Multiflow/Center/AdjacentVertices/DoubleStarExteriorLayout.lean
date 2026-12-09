@@ -3,7 +3,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueEdgePriceQuery
 
 /-! The incidences removed at the two centers and the original bill. The
 outer vertices themselves need not be distinct. -/
-namespace Karzanov.DoubleClique.DoubleStarExterior
+namespace Multiflow.DoubleClique.DoubleStarExterior
 
 open Island Island.EdgePriceQuery
 open scoped Classical
@@ -106,4 +106,4 @@ theorem fill_bill (f : Pinned G) (u z : Site n m) :
 
 
 end Layout
-end Karzanov.DoubleClique.DoubleStarExterior
+end Multiflow.DoubleClique.DoubleStarExterior

@@ -3,7 +3,7 @@ import Multiflow.Optimization.Pricing.DoubleCliqueSparseValue
 /-! The capped support LP of Lemma B.5. The original binary-coordinate
 rows are reused unchanged. Each candidate adds one reward variable, two
 box inequalities, and one inequality involving only its own edge length. -/
-namespace Karzanov.DoubleClique.ConstantCover
+namespace Multiflow.DoubleClique.ConstantCover
 open Island Island.EdgePriceQuery Island.BatchPriceQuery OptimizedPricing
 open AlgorithmArithmeticSparse OptimizedPricing.SparseNewton OptimizedPricing.SparseValue
 variable {n m : ℕ} {G : Network n m}
@@ -120,4 +120,4 @@ theorem comparison_point (hn : 0<n) (c : Fin G.nE → ℕ) (U : Finset (Fin G.nE
       ext e; simp [F,support]
     rw [← Finset.sum_filter]; simp only [h,Finset.sum_const, nsmul_eq_mul, mul_one]; rfl
 
-end Karzanov.DoubleClique.ConstantCover
+end Multiflow.DoubleClique.ConstantCover

@@ -5,9 +5,9 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueStrongOriginalBackend
 /-! The zero-capacity input of the published rational optimizer performs
 a single concrete pricing call. Its returned physical label is read from the
 Newton point, and its rank-search charge includes that point computation. -/
-namespace Karzanov.DoubleClique.ZeroPricingQuery
+namespace Multiflow.DoubleClique.ZeroPricingQuery
 
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 open OptimizedPricing OptimizedPricing.SparseNewton
 open OptimizedPricing.SparseNewton.Barrier OptimizedPricing.SparseNewton.Barrier.Schedule
 open OptimizedPricing.SparseValue
@@ -103,4 +103,4 @@ theorem original_pricing_no_polynomial_denominator (C d : ℕ) :
   have charged := zero_query_in_rank_cost G (by decide) (by decide)
   exact ⟨j,bits,used.1,used.2.1,charged.1⟩
 
-end Karzanov.DoubleClique.ZeroPricingQuery
+end Multiflow.DoubleClique.ZeroPricingQuery

@@ -5,7 +5,7 @@ import Multiflow.Model.Networks.ChangeData
 At an endpoint the supply and demand incidences match. Each internal visit
 contributes two further supply incidences. -/
 
-namespace Karzanov.AlgorithmCompression
+namespace Multiflow.AlgorithmCompression
 open SaturatedTerminals
 variable {G : Instance}
 
@@ -68,4 +68,4 @@ theorem subtract_stock_euler (B : NatStock G)
   constructor <;> intro h v <;> have hs := supply v <;> have hdv := demand v <;>
     have hr := reserved_charge B v <;> have he := h v <;> omega
 
-end Karzanov.AlgorithmCompression
+end Multiflow.AlgorithmCompression

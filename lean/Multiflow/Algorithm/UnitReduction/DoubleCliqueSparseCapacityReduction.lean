@@ -5,7 +5,7 @@ import Multiflow.Algorithm.UnitReduction.DoubleCliqueCapacityReduction
 /-! Apply the sparse four-valent generator reduction to the actual frame
 computed from a checked primal/dual input. All path outputs use the original
 physical edge IDs, including on the doubled-capacity branch. -/
-namespace Karzanov.DoubleClique.SparseCapacityReduction
+namespace Multiflow.DoubleClique.SparseCapacityReduction
 
 open GeneratorAssembly GeneratorCore CapacityRays CapacityReduction GeneratorChannels
 open private frame price_eq from Multiflow.Algorithm.UnitReduction.DoubleCliqueCapacityReduction
@@ -74,4 +74,4 @@ theorem general_roundtrip (c : Fin G.nE → ℕ) (hk : 0<k) (a : Fractional G)
     let rows := (solveGeneral c hk a ok solve).val
     RawPaths.parse G (rows.map RawPaths.render) = some rows := RawPaths.parse_positiveCounts _
 
-end Karzanov.DoubleClique.SparseCapacityReduction
+end Multiflow.DoubleClique.SparseCapacityReduction

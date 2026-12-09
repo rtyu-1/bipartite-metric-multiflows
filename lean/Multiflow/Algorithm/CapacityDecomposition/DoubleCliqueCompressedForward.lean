@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueSparseLaneStock
 /-! Place the signed remainder flows and the full shortcut flows on the
 allocated edges of the compressed unit graph, then read a physical route
 stock with at least the reward of the original generator tails. -/
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 
 open GeneratorAssembly StockLanes RawPaths
 open OptimizedPricing.SparseNewton.Prepared (owners owner_some)
@@ -148,4 +148,4 @@ theorem forwardRows_spec (pos : 0<D) (cap : ∀ s, (∑ c, |slots s c|) ≤ (D:�
   rw [value_interpret]
   simpa only [compressedFlow_work G D ps parity slots total,score_reward] using work
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

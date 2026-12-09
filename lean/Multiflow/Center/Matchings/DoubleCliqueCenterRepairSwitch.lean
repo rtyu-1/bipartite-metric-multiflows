@@ -3,7 +3,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueCornerPackets
 /-! Exchange the tails of two physical paths at one common vertex. Every
 traversal of an identified edge is billed to the original copy that supplied
 it, even if one of the recombined walks meets itself. -/
-namespace Karzanov.DoubleClique.CornerPackets
+namespace Multiflow.DoubleClique.CornerPackets
 
 open Sewing
 variable {n m : ℕ} {G : Network n m}
@@ -82,4 +82,4 @@ theorem switch_at_common_vertex (p q : Route G) (x : Fin G.nV)
     have c := split_hit q Q T hq e
     omega
 
-end Karzanov.DoubleClique.CornerPackets
+end Multiflow.DoubleClique.CornerPackets

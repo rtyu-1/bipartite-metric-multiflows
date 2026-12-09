@@ -5,11 +5,11 @@ import Multiflow.Complexity.Registers.DoubleCliqueInputPolynomial
 /-! The physical basis-membership test in both positive-basis insertion and
 slack completion. Its zero residual test visits coordinates in increasing
 order, stopping at its first nonzero value. -/
-namespace Karzanov.DoubleClique.BasisProjectionExecution
+namespace Multiflow.DoubleClique.BasisProjectionExecution
 
 open CapacityRays RawPriceProgress RawPriceProjection SupportPivot
 open ProjectionArithmeticExecution ProjectionLayerBits ProjectionGramBits
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open private Frame frame applyFrame Decomp Decomp.coeff Decomp.residual entry entry_spec
   from Multiflow.Complexity.Pricing.DoubleCliqueRawPriceProjection
 open private Position Position.inside Position.outside locate projectRay from Multiflow.Optimization.SupportReduction.DoubleCliqueSupportPivot
@@ -193,4 +193,4 @@ theorem charge (B : Basis G) (r : Ray G) :
     exact due
   · exact due
 
-end Karzanov.DoubleClique.BasisProjectionExecution
+end Multiflow.DoubleClique.BasisProjectionExecution

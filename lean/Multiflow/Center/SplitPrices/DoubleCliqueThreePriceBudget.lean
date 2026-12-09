@@ -5,9 +5,9 @@ import Multiflow.Existence.Splitting.DoubleCliqueShavingRegion
 unit of ordinary capacity can be removed. For a pair of physical edges,
 two fifths on each is feasible exactly when no slack-two potential prices
 both edges three. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 open scoped Classical
 open Finset PriceFour ShavingRegion
 open private length_le_two from Multiflow.Algorithm.PathRecovery.DoubleCliqueCornerPackets
@@ -78,4 +78,4 @@ theorem CenterCase.two_fifths_iff (dual : ∀ H : Network n m, PinnedDuality H)
     have h := sep f hs
     omega
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

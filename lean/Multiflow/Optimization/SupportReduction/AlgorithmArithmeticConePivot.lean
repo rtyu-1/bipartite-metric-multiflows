@@ -3,7 +3,7 @@ import Multiflow.Optimization.SupportReduction.AlgorithmArithmeticConeDirection
 /-! Update all integer columns and the signed inverse when a cone ray
 replaces one generator. The adjugate is used only to prove integrality of
 the recorded rank-one updates. -/
-namespace Karzanov.Algorithm.ArithmeticCone
+namespace Multiflow.Algorithm.ArithmeticCone
 open Matrix ArithmeticDivision
 variable {p : Nat}
 
@@ -102,4 +102,4 @@ def refine (f : Frame p) (w : Direction f) (i : Fin p) (hi : 0<w.W i) : Frame p 
   exact table_exact i (by exact_mod_cast f.positive.ne') f.Z f.R T _ f.residue
     rows.1 rows.2 r k
 
-end Karzanov.Algorithm.ArithmeticCone
+end Multiflow.Algorithm.ArithmeticCone

@@ -3,9 +3,9 @@ import Multiflow.Algorithm.FlowAssembly.DoubleCliqueTaggedPartners
 
 /-! The three root-specific pins beyond an ordinary leaf are all optimal
 for one and the same capacity vector with the bridge deleted. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 variable {n m : ℕ} (B : CenterCase n m centerOrigin)
@@ -104,4 +104,4 @@ theorem CenterCase.pendant_pins (dual : ∀ H : Network n m, PinnedDuality H)
   exact ⟨f,lab,tight⟩
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

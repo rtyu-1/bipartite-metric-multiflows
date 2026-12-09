@@ -6,8 +6,8 @@ import Mathlib.Data.Int.Interval
 
 /-! Round the terminal imbalances of a feasible signed line flow without
 decreasing its potential objective. -/
-namespace Karzanov.DoubleClique.LineFlow
-open Karzanov.ThreeTerminal Finset
+namespace Multiflow.DoubleClique.LineFlow
+open Multiflow.ThreeTerminal Finset
 open scoped Classical
 open private dot from Multiflow.Algorithm.LineMetrics.DoubleCliqueLineFlow
 variable {n m : ℕ} {G : Network n m}
@@ -172,4 +172,4 @@ theorem integral_line_arcs (G : Network 1 2) (c : E G → ℕ) (p : V G → ℝ)
     exact abs_le.mp he)⟩
   exact inc.trans (maximal z (Finset.mem_filter.mpr ⟨Finset.mem_univ _,jf⟩))
 
-end Karzanov.DoubleClique.LineFlow
+end Multiflow.DoubleClique.LineFlow

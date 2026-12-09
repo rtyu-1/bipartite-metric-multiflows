@@ -3,7 +3,7 @@ import Multiflow.Existence.Reassembly.Stems
 import Mathlib.Tactic.Linarith
 
 /-! The seven-site construction for synchronized half-odd quotas. -/
-namespace Karzanov.Enlarged.Wrapper
+namespace Multiflow.Enlarged.Wrapper
 open Stems
 
 def quota (G : Instance) (k : Commodity) := (G.demand k + 1) / 2
@@ -671,4 +671,4 @@ theorem existence_iff_original : Existence ↔ DoubleTriangleExistence := by
   intro G ho hi he hf
   exact project_half ho (h (network G) (jointEuler ho he) (extend_fractional ho hi hf))
 
-end Karzanov.Enlarged.Wrapper
+end Multiflow.Enlarged.Wrapper

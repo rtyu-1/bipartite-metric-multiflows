@@ -6,9 +6,9 @@ import Multiflow.Center.SplitPrices.DoubleCliqueOriginalCornerAverage
 /-! The two true-arm turns are paths in a single stock on the original
 network. Each path sees its local ordinary socket in the near corner and
 the same original gate in the far corner. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceFour.PairedGates
+namespace Multiflow.DoubleClique.Island.PriceFour.PairedGates
 
 noncomputable section
 open CenterSplit Mixed PhysicalCorner
@@ -83,4 +83,4 @@ theorem exclude_price_four (dual : ∀ H : Network n m, PinnedDuality H) (oe : I
   exact P.incompatible_midpoint N M st sb td valid sat tables
 
 end
-end Karzanov.DoubleClique.Island.PriceFour.PairedGates
+end Multiflow.DoubleClique.Island.PriceFour.PairedGates

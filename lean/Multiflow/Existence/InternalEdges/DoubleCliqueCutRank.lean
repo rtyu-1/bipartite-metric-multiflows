@@ -2,7 +2,7 @@ import Multiflow.Existence.InternalEdges.DoubleCliqueCutParity
 import Multiflow.Optimization.SupportReduction.DoubleCliqueSignedRows
 
 /-! Obtain the signed balance matrix from cuts in the original graph. -/
-namespace Karzanov.DoubleClique.Island.SignedRows
+namespace Multiflow.DoubleClique.Island.SignedRows
 
 open CutParity Finset
 
@@ -113,4 +113,4 @@ theorem degree_of_cut_balances {T : Type*} [Fintype T]
     rw [(cuts j).red_row c edge unit,(cuts j).blue_row c edge unit] at h
     exact h
 
-end Karzanov.DoubleClique.Island.SignedRows
+end Multiflow.DoubleClique.Island.SignedRows

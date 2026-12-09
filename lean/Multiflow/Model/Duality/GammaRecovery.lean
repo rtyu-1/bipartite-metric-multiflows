@@ -10,7 +10,7 @@ every incident edge. Supplied pair quotas can be arbitrary nonnegative
 real numbers, including zero and half units.
 -/
 
-namespace Karzanov.Gamma
+namespace Multiflow.Gamma
 open SaturatedTerminals
 
 def FreeRoute.first {G : Instance} : FreeRoute G → Fin G.nV
@@ -302,4 +302,4 @@ theorem full_edge_witness (mm : KarzanovMinMax) {G : Instance} {c : Fin G.nE →
   obtain ⟨P,hn,hq,hl⟩ := recover_prescribed_loads caps F ok enough
   exact (hl e).symm.trans (full P hn hq (fun j => (hl j).le.trans (ok.2 j)))
 
-end Karzanov.Gamma
+end Multiflow.Gamma

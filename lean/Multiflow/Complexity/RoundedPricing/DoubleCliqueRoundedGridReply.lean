@@ -6,13 +6,13 @@ import Multiflow.Complexity.Registers.DoubleCliquePathBitSize
 /-! Project the rounded solver's row masses to integer coordinate flow tables,
 decompose them into paths, and trim overloads on the original physical edges. -/
 
-namespace Karzanov.DoubleClique.OptimizedPricing.RoundedGridReply
+namespace Multiflow.DoubleClique.OptimizedPricing.RoundedGridReply
 open SparseNewton SparseNewton.RowDual SparseNewton.Barrier Island Island.EdgePriceQuery
 open GeneratorAssembly RawPaths
-open private Karzanov.DoubleClique.OptimizedPricing.GridPricing.grid_budget
-  Karzanov.DoubleClique.OptimizedPricing.GridPricing.excess
-  Karzanov.DoubleClique.OptimizedPricing.GridPricing.numerator
-  Karzanov.DoubleClique.OptimizedPricing.GridPricing.grid_eq from Multiflow.Optimization.Rounding.DoubleCliqueGridPricing
+open private Multiflow.DoubleClique.OptimizedPricing.GridPricing.grid_budget
+  Multiflow.DoubleClique.OptimizedPricing.GridPricing.excess
+  Multiflow.DoubleClique.OptimizedPricing.GridPricing.numerator
+  Multiflow.DoubleClique.OptimizedPricing.GridPricing.grid_eq from Multiflow.Optimization.Rounding.DoubleCliqueGridPricing
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -48,7 +48,7 @@ the capacity sweep reads them. -/
 def axisInput (hn : 0<n) (hm : 0<m) (b : Fin G.nE → ℕ) : Counts G :=
   let tab := GridPricing.integerTable G (GridArcs.denominator G) (BoundedQuery.upper b)
     (netTable G (weights hn hm b)).value
-  let paths := GridPricing.completeAxes G (Karzanov.DoubleClique.OptimizedPricing.GridPricing.numerator tab)
+  let paths := GridPricing.completeAxes G (Multiflow.DoubleClique.OptimizedPricing.GridPricing.numerator tab)
   (IntegerReply.axisList number.symm (fun i : Coordinate n m => (paths[number i]).1.1)).flatten
 
 private abbrev certificatePair (hn : 0<n) (hm : 0<m) (b : Fin G.nE → ℕ) :=
@@ -67,7 +67,7 @@ carry integer counts. Each is peeled separately, and the concatenated path
 table is trimmed against the integer capacities in the same grid units. -/
 def integerExtractionOps (G : Network n m) (b : Fin G.nE → ℕ) (K : ℕ)
     (tab : Vector (Vector (ℤ × ℕ) G.nE) (k n m)) : ℕ :=
-  let paths := GridPricing.completeAxes G (Karzanov.DoubleClique.OptimizedPricing.GridPricing.numerator tab)
+  let paths := GridPricing.completeAxes G (Multiflow.DoubleClique.OptimizedPricing.GridPricing.numerator tab)
   let xs := fun i : Coordinate n m => (paths[number i]).1.1
   let joined := join (IntegerReply.axisList number.symm xs)
   let caps := Vector.ofFn fun e => K*b e
@@ -105,19 +105,19 @@ opaque extraction (hn : 0<n) (hm : 0<m) (b : Fin G.nE → ℕ) : Extraction hn h
   let arc := netTable G w
   let quant := GridPricing.quantizedTable G K U arc.value
   let tab := quant.values
-  let J := Karzanov.DoubleClique.OptimizedPricing.GridPricing.numerator tab
+  let J := Multiflow.DoubleClique.OptimizedPricing.GridPricing.numerator tab
   let paths := GridPricing.completeAxes G J
   let xs := fun i : Coordinate n m => (paths[number i]).1.1
   have matchRows (i) : xs i = GridProjection.axisRows G (J i) := by
     change (GridPricing.completeAxes G J)[number i].1.1 = _
     rw [GridPricing.complete_get,Equiv.symm_apply_apply]
     exact (GridPeelWork.axisReport_spec G (J i)).1
-  have matchGrid : (fun i e => (J i e : ℚ)/K) = GridArcs.grid G K U (net G w) := Karzanov.DoubleClique.OptimizedPricing.GridPricing.grid_eq K U w
+  have matchGrid : (fun i e => (J i e : ℚ)/K) = GridArcs.grid G K U (net G w) := Multiflow.DoubleClique.OptimizedPricing.GridPricing.grid_eq K U w
   have cap (i e) : |net G w i e| ≤ (U:ℚ)+1 :=
     (net_bound hn hm b i e).trans (add_le_add_right (by exact_mod_cast BoundedQuery.le_upper b e) 1)
   obtain ⟨_,nn,station,gap⟩ := RoundedPriceCertificate.solve_spec hn hm b
-  have h := Karzanov.DoubleClique.OptimizedPricing.GridPricing.grid_budget b w nn station label gap cap J matchGrid xs matchRows
-  let δ := Karzanov.DoubleClique.OptimizedPricing.GridPricing.excess b w
+  have h := Multiflow.DoubleClique.OptimizedPricing.GridPricing.grid_budget b w nn station label gap cap J matchGrid xs matchRows
+  let δ := Multiflow.DoubleClique.OptimizedPricing.GridPricing.excess b w
   have δnn : ∀ e, 0 ≤ δ e := fun e => le_max_left ..
   let ans := IntegerReply.fromAxes number.symm xs K (GridArcs.denominator_pos G)
     b label h.1 δ δnn h.2.1 h.2.2
@@ -219,10 +219,10 @@ theorem original_spec (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) :
     RawPriceProjection.solve_calls c (PhysicalPricing.allowance G) (fun b _ => reply hn hm b),
     RawPriceProjection.solve_projection_work c (PhysicalPricing.allowance G) (fun b _ => reply hn hm b)⟩
 
-open Karzanov.AlgorithmArithmeticCG (Fits)
-open private Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual.entry
-  Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual.orientation from Multiflow.Optimization.Rounding.DoubleCliqueRowArcs
-open private Karzanov.AlgorithmArithmeticCG.TraceBits.sumFits from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
+open Multiflow.AlgorithmArithmeticCG (Fits)
+open private Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual.entry
+  Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual.orientation from Multiflow.Optimization.Rounding.DoubleCliqueRowArcs
+open private Multiflow.AlgorithmArithmeticCG.TraceBits.sumFits from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
 
 def arcBits (G : Network n m) (b : Fin G.nE → ℕ) :=
   (RoundedPriceCertificate.massBits G (BoundedQuery.ratio G (BoundedQuery.upper b))
@@ -230,12 +230,12 @@ def arcBits (G : Network n m) (b : Fin G.nE → ℕ) :=
 
 private theorem entry_fits {z : ℚ} {L : ℕ} (h : Fits L z)
     (i : Coordinate n m) (e : Fin G.nE) (a : Kind G) :
-    Fits L (Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual.entry G i e z a) := by
+    Fits L (Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual.entry G i e z a) := by
   have zero : Fits L 0 := (show Fits 0 0 by norm_num [Fits]).widen (Nat.zero_le _)
-  cases a <;> simp only [Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual.entry]
+  cases a <;> simp only [Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual.entry]
   · split <;> try exact zero
     split <;> try exact zero
-    unfold Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual.orientation
+    unfold Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual.orientation
     split
     · simpa using zero
     · split
@@ -249,7 +249,7 @@ theorem stored_arc_fits (hn : 0<n) (hm : 0<m) (b : Fin G.nE → ℕ)
     (i : Coordinate n m) (e : Fin G.nE) :
     Fits (arcBits G b) (netTable G (weights hn hm b)).value[(number i).val][e.val] := by
   rw [netTable_get]
-  exact Karzanov.AlgorithmArithmeticCG.TraceBits.sumFits _ _ (fun j =>
+  exact Multiflow.AlgorithmArithmeticCG.TraceBits.sumFits _ _ (fun j =>
     entry_fits (RoundedPriceCertificate.mass_fits hn hm b j) i e (kind G j))
 
 /-- The integer physically stored by quantization has at most the bit
@@ -280,30 +280,30 @@ theorem quantized_arc_bits (hn : 0<n) (hm : 0<m) (b : Fin G.nE → ℕ)
   exact h.trans_lt ((Nat.mul_lt_mul_of_lt_of_lt (Nat.lt_size_self K) (Nat.lt_size_self (U+1))).trans_eq (pow_add _ _ _).symm)
 
 
-open private Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual.weightedNames
-  Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual.weightedNames_eq
-  Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual.accumulate
-  Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual.accumulate_spec from Multiflow.Optimization.Rounding.DoubleCliqueRowArcs
+open private Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual.weightedNames
+  Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual.weightedNames_eq
+  Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual.accumulate
+  Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual.accumulate_spec from Multiflow.Optimization.Rounding.DoubleCliqueRowArcs
 
 /-- Every cell of the actual scatter table after processing any prefix of
 the multiplier list satisfies the same bound as its final value. -/
 theorem arc_prefix_fits (hn : 0<n) (hm : 0<m) (b : Fin G.nE → ℕ) (t : ℕ)
     (i : Coordinate n m) (e : Fin G.nE) :
     let w := weights hn hm b
-    let xs := (Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual.weightedNames G w).take t
+    let xs := (Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual.weightedNames G w).take t
     let tab := Vector.replicate (k n m) (Vector.replicate G.nE (0:ℚ))
-    Fits (arcBits G b) (Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual.accumulate
+    Fits (arcBits G b) (Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual.accumulate
       G xs tab).value[(number i).val][e.val] := by
   let w := weights hn hm b
   let L := RoundedPriceCertificate.massBits G (BoundedQuery.ratio G (BoundedQuery.upper b))
     ((2*BoundedQuery.upper b).size+1)
   dsimp only
-  rw [(Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual.accumulate_spec G _ _).1,
+  rw [(Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual.accumulate_spec G _ _).1,
     Vector.getElem_replicate,Vector.getElem_replicate,zero_add,
-    Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual.weightedNames_eq]
+    Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual.weightedNames_eq]
   let xs := (List.ofFn fun j : RowIndex G => (kind G j, w j)).take t
   have each (a : Kind G × ℚ) (ha : a ∈ xs) :
-      Fits L (Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual.entry G i e a.2 a.1) := by
+      Fits L (Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual.entry G i e a.2 a.1) := by
     obtain ⟨j,rfl⟩ := List.mem_ofFn.mp (List.mem_of_mem_take ha)
     exact entry_fits (RoundedPriceCertificate.mass_fits hn hm b j) i e (kind G j)
   apply (Fits.listSum xs _ L each).widen
@@ -365,10 +365,10 @@ theorem quantization_trace (hn : 0<n) (hm : 0<m) (b : Fin G.nE → ℕ)
   · exact floor_trace _ (Fits.product hk hx) (le_refl _)
 
 
-open private Karzanov.DoubleClique.PathBitSize.uses_some_edge
-  Karzanov.DoubleClique.PathBitSize.row_le_loadUnits
-  Karzanov.DoubleClique.PathBitSize.loadUnits_le
-  Karzanov.DoubleClique.PathBitSize.reduced_le from Multiflow.Complexity.Registers.DoubleCliquePathBitSize
+open private Multiflow.DoubleClique.PathBitSize.uses_some_edge
+  Multiflow.DoubleClique.PathBitSize.row_le_loadUnits
+  Multiflow.DoubleClique.PathBitSize.loadUnits_le
+  Multiflow.DoubleClique.PathBitSize.reduced_le from Multiflow.Complexity.Registers.DoubleCliquePathBitSize
 
 /-- Even on this finer grid, each returned multiplicity and each reduced
 rational path weight is controlled by the binary capacity of an edge it uses. -/
@@ -381,14 +381,14 @@ theorem path_weight_bits (hn : 0<n) (hm : 0<m) (b : Fin G.nE → ℕ)
   let K := GridArcs.denominator G
   obtain ⟨_,den,_,valid,_⟩ := reply_spec hn hm b
   rw [den] at valid
-  obtain ⟨e,used⟩ := Karzanov.DoubleClique.PathBitSize.uses_some_edge r.1
-  have bound := (Karzanov.DoubleClique.PathBitSize.row_le_loadUnits mem used).trans
-    (Karzanov.DoubleClique.PathBitSize.loadUnits_le (GridArcs.denominator_pos G) valid e)
+  obtain ⟨e,used⟩ := Multiflow.DoubleClique.PathBitSize.uses_some_edge r.1
+  have bound := (Multiflow.DoubleClique.PathBitSize.row_le_loadUnits mem used).trans
+    (Multiflow.DoubleClique.PathBitSize.loadUnits_le (GridArcs.denominator_pos G) valid e)
   have cnt : r.2.size ≤ K.size + (b e).size := Nat.size_le.mpr
     (bound.trans_lt ((Nat.mul_lt_mul_of_lt_of_lt (Nat.lt_size_self K)
       (Nat.lt_size_self (b e))).trans_eq (pow_add _ _ _).symm))
-  obtain ⟨num,denom⟩ := Karzanov.DoubleClique.PathBitSize.reduced_le r.2 K
+  obtain ⟨num,denom⟩ := Multiflow.DoubleClique.PathBitSize.reduced_le r.2 K
     (GridArcs.denominator_pos G)
   exact ⟨e,used,cnt,(Nat.size_le_size num).trans cnt,Nat.size_le_size denom⟩
 
-end Karzanov.DoubleClique.OptimizedPricing.RoundedGridReply
+end Multiflow.DoubleClique.OptimizedPricing.RoundedGridReply

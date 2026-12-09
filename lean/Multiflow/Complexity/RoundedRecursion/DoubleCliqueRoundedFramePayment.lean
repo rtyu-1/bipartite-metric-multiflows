@@ -3,7 +3,7 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedRankedWarm
 /-! The charge for splitting a rounded warm frame uses the sum of the
 individual connected callbacks. The cut and the scores of the frozen pieces
 pay for the final row restoration. -/
-namespace Karzanov.DoubleClique.Island.RoundedRankedWarm
+namespace Multiflow.DoubleClique.Island.RoundedRankedWarm
 open GeneratorAssembly AlgorithmArithmeticSparse BridgeMassOrder BridgeTreeCredit
 open PersistentForkLoop FrozenEdgeArchive ForkGridPhase LiveCore ScopedFrozenBins MixedMeasuredFrame
 variable {n m : ℕ}
@@ -90,4 +90,4 @@ theorem work (G : Network n m) (c : Fin G.nE→ℕ) (pn : 0<n) (pm : 0<m)
   rw [budget_eq]
   nlinarith only [body,fees,charge,frame,times,outer,childPay,aCut,travel,missing,start]
 
-end Karzanov.DoubleClique.Island.RoundedRankedWarm
+end Multiflow.DoubleClique.Island.RoundedRankedWarm

@@ -5,9 +5,9 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorTwoCornerTransfer
 
 /-! The half-capacity corner common to AAA and AAB. Only the barriers
 at the two kept ports enter the proof. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open SingleArm JointCheck
 variable {n m : ℕ} {B : CenterCase n m centerOrigin} {v : Fin B.G.nV} {D : FourFork B.G B.c v}
   {s : Terminal n m}
@@ -48,9 +48,9 @@ theorem SingleArm.two_active_corner_stock (S : SingleArm D s) (hn : 3≤n) (hm :
     simpa only [keep,decide_eq_true_eq,ite_not] using S.two_active_corner_rows hn hm dual c sc i j k ij ik jk pi pj U z)
   exact ⟨F,valid,sat,fun h => by simpa only [keep,decide_eq_true_eq,ite_not] using caps h⟩
 
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice
 
-namespace Karzanov.DoubleClique
+namespace Multiflow.DoubleClique
 open Island Island.ExteriorPrice Island.ExteriorPrice.SingleArm
 variable {n m : ℕ} {B : CenterCase n m centerOrigin} {v : Fin B.G.nV} {D : FourFork B.G B.c v}
   {s : Terminal n m} {S : SingleArm D s}
@@ -67,4 +67,4 @@ theorem NaturalArmWitnesses.same_side_pair_corner_stock (W : NaturalArmWitnesses
     simpa only [others i ne] using W.price i
   exact S.two_active_corner_stock hn hm dual c sc (k+1) (k+2) k ij ik jk (fee _ ik) (fee _ jk)
 
-end Karzanov.DoubleClique
+end Multiflow.DoubleClique

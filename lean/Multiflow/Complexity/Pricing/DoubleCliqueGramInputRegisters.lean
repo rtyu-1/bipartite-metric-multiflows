@@ -5,9 +5,9 @@ import Multiflow.Complexity.Registers.DoubleCliqueConeExchangeBits
 their integer cofactors. The capacity fallback later inverts a different matrix
 built from a full physical basis. Both dense computations admit one polynomial
 in the size of the original graph and the bit length of its capacities. -/
-namespace Karzanov.DoubleClique.GramInputRegisters
+namespace Multiflow.DoubleClique.GramInputRegisters
 open Matrix CompactTightSystem CompactRecoveryBits InputPolynomial
-open Karzanov.AlgorithmArithmeticCG Karzanov.AlgorithmArithmetic
+open Multiflow.AlgorithmArithmeticCG Multiflow.AlgorithmArithmetic
 open OriginalRecoveryBits
 open private table ready from Multiflow.Complexity.Rounding.DoubleCliqueSupportExecution
 open private store store_eq multiply unitSolve from Multiflow.Complexity.Pricing.DoubleCliqueGramAnswer
@@ -199,7 +199,7 @@ def Frame (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) (even : InnerEuler G c) (
   let L := FastFrameBits.basisBits G
   frameCost G.nE G.nV ≤ W ∧ FastFrameBits.SetupTrace f.A L ∧
     ∀ i j, FastFrameBits.SignedTrace (f.Z i j) f.d (FastFrameBits.resultBits G.nE L) ∧
-      f.R i j=(Karzanov.Algorithm.ArithmeticDivision.signed (f.Z i j) f.d).rem
+      f.R i j=(Multiflow.Algorithm.ArithmeticDivision.signed (f.Z i j) f.d).rem
 
 private theorem for_frame (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) (even : InnerEuler G c) (W : ℕ)
     (room : frameCost G.nE G.nV ≤ W) : Frame hn hm c even W := by
@@ -246,4 +246,4 @@ theorem both :
   exact ⟨cert c (Nat.le_succ _),cert _ (doubled_bits c),
     fun even => for_frame hn hm c even W room,fun even => for_frame hn hm _ even W room⟩
 
-end Karzanov.DoubleClique.GramInputRegisters
+end Multiflow.DoubleClique.GramInputRegisters

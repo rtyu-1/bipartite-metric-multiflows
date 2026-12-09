@@ -3,7 +3,7 @@ import Multiflow.Existence.InternalEdges.DoubleCliqueIslandRounding
 
 /-! Round the strict local witnesses of a priced obstruction. An optimal
 integer stock at a core site fills each individual physical stub. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 open Finset CutParity CutParity.Restriction PortGeometry
 
@@ -92,9 +92,9 @@ theorem pooled_grid_of_strict (two : EulerBound 2 2 1) (x : Fin G.nV) (ox : Ordi
   have val := ((best.2 F opt.1).antisymm (opt.2 R best.1)).trans attains
   exact ⟨F,opt,grid,val,full_at_core _ s hs _ F opt.1 val⟩
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 open CutParity CutParity.Restriction PortGeometry
 variable {n m : ℕ} {B : PricedCore n m} {fallback : Terminal n m}
@@ -149,4 +149,4 @@ theorem integral_component_stocks (T : (U : Component B.G B.c) → ComponentTest
     red blue square (T U).strictStock (owners U)
   exact ⟨fun U => (atIsland U).choose,fun U => (atIsland U).choose_spec⟩
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

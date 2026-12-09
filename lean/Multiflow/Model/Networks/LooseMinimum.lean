@@ -7,7 +7,7 @@ import Multiflow.Model.Networks.TriangleStarInput
 /-! In a minimum counterexample, individual slack witnesses imply uniqueness
 of the central tight potential on the entire positive support. Zero-degree
 sites can be assigned arbitrary labels without affecting cost. -/
-namespace Karzanov.Minimum
+namespace Multiflow.Minimum
 open Gamma Components SaturatedTerminals
 
 /-- All positive ordinary-to-ordinary edges can individually be left slack,
@@ -260,4 +260,4 @@ theorem loose_tight_iff_center_of_triangle_star {G : Instance} (input : Triangle
   obtain ⟨_,hi,he,hf,hb⟩ := min.1
   exact loose_tight_iff_center min (TriangleStar.positive_of_counterexample input G hi he hf hb) loose pin
 
-end Karzanov.Minimum
+end Multiflow.Minimum

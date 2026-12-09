@@ -6,7 +6,7 @@ import Mathlib.Algebra.BigOperators.Fin
 /-! Rational Fourier–Motzkin elimination. A row represents a weak affine
 inequality. Eliminating one coordinate retains its zero-coefficient rows
 and combines each lower bound with every upper bound. -/
-namespace Karzanov.RationalFourierMotzkin
+namespace Multiflow.RationalFourierMotzkin
 
 structure Row (d : ℕ) where
   coeff : Fin d → ℚ
@@ -159,4 +159,4 @@ theorem sat_iff (rs : List (Row d)) :
   · rintro ⟨x,ok⟩
     exact solve_complete rs x ok
 
-end Karzanov.RationalFourierMotzkin
+end Multiflow.RationalFourierMotzkin

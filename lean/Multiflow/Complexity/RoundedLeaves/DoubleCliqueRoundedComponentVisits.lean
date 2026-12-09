@@ -4,7 +4,7 @@ import Multiflow.Algorithm.TerminalCuts.DoubleCliqueActiveEmptySolve
 /-! Connected calls made by the ordinary-component dispatcher. Adding an
 arbitrary counter to each leaf changes the charge of the real dispatcher by
 exactly the sum over its visited leaves, preserving the returned paths. -/
-namespace Karzanov.DoubleClique.Island.ScopedFrozenBins.Rounded
+namespace Multiflow.DoubleClique.Island.ScopedFrozenBins.Rounded
 open AlgorithmArithmeticSparse (Work)
 open OptimizedPricing EdgePriceQuery GeneratorAssembly ForkGridPhase LiveCore
 open private one from Multiflow.Algorithm.TightEdges.DoubleCliqueScopedFrozenBins
@@ -171,4 +171,4 @@ theorem frameVisit_input (hn : 0<n) (hm : 0<m) (hk : 0<k)
   rw [zero,wrong] at le
   omega
 
-end Karzanov.DoubleClique.Island.ScopedFrozenBins.Rounded
+end Multiflow.DoubleClique.Island.ScopedFrozenBins.Rounded

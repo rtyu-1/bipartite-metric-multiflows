@@ -5,7 +5,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkSize
 
 /-! The optimal stock returned at a frozen cut is the one obtained by
 running the physical reader. Every enumeration of the local atoms works. -/
-namespace Karzanov.DoubleClique.Island.Frozen
+namespace Multiflow.DoubleClique.Island.Frozen
 
 open CutParity CutParity.Recovery LocalStocks PortGeometry GeneratorAssembly EdgePriceQuery
 open scoped Classical
@@ -288,4 +288,4 @@ theorem readReports_correct (nd : NoSleeves.NoDirect B.c) :
 
 end Reports
 
-end Karzanov.DoubleClique.Island.Frozen
+end Multiflow.DoubleClique.Island.Frozen

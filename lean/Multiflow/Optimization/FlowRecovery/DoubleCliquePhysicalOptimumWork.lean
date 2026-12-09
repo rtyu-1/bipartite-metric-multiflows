@@ -2,7 +2,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueStrongBackendDispatch
 
 /-! An integer-power certificate for the nine-halves bound on an exact
 physical rational optimum, for every terminal arity. -/
-namespace Karzanov.DoubleClique.StrongBackendDispatch
+namespace Multiflow.DoubleClique.StrongBackendDispatch
 open GeneratorAssembly Island.EdgePriceQuery
 variable {n m : ℕ}
 
@@ -64,4 +64,4 @@ theorem optimum_work_sq (G : Network n m) (c : Fin G.nE → ℕ) :
   exact ⟨attained G c (certified G c).value.val (certified G c).value.property,
     square_bound 161000000000000000000 s N (certified G c).ops sp sN (solve_work G c)⟩
 
-end Karzanov.DoubleClique.StrongBackendDispatch
+end Multiflow.DoubleClique.StrongBackendDispatch

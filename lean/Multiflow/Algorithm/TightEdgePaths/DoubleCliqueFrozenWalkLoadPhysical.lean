@@ -3,7 +3,7 @@ import Multiflow.Algorithm.TightEdgePaths.DoubleCliqueFrozenWalkLoadRows
 
 /-! Every physical edge passes the executable capacity test on the whole
 frozen table, in the same original edge IDs used by the cut. -/
-namespace Karzanov.DoubleClique.Island.Frozen.WalkTrace
+namespace Multiflow.DoubleClique.Island.Frozen.WalkTrace
 
 open CutParity CutParity.Recovery LocalStocks PortGeometry GeneratorAssembly
 variable {n m a : ℕ} (B : Instance n m) (D : LocalStocks B.G B.c) (index : Fin a ≃ D.Record)
@@ -37,4 +37,4 @@ theorem physical_runAll_feasible (nd : NoSleeves.NoDirect B.c) :
   have cap := physical_countedCapacity B D index atom sat nd
   exact ⟨_,ps,emitted,parsed,cap,RawPaths.checkCapacity_sound B.c 2 ps cap⟩
 
-end Karzanov.DoubleClique.Island.Frozen.WalkTrace
+end Multiflow.DoubleClique.Island.Frozen.WalkTrace

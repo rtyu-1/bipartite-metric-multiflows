@@ -4,10 +4,10 @@ import Mathlib.Data.Fintype.Sigma
 import Mathlib.Data.Fintype.EquivFin
 
 /-! Incidence switches for the free double-clique metric, for arbitrary terminal counts. -/
-namespace Karzanov.DoubleClique.FourValent
+namespace Multiflow.DoubleClique.FourValent
 
-open Karzanov.DegreeFour (Reach)
-open Karzanov.DegreeFour
+open Multiflow.DegreeFour (Reach)
+open Multiflow.DegreeFour
 section
 variable {n m : ℕ}
 
@@ -308,5 +308,5 @@ theorem ordinary_degree_cases (v : Fin (graph G he).nV)
     split <;> simp
 
 end
-end Karzanov.DoubleClique.FourValent
+end Multiflow.DoubleClique.FourValent
 

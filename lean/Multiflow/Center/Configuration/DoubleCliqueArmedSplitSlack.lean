@@ -2,9 +2,9 @@ import Multiflow.Center.Configuration.DoubleCliqueArmedCenter
 
 /-! Equality in the three-child bound forces all three prices to vanish
 on each exterior ordinary edge. Each edge uses its own saturated stock. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.CenterSplit
+namespace Multiflow.DoubleClique.Island.CenterSplit
 noncomputable section
 open scoped Classical
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
@@ -70,4 +70,4 @@ theorem flat_exterior_of_equality (B : CenterCase n m centerOrigin) {x : Fin B.G
   all_goals apply (siteDist_eq_zero _ _).mp; omega
 
 end
-end Karzanov.DoubleClique.Island.CenterSplit
+end Multiflow.DoubleClique.Island.CenterSplit

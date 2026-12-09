@@ -2,7 +2,7 @@ import Multiflow.Optimization.SupportReduction.AlgorithmArithmeticConePivot
 
 /-! One materialized cone pivot. The counted terms are the direction
 search, new generator, inverse numerators and residue table. -/
-namespace Karzanov.Algorithm.ArithmeticCone
+namespace Multiflow.Algorithm.ArithmeticCone
 open Matrix ArithmeticDivision
 variable {p : Nat}
 
@@ -63,4 +63,4 @@ inductive Bills : Frame p → Nat → Nat → Prop
       (tail : Bills (refine f w i hi) n work) :
       Bills f (n+1) (localWork f w i+scan+1+3*p+3*p*p+work)
 
-end Karzanov.Algorithm.ArithmeticCone
+end Multiflow.Algorithm.ArithmeticCone

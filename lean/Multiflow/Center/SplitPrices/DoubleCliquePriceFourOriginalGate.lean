@@ -3,9 +3,9 @@ import Multiflow.Center.SplitPrices.DoubleCliquePriceFourHeavyOpposite
 /-! The two ordinary side legs at an ordinary price-four edge already
 have price zero in the original pin. A positive side leg could itself
 serve as the donor, retaining its positive price in a heavy stock. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.PriceFour
+namespace Multiflow.DoubleClique.Island.PriceFour
 noncomputable section
 open scoped Classical
 open CenterSplit
@@ -85,4 +85,4 @@ theorem adjacent_zero (dual : ∀ H : Network n m, PinnedDuality H)
   rwa [second] at zero
 
 end
-end Karzanov.DoubleClique.Island.PriceFour
+end Multiflow.DoubleClique.Island.PriceFour

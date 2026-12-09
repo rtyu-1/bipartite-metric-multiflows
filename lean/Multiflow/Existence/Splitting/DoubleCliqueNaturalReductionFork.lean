@@ -1,7 +1,7 @@
 import Multiflow.Existence.Splitting.DoubleCliqueNaturalReductionSplit
 
 /-! From one lossless real fork to a full four-valent split. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 variable {n m : ℕ}
 
 namespace Subdivision
@@ -209,4 +209,4 @@ theorem naturalForkLossless_of_single (dual : ∀ H : Network n m, PinnedDuality
   intro f minimal v ordinary label
   exact naturalFork_of_single dual f minimal (forks f minimal v ordinary (loopless v ordinary) label)
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

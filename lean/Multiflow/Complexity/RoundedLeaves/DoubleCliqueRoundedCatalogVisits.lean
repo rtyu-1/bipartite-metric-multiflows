@@ -3,7 +3,7 @@ import Multiflow.Complexity.Arithmetic.DoubleCliqueSelectorPriceVisits
 
 /-! Price calls issued while building the frozen catalog: one per physical
 edge, then the tested prefix of anchored candidates on each unresolved island. -/
-namespace Karzanov.DoubleClique.Island.RoundedFrozenCatalog
+namespace Multiflow.DoubleClique.Island.RoundedFrozenCatalog
 open OptimizedPricing CutParity Frozen RecursiveInputRegisters EdgePriceQuery
 open Frozen.IncidentSites (candidates)
 open private off from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenIncidentSites
@@ -121,4 +121,4 @@ theorem prepare_charge (B : Frozen.Instance n m) (hn : 0<n) (hm : 0<m) (conn : C
     simp only [Vector.getElem_ofFn,Fin.eta,pins]
     exact measured_charge ..
 
-end Karzanov.DoubleClique.Island.RoundedFrozenCatalog
+end Multiflow.DoubleClique.Island.RoundedFrozenCatalog

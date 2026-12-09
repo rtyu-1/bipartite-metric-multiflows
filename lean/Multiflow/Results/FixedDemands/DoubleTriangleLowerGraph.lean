@@ -2,7 +2,7 @@ import Multiflow.Results.FixedDemands.DoubleTriangleGrid
 
 /-! Four copies of the nine-edge tree share the six original triangle
 terminals. The last two copies rotate the blue leaves by one position. -/
-namespace Karzanov.FixedLower
+namespace Multiflow.FixedLower
 
 /-- Vertices `0,…,5` are the terminals. Each group of four subsequent vertices
 consists of a center followed by its three forks. -/
@@ -32,4 +32,4 @@ def edgeCount (p : Route supply) (pick : Fin 36 → Bool) : ℕ :=
 
 def marked (p : Route supply) : Bool := p.uses (0 : Fin 36) && p.uses (3 : Fin 36)
 
-end Karzanov.FixedLower
+end Multiflow.FixedLower

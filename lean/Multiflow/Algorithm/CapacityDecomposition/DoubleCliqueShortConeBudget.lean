@@ -4,7 +4,7 @@ import Mathlib.Tactic.Zify
 /-! Original-dimension arithmetic bill for the entire short-pool cone run.
 Neither the sizes of the target capacities nor bounds on intermediate inverse
 entries occur in the budget. -/
-namespace Karzanov.Algorithm.ArithmeticCone.ShortCone
+namespace Multiflow.Algorithm.ArithmeticCone.ShortCone
 open ArithmeticDivision
 variable {p : ℕ}
 
@@ -68,4 +68,4 @@ theorem Result.original_work (f : Frame p) (x : Coords p) (out : Result f x) (N 
       obtain ⟨b,rfl⟩ := Nat.exists_eq_add_of_le lp
       zify;rw [←sub_nonneg];ring_nf;positivity
 
-end Karzanov.Algorithm.ArithmeticCone.ShortCone
+end Multiflow.Algorithm.ArithmeticCone.ShortCone

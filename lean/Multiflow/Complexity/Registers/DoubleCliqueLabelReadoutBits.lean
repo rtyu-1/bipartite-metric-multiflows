@@ -4,11 +4,11 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedPriceCertificate
 compares distances to terminals and tests a common rational threshold.
 Taking a maximum only selects an already computed operand. Thus even the
 partial scans use a fixed coordinate bound, independent of their length. -/
-namespace Karzanov.DoubleClique.LabelReadoutBits
+namespace Multiflow.DoubleClique.LabelReadoutBits
 
 open OptimizedPricing SparseNewton SparseNewton.Barrier SparseValue CoordinateDistances Threshold
-open Karzanov.AlgorithmArithmeticSparse (Vec)
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticSparse (Vec)
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open private decode from Multiflow.Optimization.Pricing.DoubleCliqueSparseValue
 open private point nearest from Multiflow.Algorithm.PathRecovery.DoubleCliqueSparseWitness
 open private mem_candidates from Multiflow.Complexity.Pricing.DoubleCliqueThresholdSearch
@@ -107,4 +107,4 @@ theorem rounded (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) :
   intro ok
   exact readout _ hn hm c _ (signed_coordinates _ ok _ (readInputFits c).2.1)
 
-end Karzanov.DoubleClique.LabelReadoutBits
+end Multiflow.DoubleClique.LabelReadoutBits

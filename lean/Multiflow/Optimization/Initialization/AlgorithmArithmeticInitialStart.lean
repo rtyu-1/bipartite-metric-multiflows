@@ -3,7 +3,7 @@ import Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialRun
 /-! The symmetric normalized initial pair for a nonzero projected anchor.
 Its deviation from the positive constant start has three blocks (p,0,-p);
 the threshold K≥16 suffices for the 1/8 central neighbourhood. -/
-namespace Karzanov.AlgorithmArithmetic.InitialCentral
+namespace Multiflow.AlgorithmArithmetic.InitialCentral
 open Matrix Finset AlgorithmArithmeticCG
 open AlgorithmArithmetic.InitialBox (l1)
 open AlgorithmArithmetic.InitialBox.Projection (Columns independent)
@@ -71,4 +71,4 @@ theorem start_gap (p : Fin n→ℚ) (K : ℚ) (large : 16≤K) (nonzero : 0<l1 p
     dotProduct (coordinates q.x) (coordinates q.s)≤(9/8)*(symDim n)*η :=
   gap_le _ full _ (start_near p K large nonzero) _ pos
 
-end Karzanov.AlgorithmArithmetic.InitialCentral
+end Multiflow.AlgorithmArithmetic.InitialCentral

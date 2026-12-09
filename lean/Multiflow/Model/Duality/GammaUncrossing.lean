@@ -1,7 +1,7 @@
 import Multiflow.Model.Duality.Gamma
 
 /-! # Finite metric inequalities and uncrossing of Γ potentials -/
-namespace Karzanov.Gamma
+namespace Multiflow.Gamma
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -132,4 +132,4 @@ theorem cost_inequality {V : Type u} (f g : V → Label) (es : List (SupplyEdge 
     simp only [cost]
     omega
 
-end Karzanov.Gamma
+end Multiflow.Gamma

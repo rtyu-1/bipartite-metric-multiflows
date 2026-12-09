@@ -2,7 +2,7 @@ import Multiflow.Existence.Bridges.DoubleCliqueBranchParityTwo
 
 /-! Strict terminal degree balance supplies a two-arm site whose two
 labels both differ from a repeated singleton root on its own side. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 open CutParity TerminalArmEdge
 noncomputable section
 open scoped Classical
@@ -166,4 +166,4 @@ theorem UniqueCenterFailure.two_branch_donor (B : UniqueCenterFailure n m)
   cases root a <;> simp [dist]
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

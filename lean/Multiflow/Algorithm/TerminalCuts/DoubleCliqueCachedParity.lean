@@ -4,7 +4,7 @@ import Multiflow.Optimization.ConjugateGradient.AlgorithmArithmeticCG
 
 /-! Store each parity pivot's incidence row, residues, and updated matrix.
 A later column encoding carries a stored coordinate vector between pivots. -/
-namespace Karzanov.DoubleClique.CapacityRays.CachedParity
+namespace Multiflow.DoubleClique.CapacityRays.CachedParity
 open Matrix Finset Algorithm.ArithmeticDivision Algorithm.ArithmeticCone
 open AlgorithmArithmeticCG (Work)
 open private coeff other divide step ChartFor ChartFor.encode ChartFor.E buildChart row_step
@@ -156,4 +156,4 @@ theorem chart_eq : (chart G).value=parityChart G := by
     cases a; cases b; simp_all
   exact extChart _ _ mat co
 
-end Karzanov.DoubleClique.CapacityRays.CachedParity
+end Multiflow.DoubleClique.CapacityRays.CachedParity

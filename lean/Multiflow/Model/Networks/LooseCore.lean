@@ -9,7 +9,7 @@ by strictly slack edges has a single label in any tight map. If each of
 the six commodities has a positive path visiting that component, that
 label is forced to be the center of Γ.
 -/
-namespace Karzanov.Gamma
+namespace Multiflow.Gamma
 
 private theorem walk_via {G : Instance} (f : Fin G.nV → Label)
     (steps : List (Fin G.nE × Fin G.nV)) {a b z : Fin G.nV} (hw : G.WalksTo a steps b)
@@ -181,4 +181,4 @@ theorem unique_central_of_loose {G : Instance}
     obtain ⟨b,i,rfl⟩ := tag_surj a
     exact (pin b i).trans (central_pinned G b i).symm
 
-end Karzanov.Gamma
+end Multiflow.Gamma

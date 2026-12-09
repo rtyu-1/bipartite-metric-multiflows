@@ -3,7 +3,7 @@ import Multiflow.Existence.Reassembly.DoubleCliquePortGeometryVisits
 /-! Geometry in the reverse direction of the local tests: boundary roles
 certify the two ends of a sleeve and permit recombination of ports drawn
 from different local geodesic witnesses. -/
-namespace Karzanov.DoubleClique.Island.PortGeometry
+namespace Multiflow.DoubleClique.Island.PortGeometry
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -136,4 +136,4 @@ theorem height_all_center (c : Fin G.nE → ℕ) {u : Fin G.nV}
   rw [Finset.sum_congr rfl value,Finset.sum_const,nsmul_eq_mul]
   simp [Nat.mul_comm]
 
-end Karzanov.DoubleClique.Island.PortGeometry
+end Multiflow.DoubleClique.Island.PortGeometry

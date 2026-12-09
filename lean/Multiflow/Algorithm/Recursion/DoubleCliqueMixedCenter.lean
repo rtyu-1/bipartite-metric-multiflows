@@ -4,7 +4,7 @@ import Multiflow.Existence.Reassembly.DoubleCliquePhysicalTerminalCenters
 /-! Assemble a local center with an independent physical contact at either
 end. A bank meeting its own gate pays no crossing. A matched exterior
 sleeve pays exactly one traversal of the original edge. -/
-namespace Karzanov.DoubleClique.CutParity.Recovery
+namespace Multiflow.DoubleClique.CutParity.Recovery
 
 open Sewing Island
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {I : Type}
@@ -99,4 +99,4 @@ noncomputable def neutralOfContacts
 
 end Neutral
 
-end Karzanov.DoubleClique.CutParity.Recovery
+end Multiflow.DoubleClique.CutParity.Recovery

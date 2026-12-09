@@ -1,7 +1,7 @@
 import Multiflow.Algorithm.Certificates.AlgorithmCertificatePaths
 import Multiflow.Algorithm.Certificates.AlgorithmCertificateDual
 
-namespace Karzanov.AlgorithmCertificate
+namespace Multiflow.AlgorithmCertificate
 
 /-- Positive and negative solver outcomes. Negative proof data have six vertex arrays and one edge array. -/
 inductive Result (G : Instance) where
@@ -63,4 +63,4 @@ theorem checkRaw_sound {G : Instance} {r : RawResult} (h : checkRaw G r = true) 
     | none => simp [checkRaw,RawResult.decode,d] at h
     | some v => exact check_no_sound (by simpa [checkRaw,RawResult.decode,d] using h : check G (.no v) = true)
 
-end Karzanov.AlgorithmCertificate
+end Multiflow.AlgorithmCertificate

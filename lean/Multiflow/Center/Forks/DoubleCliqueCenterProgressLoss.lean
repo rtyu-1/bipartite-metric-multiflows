@@ -4,7 +4,7 @@ import Multiflow.Center.Configuration.DoubleCliqueArmedSplitConnection
 /-! On a bridgeless actual unique-center input, a miss of the three split
 tests at every vertex forces the loss of each split to be exactly one
 (in ordinary, not doubled, distance units). -/
-namespace Karzanov.DoubleClique.Island.CenterProgress.Input
+namespace Multiflow.DoubleClique.Island.CenterProgress.Input
 noncomputable section
 open scoped Classical
 open CenterSplit
@@ -207,4 +207,4 @@ theorem every_split_unit_loss (B : Input n m) {v} (D : FourFork B.G B.c v)
   exact ⟨f,S,opt,mf,eq.trans same,by simpa only [eq,same] using loss⟩
 
 end
-end Karzanov.DoubleClique.Island.CenterProgress.Input
+end Multiflow.DoubleClique.Island.CenterProgress.Input

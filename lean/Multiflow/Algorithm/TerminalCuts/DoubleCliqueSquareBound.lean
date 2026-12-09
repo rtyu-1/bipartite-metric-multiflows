@@ -7,7 +7,7 @@ import Multiflow.Results.Fractionality.DoubleCliqueSmallBridge
 /-! The square metric admits an integral optimum in every inner
 Eulerian physical graph. There are no restrictions on parallel edges,
 loops, capacities or degrees at terminals. -/
-namespace Karzanov.DoubleClique.LineFlow
+namespace Multiflow.DoubleClique.LineFlow
 
 theorem eulerBound_two_two : EulerBound 2 2 1 := by
   intro G c eu
@@ -37,4 +37,4 @@ theorem two_euler_of_three_le (other : ∀ r, 3 ≤ r → EulerBound 2 r 1) :
   · exact eulerBound_two_two
   · exact other _ large
 
-end Karzanov.DoubleClique.LineFlow
+end Multiflow.DoubleClique.LineFlow

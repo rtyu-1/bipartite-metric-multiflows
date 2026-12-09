@@ -6,7 +6,7 @@ import Multiflow.Algorithm.TerminalCuts.DoubleCliqueOrdinaryBinSolve
 /-! Operation-level receipts for an inherited queue and for independent
 ordinary components. They use exact counts from the warm driver and the
 physical sum of the component scores. -/
-namespace Karzanov.DoubleClique.Island.MixedTreeCredit
+namespace Multiflow.DoubleClique.Island.MixedTreeCredit
 open BridgeTreeCredit BridgeMassOrder ForkValueScan FrozenEdgeArchive WarmBatchGrid GeneratorAssembly
 variable {n m k : ℕ} {G : Network n m} {c : Fin G.nE→ℕ}
 
@@ -74,4 +74,4 @@ theorem compact_bin_scores (B : OrdinaryBins.Bins G c) :
     (B.ids.map (fun q => let T := (LiveCore.prepare G (B.mask q)).value;score T.graph T.capacity)).sum=score G c := by
   simpa only [compact_score] using bin_scores B
 
-end Karzanov.DoubleClique.Island.MixedTreeCredit
+end Multiflow.DoubleClique.Island.MixedTreeCredit

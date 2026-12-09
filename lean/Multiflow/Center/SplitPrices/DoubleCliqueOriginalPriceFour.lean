@@ -3,9 +3,9 @@ import Multiflow.Center.Configuration.DoubleCliqueArmedSplitThird
 /-! Shaving one ordinary edge of doubled price four makes the same
 slack-one pin tight. Every other positively priced edge is full in
 that stock and every used edge of price four fixes both actual roots. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open Finset
@@ -134,4 +134,4 @@ theorem CenterCase.no_own_arm_at_heavy_long (B : CenterCase n m centerOrigin)
   exact (not_lt_of_ge low) heavy
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

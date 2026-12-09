@@ -7,7 +7,7 @@ a cut edge. Independently chosen fragments with compatible labels can
 be joined into a simple undirected walk using their edges and the
 restored link.
 -/
-namespace Karzanov.Gamma
+namespace Multiflow.Gamma
 
 def Crosses (h : Bool) (p q : Label) (s t : Fin 3) : Prop :=
   s ≠ t ∧ dist (naturalLabel h s) p + dist p q + dist q (naturalLabel h t) = 4
@@ -255,4 +255,4 @@ theorem sew_half_units {G : Instance} {h : Bool} {p q : Label} {s₀ t₀ : Fin 
           exact cap
   exact counts _
 
-end Karzanov.Gamma
+end Multiflow.Gamma

@@ -5,12 +5,12 @@ import Multiflow.Complexity.Rounding.DoubleCliqueSignCorrectionWidths
 right-hand side. The rank and the Gram matrix used by this first solve are both
 chosen by the algorithm. The same input polynomial covers this initialization
 before and after the general solver doubles the capacities. -/
-namespace Karzanov.DoubleClique.SignedAnchorInput
+namespace Multiflow.DoubleClique.SignedAnchorInput
 open Matrix KernelSnap CompactTightSystem InputPolynomial
-open Karzanov.AlgorithmArithmeticCG
-open Karzanov.AlgorithmArithmetic.InitialBox.Projection
-open Karzanov.AlgorithmArithmetic.InitialBox.Physical.ProjectedBasis
-open private Karzanov.AlgorithmArithmetic.InitialBox.Projection.gram from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialProjection
+open Multiflow.AlgorithmArithmeticCG
+open Multiflow.AlgorithmArithmetic.InitialBox.Projection
+open Multiflow.AlgorithmArithmetic.InitialBox.Physical.ProjectedBasis
+open private Multiflow.AlgorithmArithmetic.InitialBox.Projection.gram from Multiflow.Optimization.Initialization.AlgorithmArithmeticInitialProjection
 open private dotTrace from Multiflow.Complexity.Pricing.DoubleCliqueCGTraceBits
 open private fits_length repair_shape from Multiflow.Complexity.Registers.DoubleCliqueInputPolynomial
 open private int_fits from Multiflow.Complexity.Rounding.DoubleCliqueCompactRecoveryBits
@@ -147,7 +147,7 @@ private theorem solve (C : ZMatrix E d) (unit : ∀ i j, |C i j|≤1) (y : Fin E
     let p := (TraceBits.run op v k).p
     have term (j : Fin r) : Fits b (g[i.val][j.val]*coordinates p j) := by
       have h : Fits M (g[i.val][j.val]) := by
-        simpa [g,gramTable,Karzanov.AlgorithmArithmetic.InitialBox.Projection.gram] using I.matrixFits i j
+        simpa [g,gramTable,Multiflow.AlgorithmArithmetic.InitialBox.Projection.gram] using I.matrixFits i j
       exact Fits.product h (TraceBits.search_fits I hk j)
     have len' : (b+1)*xs.length≤(b+1)*r := Nat.mul_le_mul_left (b+1) len
     have sum := fits_length (Fits.listSum xs _ b (fun j _ => term j))
@@ -223,4 +223,4 @@ theorem both :
       _ = _ := by rw [mul_pow,←pow_mul]; ring)
   exact ⟨cover c (Nat.le_succ _),cover _ (doubled_bits c)⟩
 
-end Karzanov.DoubleClique.SignedAnchorInput
+end Multiflow.DoubleClique.SignedAnchorInput

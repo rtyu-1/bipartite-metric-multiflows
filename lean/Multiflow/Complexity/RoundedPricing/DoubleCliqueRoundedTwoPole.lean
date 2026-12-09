@@ -3,7 +3,7 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedTwoPoleCone
 /-! An arbitrary-capacity two-pole input uses the rounded price and sparse
 sign recovery only once. Its checked certificate initializes a measured cone.
 Each retained unit residual has a path-producing integral-grid solution. -/
-namespace Karzanov.DoubleClique.RoundedTwoPole
+namespace Multiflow.DoubleClique.RoundedTwoPole
 open Island Island.EdgePriceQuery OptimizedPricing GeneratorAssembly GeneratorChannels
 open CapacityRays CapacityReduction SparseCapacityReduction
 open AlgorithmArithmeticSparse (Work)
@@ -146,4 +146,4 @@ theorem general_work (G : Network 2 r) (c : Fin G.nE→ℕ) :
   simp only [coefficient,Nat.add_mul,Nat.one_mul] at child ⊢
   omega
 
-end Karzanov.DoubleClique.RoundedTwoPole
+end Multiflow.DoubleClique.RoundedTwoPole

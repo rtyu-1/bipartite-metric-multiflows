@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Recursion.DoubleCliqueMixedTagLiftCharges
 
 /-! Combine all rejoined packets into a physical flow, accounting for the
 objective, capacities and both colors of the restored edge simultaneously. -/
-namespace Karzanov.DoubleClique.Island.MixedTagLedger
+namespace Multiflow.DoubleClique.Island.MixedTagLedger
 
 open CornerPackets WeightedPackets
 variable {n m : ℕ} {G H : Network n m}
@@ -100,4 +100,4 @@ theorem recover (c : Fin G.nE → ℕ) (e : Fin G.nE) (unit : c e=1)
     rw [eval_color,eval_edge] at h
     cases b <;> simp at h <;> linarith
 
-end Karzanov.DoubleClique.Island.MixedTagLedger
+end Multiflow.DoubleClique.Island.MixedTagLedger

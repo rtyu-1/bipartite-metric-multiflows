@@ -4,7 +4,7 @@ import Multiflow.Model.TerminalMetrics.DoubleCliqueThresholdPin
 
 /-! A single finite threshold realizes an optimal first-complex dual for the
 unweighted packing problem on the original supply graph. -/
-namespace Karzanov.DoubleClique.HiraiStar
+namespace Multiflow.DoubleClique.HiraiStar
 
 noncomputable section
 open private Threshold.least_le_average from Multiflow.Model.TerminalMetrics.DoubleCliqueThresholdPin
@@ -178,4 +178,4 @@ theorem first_complex_duality (hn : 0 < n) (hm : 0 < m) (G : Network n m) (c : F
   · exact congrArg (4*·) eq.symm
 
 end
-end Karzanov.DoubleClique.HiraiStar
+end Multiflow.DoubleClique.HiraiStar

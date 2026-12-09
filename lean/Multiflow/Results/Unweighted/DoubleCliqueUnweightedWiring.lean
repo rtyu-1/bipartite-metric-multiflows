@@ -4,9 +4,9 @@ import Multiflow.Results.Unweighted.DoubleCliqueUnweightedPacking
 /-! Four-valent normalization for the unweighted two-clique problem.
 A path may run through terminals. Erasing cycles after routing it through
 the switches keeps its original two endpoints and its full weight. -/
-namespace Karzanov.DoubleClique.SameColourPacking
+namespace Multiflow.DoubleClique.SameColourPacking
 open FourValent
-open Karzanov.DegreeFour (Reach)
+open Multiflow.DegreeFour (Reach)
 open private FourValent.through FourValent.joins_ends from Multiflow.Existence.Splitting.DoubleCliqueFourValentWiring
 
 variable {n m : ℕ} {G H : Network n m} {c : Fin G.nE → ℕ} {d : Fin H.nE → ℕ}
@@ -111,4 +111,4 @@ theorem normalize_unit (G : Network n m) (even : InnerEuler G (fun _ => 1)) :
   intro k h
   exact gridMaximum_of_wiring (wiring G even) (gridMaximum_of_wiring (Pad.wiring S) h)
 
-end Karzanov.DoubleClique.SameColourPacking
+end Multiflow.DoubleClique.SameColourPacking

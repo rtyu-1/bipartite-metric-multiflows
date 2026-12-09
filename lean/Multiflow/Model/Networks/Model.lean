@@ -2,7 +2,7 @@ import Multiflow.Model.Networks.Network
 import Mathlib.Data.Real.Basic
 
 /-! The fractional hypothesis and the original joint-Euler existence statement. -/
-namespace Karzanov
+namespace Multiflow
 
 abbrev RealStock (G : Instance) := Stock G ℝ
 
@@ -21,4 +21,4 @@ def Instance.FractionallyFeasible (G : Instance) : Prop :=
 def DoubleTriangleExistence : Prop :=
   ∀ G : Instance, G.JointEuler → G.FractionallyFeasible → G.HalfIntegrallyFeasible
 
-end Karzanov
+end Multiflow

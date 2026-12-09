@@ -5,20 +5,20 @@ import Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedNewtonTrace
 calls the rounded pricing solver. All of these calls share one precision
 bound computed from the graph, including the last call on the retained rays. -/
 
-namespace Karzanov.DoubleClique.ProjectionQueryBits
+namespace Multiflow.DoubleClique.ProjectionQueryBits
 
 open OptimizedPricing SparseNewton SparseNewton.Barrier RoundedSchedule
-open Karzanov.AlgorithmArithmeticSparse
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open CapacityRays RawPriceProgress RawPriceLoop
-open private Karzanov.DoubleClique.RawPriceLoop.aggregate_size
-  Karzanov.DoubleClique.RawPriceLoop.step Karzanov.DoubleClique.RawPriceLoop.ask
+open private Multiflow.DoubleClique.RawPriceLoop.aggregate_size
+  Multiflow.DoubleClique.RawPriceLoop.step Multiflow.DoubleClique.RawPriceLoop.ask
   from Multiflow.Optimization.Pricing.DoubleCliqueRawPriceLoop
-open private Karzanov.DoubleClique.OptimizedPricing.RoundedPriceCertificate.objective_height
+open private Multiflow.DoubleClique.OptimizedPricing.RoundedPriceCertificate.objective_height
   from Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedPriceCertificate
-open private Karzanov.DoubleClique.OptimizedPricing.BoundedQuery.objective_budget
+open private Multiflow.DoubleClique.OptimizedPricing.BoundedQuery.objective_budget
   from Multiflow.Optimization.Pricing.DoubleCliqueBoundedQuery
-open private Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier.RoundedSchedule.fits_of_bits
+open private Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier.RoundedSchedule.fits_of_bits
   from Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedNewtonTrace
 
 variable {n m : ℕ} {G : Network n m}
@@ -38,7 +38,7 @@ private theorem legal_of (c : Fin G.nE → ℕ) (H : ℕ) (rs : List (Ray G))
   intro e
   cases dir with
   | zero old same decomp =>
-    have le := (Karzanov.DoubleClique.RawPriceLoop.aggregate_size rs e).trans (Nat.mul_le_mul_left 2 len)
+    have le := (Multiflow.DoubleClique.RawPriceLoop.aggregate_size rs e).trans (Nat.mul_le_mul_left 2 len)
     simp only [queryOf, limit]
     omega
   | move old same u a pos decomp orth unit norm =>
@@ -55,7 +55,7 @@ theorem queryAt_legal (c : Fin G.nE → ℕ) (rs : List (Ray G)) (len : rs.lengt
 private theorem ask_congr {H : ℕ} (b : Fin G.nE → ℕ)
     (legal : ∀ e, b e ≤ limit G.nE H) (f g : Oracle G H)
     (atB : ∀ h, f b h = g b h) :
-    Karzanov.DoubleClique.RawPriceLoop.ask f b legal = Karzanov.DoubleClique.RawPriceLoop.ask g b legal := by
+    Multiflow.DoubleClique.RawPriceLoop.ask f b legal = Multiflow.DoubleClique.RawPriceLoop.ask g b legal := by
   have transport (v : Fin G.nE → ℕ) (eq : v = b) (h : ∀ e, v e ≤ limit G.nE H) :
       (eq ▸ f v h : Reply G b H) = (eq ▸ g v h) := by
     subst v
@@ -69,18 +69,18 @@ This covers both the search branch and the terminating branch. -/
 theorem step_oracle_congr (c : Fin G.nE → ℕ) (H : ℕ) (rs : List (Ray G))
     (keep : Kept c rs) (len : rs.length ≤ G.nE) (dir : Direction G c rs)
     (f g : Oracle G H) (atB : ∀ h, f (queryOf c H rs dir) h = g (queryOf c H rs dir) h) :
-    Karzanov.DoubleClique.RawPriceLoop.step c H rs keep len dir f =
-    Karzanov.DoubleClique.RawPriceLoop.step c H rs keep len dir g := by
+    Multiflow.DoubleClique.RawPriceLoop.step c H rs keep len dir f =
+    Multiflow.DoubleClique.RawPriceLoop.step c H rs keep len dir g := by
   cases dir with
   | zero old eq dec =>
     simp only [queryOf] at atB
-    simp only [Karzanov.DoubleClique.RawPriceLoop.step, ask_congr _ _ f g atB]
+    simp only [Multiflow.DoubleClique.RawPriceLoop.step, ask_congr _ _ f g atB]
   | move old eq u a pos dec orth unit norm =>
     simp only [queryOf] at atB
     let D := Direction.move old eq u a pos dec orth unit norm
     have agree := ask_congr _ (legal_of c H rs len D) f g atB
     dsimp only [D,queryOf] at agree
-    simp only [Karzanov.DoubleClique.RawPriceLoop.step]
+    simp only [Multiflow.DoubleClique.RawPriceLoop.step]
     split <;> rename_i hf <;> split <;> rename_i hg
     all_goals rw [agree] at hf
     all_goals first | apply false_left | (symm; apply false_left) | (cases Option.some.inj (hf.symm.trans hg); rfl)
@@ -135,9 +135,9 @@ private theorem objective_le (b : Fin G.nE → ℕ) (h : BoundedQuery.upper b �
   Nat.add_le_add_right (Nat.size_le_size (Nat.mul_le_mul_left _ h)) _
 
 
-open private Karzanov.DoubleClique.OptimizedPricing.BoundedMultipliers.finalScale
+open private Multiflow.DoubleClique.OptimizedPricing.BoundedMultipliers.finalScale
   from Multiflow.Optimization.Pricing.DoubleCliqueBoundedMultipliers
-open private Karzanov.DoubleClique.OptimizedPricing.RoundedPriceCertificate.readInputFits
+open private Multiflow.DoubleClique.OptimizedPricing.RoundedPriceCertificate.readInputFits
   from Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedPriceCertificate
 
 private abbrev pvec (b : Fin G.nE → ℕ) := SparseValue.objectiveVector G b
@@ -162,7 +162,7 @@ inductive NewtonCall (b : Fin G.nE → ℕ) : Vec (dim G) → Vec (dim G) → Pr
       NewtonCall b (stateAt G .grow (pricingStart b) i).1
         (Newton.scale (Newton.Schedule.factor .grow (rows G).length) (stateAt G .grow (pricingStart b) i).2)
   | readout : NewtonCall b (pricePoint G (pvec b) (budget b))
-      (Newton.scale (Karzanov.DoubleClique.OptimizedPricing.BoundedMultipliers.finalScale
+      (Newton.scale (Multiflow.DoubleClique.OptimizedPricing.BoundedMultipliers.finalScale
         (rows G).length (budget b)) (pvec b))
 
 def newtonBits (G : Network n m) :=
@@ -189,7 +189,7 @@ private theorem input_of_sizes (G : Network n m) {W : ℕ} (Wle : W ≤ newtonBi
       (wq : ∀ j : Fin (dim G), Schedule.coordinateBits q[j.val] ≤ W) : NewtonInput G x q := by
     have vec (v : Vec (dim G)) (h : ∀ j : Fin (dim G), Schedule.coordinateBits v[j.val] ≤ W)
         (i : Fin (dim G)) : Fits (newtonBits G) v[i.val] :=
-      Karzanov.DoubleClique.OptimizedPricing.SparseNewton.Barrier.RoundedSchedule.fits_of_bits
+      Multiflow.DoubleClique.OptimizedPricing.SparseNewton.Barrier.RoundedSchedule.fits_of_bits
         ((le_max_left ..).trans ((h i).trans Wle)) ((le_max_right ..).trans ((h i).trans Wle))
     exact ⟨inside,dim_fits G,vec x wx,vec q wq⟩
 
@@ -202,8 +202,8 @@ theorem newton_input (b : Fin G.nE → ℕ) (ub : BoundedQuery.upper b ≤ cap G
     {x q : Vec (dim G)} (called : NewtonCall b x q) : NewtonInput G x q := by
   let L := (2*BoundedQuery.upper b).size+1
   let W := callPositionBits G (budget b) L
-  have B := Karzanov.DoubleClique.OptimizedPricing.BoundedQuery.objective_budget b _ (BoundedQuery.le_upper b)
-  have heights := Karzanov.DoubleClique.OptimizedPricing.RoundedPriceCertificate.objective_height b
+  have B := Multiflow.DoubleClique.OptimizedPricing.BoundedQuery.objective_budget b _ (BoundedQuery.le_upper b)
+  have heights := Multiflow.DoubleClique.OptimizedPricing.RoundedPriceCertificate.objective_height b
   have cw := pricePoint_all_position_bits G (pvec b) (budget b) L B heights
   have qw := pricePoint_all_objective_bits G (pvec b) (budget b) L B heights
   have read := read_mono (G:=G) (ratio_le b ub) (objective_le b ub)
@@ -220,7 +220,7 @@ theorem newton_input (b : Fin G.nE → ℕ) (ub : BoundedQuery.upper b ≤ cap G
     exact input_of_sizes G Wle _ _ (run_centered G .grow _ (initialize_centered G (pvec b) (budget b) B) i).1
       (cw.2 i (Nat.le_of_succ_le hi)) (qw.2 (i+1) hi)
   | readout =>
-    obtain ⟨_,hx,hq⟩ := Karzanov.DoubleClique.OptimizedPricing.RoundedPriceCertificate.readInputFits b
+    obtain ⟨_,hx,hq⟩ := Multiflow.DoubleClique.OptimizedPricing.RoundedPriceCertificate.readInputFits b
     exact ⟨(RoundedPriceCertificate.last_state G (pvec b) (budget b) B).2.1,dimBound,
       fun i => (hx i).widen read,fun i => (hq i).widen read⟩
 
@@ -276,16 +276,16 @@ theorem at_projected_query (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ)
   of_legal hn hm _ (queryAt_legal c rs len)
 
 
-open private Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual.weightedNames
-  Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual.accumulate from Multiflow.Optimization.Rounding.DoubleCliqueRowArcs
-open private Karzanov.DoubleClique.OptimizedPricing.RoundedGridReply.nat_fits
-  Karzanov.DoubleClique.OptimizedPricing.RoundedGridReply.floor_trace from Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedGridReply
+open private Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual.weightedNames
+  Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual.accumulate from Multiflow.Optimization.Rounding.DoubleCliqueRowArcs
+open private Multiflow.DoubleClique.OptimizedPricing.RoundedGridReply.nat_fits
+  Multiflow.DoubleClique.OptimizedPricing.RoundedGridReply.floor_trace from Multiflow.Complexity.RoundedPricing.DoubleCliqueRoundedGridReply
 
 /-- A common height for the initial dot product which starts each CG solve. -/
 theorem NewtonInput.initial_dot {x q : Vec (dim G)} (h : NewtonInput G x q) :
     let rhs := (Newton.rhs (cgRows G x) q).value
     let L := systemBits (rows G).length (newtonBits G)
-    Karzanov.AlgorithmArithmeticCG.TraceBits.DotTrace rhs rhs ((3*L+1)*(dim G+1)) :=
+    Multiflow.AlgorithmArithmeticCG.TraceBits.DotTrace rhs rhs ((3*L+1)*(dim G+1)) :=
   pricing_cg_initial_dot G x q _ h.dimension h.position h.objective
 
 /-- The physical Hessian product inside the CG call, including partial row
@@ -296,8 +296,8 @@ theorem NewtonInput.hessian_bits {x q : Vec (dim G)} (h : NewtonInput G x q)
     let L := newtonBits G
     let rs := cgRows G x
     let op := Newton.realize rs
-    let v := (Karzanov.AlgorithmArithmeticCG.TraceBits.run op (Newton.rhs rs q).value i).p
-    let S := Karzanov.AlgorithmArithmeticCG.TraceBits.searchBits (dim G) (dim G) (systemBits (rows G).length L)
+    let v := (Multiflow.AlgorithmArithmeticCG.TraceBits.run op (Newton.rhs rs q).value i).p
+    let S := Multiflow.AlgorithmArithmeticCG.TraceBits.searchBits (dim G) (dim G) (systemBits (rows G).length L)
     let sq := (times (slack r x) (slack r x)).value
     let w := (quotient (gather v r.terms 0).value sq).value
     let y := (Newton.realize ((prepare x (rows G)).value.take u) v).value
@@ -312,9 +312,9 @@ theorem projected_arc_prefix (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ)
     (i : Coordinate n m) (e : Fin G.nE) :
     let b := queryAt c rs
     let w := RoundedGridReply.weights hn hm b
-    let xs := (Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual.weightedNames G w).take t
+    let xs := (Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual.weightedNames G w).take t
     let tab := Vector.replicate (k n m) (Vector.replicate G.nE (0:ℚ))
-    Fits (arcBits G) (Karzanov.DoubleClique.OptimizedPricing.SparseNewton.RowDual.accumulate
+    Fits (arcBits G) (Multiflow.DoubleClique.OptimizedPricing.SparseNewton.RowDual.accumulate
       G xs tab).value[(number i).val][e.val] := by
   let b := queryAt c rs
   have ub := (Nat.le_succ _).trans (upper_le b (queryAt_legal c rs len))
@@ -340,7 +340,7 @@ theorem projected_quantization_trace (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ
   let b := queryAt c rs
   let K := GridArcs.denominator G
   have xfit := (at_projected_query hn hm c rs len).arc i e
-  have kfit := Karzanov.DoubleClique.OptimizedPricing.RoundedGridReply.nat_fits K K.size
+  have kfit := Multiflow.DoubleClique.OptimizedPricing.RoundedGridReply.nat_fits K K.size
     (Nat.lt_size_self K).le
   have d : (K*(BoundedQuery.upper b+1)).log2+1 ≤ (K*cap G).log2+1 := by
     simp only [Nat.log2_eq_log_two]
@@ -350,9 +350,9 @@ theorem projected_quantization_trace (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ
     Nat.add_le_add_left (Nat.mul_le_mul d (Nat.add_le_add_right d 1)) _
   dsimp only
   split
-  · exact Karzanov.DoubleClique.OptimizedPricing.RoundedGridReply.floor_trace _
+  · exact Multiflow.DoubleClique.OptimizedPricing.RoundedGridReply.floor_trace _
       (Fits.product kfit (Fits.opposite xfit)) width
-  · exact Karzanov.DoubleClique.OptimizedPricing.RoundedGridReply.floor_trace _
+  · exact Multiflow.DoubleClique.OptimizedPricing.RoundedGridReply.floor_trace _
       (Fits.product kfit xfit) width
 
-end Karzanov.DoubleClique.ProjectionQueryBits
+end Multiflow.DoubleClique.ProjectionQueryBits

@@ -4,9 +4,9 @@ import Multiflow.Model.Duality.DoubleCliquePinnedMinMax
 
 /-! Initial upper bounds for the two-star exterior minimum obtained from
 the actual split witnesses at either end of the shared physical edge. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.DoubleStarWitness
+namespace Multiflow.DoubleClique.DoubleStarWitness
 open Island Island.ExteriorPrice DoubleStarExterior
 open scoped Classical
 
@@ -202,4 +202,4 @@ theorem one_two_right (S : SingleArm D s) (hn : 0<n) (hm : 0<m) (x y : Terminal 
   exact ⟨xy,a,ax,ay,all flip⟩
 
 end
-end Karzanov.DoubleClique.DoubleStarWitness
+end Multiflow.DoubleClique.DoubleStarWitness

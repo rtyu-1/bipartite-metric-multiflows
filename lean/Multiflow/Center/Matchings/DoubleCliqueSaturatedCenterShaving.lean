@@ -4,9 +4,9 @@ import Batteries.Tactic.OpenPrivate
 /-! A unique center minimum has an integer gap to every other pin.
 A simultaneous reduction of ordinary capacities with total at most one half
 does not change the saturated optimum or any terminal supply. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 noncomputable section
 open scoped Classical
 open private length_le_two from Multiflow.Algorithm.PathRecovery.DoubleCliqueCornerPackets
@@ -110,5 +110,5 @@ theorem CenterCase.half_slack_on_edge (B : CenterCase n m centerOrigin) (dual : 
   exact bound
 
 end
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island
 

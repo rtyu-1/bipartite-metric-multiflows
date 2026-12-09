@@ -3,7 +3,7 @@ import Multiflow.Algorithm.Bridges.DoubleCliqueBridgeMassOrder
 
 /-! A nonempty frozen component pays the arithmetic of its actual physical
 reports from its own share of the parent's bridge score. -/
-namespace Karzanov.DoubleClique.Island.Frozen.PhysicalBlock
+namespace Multiflow.DoubleClique.Island.Frozen.PhysicalBlock
 open CutParity GeneratorAssembly ForkGridPhase
 variable {n m : ℕ}
 
@@ -36,4 +36,4 @@ theorem measured_leaf_work (B : Instance n m) (normal : UnitFour B.G B.c) (conne
     omega
   exact tight.trans (Nat.mul_le_mul_right _ ratio)
 
-end Karzanov.DoubleClique.Island.Frozen.PhysicalBlock
+end Multiflow.DoubleClique.Island.Frozen.PhysicalBlock

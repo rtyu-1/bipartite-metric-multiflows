@@ -4,7 +4,7 @@ import Multiflow.Center.Matchings.DoubleCliqueCenterTwoLeaves
 /-! Tight corner pricing preserves the terminal interval at every
 surviving vertex on each positive original route. This identifies its
 actual terminal labels in two different corner networks using one stock. -/
-namespace Karzanov.DoubleClique.Island.PhysicalCorner
+namespace Multiflow.DoubleClique.Island.PhysicalCorner
 noncomputable section
 open scoped Classical
 open CenterSplit SplitMetric PriceFour.Mixed Rooted
@@ -142,4 +142,4 @@ theorem tight_survivor_visit (D : FourFork G c v) (one : ∀ e, c e = 1) (F : St
   exact siteDist_triangle _ _ _
 
 end
-end Karzanov.DoubleClique.Island.PhysicalCorner
+end Multiflow.DoubleClique.Island.PhysicalCorner

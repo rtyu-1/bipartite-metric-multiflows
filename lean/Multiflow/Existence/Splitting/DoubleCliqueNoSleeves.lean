@@ -6,7 +6,7 @@ import Multiflow.Existence.Splitting.DoubleCliqueSleeveRigidity
 /-! Optima of a connected ordinary component with no priced ordinary edge.
 A midpoint label permits pooling one color into its owner and all other
 roots. At the center, the minimum cost is exactly the terminal ceiling. -/
-namespace Karzanov.DoubleClique.NoSleeves
+namespace Multiflow.DoubleClique.NoSleeves
 
 open Island
 
@@ -194,4 +194,4 @@ theorem connected (two : EulerBound 2 m 1) (even : InnerEuler G c) (dual : Pinne
       exact half_of_integral c (midpoint c two even dual nd f hf a b (fun v ov => (eq v ov).trans h))
   · exact center c dual nd f hf (fun v ov => (hb ⟨v,ov⟩).elim) round
 
-end Karzanov.DoubleClique.NoSleeves
+end Multiflow.DoubleClique.NoSleeves

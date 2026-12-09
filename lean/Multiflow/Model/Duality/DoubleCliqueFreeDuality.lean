@@ -5,7 +5,7 @@ import Mathlib.Data.Fintype.Pi
 Every edge in an all-zero-price region is simultaneously slack in one
 optimal real stock. Every optimal potential is constant on a walk in that
 region. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -61,4 +61,4 @@ theorem zero_price_region (c : Fin G.nE → ℕ) (dual : PinnedDuality G)
   exact constant_on_slack_walk f.val f.property hF.1 tight steps walk
     (fun e he => hs e (inside e he))
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

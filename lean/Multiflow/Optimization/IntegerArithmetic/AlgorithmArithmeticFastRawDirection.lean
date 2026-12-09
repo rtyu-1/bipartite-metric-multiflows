@@ -5,7 +5,7 @@ import Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionDirec
 /-! Extract a physical pivot direction from a nonzero residue column. The
 actual order reduction uses Euclid and the multiplier uses cached dyadic
 blocks. The original common denominator is restored in all output coordinates. -/
-namespace Karzanov.Algorithm.ArithmeticDivision.FastMultiplier
+namespace Multiflow.Algorithm.ArithmeticDivision.FastMultiplier
 open private direction_cost from Multiflow.Optimization.IntegerArithmetic.AlgorithmArithmeticDivisionDirection
 
 private def slopeTable (xs : List ℕ) : Fin xs.length → ℕ :=
@@ -92,4 +92,4 @@ theorem rawDirection_work {d K : ℕ} (hd : 0<d) (bits : d<2^K) (as : List ℕ)
   have factor := Nat.mul_le_mul_left ((as.length+1)*(K+1)) hL
   nlinarith only [factor,cg,paid,w,Nat.zero_le as.length,Nat.zero_le K,Nat.zero_le (as.length*K)]
 
-end Karzanov.Algorithm.ArithmeticDivision.FastMultiplier
+end Multiflow.Algorithm.ArithmeticDivision.FastMultiplier

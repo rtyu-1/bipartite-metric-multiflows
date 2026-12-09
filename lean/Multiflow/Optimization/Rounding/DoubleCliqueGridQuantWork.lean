@@ -4,7 +4,7 @@ import Multiflow.Optimization.Pricing.DoubleCliquePhysicalPricing
 
 /-! Build dyadic thresholds once for the complete integer grid. Each cell
 records comparisons and the arithmetic actually used on its descent. -/
-namespace Karzanov.DoubleClique.OptimizedPricing.GridQuantWork
+namespace Multiflow.DoubleClique.OptimizedPricing.GridQuantWork
 open SparseNewton
 open private powers descend descend_spec width_eq from Multiflow.Optimization.Pricing.DoubleCliqueRawStepWork
 open private logCost logCost_value logFrom_ops from Multiflow.Optimization.Pricing.DoubleCliqueSparseSetup
@@ -88,4 +88,4 @@ theorem ops_bound (G : Network n m) (K U : ℕ) (arc : GridArcs.Flow G) :
   change 20+n+m+G.nE+(logCost (v+1)).ops+w ≤ 21+n+m+G.nE+4*w
   omega
 
-end Karzanov.DoubleClique.OptimizedPricing.GridQuantWork
+end Multiflow.DoubleClique.OptimizedPricing.GridQuantWork

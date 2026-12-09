@@ -5,7 +5,7 @@ import Multiflow.Algorithm.TerminalCuts.DoubleCliqueActiveEmptySolve
 /-! A connected empty-cut call at its projected arities. The midpoint
 branch pays for scalar pricing, selection and the positive-row pass. A
 bridge invokes the recursive callback after the search. -/
-namespace Karzanov.DoubleClique.Island.CompressedEmpty
+namespace Multiflow.DoubleClique.Island.CompressedEmpty
 open AlgorithmArithmeticSparse ForkGridPhase UnitCleanup LiveCore NoSleeves
 open BridgeTreeCredit MixedTreeCredit
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE→ℕ}
@@ -153,4 +153,4 @@ def solve (bridge : MidpointQuery.accepts G c ⟨0,by omega⟩ ⟨0,by omega⟩ 
   solveDeferred hn hm classify price data nd connected empty b B (fun _ => K) (fun _ => A) width fits coeff reserve bridge
 
 end
-end Karzanov.DoubleClique.Island.CompressedEmpty
+end Multiflow.DoubleClique.Island.CompressedEmpty

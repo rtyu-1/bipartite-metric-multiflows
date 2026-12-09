@@ -9,7 +9,7 @@ integer objective. Different optimal labels may expose different edges.
 Recover the witness from its own optimality and use the unique optimum
 bill only for the yes/no corner tests. -/
 
-namespace Karzanov.DoubleClique.Island.RoundedPositiveCalls
+namespace Multiflow.DoubleClique.Island.RoundedPositiveCalls
 open EdgePriceQuery PositiveEdgeStep OptimizedPricing OptimizedPricing.SparseNewton PersistentForkLoop
 open ForkTagPhases PureTagResume FrozenColorCache FrozenBatchSelector AlgorithmArithmeticSparse
 open private colors colors_miss colors_ops active from Multiflow.Algorithm.UnitReduction.DoubleCliquePositiveTagSelector
@@ -382,7 +382,7 @@ def select (hn : 2≤n) (hm : 2≤m) (o : Output n m) (unit : ∀ j,o.capacity j
 
 
 
-open private Karzanov.DoubleClique.OptimizedPricing.SparseNewton.QueryBudget.log_monomial
+open private Multiflow.DoubleClique.OptimizedPricing.SparseNewton.QueryBudget.log_monomial
   from Multiflow.Optimization.Pricing.DoubleCliqueSparseQueryBudget
 
 /-- Replace the lifted size by the physical vertex and edge count.
@@ -402,7 +402,7 @@ theorem allowance_physical (G : Network n m) (S : ℕ) (room : 1+G.nV+G.nE≤S) 
     have a := Nat.log2_le_self n; have b := Nat.log2_le_self m; dsimp only [k]; omega
   have cap : D≤4*L*S := Nat.mul_le_mul_right S lanes
   have cap' : D ≤ 2^3*S^2*1^0 := (Nat.mul_le_mul_right S lanes').trans_eq (by ring)
-  have dlog := Karzanov.DoubleClique.OptimizedPricing.SparseNewton.QueryBudget.log_monomial D S 1 3 2 0 cap'
+  have dlog := Multiflow.DoubleClique.OptimizedPricing.SparseNewton.QueryBudget.log_monomial D S 1 3 2 0 cap'
   have logs : 1+Nat.clog 2 D ≤ 4*L := by dsimp only [L]; omega
   have root : D.sqrt+1 ≤ 2*L*(S.sqrt+1) := by
     apply Nat.succ_le_of_lt
@@ -415,10 +415,10 @@ theorem allowance_physical (G : Network n m) (S : ℕ) (room : 1+G.nV+G.nE≤S) 
   exact (Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left cap 2)) root)
     (Nat.pow_le_pow_left logs 3)).trans_eq (by ring)
 
-end Karzanov.DoubleClique.Island.RoundedPositiveCalls
+end Multiflow.DoubleClique.Island.RoundedPositiveCalls
 
 
-namespace Karzanov.DoubleClique.Island.ScopedFrozenBins.Rounded
+namespace Multiflow.DoubleClique.Island.ScopedFrozenBins.Rounded
 
 open CutParity EdgePriceQuery OptimizedPricing ForkGridPhase GeneratorAssembly AlgorithmArithmeticSparse LiveCore
 open private one from Multiflow.Algorithm.TightEdges.DoubleCliqueScopedFrozenBins
@@ -479,4 +479,4 @@ def runWithinMass (hn : 0<n) (hm : 0<m) (hk : 0<k) (G : Network n m) (c : Fin G.
     Work (Answer G c k) :=
   runUnder hn hm hk G c base old finish (Nat.le_refl _)
 
-end Karzanov.DoubleClique.Island.ScopedFrozenBins.Rounded
+end Multiflow.DoubleClique.Island.ScopedFrozenBins.Rounded

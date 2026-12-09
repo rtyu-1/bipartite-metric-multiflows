@@ -4,7 +4,7 @@ import Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedMidpointDifferentia
 
 /-! Convert physical pricing reports and their query fees into the typed
 per-frame query list, including the exhausted direct-edge shortcut. -/
-namespace Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+namespace Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits
 open GeneratorRootBits RecursiveInputRegisters OptimizedPricing BridgeMassOrder LiveCore RoundedMidpointLeaf
 open SelectorPriceVisits (Query)
 open private indexed dims3 reduced richSite from Multiflow.Complexity.RoundedLeaves.DoubleCliqueRoundedLeafSites
@@ -57,4 +57,4 @@ theorem rich_charge (cut : BridgeBatchSearch.Cut (reduced x).graph) (side : Bool
 
 
 end
-end Karzanov.DoubleClique.Island.RoundedMixed.FrameVisits
+end Multiflow.DoubleClique.Island.RoundedMixed.FrameVisits

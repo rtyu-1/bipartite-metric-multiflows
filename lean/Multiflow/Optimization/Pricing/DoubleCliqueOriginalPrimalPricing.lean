@@ -7,7 +7,7 @@ Whenever its coefficients are nonnegative, that very execution also yields
 a rational physical optimum. An amplified grid call and support reduction recover a feasible basis on
 the remaining sign patterns. The pricing estimate includes the dyadic
 threshold arithmetic, residual updates, and heavy-ray scans. -/
-namespace Karzanov.DoubleClique.OriginalPrimalPricing
+namespace Multiflow.DoubleClique.OriginalPrimalPricing
 
 open Island CapacityRays RawStepWork TightBasisSolve
 open OptimizedPricing
@@ -173,4 +173,4 @@ theorem solve_optimal (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) :
       value (stock out.solution.pool) = dualCost G c (lengthOf (G:=G) (prices hn hm c).label.val.val) :=
   (solve hn hm c).optimal
 
-end Karzanov.DoubleClique.OriginalPrimalPricing
+end Multiflow.DoubleClique.OriginalPrimalPricing

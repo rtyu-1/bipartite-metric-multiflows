@@ -3,7 +3,7 @@ import Multiflow.Complexity.Registers.DoubleCliquePathBitSize
 /-! The path objective can use edges of many different capacities. Bound its
 intermediate sums by the largest input capacity and the number of edges,
 independently of the number of paths and of the order of summation. -/
-namespace Karzanov.DoubleClique.PathBitSize
+namespace Multiflow.DoubleClique.PathBitSize
 
 open GeneratorAssembly RawPaths
 open private loadUnits_le sublist_loadUnits_le reward_le_load reduced_le
@@ -70,4 +70,4 @@ theorem price_registers (c l : Fin G.nE → ℕ) (lengths : ∀ e, l e ≤ 4)
     _ ≤ (∑ e, c e) * 4 := Nat.mul_le_mul_right _ sub
     _ ≤ _ := by omega
 
-end Karzanov.DoubleClique.PathBitSize
+end Multiflow.DoubleClique.PathBitSize

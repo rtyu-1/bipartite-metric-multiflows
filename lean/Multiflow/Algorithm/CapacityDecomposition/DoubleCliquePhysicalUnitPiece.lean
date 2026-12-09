@@ -3,7 +3,7 @@ import Multiflow.Algorithm.CapacityDecomposition.DoubleCliquePreparedUnitPiece
 /-! Public physical generator execution. The same cache of path weights,
 signed coordinates and original-edge expansions feeds the positive-tail
 solver and both inverse projections. -/
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 open GeneratorAssembly Island RawPaths
 variable {n m k : ℕ} {G : Network n m} {l : Fin G.nE→ℝ}
 
@@ -94,4 +94,4 @@ theorem switch_cone_bound {p : ℕ} {c : Fin G.nE→ℕ} (hn : 2≤n) (hm : 2≤
     (r.pieces.map fun w => (physicalUnitPiece hn hm hk method w.piece adm).switchOps).sum ≤
       switchCoefficient k*N^4*L^10 := switch_cone_with_bound hk (SharpUnitMethod.run hn hm hk method) r adm
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

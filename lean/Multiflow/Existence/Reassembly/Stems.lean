@@ -7,7 +7,7 @@ import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.List.FinRange
 
 /-! Normalization by adding a private stem to each of the six terminals. -/
-namespace Karzanov
+namespace Multiflow
 namespace Stems
 
 def tag (s : Bool) (i : Fin 3) : Fin 6 :=
@@ -516,4 +516,4 @@ theorem existence_iff : DoubleTriangleExistence ↔
   · exact fun h G he hf => project_half (h G ((jointEuler_iff G).mpr he) (extend_fractional hf))
 
 end Stems
-end Karzanov
+end Multiflow

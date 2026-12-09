@@ -1,7 +1,7 @@
 import Multiflow.Existence.Splitting.DoubleCliqueForkRows
 
 /-! Full degree-four splitting on indexed physical edges. -/
-namespace Karzanov.DoubleClique.Island
+namespace Multiflow.DoubleClique.Island
 open Sewing
 
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
@@ -84,4 +84,4 @@ theorem core_of_minimal_natural_forks {k : ℕ} (hk : 0 < k) (normal : UnitFour 
   | left a => exact (impossible ⟨.inl a,lab⟩).elim
   | right b => exact (impossible ⟨.inr b,lab⟩).elim
 
-end Karzanov.DoubleClique.Island
+end Multiflow.DoubleClique.Island

@@ -4,10 +4,10 @@ import Multiflow.Optimization.Pricing.DoubleCliqueZeroQueryReachability
 encoded input length. Any representation of this family with length bounded
 by a fixed polynomial in the graph size inherits the lower bound. -/
 
-namespace Karzanov.DoubleClique.ZeroPricingQuery
+namespace Multiflow.DoubleClique.ZeroPricingQuery
 
 open OptimizedPricing.SparseNewton
-open Karzanov.AlgorithmArithmeticSparse
+open Multiflow.AlgorithmArithmeticSparse
 open ExactNewtonDenominator
 
 /-- Any fixed polynomial upper bound on the encoded input length of the
@@ -62,4 +62,4 @@ theorem oneHot_no_polynomial (C d : ℕ) :
     oneHotWitnessBits_le C d
   exact ⟨j,bits⟩
 
-end Karzanov.DoubleClique.ZeroPricingQuery
+end Multiflow.DoubleClique.ZeroPricingQuery

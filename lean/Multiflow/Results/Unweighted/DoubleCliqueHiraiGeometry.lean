@@ -3,7 +3,7 @@ import Mathlib.Combinatorics.SimpleGraph.Metric
 
 /-! The unweighted incidence graph of the two-clique packing metric.
 Each cross pair has a midpoint incident to its terminals and to the centre. -/
-namespace Karzanov.DoubleClique.HiraiGeometry
+namespace Multiflow.DoubleClique.HiraiGeometry
 open SameColourPacking
 variable {n m : ℕ}
 
@@ -168,4 +168,4 @@ theorem terminal_distance (hn : 0<n) (hm : 0<m) (s t : Terminal n m) :
   exact le_antisymm ((SimpleGraph.dist_le w).trans_eq hw)
     ((terminal_walk_lower s t p).trans_eq hp)
 
-end Karzanov.DoubleClique.HiraiGeometry
+end Multiflow.DoubleClique.HiraiGeometry

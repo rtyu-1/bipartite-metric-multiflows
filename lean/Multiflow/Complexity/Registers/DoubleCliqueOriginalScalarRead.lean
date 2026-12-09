@@ -5,7 +5,7 @@ import Multiflow.Complexity.Pricing.DoubleCliqueScalarReadRegisters
 at every projection. The reply retains the same label that is rounded from
 the final Newton point. A polynomial in the original input controls each
 candidate score, partial bill and rational threshold in these actual calls. -/
-namespace Karzanov.DoubleClique.OriginalScalarRead
+namespace Multiflow.DoubleClique.OriginalScalarRead
 open OptimizedPricing SparseNewton Barrier ProjectionInputBits ProjectionQueryBits
 open RecursiveRoundedPriceBits ProjectionSearchBits InputPolynomial
 open Island Island.EdgePriceQuery
@@ -96,4 +96,4 @@ theorem both :
   exact ⟨fun v mem => round hn hm c v _ W (half v mem) coord counts,
     fun v mem => round hn hm _ v _ W (quarter v mem) coord counts⟩
 
-end Karzanov.DoubleClique.OriginalScalarRead
+end Multiflow.DoubleClique.OriginalScalarRead

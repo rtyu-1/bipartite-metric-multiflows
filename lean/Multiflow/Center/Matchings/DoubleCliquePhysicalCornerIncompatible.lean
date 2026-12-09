@@ -4,7 +4,7 @@ import Multiflow.Center.Matchings.DoubleCliquePhysicalCornerOwners
 /-! The two positive true-arm turns at one end of a four-edge force
 different true partners. Viewed from the other end, the same two
 physical routes must have the same unordered endpoint pair. -/
-namespace Karzanov.DoubleClique.Island.PhysicalCorner
+namespace Multiflow.DoubleClique.Island.PhysicalCorner
 noncomputable section
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {x y : Fin G.nV}
 
@@ -64,4 +64,4 @@ theorem Nominations.incompatible_visits {D : FourFork G c x} {E : FourFork G c y
   rcases ordered false with h|h <;> rcases ordered true with k|k <;> aesop
 
 end
-end Karzanov.DoubleClique.Island.PhysicalCorner
+end Multiflow.DoubleClique.Island.PhysicalCorner

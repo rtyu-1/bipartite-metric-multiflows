@@ -4,11 +4,11 @@ import Multiflow.Complexity.Registers.DoubleCliqueStreamInputRegisters
 /-! The slack membership tests that complete the independent positive basis
 are distinct from the earlier insertions into the path and slack pool.
 The number and growth of bases do not enter the bit bound. -/
-namespace Karzanov.DoubleClique.BasisCompletionExecution
+namespace Multiflow.DoubleClique.BasisCompletionExecution
 
 open CapacityRays GeneratorAssembly ProjectionLayerBits ProjectionGramBits
 open RawPriceProgress
-open Karzanov.AlgorithmArithmeticCG (Fits)
+open Multiflow.AlgorithmArithmeticCG (Fits)
 open private projectRay from Multiflow.Optimization.SupportReduction.DoubleCliqueSupportPivot
 open private Decomp.coeff Decomp.residual frame entry from Multiflow.Complexity.Pricing.DoubleCliqueRawPriceProjection
 open private parsed from Multiflow.Optimization.Rounding.DoubleCliqueGridReweight
@@ -119,4 +119,4 @@ theorem weights :
   intro valid adm opt
   exact copied_from_stream _ _ _ _ valid adm opt W width.2.2.2.2
 
-end Karzanov.DoubleClique.BasisCompletionExecution
+end Multiflow.DoubleClique.BasisCompletionExecution

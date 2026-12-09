@@ -3,7 +3,7 @@ import Multiflow.Model.Duality.DoubleCliqueRealStockMaximum
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 
 /-! Reduce a feasible pool to independent physical rays without decreasing its reward. -/
-namespace Karzanov.DoubleClique.SupportExactness
+namespace Multiflow.DoubleClique.SupportExactness
 open Finset CapacityRays RawPriceProgress
 open private sees_edge from Multiflow.Model.Duality.DoubleCliqueRealStockMaximum
 variable {n m : ℕ} {G : Network n m}
@@ -144,4 +144,4 @@ theorem thin_pool (rs : Pool G) (nn : ∀ z ∈ rs, 0 ≤ z.2) :
     simpa only [out,List.map_ofFn,Fin.sum_ofFn,Function.comp_def,r,a,List.get_eq_getElem]
       using improve.trans_eq reidx.symm
 
-end Karzanov.DoubleClique.SupportExactness
+end Multiflow.DoubleClique.SupportExactness

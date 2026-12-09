@@ -3,9 +3,9 @@ import Multiflow.Center.ExteriorCosts.DoubleCliqueExteriorStrictStock
 /-! Sum the three original exterior prices and charge the terminal arm.
 Both its capacity cost and its cost on the original path stock use the
 same physical edge identifiers. -/
-variable {centerOrigin : Karzanov.DoubleClique.Island.CenterOrigin}
+variable {centerOrigin : Multiflow.DoubleClique.Island.CenterOrigin}
 
-namespace Karzanov.DoubleClique.Island.ExteriorPrice
+namespace Multiflow.DoubleClique.Island.ExteriorPrice
 open Finset
 open private weightedLength interchange from Multiflow.Model.Duality.DoubleCliquePrice
 variable {n m : ℕ} {G : Network n m} {c : Fin G.nE → ℕ} {v : Fin G.nV}
@@ -113,4 +113,4 @@ theorem SingleArm.barrier_bills (S : SingleArm D s) (hn : 2 ≤ n) (hm : 2 ≤ m
   S.sharp_row_bills hn hm dual (fun i => barrier s (x i) i) price ⟨0,0,x 0,rfl,far 0⟩
 
 end
-end Karzanov.DoubleClique.Island.ExteriorPrice
+end Multiflow.DoubleClique.Island.ExteriorPrice

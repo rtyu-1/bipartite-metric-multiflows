@@ -5,7 +5,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueLiveCoreArchive
 Different minimizing labels can expose different subsets in a batch, but
 the final set of physical edge IDs is fixed. Keep the observed number of
 rounded queries and the operations of the batches that actually ran. -/
-namespace Karzanov.DoubleClique.Island.RoundedLiveCore
+namespace Multiflow.DoubleClique.Island.RoundedLiveCore
 open OptimizedPricing AlgorithmArithmeticSparse BatchPriceQuery
 open LiveCore PersistentForkLoop ForkValueScan PureTagResume ForkGridPhase GeneratorAssembly
 open FrozenColorCache FrozenBatchPhase FrozenBatchSelector
@@ -130,4 +130,4 @@ def regularMeterObservedAt {α : Type*} (hn : 2≤n) (hm : 2≤m) (o : Output n 
   (⟨T.recover pn pm answer,prep.ops,batch.2,answer.val.length+(answer.val.map fun z => z.1.steps.length).sum,measured.ops⟩,
     result.2)
 
-end Karzanov.DoubleClique.Island.RoundedLiveCore
+end Multiflow.DoubleClique.Island.RoundedLiveCore

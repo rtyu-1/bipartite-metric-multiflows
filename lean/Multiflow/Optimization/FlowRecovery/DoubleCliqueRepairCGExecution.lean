@@ -5,13 +5,13 @@ import Multiflow.Complexity.Rounding.DoubleCliqueRepairInputRegisters
 coordinate triples. Each sparse pass unwinds from the tail of the list.
 Reuse the conjugate-gradient trace, supplying both sparse passes and the
 diagonal scaling as its actual matrix-product implementation. -/
-namespace Karzanov.DoubleClique.RepairCGExecution
+namespace Multiflow.DoubleClique.RepairCGExecution
 
-open Karzanov.AlgorithmArithmetic.InitialCentral
-open Karzanov.AlgorithmArithmetic.InitialCentral.SparseNewton
-open Karzanov.AlgorithmArithmetic.InitialBox.Projection (independent)
-open Karzanov.AlgorithmArithmeticCG
-open Karzanov.AlgorithmArithmeticSparse.Newton.Schedule (rate steps)
+open Multiflow.AlgorithmArithmetic.InitialCentral
+open Multiflow.AlgorithmArithmetic.InitialCentral.SparseNewton
+open Multiflow.AlgorithmArithmetic.InitialBox.Projection (independent)
+open Multiflow.AlgorithmArithmeticCG
+open Multiflow.AlgorithmArithmeticSparse.Newton.Schedule (rate steps)
 open RepairNewtonBits RepairInputRegisters CompactTightSystem RepairExecutionWork
 open InputPolynomial (numdenWidth)
 open private CGWrites.allWrites CGWrites.all_length CGWrites.reads from Multiflow.Complexity.Pricing.DoubleCliqueCGWrites
@@ -222,7 +222,7 @@ theorem of_registers {hn : 0<n} {ht : 0<t} {c : Fin G.nE → ℕ} {W : ℕ}
   intro q mem j live
   have seen := RepairInputRegisters.phase_mem _ _ _ _ mem
   have box (i) : |q i|≤1 := (known.1 q seen i).1
-  have nz : 0<Karzanov.AlgorithmArithmetic.InitialBox.l1 (RepairWithAuxiliary.base E q) :=
+  have nz : 0<Multiflow.AlgorithmArithmetic.InitialBox.l1 (RepairWithAuxiliary.base E q) :=
     lt_of_lt_of_le (by norm_num) (RepairTrial.base_l1 (E:=E) q box).1
   have same := RepairComparisonGrid.run_value A full (signAnchor E q) (PhaseOne.swapped_near _ 16 (by norm_num) nz)
     (RepairRounding.swapped_box _ 16 (by norm_num) nz) rfl ratio j live.le
@@ -236,4 +236,4 @@ theorem both :
   obtain ⟨C,k,all⟩ := RepairInputRegisters.both
   exact ⟨C,k,fun hn ht c => ⟨of_registers (all hn ht c).1,of_registers (all hn ht c).2⟩⟩
 
-end Karzanov.DoubleClique.RepairCGExecution
+end Multiflow.DoubleClique.RepairCGExecution

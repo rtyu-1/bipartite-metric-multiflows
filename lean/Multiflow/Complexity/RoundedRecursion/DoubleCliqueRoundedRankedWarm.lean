@@ -6,7 +6,7 @@ import Multiflow.Complexity.RoundedRecursion.DoubleCliqueRoundedLiveCore
 be removed, or a compact graph is ready for its connected-piece solver.
 Each cleanup reduces the integer size. The returned charge includes the
 operations of every warm phase and every subsequent restoration. -/
-namespace Karzanov.DoubleClique.Island.RoundedRankedWarm
+namespace Multiflow.DoubleClique.Island.RoundedRankedWarm
 open AlgorithmArithmeticSparse GeneratorAssembly EdgePriceQuery OptimizedPricing PersistentForkLoop
 open FrozenEdgeArchive ForkGridPhase ForkValueScan LiveCore
 open private base_eq attained from Multiflow.Algorithm.UnitReduction.DoubleCliqueForkGridPhase
@@ -149,4 +149,4 @@ def run (hn : 2≤n) (hm : 2≤m) (S : ℕ) (G : Network n m) (c : Fin G.nE→�
   let out := surveyed hn hm S G c vs a normal base cost cache room leaves
   ⟨out.1,out.2.ops⟩
 
-end Karzanov.DoubleClique.Island.RoundedRankedWarm
+end Multiflow.DoubleClique.Island.RoundedRankedWarm

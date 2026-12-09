@@ -11,8 +11,8 @@ skew stock whose turns obey the endpoint-label restrictions listed
 in `permitted` below. The proof combines three balance identities
 for the weights on those turns.
 -/
-namespace Karzanov.LevelZero.SkewTurns
-open Karzanov.Gamma (Label)
+namespace Multiflow.LevelZero.SkewTurns
+open Multiflow.Gamma (Label)
 
 inductive Turn where
   | armLive | arm₁ | arm₂
@@ -153,4 +153,4 @@ theorem no_physical_live_neighbor {W : Type u} (G : DeletedStar W) (target : Int
   | aaaOrAab n => exact G.no_live_neighbor_of_blockers target n x y bounds block
   | abb k => exact no_live_abb_of_blockers G target k x y bounds block (Classical.choice skew)
 
-end Karzanov.LevelZero.SkewTurns
+end Multiflow.LevelZero.SkewTurns

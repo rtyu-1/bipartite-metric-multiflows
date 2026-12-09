@@ -1,10 +1,10 @@
 import Multiflow.Existence.Splitting.MetricThreeSplitInvoice
 import Multiflow.Existence.Splitting.MetricThreeSplitDuality
 
-namespace Karzanov.MetricThreeSplit
+namespace Multiflow.MetricThreeSplit
 open DoubleClique DoubleClique.HiraiPaths DoubleClique.Island
 open CenterSplit (Ports)
-open Karzanov.SplitLoss.Physical (left right)
+open Multiflow.SplitLoss.Physical (left right)
 noncomputable section
 open scoped Classical
 variable {n m : ℕ} {G : Network n m} {R : Reward (Terminal n m)}
@@ -68,7 +68,7 @@ private theorem flags (t : Option (Ticket n m)) (i : Fin 4) :
       decide +kernel
     exact h s i
 
-private def measured (F : Paths G) (pick : Path G → Option (Ticket n m)) : Karzanov.SplitLoss.Amount :=
+private def measured (F : Paths G) (pick : Path G → Option (Ticket n m)) : Multiflow.SplitLoss.Amount :=
   let w := fun k => bill F (fun p => flag k (pick p))
   ⟨w 0,w 1,w 2,w 3,w 4,w 5⟩
 
@@ -84,7 +84,7 @@ theorem load_flag (F : Paths G) (e : Fin G.nE) :
 private theorem measured_fits (port : Fin 4 → Fin G.nE) (F : Paths G) (pos : ∀ x ∈ F, 0 ≤ x.2)
     (u : ℝ) (ports : ∀ i, edgeLoad F (port i) ≤ u)
     (pick : Path G → Option (Ticket n m)) (pick_ok : ∀ p i, Uses (pick p) i = true → p.uses (port i) = true) :
-    Karzanov.SplitLoss.Nonnegative (measured F pick) ∧ Karzanov.SplitLoss.Fits (measured F pick) u := by
+    Multiflow.SplitLoss.Nonnegative (measured F pick) ∧ Multiflow.SplitLoss.Fits (measured F pick) u := by
   let w := fun k => bill F (fun p => flag k (pick p))
   have nn (k) : 0 ≤ w k := by
     have bound := bill_mono pos (a := fun _ => 0) (b := fun p => flag k (pick p)) (fun p => by change 0 ≤ (if _ then 1 else 0 : ℝ); split <;> norm_num)
@@ -101,7 +101,7 @@ private theorem measured_fits (port : Fin 4 → Fin G.nE) (F : Paths G) (pos : �
   exact ⟨⟨nn 0,nn 1,nn 2,nn 3,nn 4,nn 5⟩,by_port 0,by_port 1,by_port 2,by_port 3⟩
 
 private theorem split_term [Nonempty (Terminal n m)] (f g h : ArmPrices R) (F : Paths G) (pick : Path G → Option (Ticket n m))
-    (pos : ∀ x ∈ F, 0 ≤ x.2) (u : ℝ) (hn : Karzanov.SplitLoss.Nonnegative (measured F pick)) (fit : Karzanov.SplitLoss.Fits (measured F pick) u) :
+    (pos : ∀ x ∈ F, 0 ≤ x.2) (u : ℝ) (hn : Multiflow.SplitLoss.Nonnegative (measured F pick)) (fit : Multiflow.SplitLoss.Fits (measured F pick) u) :
     bill F (fun p => credit f (pick p) + credit g (pick p) + credit h (pick p)) ≤ u * limit f g h := by
   have maxPair (i j : Fin 4) : ∃ t, ∀ s, deficit f g h i j s ≤ deficit f g h i j t := by
     obtain ⟨t,_,hh⟩ := Finset.exists_max_image Finset.univ (deficit f g h i j) Finset.univ_nonempty
@@ -134,4 +134,4 @@ theorem credits_le [Nonempty (Terminal n m)] (edge : Fin 4 → Fin G.nE) (F : Pa
   exact split_term f g h F pick pos u nn fit
 
 end
-end Karzanov.MetricThreeSplit
+end Multiflow.MetricThreeSplit

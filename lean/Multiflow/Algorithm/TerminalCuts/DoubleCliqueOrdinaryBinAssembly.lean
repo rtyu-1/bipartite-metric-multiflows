@@ -3,7 +3,7 @@ import Multiflow.Algorithm.TerminalCuts.DoubleCliqueOrdinaryBinPins
 /-! Join the independently solved physical bins on their original slots.
 The component scalar is the contribution of its physical edges to the
 one common minimizing pin. Joining walk counts never expands copies. -/
-namespace Karzanov.DoubleClique.Island.OrdinaryBins.Bins
+namespace Multiflow.DoubleClique.Island.OrdinaryBins.Bins
 open GeneratorAssembly ForkGridPhase
 variable {n m k : ℕ} {G : Network n m} {c : Fin G.nE→ℕ} (B : Bins G c)
 
@@ -44,4 +44,4 @@ def assemble (hn : 0<n) (hm : 0<m) (f : Pinned G) (pin : f∈minimizers G c)
   exact ⟨run.val,⟨⟨nonneg_interpret k _,fun e => (run.property.1 e).trans_eq (congrArg Nat.cast (B.sum_masks e))⟩,
     fun H fit => (weakDuality (pinned_admissible _ f.property) fit).trans_eq score.symm⟩⟩
 
-end Karzanov.DoubleClique.Island.OrdinaryBins.Bins
+end Multiflow.DoubleClique.Island.OrdinaryBins.Bins

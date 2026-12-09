@@ -5,7 +5,7 @@ import Multiflow.Model.Networks.ExteriorDeficit
 through the deleted center into its two terminal arms, and leave bypassing
 paths intact. A route may have a trivial exterior arm when its port is
 already a terminal. Every traversal of a physical exterior edge is billed. -/
-namespace Karzanov.SplitLoss.Physical
+namespace Multiflow.SplitLoss.Physical
 
 open Gamma (Label SupplyEdge cost)
 open LevelZero.SkewTurns (Walk Routed Ticket routed_bill_le_cost)
@@ -163,4 +163,4 @@ theorem three_split_loss (S : Stock E v term) (tag : T → Label) (f g h : V →
   unfold Stock.reward
   linarith only [bound,pay f pf,pay g pg,pay h ph]
 
-end Karzanov.SplitLoss.Physical
+end Multiflow.SplitLoss.Physical

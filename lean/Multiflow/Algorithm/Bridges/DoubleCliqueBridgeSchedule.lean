@@ -3,7 +3,7 @@ import Multiflow.Existence.Bridges.DoubleCliqueBridgeTwoPins
 /-! The small-shore retry schedule. A first arm is chosen in a color
 absent from the other tight list; the second arm of a repeated pair
 is tagged at that pair's actual terminal. -/
-namespace Karzanov.DoubleClique.Island.BridgeRouting
+namespace Multiflow.DoubleClique.Island.BridgeRouting
 open BridgeSew
 variable {n m : ℕ} {G : Network n m}
 abbrev T (n m : ℕ) := Terminal n m
@@ -138,4 +138,4 @@ theorem Result.sound (stock : Fin G.nE → ℕ) (nd : NoSleeves.NoDirect stock) 
     · rw [d] at hl hr
       exact ⟨_,close_both stock nd e ord side closed even unit single sep dual 2 R L hr gr hl gl⟩
 
-end Karzanov.DoubleClique.Island.BridgeRouting
+end Multiflow.DoubleClique.Island.BridgeRouting

@@ -3,7 +3,7 @@ import Multiflow.Algorithm.TerminalCuts.DoubleCliqueOrdinaryBins
 /-! A single exact parent label prices every ordinary component. Replacing
 the labels on any chosen set of components changes only that set's bill.
 This also transports all minimizing pins needed for the frozen boundary. -/
-namespace Karzanov.DoubleClique.Island.OrdinaryBins.Bins
+namespace Multiflow.DoubleClique.Island.OrdinaryBins.Bins
 open CutParity EdgePriceQuery OptimizedPricing
 open private total from Multiflow.Algorithm.FlowAssembly.DoubleCliqueTagStock
 open private mem_support from Multiflow.Optimization.Pricing.DoubleCliqueBatchPriceQuery
@@ -128,4 +128,4 @@ theorem mask_frozen (q : Fin G.nV) (hn : 0<n) (hm : 0<m) (f : Pinned G) (old : f
   obtain ⟨_,_,F,best,_,slack⟩ := all_minimizers_price (B.mask q) (pinned_minmax G hn hm)
   exact ⟨keep,half,F,best,half F best,slack⟩
 
-end Karzanov.DoubleClique.Island.OrdinaryBins.Bins
+end Multiflow.DoubleClique.Island.OrdinaryBins.Bins

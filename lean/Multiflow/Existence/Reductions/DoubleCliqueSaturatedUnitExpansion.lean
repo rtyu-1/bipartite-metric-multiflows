@@ -5,7 +5,7 @@ import Multiflow.Optimization.FlowRecovery.DoubleCliqueSaturation
 edges. The new graph has the same vertices and the same degree at each
 terminal. Feasible stocks transfer with unchanged objective, so saturation
 transfers at the terminal ceiling in either direction. -/
-namespace Karzanov.DoubleClique.SaturatedUnitExpansion
+namespace Multiflow.DoubleClique.SaturatedUnitExpansion
 
 variable {n m : ℕ} (G : Network n m) (c : Fin G.nE → ℕ)
 
@@ -68,4 +68,4 @@ theorem project_saturated_grid {k : ℕ} (F : Stock (graph G c))
   refine ⟨project G c F,hv,(ceiling_iff_saturated hv).mp ?_,project_grid G c F grid⟩
   rw [project_value,(ceiling_iff_saturated valid).mpr sat,ceiling_eq]
 
-end Karzanov.DoubleClique.SaturatedUnitExpansion
+end Multiflow.DoubleClique.SaturatedUnitExpansion

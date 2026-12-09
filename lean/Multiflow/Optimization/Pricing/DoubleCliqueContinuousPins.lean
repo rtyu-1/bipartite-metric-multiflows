@@ -3,7 +3,7 @@ import Multiflow.Model.TerminalMetrics.DoubleCliqueTerminalDistances
 
 /-! Every admissible physical length vector extends the terminal labels
 to a nonexpanding pair of star coordinates. -/
-namespace Karzanov.DoubleClique.Threshold
+namespace Multiflow.DoubleClique.Threshold
 
 theorem continuous_pins {n m : ℕ} (G : Network n m) (hn : 0<n) (hm : 0<m)
     (l : Fin G.nE → ℝ) (adm : Admissible G l) :
@@ -14,4 +14,4 @@ theorem continuous_pins {n m : ℕ} (G : Network n m) (hn : 0<n) (hm : 0<m)
   obtain ⟨d,nonneg,_,own,_,lip,vertex,edge⟩ := exists_terminal_distances adm
   exact continuous_pins_of_distances hn hm l adm.1 d nonneg own lip vertex edge
 
-end Karzanov.DoubleClique.Threshold
+end Multiflow.DoubleClique.Threshold

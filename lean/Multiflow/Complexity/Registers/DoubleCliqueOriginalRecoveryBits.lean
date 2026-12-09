@@ -5,7 +5,7 @@ import Multiflow.Complexity.Rounding.DoubleCliqueSupportPivotBits
 /-! Relate the bounded nonnegative solution and support pivots to the
 actual certificate on the physical graph. The only inputs to the public
 statement are the network, its capacities, and positive terminal arities. -/
-namespace Karzanov.DoubleClique.OriginalRecoveryBits
+namespace Multiflow.DoubleClique.OriginalRecoveryBits
 
 open CompactTightSystem Island Island.EdgePriceQuery
 open AlgorithmArithmetic.InitialBox.Physical (activeColumns)
@@ -168,4 +168,4 @@ theorem certificate_recovery (hn : 0<n) (hm : 0<m) (c : Fin G.nE → ℕ) :
       ∀ i : Fin basis.rank,(basis.units[i]:ℤ) ≤ 2^CompactRecoveryBits.weightBits E d L :=
   ⟨RoundedOriginalSolver.repairedPoint hn hm c, actual_recovery hn hm c⟩
 
-end Karzanov.DoubleClique.OriginalRecoveryBits
+end Multiflow.DoubleClique.OriginalRecoveryBits

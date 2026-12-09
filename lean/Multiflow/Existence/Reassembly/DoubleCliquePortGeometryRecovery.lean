@@ -2,7 +2,7 @@ import Multiflow.Existence.Reassembly.DoubleCliquePortGeometryFees
 
 /-! Read the same physical labels in the reverse direction, including
 owner arms used only by a mixed-color path. -/
-namespace Karzanov.DoubleClique.Island.PortGeometry
+namespace Multiflow.DoubleClique.Island.PortGeometry
 
 variable {n m : ℕ} {G : Network n m}
 
@@ -135,4 +135,4 @@ theorem center_or_midpoint_coordinate (c : Fin G.nE → ℕ) (base : Fin G.nV)
   | center => contradiction
   | midpoint a d => exact ⟨a,d,rfl⟩
 
-end Karzanov.DoubleClique.Island.PortGeometry
+end Multiflow.DoubleClique.Island.PortGeometry

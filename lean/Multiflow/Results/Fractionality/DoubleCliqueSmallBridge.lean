@@ -6,7 +6,7 @@ import Mathlib.Tactic.FinCases
 Each unordered endpoint pair is a column. The five edge cuts certify its
 required physical edge loads for arbitrary route stocks. -/
 
-namespace Karzanov.DoubleClique.SmallBridge
+namespace Multiflow.DoubleClique.SmallBridge
 
 abbrev T := Terminal 2 2
 abbrev V := Fin 6
@@ -187,4 +187,4 @@ theorem general_lower {k : ℕ} (h : GeneralBound 2 2 k) : 2 ∣ k := by
   rw [candidate_value, ← physical_reward] at hl
   exact SmallWitness.Bridge.even_denominator (physical_feasible F ho.1) hl hs
 
-end Karzanov.DoubleClique.SmallBridge
+end Multiflow.DoubleClique.SmallBridge

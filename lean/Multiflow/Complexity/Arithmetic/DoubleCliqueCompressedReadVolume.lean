@@ -3,7 +3,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliquePositiveCounts
 
 /-! Bound all actual parent-edge steps fed into erasure by the target grid
 and the residual physical capacities, before deleting repeated vertices. -/
-namespace Karzanov.DoubleClique.GeneratorChannels
+namespace Multiflow.DoubleClique.GeneratorChannels
 open GeneratorAssembly RawPaths
 open private expand cost expand_cost used_sum readBatch readSteps cachedSteps from Multiflow.Algorithm.CapacityDecomposition.DoubleCliqueCompressedRead
 variable {n m : ℕ} (G : Network n m) (D : ℕ) (ps : Counts G) (parity : Fin G.nE → Fin 2)
@@ -153,4 +153,4 @@ theorem piece_read_work {l : Fin G.nE → ℝ} (g : GeneratorCore.Piece G l) (ad
     (Nat.add_le_add (Nat.add_le_add init (Nat.mul_le_mul_left _ (rc.trans lim))) lim)
     (Nat.mul_le_mul_left 3 len)).trans_eq (by ring))
 
-end Karzanov.DoubleClique.GeneratorChannels
+end Multiflow.DoubleClique.GeneratorChannels

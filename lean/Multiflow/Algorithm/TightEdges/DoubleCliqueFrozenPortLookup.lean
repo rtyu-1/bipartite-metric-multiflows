@@ -2,7 +2,7 @@ import Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenRecords
 
 /-! In an all-unit frozen cut, each physical edge/color/side has exactly
 one matching atomic path end. Locate it directly in the submitted rows. -/
-namespace Karzanov.DoubleClique.Island.Frozen
+namespace Multiflow.DoubleClique.Island.Frozen
 
 open CutParity CutParity.Recovery LocalStocks PortGeometry GeneratorAssembly
 open private good from Multiflow.Algorithm.TightEdges.DoubleCliqueFrozenSewing
@@ -86,4 +86,4 @@ theorem lookup_mate (k : Key (G := B.G) (pricedSleeve B.c))
       some (paired.2.1,paired.2.2.val) :=
   lookup_fiber B D atom sat k true (D.atomMates (good := good B) atom sat ⟨k,a⟩).2
 
-end Karzanov.DoubleClique.Island.Frozen
+end Multiflow.DoubleClique.Island.Frozen

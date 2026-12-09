@@ -3,7 +3,7 @@ import Multiflow.Algorithm.PathRecovery.DoubleCliqueCornerColorPackets
 /-! Simultaneously count the total uses and both color shares through a
 physical corner recovery.  The same matching and the same output paths
 satisfy all three counts on every retained edge. -/
-namespace Karzanov.DoubleClique.Island.CornerColorLedger
+namespace Multiflow.DoubleClique.Island.CornerColorLedger
 open CornerPackets Sewing
 open private partition_sum from Multiflow.Algorithm.PathRecovery.DoubleCliqueCornerPackets
 variable {n m : ℕ} {G H : Network n m}
@@ -117,4 +117,4 @@ theorem reconcile (ps : List A) (uses : A→Bool→Bool) (k : ℕ)
   · rw [total_append,parts,←lk]; omega
 end Matching
 
-end Karzanov.DoubleClique.Island.CornerColorLedger
+end Multiflow.DoubleClique.Island.CornerColorLedger
