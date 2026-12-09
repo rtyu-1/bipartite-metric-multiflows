@@ -2,7 +2,7 @@
 
 Zongpeng Li、Sirui Liu 著
 
-[English](README.md) · [英文论文 PDF](paper/pdf/multiflow-en.pdf)
+[English](README.md) · [英文论文 PDF](paper/pdf/multiflow-en.pdf) · [DOI: 10.5281/zenodo.24999431](https://doi.org/10.5281/zenodo.24999431)
 
 本文确定了完全二部图度量加权最大多商品流的分数度，并由此解决了 Karzanov 于 1990 年对需求图 $K_3+K_3$ 提出的半整数性猜想，即 Schrijver 专著中的第 51 个公开问题。本仓库提供英文论文及其 Lean 4 形式化证明。[论文引言](paper/pdf/multiflow-en.pdf#page=1) · [网络模型](docs/MODEL.zh-CN.md)
 

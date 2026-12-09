@@ -2,7 +2,7 @@
 
 By Zongpeng Li and Sirui Liu
 
-[简体中文](README.zh-CN.md) · [Paper (PDF)](paper/pdf/multiflow-en.pdf)
+[简体中文](README.zh-CN.md) · [Paper (PDF)](paper/pdf/multiflow-en.pdf) · [DOI: 10.5281/zenodo.24999431](https://doi.org/10.5281/zenodo.24999431)
 
 The paper determines the fractionality of maximum multicommodity flow weighted by any complete bipartite metric $d_{K_{p,q}}$ and, as a consequence, settles Karzanov’s 1990 half-integrality conjecture for the demand graph $K_3+K_3$ (Problem 51 in Schrijver’s *Combinatorial Optimization*). This repository contains the paper and its Lean 4 formalization. [Introduction](paper/pdf/multiflow-en.pdf#page=1) · [Problem model](docs/MODEL.md)
 
